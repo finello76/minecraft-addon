@@ -193,6 +193,7 @@ public class GenArredamento {
 
 		// ---------------------------------------------------------------- lavandini e water
 		lavandini();
+		fornello();
 		modello("water", List.of(
 			el(5, 0, 4, 11, 4, 11, CERAMICA), el(5, 0, 11, 11, 8, 13, CERAMICA),
 			el(3, 4, 1, 13, 8, 3, CERAMICA), el(3, 4, 10, 13, 8, 12, CERAMICA), el(3, 4, 3, 5, 8, 10, CERAMICA), el(11, 4, 3, 13, 8, 10, CERAMICA),
@@ -398,6 +399,46 @@ public class GenArredamento {
 		oggetto("lavandino_bagno", "lavandino_bagno", "Lavandino del bagno", "Bathroom Sink");
 		ricetta("lavandino", new String[] { "I", "K", "P" }, "\"I\": \"minecraft:iron_ingot\", \"K\": \"minecraft:cauldron\", \"P\": \"minecraft:oak_planks\"", 1);
 		ricetta("lavandino_bagno", new String[] { "I", "K", "Q" }, "\"I\": \"minecraft:iron_ingot\", \"K\": \"minecraft:cauldron\", \"Q\": \"minecraft:quartz_block\"", 1);
+	}
+
+	/** Fornello: mobile bianco con lo sportello del forno e 4 manopole, piano d'acciaio con 4 fuochi e le griglie. */
+	static void fornello() throws IOException {
+		String fiamma = NS + ":block/fiamma";
+		for (boolean on : new boolean[] { false, true }) {
+			List<El> e = new ArrayList<>(List.of(
+				el(0, 0, 0.5, 16, 14, 16, BIANCO),
+				el(1.5, 1.5, 0, 14.5, 10.5, 0.5, BIANCO), el(3.5, 4, -0.1, 12.5, 9, 0, NERO),
+				el(3, 11, -1, 13, 11.75, -0.25, FERRO), el(3, 11, -0.25, 3.75, 11.75, 0, FERRO), el(12.25, 11, -0.25, 13, 11.75, 0, FERRO),
+				el(0, 14, 0, 16, 16, 16, FERRO)));
+			for (double c : new double[] { 3, 6.33, 9.67, 13 }) {
+				e.add(el(c - 0.75, 12.25, -0.5, c + 0.75, 13.75, 0.5, NERO));
+			}
+			// i centri devono restare quelli di FornelloBlock.FUOCHI
+			for (double[] f : new double[][] { { 4.5, 4.5 }, { 11.5, 4.5 }, { 4.5, 11.5 }, { 11.5, 11.5 } }) {
+				double x = f[0], z = f[1];
+				e.add(el(x - 2, 16, z - 2, x + 2, 16.4, z + 2, NERO));
+				e.add(el(x - 1, 16.4, z - 1, x + 1, 16.9, z + 1, GRIGIO));
+				e.add(el(x - 3, 16.9, z - 0.4, x + 3, 17.5, z + 0.4, NERO));
+				e.add(el(x - 0.4, 16.9, z - 3, x + 0.4, 17.5, z + 3, NERO));
+				if (on) {
+					e.add(el(x - 1.6, 16.4, z - 1.6, x + 1.6, 17.1, z - 1.2, fiamma).luce(15));
+					e.add(el(x - 1.6, 16.4, z + 1.2, x + 1.6, 17.1, z + 1.6, fiamma).luce(15));
+					e.add(el(x - 1.6, 16.4, z - 1.2, x - 1.2, 17.1, z + 1.2, fiamma).luce(15));
+					e.add(el(x + 1.2, 16.4, z - 1.2, x + 1.6, 17.1, z + 1.2, fiamma).luce(15));
+				}
+			}
+			modello("fornello" + (on ? "_acceso" : ""), e);
+		}
+		List<String> vv = new ArrayList<>();
+		for (int f = 0; f < 4; f++) {
+			vv.add(v("facing=" + VERSI[f] + ",acceso=false", "fornello", f * 90));
+			vv.add(v("facing=" + VERSI[f] + ",acceso=true", "fornello_acceso", f * 90));
+		}
+		stati("fornello", vv);
+		oggetto("fornello", "fornello", "Fornello", "Stove");
+		bottino("fornello");
+		PICCONE.add("fornello");
+		ricetta("fornello", new String[] { "III", "QFQ" }, "\"I\": \"minecraft:iron_ingot\", \"Q\": \"minecraft:quartz_block\", \"F\": \"minecraft:furnace\"", 1);
 	}
 
 	/** Tavolo a pezzi: il piano sempre, ogni gamba solo se i due lati del suo angolo sono liberi. */
@@ -701,6 +742,24 @@ public class GenArredamento {
 		animata("canale_2", palla(), 2);
 		animata("canale_3", fuochi(), 3);
 		animata("canale_4", barre(), 4);
+		animata("fiamma", fiamme(), 2);
+	}
+
+	/** Fiamma del gas: azzurra in basso, blu in alto, che tremola (4 fotogrammi 16x16). */
+	static BufferedImage[] fiamme() {
+		BufferedImage[] f = new BufferedImage[4];
+		Random r = new Random(11);
+		for (int i = 0; i < f.length; i++) {
+			f[i] = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+			for (int y = 0; y < 16; y++) {
+				for (int x = 0; x < 16; x++) {
+					double t = y / 15.0 + (r.nextDouble() - 0.5) * 0.25;
+					int c = mix(rgb(40, 90, 255), rgb(150, 230, 255), Math.max(0, Math.min(1, t)));
+					f[i].setRGB(x, y, mix(c, rgb(255, 255, 255), r.nextDouble() * 0.15 * (i % 2 + 1)));
+				}
+			}
+		}
+		return f;
 	}
 
 	static BufferedImage acquaImg() {
@@ -923,9 +982,10 @@ public class GenArredamento {
 	}
 
 	static void animata(String nome, BufferedImage[] f, int tempo) throws IOException {
-		BufferedImage img = new BufferedImage(32, 32 * f.length, BufferedImage.TYPE_INT_ARGB);
+		int w = f[0].getWidth();
+		BufferedImage img = new BufferedImage(w, w * f.length, BufferedImage.TYPE_INT_ARGB);
 		for (int i = 0; i < f.length; i++) {
-			img.getGraphics().drawImage(f[i], 0, 32 * i, null);
+			img.getGraphics().drawImage(f[i], 0, w * i, null);
 		}
 		png(nome, img);
 		scrivi("assets/" + NS + "/textures/block/" + nome + ".png.mcmeta", """

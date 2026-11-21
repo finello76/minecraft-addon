@@ -3,6 +3,8 @@ package it.finello76.minecraft.addon.arredamento.test;
 import it.finello76.minecraft.addon.arredamento.Arredamento;
 import it.finello76.minecraft.addon.arredamento.Contenitore;
 import it.finello76.minecraft.addon.arredamento.DoppioBlock;
+import it.finello76.minecraft.addon.arredamento.FornelloBlock;
+import it.finello76.minecraft.addon.arredamento.FornelloBlockEntity;
 import it.finello76.minecraft.addon.arredamento.Lampada;
 import it.finello76.minecraft.addon.arredamento.LavandinoBlock;
 import it.finello76.minecraft.addon.arredamento.MobileContenitoreBlockEntity;
@@ -24,10 +26,10 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
 /** Test automatici dei mobili in un server Minecraft vero (./gradlew runGameTest). */
 public class ArredamentoGameTests {
-	/** I 20 mobili esistono, hanno l'oggetto e i contenitori hanno l'inventario della grandezza giusta. */
+	/** I 21 mobili esistono, hanno l'oggetto e i contenitori hanno l'inventario della grandezza giusta. */
 	@GameTest
 	public void registrati(GameTestHelper h) {
-		h.assertTrue(Arredamento.tutti().size() == 20, "Mobili registrati: " + Arredamento.tutti().size());
+		h.assertTrue(Arredamento.tutti().size() == 21, "Mobili registrati: " + Arredamento.tutti().size());
 		for (Block b : Arredamento.tutti()) {
 			h.assertTrue(b.asItem() != Items.AIR, "Manca l'oggetto di " + b);
 		}
@@ -202,5 +204,45 @@ public class ArredamentoGameTests {
 		p.closeContainer();
 		h.assertBlockProperty(c, Contenitore.OPEN, false);
 		h.succeed();
+	}
+
+	/**
+	 * Fornello: la carne cruda si appoggia sul fuoco anche da spento, il sasso no; acceso la carne cuoce e salta fuori
+	 * cotta; accovacciato a mani vuote riprendi il cibo crudo.
+	 */
+	@GameTest(maxTicks = 400)
+	public void fornello(GameTestHelper h) {
+		BlockPos f = new BlockPos(1, 1, 1);
+		h.setBlock(f, Arredamento.FORNELLO);
+		ServerPlayer p = h.makeMockServerPlayerInLevel();
+		p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.COBBLESTONE));
+		h.useBlock(f, p);
+		FornelloBlockEntity be = h.getBlockEntity(f, FornelloBlockEntity.class);
+		h.assertTrue(be.vuoto(), "Il sasso non si cuoce");
+		// con in mano una cosa che non si cuoce il clic accende (come a mani vuote): lo rispengo
+		h.assertBlockProperty(f, FornelloBlock.ACCESO, true);
+		h.useBlock(f, p);
+		h.assertBlockProperty(f, FornelloBlock.ACCESO, false);
+		p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BEEF, 2));
+		h.useBlock(f, p);
+		h.useBlock(f, p);
+		h.assertTrue(be.getItems().get(0).is(Items.BEEF) && be.getItems().get(1).is(Items.BEEF), "La carne non e' sui fuochi");
+		// accovacciato a mani vuote: la riprendi
+		p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+		p.setShiftKeyDown(true);
+		h.useBlock(f, p);
+		h.assertTrue(be.vuoto(), "Il cibo non e' stato ripreso");
+		p.setShiftKeyDown(false);
+		// ne rimetto una e accendo
+		p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.PORKCHOP));
+		h.useBlock(f, p);
+		p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+		h.useBlock(f, p);
+		h.assertBlockProperty(f, FornelloBlock.ACCESO, true);
+		h.assertTrue(h.getLevel().getLightEmission(h.absolutePos(f)) > 0, "Il fornello acceso non fa luce");
+		h.succeedWhen(() -> {
+			h.assertItemEntityPresent(Items.COOKED_PORKCHOP, f, 3);
+			h.assertTrue(be.vuoto(), "Il fuoco non si e' liberato");
+		});
 	}
 }

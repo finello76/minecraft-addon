@@ -268,7 +268,7 @@ Se un mod è installato senza quello che possiede la scheda, i suoi oggetti torn
 | **Lastre verticali** | `lastre-verticali/` | 101 lastre messe in piedi, per muri sottili e stanzette |
 | **Asfalto** | `asfalto/` | Asfalto pieno, con riga tratteggiata o continua, cartelli stradali, jersey e lampioni |
 | **Nuvole** | `nuvole/` | Cubo, lastra e scalini di nuvola che restano sospesi in aria (clic destro verso il cielo), colonne greche di marmo (base, fusto, capitello) e trabeazione |
-| **Arredamento** | `arredamento/` | Scheda "Casa" con 20 mobili (e le persiane, se installate): sedie (ci si siede, accovacciati per alzarti) e tavoli che si uniscono in 4 legni; abat-jour, lampada da terra e lampadario che si accendono col clic o con l'interruttore della luce (accende tutte le lampade entro 8 blocchi); comodino e cassettiera coi cassetti che escono, armadio (54 caselle) e frigorifero che aprono le ante; lavandino della cucina e del bagno (acqua che scorre, riempi secchi e bottiglie); water con lo sciacquone (clic da seduto); televisore con 4 canali animati |
+| **Arredamento** | `arredamento/` | Scheda "Casa" con 21 mobili (e le persiane, se installate): sedie (ci si siede, accovacciati per alzarti) e tavoli che si uniscono in 4 legni; abat-jour, lampada da terra e lampadario che si accendono col clic o con l'interruttore della luce (accende tutte le lampade entro 8 blocchi); comodino e cassettiera coi cassetti che escono, armadio (54 caselle) e frigorifero che aprono le ante; lavandino della cucina e del bagno (acqua che scorre, riempi secchi e bottiglie); fornello a 4 fuochi con le fiamme azzurre (ci appoggi il cibo crudo, lo accendi e il cibo cotto salta fuori); water con lo sciacquone (clic da seduto); televisore con 4 canali animati |
 
 | Cubo del Giorno | Persiane | Lastre verticali |
 |---|---|---|
@@ -278,9 +278,9 @@ Se un mod è installato senza quello che possiede la scheda, i suoi oggetti torn
 |---|---|
 | ![](asfalto/anteprime/0000_asfalto_a_incrocio.png) | ![](nuvole/anteprime/0002_nuvole_c_isola.png) |
 
-| Arredamento: la casa | Cucina | Armadio aperto |
+| Arredamento: la casa | Fornello acceso | Armadio aperto |
 |---|---|---|
-| ![](arredamento/anteprime/0003_arredamento_d_panoramica.png) | ![](arredamento/anteprime/0004_arredamento_i_frigo_lavandino.png) | ![](arredamento/anteprime/0006_arredamento_k_armadio_comodino.png) |
+| ![](arredamento/anteprime/0003_arredamento_d_panoramica.png) | ![](arredamento/anteprime/0005_arredamento_m_fornello.png) | ![](arredamento/anteprime/0007_arredamento_k_armadio_comodino.png) |
 
 ## Per sviluppatori
 

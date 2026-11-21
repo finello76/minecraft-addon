@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": { "I": "minecraft:iron_ingot", "Q": "minecraft:quartz_block", "F": "minecraft:furnace" },
+  "pattern": [
+    "III",
+    "QFQ"
+  ],
+  "result": {
+    "count": 1,
+    "id": "arredamento:fornello"
+  }
+}

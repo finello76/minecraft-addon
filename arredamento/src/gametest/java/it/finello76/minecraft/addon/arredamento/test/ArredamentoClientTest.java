@@ -3,6 +3,8 @@ package it.finello76.minecraft.addon.arredamento.test;
 import it.finello76.minecraft.addon.arredamento.Arredamento;
 import it.finello76.minecraft.addon.arredamento.Contenitore;
 import it.finello76.minecraft.addon.arredamento.DoppioBlock;
+import it.finello76.minecraft.addon.arredamento.FornelloBlock;
+import it.finello76.minecraft.addon.arredamento.FornelloBlockEntity;
 import it.finello76.minecraft.addon.arredamento.InterruttoreBlock;
 import it.finello76.minecraft.addon.arredamento.LavandinoBlock;
 import it.finello76.minecraft.addon.arredamento.Lampada;
@@ -55,6 +57,7 @@ public class ArredamentoClientTest implements FabricClientGameTest {
 			shot(context, sp, o.add(7, 9, -9), o.add(7, 0, 3), "d_panoramica");
 			// da vicino (attenzione: guardando a sud, x grande sta a sinistra)
 			shot(context, sp, o.add(0.6, 1.7, 3.1), o.add(1.2, 0.7, 5), "i_frigo_lavandino");
+			shot(context, sp, o.add(2, 2.1, 3.6), o.add(2, 1, 5), "m_fornello");
 			shot(context, sp, o.add(15.1, 1.7, 3.1), o.add(15.6, 0.6, 5), "j_bagno");
 			shot(context, sp, o.add(13, 1.8, 3.2), o.add(13.6, 0.9, 5), "k_armadio_comodino");
 			shot(context, sp, o.add(2.5, 1.4, -0.8), o.add(2.5, 0.5, 2), "l_tavolo_sedie");
@@ -136,7 +139,12 @@ public class ArredamentoClientTest implements FabricClientGameTest {
 		// ---- cucina: frigo aperto, lavandino con l'acqua, cassettiera, frigo chiuso; tavolo con 4 sedie e lampadario
 		doppio(level, b.offset(0, 0, 5), Arredamento.FRIGORIFERO.defaultBlockState().setValue(DoppioBlock.FACING, n).setValue(Contenitore.OPEN, true));
 		level.setBlockAndUpdate(b.offset(1, 0, 5), girato(Arredamento.LAVANDINO, n).setValue(LavandinoBlock.ACQUA, true));
-		level.setBlockAndUpdate(b.offset(2, 0, 5), girato(Arredamento.LAVANDINO, n));
+		level.setBlockAndUpdate(b.offset(2, 0, 5), girato(Arredamento.FORNELLO, n).setValue(FornelloBlock.ACCESO, true));
+		if (level.getBlockEntity(b.offset(2, 0, 5)) instanceof FornelloBlockEntity fornello) {
+			for (net.minecraft.world.item.Item cibo : new net.minecraft.world.item.Item[] { net.minecraft.world.item.Items.BEEF, net.minecraft.world.item.Items.SALMON, net.minecraft.world.item.Items.POTATO }) {
+				fornello.metti(level, null, new ItemStack(cibo));
+			}
+		}
 		level.setBlockAndUpdate(b.offset(3, 0, 5), girato(Arredamento.CASSETTIERA, n));
 		doppio(level, b.offset(4, 0, 5), Arredamento.FRIGORIFERO.defaultBlockState().setValue(DoppioBlock.FACING, n));
 		Block tavolo = Arredamento.TAVOLI.get("quercia");

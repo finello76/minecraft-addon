@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "facing=north,acceso=false": { "model": "arredamento:block/fornello" },
+    "facing=north,acceso=true": { "model": "arredamento:block/fornello_acceso" },
+    "facing=east,acceso=false": { "model": "arredamento:block/fornello", "y": 90 },
+    "facing=east,acceso=true": { "model": "arredamento:block/fornello_acceso", "y": 90 },
+    "facing=south,acceso=false": { "model": "arredamento:block/fornello", "y": 180 },
+    "facing=south,acceso=true": { "model": "arredamento:block/fornello_acceso", "y": 180 },
+    "facing=west,acceso=false": { "model": "arredamento:block/fornello", "y": 270 },
+    "facing=west,acceso=true": { "model": "arredamento:block/fornello_acceso", "y": 270 }
+  }
+}

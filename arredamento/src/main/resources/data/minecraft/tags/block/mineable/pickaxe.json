@@ -3,6 +3,7 @@
   "values": [
     "arredamento:frigorifero",
     "arredamento:lavandino_bagno",
+    "arredamento:fornello",
     "arredamento:water",
     "arredamento:televisore"
   ]
