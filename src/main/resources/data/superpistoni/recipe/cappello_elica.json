@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "F": "minecraft:feather",
+    "W": "#minecraft:wool"
+  },
+  "pattern": [
+    " F ",
+    "WWW"
+  ],
+  "result": {
+    "id": "superpistoni:cappello_elica"
+  }
+}

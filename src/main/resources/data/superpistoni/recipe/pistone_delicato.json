@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "minecraft:sticky_piston",
+    "minecraft:feather"
+  ],
+  "result": {
+    "id": "superpistoni:pistone_delicato"
+  }
+}

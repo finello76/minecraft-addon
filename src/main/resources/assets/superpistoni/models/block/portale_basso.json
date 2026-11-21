@@ -1,0 +1,16 @@
+{
+  "textures": {
+    "cornice": "superpistoni:block/portale_cornice",
+    "vortice": "superpistoni:block/portale_vortice",
+    "particle": "superpistoni:block/portale_cornice"
+  },
+  "elements": [
+    {"from": [0, 0, 6], "to": [3, 16, 10], "faces": {"north": {"texture": "#cornice"}, "south": {"texture": "#cornice"}, "east": {"texture": "#cornice"}, "west": {"texture": "#cornice"}, "down": {"texture": "#cornice"}}},
+    {"from": [13, 0, 6], "to": [16, 16, 10], "faces": {"north": {"texture": "#cornice"}, "south": {"texture": "#cornice"}, "east": {"texture": "#cornice"}, "west": {"texture": "#cornice"}, "down": {"texture": "#cornice"}}},
+    {"from": [3, 0, 6], "to": [13, 1, 10], "faces": {"north": {"texture": "#cornice"}, "south": {"texture": "#cornice"}, "up": {"texture": "#cornice"}, "down": {"texture": "#cornice"}}},
+    {"from": [3, 1, 7.5], "to": [13, 16, 8.5], "shade": false, "faces": {
+      "north": {"uv": [3, 0, 13, 15], "texture": "#vortice"},
+      "south": {"uv": [3, 0, 13, 15], "texture": "#vortice"}
+    }}
+  ]
+}

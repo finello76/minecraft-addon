@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "P": "minecraft:sticky_piston",
+    "R": "minecraft:redstone"
+  },
+  "pattern": [
+    "PRP"
+  ],
+  "result": {
+    "id": "superpistoni:pistone_due_lati"
+  }
+}

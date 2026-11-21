@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "E": "minecraft:ender_pearl"
+  },
+  "pattern": [
+    "CCC",
+    "CEC",
+    "C C"
+  ],
+  "result": {
+    "id": "superpistoni:portale_chissadove"
+  }
+}

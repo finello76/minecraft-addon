@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": { "type": "minecraft:survives_explosion" },
+      "entries": [ { "type": "minecraft:item", "name": "cubodeltempo:cubo_del_tempo" } ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "cubodeltempo:blocks/cubo_del_tempo"
+}

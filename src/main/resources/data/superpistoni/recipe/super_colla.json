@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "minecraft:slime_ball",
+    "minecraft:honey_bottle"
+  ],
+  "result": {
+    "count": 4,
+    "id": "superpistoni:super_colla"
+  }
+}

@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "superpistoni",
+	"version": "${version}",
+	"name": "Super Pistoni",
+	"description": "Pistoni appiccicosi multi-lato, pistone delicato che non rompe torce e redstone, e la Super Colla per spostare piu' blocchi.",
+	"authors": [
+		"Super Pistoni"
+	],
+	"license": "CC0-1.0",
+	"icon": "assets/superpistoni/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.superpistoni.SuperPistoni"
+		],
+		"client": [
+			"com.superpistoni.client.SuperPistoniClient"
+		]
+	},
+	"mixins": [
+		"superpistoni.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

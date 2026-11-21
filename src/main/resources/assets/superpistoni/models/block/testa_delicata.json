@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/template_piston_head",
+  "textures": {
+    "platform": "superpistoni:block/delicato_top",
+    "side": "superpistoni:block/delicato_side",
+    "unsticky": "superpistoni:block/delicato_back"
+  }
+}

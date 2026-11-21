@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": { "type": "minecraft:survives_explosion" },
+      "entries": [ { "type": "minecraft:item", "name": "superpistoni:pistone_tre_lati" } ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "superpistoni:blocks/pistone_tre_lati"
+}

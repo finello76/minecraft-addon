@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "facing=north,half=lower": {"model": "superpistoni:block/portale_ritorno_basso", "y": 0},
+    "facing=north,half=upper": {"model": "superpistoni:block/portale_ritorno_alto", "y": 0},
+    "facing=east,half=lower": {"model": "superpistoni:block/portale_ritorno_basso", "y": 90},
+    "facing=east,half=upper": {"model": "superpistoni:block/portale_ritorno_alto", "y": 90},
+    "facing=south,half=lower": {"model": "superpistoni:block/portale_ritorno_basso", "y": 180},
+    "facing=south,half=upper": {"model": "superpistoni:block/portale_ritorno_alto", "y": 180},
+    "facing=west,half=lower": {"model": "superpistoni:block/portale_ritorno_basso", "y": 270},
+    "facing=west,half=upper": {"model": "superpistoni:block/portale_ritorno_alto", "y": 270}
+  }
+}

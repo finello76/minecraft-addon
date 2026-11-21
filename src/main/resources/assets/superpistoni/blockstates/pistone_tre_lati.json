@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "extended=false,facing=north": { "model": "superpistoni:block/pistone_tre_lati" },
+    "extended=false,facing=east":  { "model": "superpistoni:block/pistone_tre_lati", "y": 90 },
+    "extended=false,facing=south": { "model": "superpistoni:block/pistone_tre_lati", "y": 180 },
+    "extended=false,facing=west":  { "model": "superpistoni:block/pistone_tre_lati", "y": 270 },
+    "extended=true,facing=north":  { "model": "superpistoni:block/pistone_tre_lati_esteso" },
+    "extended=true,facing=east":   { "model": "superpistoni:block/pistone_tre_lati_esteso", "y": 90 },
+    "extended=true,facing=south":  { "model": "superpistoni:block/pistone_tre_lati_esteso", "y": 180 },
+    "extended=true,facing=west":   { "model": "superpistoni:block/pistone_tre_lati_esteso", "y": 270 }
+  }
+}

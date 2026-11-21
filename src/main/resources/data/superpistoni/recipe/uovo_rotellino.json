@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "R": "minecraft:redstone",
+    "I": "minecraft:iron_ingot",
+    "E": "minecraft:egg",
+    "C": "minecraft:copper_ingot"
+  },
+  "pattern": [
+    " R ",
+    "IEI",
+    " C "
+  ],
+  "result": {
+    "id": "superpistoni:uovo_rotellino"
+  }
+}

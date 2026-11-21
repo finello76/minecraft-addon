@@ -1,0 +1,20 @@
+{
+	"schemaVersion": 1,
+	"id": "cubodeltempo-test",
+	"version": "1.0.0",
+	"name": "Cubo del Tempo - test automatici",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": [
+			"com.cubodeltempo.test.CuboDelTempoGameTests",
+			"com.cubodeltempo.test.CuboDelGiornoGameTests"
+		],
+		"fabric-client-gametest": [
+			"com.cubodeltempo.test.CuboDelTempoClientTest",
+			"com.cubodeltempo.test.CuboDelGiornoClientTest"
+		]
+	},
+	"depends": {
+		"cubodeltempo": "*"
+	}
+}

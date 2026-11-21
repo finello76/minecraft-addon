@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "chiamata=false,powered=false": { "model": "superpistoni:block/piano_ascensore" },
+    "chiamata=false,powered=true": { "model": "superpistoni:block/piano_ascensore" },
+    "chiamata=true,powered=false": { "model": "superpistoni:block/piano_ascensore_acceso" },
+    "chiamata=true,powered=true": { "model": "superpistoni:block/piano_ascensore_acceso" }
+  }
+}

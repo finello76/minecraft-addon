@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "cubodeltempo",
+	"version": "${version}",
+	"name": "Cubo del Tempo",
+	"description": "Un cubo che mostra che tempo fa e lo cambia col tasto destro: sole, luna, pioggia, temporale e neve (anche in pianura!). Il Cubo del Giorno ferma il sole: sempre giorno, o sempre notte se lo premi; toglilo e torna l'ora di prima.",
+	"authors": [
+		"Cubo del Tempo"
+	],
+	"license": "CC0-1.0",
+	"icon": "assets/cubodeltempo/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.cubodeltempo.CuboDelTempo"
+		],
+		"client": [
+			"com.cubodeltempo.client.CuboDelTempoClient"
+		]
+	},
+	"mixins": [
+		"cubodeltempo.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

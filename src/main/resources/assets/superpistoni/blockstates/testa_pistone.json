@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "delicata=false,facing=down,short=false": { "model": "minecraft:block/piston_head_sticky", "x": 90 },
+    "delicata=false,facing=east,short=false": { "model": "minecraft:block/piston_head_sticky", "y": 90 },
+    "delicata=false,facing=north,short=false": { "model": "minecraft:block/piston_head_sticky" },
+    "delicata=false,facing=south,short=false": { "model": "minecraft:block/piston_head_sticky", "y": 180 },
+    "delicata=false,facing=up,short=false": { "model": "minecraft:block/piston_head_sticky", "x": 270 },
+    "delicata=false,facing=west,short=false": { "model": "minecraft:block/piston_head_sticky", "y": 270 },
+    "delicata=false,facing=down,short=true": { "model": "minecraft:block/piston_head_short_sticky", "x": 90 },
+    "delicata=false,facing=east,short=true": { "model": "minecraft:block/piston_head_short_sticky", "y": 90 },
+    "delicata=false,facing=north,short=true": { "model": "minecraft:block/piston_head_short_sticky" },
+    "delicata=false,facing=south,short=true": { "model": "minecraft:block/piston_head_short_sticky", "y": 180 },
+    "delicata=false,facing=up,short=true": { "model": "minecraft:block/piston_head_short_sticky", "x": 270 },
+    "delicata=false,facing=west,short=true": { "model": "minecraft:block/piston_head_short_sticky", "y": 270 },
+    "delicata=true,facing=down,short=false": { "model": "superpistoni:block/testa_delicata", "x": 90 },
+    "delicata=true,facing=east,short=false": { "model": "superpistoni:block/testa_delicata", "y": 90 },
+    "delicata=true,facing=north,short=false": { "model": "superpistoni:block/testa_delicata" },
+    "delicata=true,facing=south,short=false": { "model": "superpistoni:block/testa_delicata", "y": 180 },
+    "delicata=true,facing=up,short=false": { "model": "superpistoni:block/testa_delicata", "x": 270 },
+    "delicata=true,facing=west,short=false": { "model": "superpistoni:block/testa_delicata", "y": 270 },
+    "delicata=true,facing=down,short=true": { "model": "superpistoni:block/testa_delicata_corta", "x": 90 },
+    "delicata=true,facing=east,short=true": { "model": "superpistoni:block/testa_delicata_corta", "y": 90 },
+    "delicata=true,facing=north,short=true": { "model": "superpistoni:block/testa_delicata_corta" },
+    "delicata=true,facing=south,short=true": { "model": "superpistoni:block/testa_delicata_corta", "y": 180 },
+    "delicata=true,facing=up,short=true": { "model": "superpistoni:block/testa_delicata_corta", "x": 270 },
+    "delicata=true,facing=west,short=true": { "model": "superpistoni:block/testa_delicata_corta", "y": 270 }
+  }
+}

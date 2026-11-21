@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "superpistoni:block/cabina_top",
+    "side": "superpistoni:block/cabina_side",
+    "bottom": "superpistoni:block/cabina_bottom"
+  }
+}

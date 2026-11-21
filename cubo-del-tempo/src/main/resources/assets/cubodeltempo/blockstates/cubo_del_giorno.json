@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "notte=false": { "model": "cubodeltempo:block/cubo_giorno" },
+    "notte=true": { "model": "cubodeltempo:block/cubo_notte" }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "minecraft:block/piston_bottom",
+    "inner": "minecraft:block/piston_inner",
+    "top": "superpistoni:block/multi_top_3",
+    "back": "superpistoni:block/multi_lr"
+  },
+  "elements": [
+    {
+      "from": [4, 0, 4],
+      "to": [12, 16, 16],
+      "faces": {
+        "north": { "texture": "#inner" },
+        "east":  { "texture": "#inner" },
+        "west":  { "texture": "#inner" },
+        "south": { "texture": "#back", "cullface": "south" },
+        "up":    { "texture": "#top", "cullface": "up" },
+        "down":  { "uv": [4, 16, 12, 4], "texture": "#top", "cullface": "down" }
+      }
+    }
+  ]
+}

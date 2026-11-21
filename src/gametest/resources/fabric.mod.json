@@ -1,0 +1,22 @@
+{
+	"schemaVersion": 1,
+	"id": "superpistoni-test",
+	"version": "1.0.0",
+	"name": "Super Pistoni - test automatici",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": [
+			"com.superpistoni.test.SuperPistoniGameTests",
+			"com.superpistoni.test.ElevatorGameTests",
+			"com.superpistoni.test.RotellinoGameTests",
+			"com.superpistoni.test.GadgetGameTests"
+		],
+		"fabric-client-gametest": [
+			"com.superpistoni.test.SuperPistoniClientTest",
+			"com.superpistoni.test.RotellinoClientTest"
+		]
+	},
+	"depends": {
+		"superpistoni": "*"
+	}
+}

@@ -1,0 +1,13 @@
+{
+  "block.cubodeltempo.cubo_del_tempo": "Weather Cube",
+  "block.cubodeltempo.cubo_del_giorno": "Day Cube",
+  "meteo.cubodeltempo.sole": "Sunny",
+  "meteo.cubodeltempo.luna": "Clear night",
+  "meteo.cubodeltempo.pioggia": "Rain",
+  "meteo.cubodeltempo.temporale": "Thunderstorm",
+  "meteo.cubodeltempo.neve": "Snow",
+  "messaggio.cubodeltempo.tempo": "Weather: %s",
+  "messaggio.cubodeltempo.giorno": "Day Cube: always day!",
+  "messaggio.cubodeltempo.notte": "Day Cube: always night!",
+  "messaggio.cubodeltempo.tempo_libero": "Time flows again"
+}

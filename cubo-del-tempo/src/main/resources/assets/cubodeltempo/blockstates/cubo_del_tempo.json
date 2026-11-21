@@ -1,0 +1,9 @@
+{
+  "variants": {
+    "meteo=sole": { "model": "cubodeltempo:block/cubo_sole" },
+    "meteo=luna": { "model": "cubodeltempo:block/cubo_luna" },
+    "meteo=pioggia": { "model": "cubodeltempo:block/cubo_pioggia" },
+    "meteo=temporale": { "model": "cubodeltempo:block/cubo_temporale" },
+    "meteo=neve": { "model": "cubodeltempo:block/cubo_neve" }
+  }
+}

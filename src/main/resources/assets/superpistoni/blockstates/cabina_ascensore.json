@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "moto=ferma,partenza=false,prossimo=false": { "model": "superpistoni:block/cabina_ascensore" },
+    "moto=ferma,partenza=false,prossimo=true": { "model": "superpistoni:block/cabina_ascensore" },
+    "moto=ferma,partenza=true,prossimo=false": { "model": "superpistoni:block/cabina_ascensore" },
+    "moto=ferma,partenza=true,prossimo=true": { "model": "superpistoni:block/cabina_ascensore" },
+    "moto=sale,partenza=false,prossimo=false": { "model": "superpistoni:block/cabina_ascensore" },
+    "moto=sale,partenza=false,prossimo=true": { "model": "superpistoni:block/cabina_ascensore" },
+    "moto=sale,partenza=true,prossimo=false": { "model": "superpistoni:block/cabina_ascensore" },
+    "moto=sale,partenza=true,prossimo=true": { "model": "superpistoni:block/cabina_ascensore" },
+    "moto=scende,partenza=false,prossimo=false": { "model": "superpistoni:block/cabina_ascensore" },
+    "moto=scende,partenza=false,prossimo=true": { "model": "superpistoni:block/cabina_ascensore" },
+    "moto=scende,partenza=true,prossimo=false": { "model": "superpistoni:block/cabina_ascensore" },
+    "moto=scende,partenza=true,prossimo=true": { "model": "superpistoni:block/cabina_ascensore" }
+  }
+}

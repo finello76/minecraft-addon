@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "minecraft:stone_bricks",
+    "minecraft:redstone_torch"
+  ],
+  "result": {
+    "count": 2,
+    "id": "superpistoni:piano_ascensore"
+  }
+}

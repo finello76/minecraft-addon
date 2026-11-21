@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": { "type": "minecraft:survives_explosion" },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "superpistoni:portale_chissadove",
+            "state": { "half": "lower" }
+          },
+          "name": "superpistoni:portale_chissadove"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "superpistoni:blocks/portale_chissadove"
+}

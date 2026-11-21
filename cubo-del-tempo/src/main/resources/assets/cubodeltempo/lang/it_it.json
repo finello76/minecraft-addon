@@ -1,0 +1,13 @@
+{
+  "block.cubodeltempo.cubo_del_tempo": "Cubo del Tempo",
+  "block.cubodeltempo.cubo_del_giorno": "Cubo del Giorno",
+  "meteo.cubodeltempo.sole": "Sole",
+  "meteo.cubodeltempo.luna": "Notte serena",
+  "meteo.cubodeltempo.pioggia": "Pioggia",
+  "meteo.cubodeltempo.temporale": "Temporale",
+  "meteo.cubodeltempo.neve": "Neve",
+  "messaggio.cubodeltempo.tempo": "Tempo: %s",
+  "messaggio.cubodeltempo.giorno": "Cubo del Giorno: sempre giorno!",
+  "messaggio.cubodeltempo.notte": "Cubo del Giorno: sempre notte!",
+  "messaggio.cubodeltempo.tempo_libero": "Il tempo torna a scorrere"
+}

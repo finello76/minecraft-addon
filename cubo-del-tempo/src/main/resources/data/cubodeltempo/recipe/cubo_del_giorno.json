@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "G": "minecraft:glass",
+    "L": "minecraft:glowstone",
+    "C": "minecraft:clock",
+    "D": "minecraft:daylight_detector"
+  },
+  "pattern": [
+    "GLG",
+    "GCG",
+    "GDG"
+  ],
+  "result": {
+    "id": "cubodeltempo:cubo_del_giorno"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "superpistoni:block/portale_alto",
+  "textures": {
+    "vortice": "superpistoni:block/portale_vortice_ritorno"
+  }
+}
