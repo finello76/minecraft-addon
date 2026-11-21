@@ -1,5 +1,7 @@
 package com.asfalto;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.function.Function;
 import net.fabricmc.api.ModInitializer;
@@ -19,37 +21,64 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/** Tre cubi per fare le strade: asfalto, asfalto con riga tratteggiata, asfalto con riga continua. */
+/** Tutto per fare le strade: asfalto con e senza righe, cartelli stradali, jersey e lampioni. */
 public class Asfalto implements ModInitializer {
 	public static final String MOD_ID = "asfalto";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+
+	private static final List<Block> BLOCCHI = new ArrayList<>();
 
 	public static Block ASFALTO;
 	public static Block RIGA_TRATTEGGIATA;
 	public static Block RIGA_CONTINUA;
 
+	public static Block CARTELLO_CURVA;
+	public static Block CARTELLO_PARCHEGGIO;
+	public static Block CARTELLO_DIVIETO;
+	public static Block CARTELLO_SENSO_UNICO;
+
+	public static Block JERSEY;
+	public static Block JERSEY_ROSSO;
+	public static Block JERSEY_BIANCO;
+
+	public static Block LAMPIONE;
+
 	@Override
 	public void onInitialize() {
-		ASFALTO = registra("asfalto", Block::new);
-		RIGA_TRATTEGGIATA = registra("asfalto_riga_tratteggiata", AsfaltoRigaBlock::new);
-		RIGA_CONTINUA = registra("asfalto_riga_continua", AsfaltoRigaBlock::new);
+		ASFALTO = registra("asfalto", Block::new, asfalto());
+		RIGA_TRATTEGGIATA = registra("asfalto_riga_tratteggiata", AsfaltoRigaBlock::new, asfalto());
+		RIGA_CONTINUA = registra("asfalto_riga_continua", AsfaltoRigaBlock::new, asfalto());
+
+		CARTELLO_CURVA = registra("cartello_curva_pericolosa", p -> new CartelloBlock(p, true), metallo());
+		CARTELLO_PARCHEGGIO = registra("cartello_parcheggio", p -> new CartelloBlock(p, false), metallo());
+		CARTELLO_DIVIETO = registra("cartello_divieto_di_accesso", p -> new CartelloBlock(p, false), metallo());
+		CARTELLO_SENSO_UNICO = registra("cartello_senso_unico", p -> new CartelloBlock(p, true), metallo());
+
+		JERSEY = registra("jersey", JerseyBlock::new, BlockBehaviour.Properties.of()
+			.mapColor(MapColor.STONE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.8F, 6.0F));
+		JERSEY_ROSSO = registra("jersey_rosso", JerseyBlock::new, plastica(MapColor.COLOR_RED));
+		JERSEY_BIANCO = registra("jersey_bianco", JerseyBlock::new, plastica(MapColor.SNOW));
+
+		LAMPIONE = registra("lampione", LampioneBlock::new, metallo().lightLevel(LampioneBlock::luce));
 
 		// Una scheda tutta sua nell'inventario creativo
 		ResourceKey<CreativeModeTab> scheda = ResourceKey.create(Registries.CREATIVE_MODE_TAB, id("asfalto"));
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, scheda, FabricCreativeModeTab.builder()
 			.title(Component.translatable("itemGroup.asfalto"))
 			.icon(() -> new ItemStack(RIGA_TRATTEGGIATA))
-			.displayItems((params, output) -> tutti().forEach(output::accept))
+			.displayItems((params, output) -> BLOCCHI.forEach(output::accept))
 			.build());
 
-		LOGGER.info("Asfalto pronto: 3 cubi per le strade");
+		LOGGER.info("Asfalto pronto: {} blocchi per le strade", BLOCCHI.size());
 	}
 
+	/** Tutti i blocchi del mod, nell'ordine del menu creativo. */
 	public static List<Block> tutti() {
-		return List.of(ASFALTO, RIGA_TRATTEGGIATA, RIGA_CONTINUA);
+		return Collections.unmodifiableList(BLOCCHI);
 	}
 
 	public static Identifier id(String path) {
@@ -57,21 +86,42 @@ public class Asfalto implements ModInitializer {
 	}
 
 	/** Duro come la pietra, si rompe con il piccone. */
-	private static Block registra(String nome, Function<BlockBehaviour.Properties, Block> fabbrica) {
-		ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, id(nome));
-		BlockBehaviour.Properties properties = BlockBehaviour.Properties.of()
+	private static BlockBehaviour.Properties asfalto() {
+		return BlockBehaviour.Properties.of()
 			.mapColor(MapColor.COLOR_BLACK)
 			.instrument(NoteBlockInstrument.BASEDRUM)
 			.requiresCorrectToolForDrops()
 			.strength(1.5F, 6.0F)
-			.sound(SoundType.STONE)
-			.setId(blockKey);
-		Block block = Registry.register(BuiltInRegistries.BLOCK, blockKey, fabbrica.apply(properties));
+			.sound(SoundType.STONE);
+	}
+
+	/** Pali di ferro: si rompono meglio col piccone, ma cadono anche a mani nude. I pistoni non li spostano (sono a pezzi). */
+	private static BlockBehaviour.Properties metallo() {
+		return BlockBehaviour.Properties.of()
+			.mapColor(MapColor.METAL)
+			.strength(1.5F, 6.0F)
+			.sound(SoundType.METAL)
+			.noOcclusion()
+			.pushReaction(PushReaction.IMMOVEABLE);
+	}
+
+	private static BlockBehaviour.Properties plastica(MapColor colore) {
+		return BlockBehaviour.Properties.of()
+			.mapColor(colore)
+			.strength(1.0F, 3.0F)
+			.sound(SoundType.WOOD);
+	}
+
+
+	private static Block registra(String nome, Function<BlockBehaviour.Properties, Block> fabbrica, BlockBehaviour.Properties properties) {
+		ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, id(nome));
+		Block block = Registry.register(BuiltInRegistries.BLOCK, blockKey, fabbrica.apply(properties.setId(blockKey)));
 
 		ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, id(nome));
 		BlockItem item = new BlockItem(block, new Item.Properties().setId(itemKey).useBlockDescriptionPrefix());
 		item.registerBlocks(Item.BY_BLOCK, item);
 		Registry.register(BuiltInRegistries.ITEM, itemKey, item);
+		BLOCCHI.add(block);
 		return block;
 	}
 }

@@ -1,0 +1,25 @@
+{
+  "textures": {
+    "particle": "asfalto:block/metallo",
+    "palo": "asfalto:block/metallo",
+    "fronte": "asfalto:block/cartello_curva_pericolosa_specchio",
+    "retro": "asfalto:block/cartello_curva_pericolosa_retro"
+  },
+  "elements": [
+    {
+      "from": [7, 0, 7], "to": [9, 14, 9],
+      "faces": {
+        "north": { "texture": "#palo" }, "south": { "texture": "#palo" },
+        "east": { "texture": "#palo" }, "west": { "texture": "#palo" },
+        "up": { "texture": "#palo" }, "down": { "texture": "#palo" }
+      }
+    },
+    {
+      "from": [1, 2, 6.5], "to": [15, 16, 7],
+      "faces": {
+        "north": { "uv": [0, 0, 16, 16], "texture": "#fronte" },
+        "south": { "uv": [0, 0, 16, 16], "texture": "#retro" }
+      }
+    }
+  ]
+}

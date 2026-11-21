@@ -2,6 +2,10 @@ package com.asfalto.test;
 
 import com.asfalto.Asfalto;
 import com.asfalto.AsfaltoRigaBlock;
+import com.asfalto.CartelloBlock;
+import com.asfalto.LampioneBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import java.util.Locale;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
@@ -59,11 +63,58 @@ public class AsfaltoClientTest implements FabricClientGameTest {
 					}
 				}
 			});
+			// arredo stradale: lampioni sui bordi con il braccio sopra la strada, cartelli, jersey
+			sp.getServer().runOnServer(server -> {
+				ServerLevel level = server.overworld();
+				BlockPos s = centro.above();
+				// lampioni lungo la strada nord-sud, a ovest (braccio verso est) e a est (braccio verso ovest)
+				for (int z : new int[] { -10, -5, 5, 10 }) {
+					lampione(level, s.offset(-3, 0, z), Direction.EAST);
+					lampione(level, s.offset(3, 0, z + 2), Direction.WEST);
+				}
+				// cartelli girati verso chi arriva da nord (guardano a nord)
+				cartello(level, s.offset(4, 0, -9), Asfalto.CARTELLO_CURVA, Direction.NORTH, false);
+				cartello(level, s.offset(-4, 0, -7), Asfalto.CARTELLO_PARCHEGGIO, Direction.NORTH, false);
+				cartello(level, s.offset(4, 0, -4), Asfalto.CARTELLO_DIVIETO, Direction.NORTH, false);
+				cartello(level, s.offset(-4, 0, -3), Asfalto.CARTELLO_SENSO_UNICO, Direction.NORTH, false);
+				cartello(level, s.offset(-6, 0, -3), Asfalto.CARTELLO_SENSO_UNICO, Direction.NORTH, true);
+				cartello(level, s.offset(6, 0, -9), Asfalto.CARTELLO_CURVA, Direction.NORTH, true);
+				// jersey: grigio sul bordo della strada est-ovest, rossi e bianchi alternati sull'altro lato
+				for (int x = 4; x <= MEZZA; x++) {
+					level.setBlockAndUpdate(s.offset(x, 0, -3), Asfalto.JERSEY.defaultBlockState().setValue(AsfaltoRigaBlock.AXIS, Direction.Axis.X));
+					level.setBlockAndUpdate(s.offset(-x, 0, 3), ((x % 2 == 0) ? Asfalto.JERSEY_ROSSO : Asfalto.JERSEY_BIANCO).defaultBlockState()
+						.setValue(AsfaltoRigaBlock.AXIS, Direction.Axis.X));
+				}
+			});
+
 			Vec3 c = Vec3.atCenterOf(centro);
 			shot(context, sp, c.add(-9, 9, -11), c, "a_incrocio");
 			shot(context, sp, c.add(0, 3.5, -11), c.add(0, 0, 6), "b_al_volante");
 			shot(context, sp, c.add(0.5, 26, 0.5), c.add(0.5, 0, 0.6), "c_dall_alto");
+			shot(context, sp, c.add(1, 2.6, -14), c.add(2, 1.8, -7), "d_cartelli");
+			shot(context, sp, c.add(-10, 3, -6), c.add(-6, 1, 2), "e_jersey");
+
+			// di notte i lampioni si accendono (controllano ogni 2 secondi)
+			sp.getServer().runCommand("time set midnight");
+			context.waitTicks(60);
+			shot(context, sp, c.add(0, 3.5, -16), c.add(0, 0, 4), "f_notte");
+			shot(context, sp, c.add(-9, 9, -11), c, "g_notte_dall_alto");
 		}
+	}
+
+	private static void lampione(ServerLevel level, BlockPos base, Direction braccio) {
+		BlockState s = Asfalto.LAMPIONE.defaultBlockState().setValue(LampioneBlock.FACING, braccio);
+		level.setBlockAndUpdate(base, s);
+		for (int i = 1; i < LampioneBlock.ALTEZZA - 1; i++) {
+			level.setBlockAndUpdate(base.above(i), s.setValue(LampioneBlock.PEZZO, LampioneBlock.Pezzo.PALO));
+		}
+		level.setBlockAndUpdate(base.above(LampioneBlock.ALTEZZA - 1), s.setValue(LampioneBlock.PEZZO, LampioneBlock.Pezzo.TESTA));
+	}
+
+	private static void cartello(ServerLevel level, BlockPos pos, Block cartello, Direction verso, boolean specchio) {
+		BlockState s = cartello.defaultBlockState().setValue(CartelloBlock.FACING, verso).setValue(CartelloBlock.SPECCHIO, specchio);
+		level.setBlockAndUpdate(pos, s);
+		level.setBlockAndUpdate(pos.above(), s.setValue(CartelloBlock.HALF, DoubleBlockHalf.UPPER));
 	}
 
 	/** b = posizione di traverso alla strada (-2..2): righe continue ai bordi, tratteggiata in mezzo. */

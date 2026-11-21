@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "asfalto:cartello_senso_unico",
+            "state": { "half": "lower" }
+          },
+          "name": "asfalto:cartello_senso_unico"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "asfalto:blocks/cartello_senso_unico"
+}

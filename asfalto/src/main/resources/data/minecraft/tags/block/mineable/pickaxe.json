@@ -3,6 +3,14 @@
   "values": [
     "asfalto:asfalto",
     "asfalto:asfalto_riga_tratteggiata",
-    "asfalto:asfalto_riga_continua"
+    "asfalto:asfalto_riga_continua",
+    "asfalto:cartello_curva_pericolosa",
+    "asfalto:cartello_parcheggio",
+    "asfalto:cartello_divieto_di_accesso",
+    "asfalto:cartello_senso_unico",
+    "asfalto:jersey",
+    "asfalto:jersey_rosso",
+    "asfalto:jersey_bianco",
+    "asfalto:lampione"
   ]
 }

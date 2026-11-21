@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": { "C": "minecraft:red_concrete" },
+  "pattern": [
+    " C ",
+    "CCC"
+  ],
+  "result": {
+    "count": 4,
+    "id": "asfalto:jersey_rosso"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "axis=z": { "model": "asfalto:block/jersey_rosso" },
+    "axis=x": { "model": "asfalto:block/jersey_rosso", "y": 90 }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "textures": { "particle": "asfalto:block/metallo", "palo": "asfalto:block/metallo" },
+  "elements": [
+    {
+      "from": [7, 0, 7], "to": [9, 16, 9],
+      "faces": {
+        "north": { "texture": "#palo" }, "south": { "texture": "#palo" },
+        "east": { "texture": "#palo" }, "west": { "texture": "#palo" },
+        "up": { "texture": "#palo" }, "down": { "texture": "#palo" }
+      }
+    }
+  ]
+}

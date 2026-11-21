@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": { "B": "minecraft:blue_dye", "I": "minecraft:iron_ingot", "S": "minecraft:stick" },
+  "pattern": [
+    "B",
+    "I",
+    "S"
+  ],
+  "result": {
+    "count": 1,
+    "id": "asfalto:cartello_parcheggio"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "acceso=false,facing=north,pezzo=base": { "model": "asfalto:block/lampione_base" },
+    "acceso=true,facing=north,pezzo=base": { "model": "asfalto:block/lampione_base" },
+    "acceso=false,facing=north,pezzo=palo": { "model": "asfalto:block/lampione_palo" },
+    "acceso=true,facing=north,pezzo=palo": { "model": "asfalto:block/lampione_palo" },
+    "acceso=false,facing=north,pezzo=testa": { "model": "asfalto:block/lampione_testa" },
+    "acceso=true,facing=north,pezzo=testa": { "model": "asfalto:block/lampione_testa_accesa" },
+    "acceso=false,facing=east,pezzo=base": { "model": "asfalto:block/lampione_base" },
+    "acceso=true,facing=east,pezzo=base": { "model": "asfalto:block/lampione_base" },
+    "acceso=false,facing=east,pezzo=palo": { "model": "asfalto:block/lampione_palo" },
+    "acceso=true,facing=east,pezzo=palo": { "model": "asfalto:block/lampione_palo" },
+    "acceso=false,facing=east,pezzo=testa": { "model": "asfalto:block/lampione_testa", "y": 90 },
+    "acceso=true,facing=east,pezzo=testa": { "model": "asfalto:block/lampione_testa_accesa", "y": 90 },
+    "acceso=false,facing=south,pezzo=base": { "model": "asfalto:block/lampione_base" },
+    "acceso=true,facing=south,pezzo=base": { "model": "asfalto:block/lampione_base" },
+    "acceso=false,facing=south,pezzo=palo": { "model": "asfalto:block/lampione_palo" },
+    "acceso=true,facing=south,pezzo=palo": { "model": "asfalto:block/lampione_palo" },
+    "acceso=false,facing=south,pezzo=testa": { "model": "asfalto:block/lampione_testa", "y": 180 },
+    "acceso=true,facing=south,pezzo=testa": { "model": "asfalto:block/lampione_testa_accesa", "y": 180 },
+    "acceso=false,facing=west,pezzo=base": { "model": "asfalto:block/lampione_base" },
+    "acceso=true,facing=west,pezzo=base": { "model": "asfalto:block/lampione_base" },
+    "acceso=false,facing=west,pezzo=palo": { "model": "asfalto:block/lampione_palo" },
+    "acceso=true,facing=west,pezzo=palo": { "model": "asfalto:block/lampione_palo" },
+    "acceso=false,facing=west,pezzo=testa": { "model": "asfalto:block/lampione_testa", "y": 270 },
+    "acceso=true,facing=west,pezzo=testa": { "model": "asfalto:block/lampione_testa_accesa", "y": 270 }
+  }
+}

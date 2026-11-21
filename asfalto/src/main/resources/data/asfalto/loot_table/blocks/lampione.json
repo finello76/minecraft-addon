@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "asfalto:lampione",
+            "state": { "pezzo": "base" }
+          },
+          "name": "asfalto:lampione"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "asfalto:blocks/lampione"
+}

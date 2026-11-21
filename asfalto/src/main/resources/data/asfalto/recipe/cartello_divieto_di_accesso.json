@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": { "R": "minecraft:red_dye", "W": "minecraft:white_dye", "I": "minecraft:iron_ingot", "S": "minecraft:stick" },
+  "pattern": [
+    "RWR",
+    " I ",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "asfalto:cartello_divieto_di_accesso"
+  }
+}

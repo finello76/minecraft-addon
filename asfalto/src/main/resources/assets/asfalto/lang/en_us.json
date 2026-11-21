@@ -1,6 +1,14 @@
 {
-	"itemGroup.asfalto": "Asphalt",
+	"itemGroup.asfalto": "Roads",
 	"block.asfalto.asfalto": "Asphalt",
 	"block.asfalto.asfalto_riga_tratteggiata": "Asphalt with Dashed Line",
-	"block.asfalto.asfalto_riga_continua": "Asphalt with Solid Line"
+	"block.asfalto.asfalto_riga_continua": "Asphalt with Solid Line",
+	"block.asfalto.cartello_curva_pericolosa": "Dangerous Bend Sign",
+	"block.asfalto.cartello_parcheggio": "Parking Sign",
+	"block.asfalto.cartello_divieto_di_accesso": "No Entry Sign",
+	"block.asfalto.cartello_senso_unico": "One Way Sign",
+	"block.asfalto.jersey": "Concrete Jersey Barrier",
+	"block.asfalto.jersey_rosso": "Red Jersey Barrier",
+	"block.asfalto.jersey_bianco": "White Jersey Barrier",
+	"block.asfalto.lampione": "Street Lamp"
 }

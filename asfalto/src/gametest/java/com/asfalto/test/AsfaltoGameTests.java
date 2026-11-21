@@ -2,6 +2,11 @@ package com.asfalto.test;
 
 import com.asfalto.Asfalto;
 import com.asfalto.AsfaltoRigaBlock;
+import com.asfalto.CartelloBlock;
+import com.asfalto.JerseyBlock;
+import com.asfalto.LampioneBlock;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -26,7 +31,7 @@ public class AsfaltoGameTests {
 	/** I 3 cubi esistono, hanno il loro oggetto e si rompono con il piccone. */
 	@GameTest
 	public void registrati(GameTestHelper h) {
-		h.assertTrue(Asfalto.tutti().size() == 3, "Servono 3 cubi");
+		h.assertTrue(Asfalto.tutti().size() == 11, "Blocchi registrati: " + Asfalto.tutti().size());
 		for (Block b : Asfalto.tutti()) {
 			h.assertTrue(b.asItem() != Items.AIR, "Manca l'oggetto di " + b);
 			h.assertTrue(b.defaultBlockState().is(BlockTags.MINEABLE_WITH_PICKAXE), "Non si rompe col piccone: " + b);
@@ -91,15 +96,103 @@ public class AsfaltoGameTests {
 	/** Le 3 ricette sono caricate. */
 	@GameTest
 	public void ricette(GameTestHelper h) {
-		for (String nome : new String[] { "asfalto", "asfalto_riga_tratteggiata", "asfalto_riga_continua" }) {
+		for (Block b : Asfalto.tutti()) {
+			String nome = BuiltInRegistries.BLOCK.getKey(b).getPath();
 			var chiave = ResourceKey.create(Registries.RECIPE, Asfalto.id(nome));
 			h.assertTrue(h.getLevel().getServer().getRecipeManager().byKey(chiave).isPresent(), "Manca la ricetta " + nome);
 		}
 		h.succeed();
 	}
 
+	/** Il cartello e' alto 2, guarda verso chi lo piazza; rompendo la parte alta sparisce tutto e cade un cartello. */
+	@GameTest
+	public void cartelli(GameTestHelper h) {
+		Block[] cartelli = { Asfalto.CARTELLO_CURVA, Asfalto.CARTELLO_PARCHEGGIO, Asfalto.CARTELLO_DIVIETO, Asfalto.CARTELLO_SENSO_UNICO };
+		for (int i = 0; i < cartelli.length; i++) {
+			BlockPos sotto = new BlockPos(1 + i * 2, 0, 1);
+			piazza(h, cartelli[i], 0, sotto); // guarda a sud: il disegno guarda a nord, verso di lui
+			BlockPos basso = sotto.above();
+			h.assertBlockPresent(cartelli[i], basso);
+			h.assertBlockPresent(cartelli[i], basso.above());
+			h.assertBlockProperty(basso, CartelloBlock.HALF, DoubleBlockHalf.LOWER);
+			h.assertBlockProperty(basso.above(), CartelloBlock.HALF, DoubleBlockHalf.UPPER);
+			h.assertBlockProperty(basso.above(), CartelloBlock.FACING, Direction.NORTH);
+		}
+
+		// curva e senso unico si girano col clic; parcheggio no
+		BlockPos curva = new BlockPos(1, 2, 1);
+		Player p = h.makeMockPlayer(GameType.CREATIVE);
+		h.getBlockState(curva).useWithoutItem(h.getLevel(), p, new BlockHitResult(h.absoluteVec(Vec3.atCenterOf(curva)), Direction.NORTH, h.absolutePos(curva), false));
+		h.assertBlockProperty(curva, CartelloBlock.SPECCHIO, true);
+		h.assertBlockProperty(curva.below(), CartelloBlock.SPECCHIO, true);
+		BlockPos parcheggio = new BlockPos(3, 2, 1);
+		h.getBlockState(parcheggio).useWithoutItem(h.getLevel(), p, new BlockHitResult(h.absoluteVec(Vec3.atCenterOf(parcheggio)), Direction.NORTH, h.absolutePos(parcheggio), false));
+		h.assertBlockProperty(parcheggio, CartelloBlock.SPECCHIO, false);
+
+		// si rompe la parte alta: sparisce anche il palo e cade un solo cartello
+		BlockPos divieto = new BlockPos(5, 2, 1);
+		h.getLevel().destroyBlock(h.absolutePos(divieto), true);
+		h.runAfterDelay(5, () -> {
+			h.assertBlockNotPresent(Asfalto.CARTELLO_DIVIETO, divieto.below());
+			h.assertItemEntityCountIs(Asfalto.CARTELLO_DIVIETO.asItem(), divieto, 3, 1);
+			h.succeed();
+		});
+	}
+
+	/** Il jersey si allunga nella direzione in cui guardi. */
+	@GameTest
+	public void jersey(GameTestHelper h) {
+		BlockPos s = new BlockPos(2, 0, 2);
+		piazza(h, Asfalto.JERSEY, -90, s);
+		h.assertBlockPresent(Asfalto.JERSEY, s.above());
+		h.assertBlockProperty(s.above(), JerseyBlock.AXIS, Direction.Axis.X);
+		var forma = h.getBlockState(s.above()).getShape(h.getLevel(), h.absolutePos(s.above())).bounds();
+		h.assertTrue(forma.maxY < 0.9 && forma.minX == 0 && forma.maxX == 1 && forma.minZ > 0, "Forma sbagliata: " + forma);
+		h.succeed();
+	}
+
+	/** Il lampione si costruisce alto 4; rompendo la testa sparisce tutto e cade un solo lampione. */
+	@GameTest
+	public void lampione(GameTestHelper h) {
+		BlockPos s = new BlockPos(2, 0, 2);
+		piazza(h, Asfalto.LAMPIONE, 0, s);
+		BlockPos base = s.above();
+		h.assertBlockProperty(base, LampioneBlock.PEZZO, LampioneBlock.Pezzo.BASE);
+		h.assertBlockProperty(base.above(), LampioneBlock.PEZZO, LampioneBlock.Pezzo.PALO);
+		h.assertBlockProperty(base.above(2), LampioneBlock.PEZZO, LampioneBlock.Pezzo.PALO);
+		h.assertBlockProperty(base.above(3), LampioneBlock.PEZZO, LampioneBlock.Pezzo.TESTA);
+		h.assertBlockProperty(base.above(3), LampioneBlock.FACING, Direction.NORTH);
+
+		h.getLevel().destroyBlock(h.absolutePos(base.above(3)), true);
+		h.runAfterDelay(5, () -> {
+			for (int i = 0; i < 4; i++) {
+				h.assertBlockNotPresent(Asfalto.LAMPIONE, base.above(i));
+			}
+			h.assertItemEntityCountIs(Asfalto.LAMPIONE.asItem(), base, 5, 1);
+			h.succeed();
+		});
+	}
+
+	/** La testa del lampione e' accesa quando fuori e' buio e spenta quando e' chiaro (controllo ogni 2 secondi). */
+	@GameTest(maxTicks = 200)
+	public void lampioneSiAccendeColBuio(GameTestHelper h) {
+		BlockPos s = new BlockPos(2, 0, 2);
+		piazza(h, Asfalto.LAMPIONE, 0, s);
+		BlockPos testa = s.above(4);
+		// lo spegniamo/accendiamo "al contrario": il controllo lo deve rimettere giusto
+		boolean buio = h.getLevel().isDarkOutside();
+		h.setBlock(testa, h.getBlockState(testa).setValue(LampioneBlock.ACCESO, !buio));
+		h.runAfterDelay(60, () -> {
+			boolean ora = h.getLevel().isDarkOutside();
+			h.assertBlockProperty(testa, LampioneBlock.ACCESO, ora);
+			h.assertTrue(h.getBlockState(testa).getLightEmission() == (ora ? 15 : 0), "Luce sbagliata");
+			h.succeed();
+		});
+	}
+
 	/** Clic destro col cubo in mano sulla faccia di sopra di {@code sotto}, guardando verso {@code yaw}. */
 	private static void piazza(GameTestHelper h, Block blocco, float yaw, BlockPos sotto) {
+		h.setBlock(sotto, Blocks.STONE);
 		Player p = h.makeMockPlayer(GameType.CREATIVE);
 		p.setYRot(yaw);
 		p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(blocco, 64));

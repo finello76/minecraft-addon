@@ -1,6 +1,14 @@
 {
-	"itemGroup.asfalto": "Asfalto",
+	"itemGroup.asfalto": "Strade",
 	"block.asfalto.asfalto": "Asfalto",
 	"block.asfalto.asfalto_riga_tratteggiata": "Asfalto con riga tratteggiata",
-	"block.asfalto.asfalto_riga_continua": "Asfalto con riga continua"
+	"block.asfalto.asfalto_riga_continua": "Asfalto con riga continua",
+	"block.asfalto.cartello_curva_pericolosa": "Cartello curva pericolosa",
+	"block.asfalto.cartello_parcheggio": "Cartello parcheggio",
+	"block.asfalto.cartello_divieto_di_accesso": "Cartello divieto di accesso",
+	"block.asfalto.cartello_senso_unico": "Cartello senso unico",
+	"block.asfalto.jersey": "Jersey di cemento",
+	"block.asfalto.jersey_rosso": "Jersey rosso",
+	"block.asfalto.jersey_bianco": "Jersey bianco",
+	"block.asfalto.lampione": "Lampione"
 }
