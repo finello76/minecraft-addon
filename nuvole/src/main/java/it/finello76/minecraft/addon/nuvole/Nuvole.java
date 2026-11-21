@@ -5,6 +5,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.function.BiFunction;
 import java.util.function.Function;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.core.Registry;
@@ -53,12 +55,24 @@ public class Nuvole implements ModInitializer {
 		COLONNA_CAPITELLO = registra("colonna_capitello", p -> new ColonnaBlock(ColonnaBlock.Pezzo.CAPITELLO, p), marmo().noOcclusion(), BlockItem::new);
 		TRABEAZIONE = registra("trabeazione", Block::new, marmo(), BlockItem::new);
 
-		ResourceKey<CreativeModeTab> scheda = ResourceKey.create(Registries.CREATIVE_MODE_TAB, id("nuvole"));
-		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, scheda, FabricCreativeModeTab.builder()
-			.title(Component.translatable("itemGroup.nuvole"))
-			.icon(() -> new ItemStack(NUVOLA))
-			.displayItems((params, output) -> BLOCCHI.forEach(output::accept))
-			.build());
+		if (FabricLoader.getInstance().isModLoaded("lastreverticali")) {
+			// Per non avere troppe schede: con le Lastre verticali installate, nuvole e colonne vanno in cima a "Costruzioni".
+			ResourceKey<CreativeModeTab> costruzioni = ResourceKey.create(Registries.CREATIVE_MODE_TAB,
+				Identifier.fromNamespaceAndPath("lastreverticali", "lastre_verticali"));
+			CreativeModeTabEvents.modifyOutputEvent(costruzioni).register(output -> {
+				for (int i = BLOCCHI.size() - 1; i >= 0; i--) {
+					output.prepend(BLOCCHI.get(i));
+				}
+			});
+		} else {
+			// Da solo: una scheda tutta sua nell'inventario creativo
+			ResourceKey<CreativeModeTab> scheda = ResourceKey.create(Registries.CREATIVE_MODE_TAB, id("nuvole"));
+			Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, scheda, FabricCreativeModeTab.builder()
+				.title(Component.translatable("itemGroup.nuvole"))
+				.icon(() -> new ItemStack(NUVOLA))
+				.displayItems((params, output) -> BLOCCHI.forEach(output::accept))
+				.build());
+		}
 
 		LOGGER.info("Nuvole pronte: {} blocchi per costruire in cielo", BLOCCHI.size());
 	}

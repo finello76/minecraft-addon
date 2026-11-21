@@ -43,7 +43,7 @@ public class LastreVerticali implements ModInitializer {
 			}
 		}
 
-		// Una scheda tutta sua nell'inventario creativo
+		// La scheda "Costruzioni": qui ci sono le lastre, e ci entrano anche asfalto e nuvole se installati
 		ResourceKey<CreativeModeTab> scheda = ResourceKey.create(Registries.CREATIVE_MODE_TAB, id("lastre_verticali"));
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, scheda, FabricCreativeModeTab.builder()
 			.title(Component.translatable("itemGroup.lastreverticali"))

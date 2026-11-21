@@ -3,12 +3,14 @@ package com.cubodeltempo;
 import java.util.function.Function;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -48,11 +50,21 @@ public class CuboDelTempo implements ModInitializer {
 		MeteoGlobale.init();
 		GiornoEterno.init();
 
-		// Inventario creativo, scheda "Redstone", subito dopo il sensore di luce diurna.
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.REDSTONE_BLOCKS).register(output -> {
-			output.insertAfter(Items.DAYLIGHT_DETECTOR, CUBO_DEL_TEMPO);
-			output.insertAfter(CUBO_DEL_TEMPO, CUBO_DEL_GIORNO);
-		});
+		if (FabricLoader.getInstance().isModLoaded("superpistoni")) {
+			// Con Super Pistoni installato i due cubi stanno nella scheda di Gattodoro, insieme ai suoi gadget.
+			ResourceKey<CreativeModeTab> gattodoro = ResourceKey.create(Registries.CREATIVE_MODE_TAB,
+				Identifier.fromNamespaceAndPath("superpistoni", "gattodoro"));
+			CreativeModeTabEvents.modifyOutputEvent(gattodoro).register(output -> {
+				output.accept(CUBO_DEL_TEMPO);
+				output.accept(CUBO_DEL_GIORNO);
+			});
+		} else {
+			// Da solo: inventario creativo, scheda "Redstone", subito dopo il sensore di luce diurna.
+			CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.REDSTONE_BLOCKS).register(output -> {
+				output.insertAfter(Items.DAYLIGHT_DETECTOR, CUBO_DEL_TEMPO);
+				output.insertAfter(CUBO_DEL_TEMPO, CUBO_DEL_GIORNO);
+			});
+		}
 
 		LOGGER.info("Cubo del Tempo caricato!");
 	}

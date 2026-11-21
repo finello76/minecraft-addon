@@ -3,10 +3,12 @@ package it.finello76.minecraft.addon;
 import it.finello76.minecraft.addon.amico.ModAmico;
 import it.finello76.minecraft.addon.auto.ModAuto;
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ItemStack;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -21,19 +23,23 @@ public class SuperPistoni implements ModInitializer {
 		it.finello76.minecraft.addon.casa.ModCasa.init();
 		ModAuto.init();
 
-		// Mette i nuovi blocchi nella scheda "Redstone" dell'inventario creativo, subito dopo il pistone appiccicoso.
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.REDSTONE_BLOCKS).register(output -> output.insertAfter(
-			Items.STICKY_PISTON,
-			ModBlocks.PISTONE_DELICATO,
-			ModBlocks.PISTONE_TRE_LATI,
-			ModBlocks.PISTONE_DUE_LATI,
-			ModBlocks.PISTONE_ANGOLO,
-			ModBlocks.SUPER_COLLA,
-			ModBlocks.CABINA_ASCENSORE,
-			ModBlocks.PIANO_ASCENSORE,
-			ModBlocks.PULSANTE_SU,
-			ModBlocks.PULSANTE_GIU
-		));
+		// Scheda "Pistoni, ascensore e auto" dell'inventario creativo: tutto quello che si muove, in una scheda sola.
+		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, id("pistoni"), FabricCreativeModeTab.builder()
+			.title(Component.translatable("itemGroup.superpistoni.pistoni"))
+			.icon(() -> new ItemStack(ModBlocks.PISTONE_TRE_LATI))
+			.displayItems((parameters, output) -> {
+				output.accept(ModBlocks.PISTONE_TRE_LATI);
+				output.accept(ModBlocks.PISTONE_DUE_LATI);
+				output.accept(ModBlocks.PISTONE_ANGOLO);
+				output.accept(ModBlocks.PISTONE_DELICATO);
+				output.accept(ModBlocks.SUPER_COLLA);
+				output.accept(ModBlocks.CABINA_ASCENSORE);
+				output.accept(ModBlocks.PIANO_ASCENSORE);
+				output.accept(ModBlocks.PULSANTE_SU);
+				output.accept(ModBlocks.PULSANTE_GIU);
+				ModAuto.PEZZI.forEach(output::accept);
+			})
+			.build());
 
 		LOGGER.info("Super Pistoni caricato!");
 	}

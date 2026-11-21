@@ -1,6 +1,6 @@
 # Super Pistoni — mod per Minecraft Java 26.3 (Fabric)
 
-Cinque nuovi blocchi per i circuiti di redstone. Li trovi nell'inventario creativo, scheda **Redstone**, subito dopo il pistone appiccicoso.
+Cinque nuovi blocchi per i circuiti di redstone. Li trovi nell'inventario creativo, nella scheda **Pistoni, ascensore e auto**, insieme ai blocchi dell'ascensore e ai pezzi della macchina.
 
 | # | Blocco | Cosa fa | Ricetta |
 |---|--------|---------|---------|
@@ -161,9 +161,25 @@ Dentro ognuna: letto, baule, banco da lavoro, fornace, tavolo con sedia, un vaso
 dentro casa non nascono mostri); al primo piano si sale con la scala a pioli. Se il terreno è in discesa o c'è
 acqua la casa si appoggia su fondamenta; erba, fiori e alberi dove nasce la casa spariscono.
 
+#### Cubo Castello
+
+Funziona come il Cubo Casa (lancio, accovacciato + clic per cambiare castello o per toglierlo), ma costruisce quattro
+castelli medievali veri, rifatti in piccolo partendo dalle loro piante. Esce anche lui dallo zainetto di Gattodoro
+(ricetta: `B_B` / `BSB` / `BBB`, B = mattoni di pietra, S = smeraldo).
+
+| Castello | Com'è | Misura |
+|---|---|---|
+| Bodiam (Inghilterra) | arenaria chiara, su un'isola nel fossato, 4 torri tonde, ponte e saracinesca, stanze intorno al cortile col pozzo | 31×31 |
+| Rocca di Sirmione (Garda) | pietra grigia nel lago, merli a coda di rondine, mastio alto 23 con 4 piani, darsena murata | 31×31 |
+| Castello di Fénis (Aosta) | bianco, corpo a pentagono con cortile, torri tonde e quadre coi tetti di ardesia, doppia cinta | 31×29 |
+| Carcassonne in piccolo | doppie mura con le torri a punta, quattro casette e il castello del conte | 35×32 |
+
+Dentro: salone con tavolata e trono, cucina, camere da letto, bauli, lanterne; si sale con le scale a pioli (a Bodiam
+fino al cammino di ronda sulle mura). Il castello nasce davanti a te: il gradino d'ingresso è dove cade il cubo.
+
 ## Automobili
 
-I pezzi per costruire le macchine sono nella scheda **Automobili** dell'inventario creativo. Sono tutti cubi:
+I pezzi per costruire le macchine sono nella scheda **Pistoni, ascensore e auto** dell'inventario creativo. Sono tutti cubi:
 
 | Pezzo | Cos'è | Ricetta |
 |---|---|---|
@@ -226,20 +242,33 @@ Serve **Fabric** per Minecraft 26.3:
    - `superpistoni-1.0.0.jar` (questo mod)
    - `fabric-api-0.166.2+26.3.jar`
    - e, se li vuoi, gli altri mod di questo repository (vedi sotto): `cubodeltempo-1.0.0.jar`, `persiane-1.0.0.jar`,
-     `lastreverticali-1.0.0.jar`, `asfalto-1.0.0.jar`, `nuvole-1.0.0.jar`. Ognuno funziona anche da solo.
+     `lastreverticali-1.0.0.jar`, `asfalto-1.0.0.jar`, `nuvole-1.0.0.jar`, `arredamento-1.0.0.jar`. Ognuno funziona
+     anche da solo.
 3. Avvia il launcher, scegli il profilo **fabric-loader-26.3** e gioca.
 
 ## Gli altri mod di questo repository
 
 Ognuno ha la sua cartella con un progetto Gradle a parte e crea il suo jar.
 
+Per non riempire l'inventario creativo di pagine, con tutti i mod installati le schede aggiunte sono solo 4:
+
+| Scheda | Cosa c'è |
+|---|---|
+| **Gattodoro** | uovo, gadget dello zainetto, Cubo Casa e Cubo Castello, Cubo del Tempo e Cubo del Giorno |
+| **Pistoni, ascensore e auto** | pistoni, super colla, ascensore e pezzi della macchina |
+| **Costruzioni** | nuvole e colonne greche, asfalto, cartelli, jersey e lampioni, e le 101 lastre verticali |
+| **Casa** | mobili e persiane |
+
+Se un mod è installato senza quello che possiede la scheda, i suoi oggetti tornano nella loro scheda di prima.
+
 | Mod | Cartella | Cosa c'è |
 |---|---|---|
-| **Cubo del Tempo** | `cubo-del-tempo/` | Cubo del Tempo (sole, pioggia, temporale, neve) e Cubo del Giorno (blocca il sole a mezzogiorno o a mezzanotte) |
+| **Cubo del Tempo** | `cubo-del-tempo/` | Cubo del Tempo (sole, pioggia, temporale, neve) e Cubo del Giorno (blocca il sole a mezzogiorno o a mezzanotte). Con Super Pistoni installato stanno nella scheda **Gattodoro**, altrimenti in Redstone |
 | **Persiane** | `persiane/` | Persiane alte 2 blocchi che si aprono come le botole e si appoggiano al muro, in vari colori |
 | **Lastre verticali** | `lastre-verticali/` | 101 lastre messe in piedi, per muri sottili e stanzette |
 | **Asfalto** | `asfalto/` | Asfalto pieno, con riga tratteggiata o continua, cartelli stradali, jersey e lampioni |
 | **Nuvole** | `nuvole/` | Cubo, lastra e scalini di nuvola che restano sospesi in aria (clic destro verso il cielo), colonne greche di marmo (base, fusto, capitello) e trabeazione |
+| **Arredamento** | `arredamento/` | Scheda "Casa" con 20 mobili (e le persiane, se installate): sedie (ci si siede, accovacciati per alzarti) e tavoli che si uniscono in 4 legni; abat-jour, lampada da terra e lampadario che si accendono col clic o con l'interruttore della luce (accende tutte le lampade entro 8 blocchi); comodino e cassettiera coi cassetti che escono, armadio (54 caselle) e frigorifero che aprono le ante; lavandino della cucina e del bagno (acqua che scorre, riempi secchi e bottiglie); water con lo sciacquone (clic da seduto); televisore con 4 canali animati |
 
 | Cubo del Giorno | Persiane | Lastre verticali |
 |---|---|---|
@@ -248,6 +277,10 @@ Ognuno ha la sua cartella con un progetto Gradle a parte e crea il suo jar.
 | Asfalto | Nuvole |
 |---|---|
 | ![](asfalto/anteprime/0000_asfalto_a_incrocio.png) | ![](nuvole/anteprime/0002_nuvole_c_isola.png) |
+
+| Arredamento: la casa | Cucina | Armadio aperto |
+|---|---|---|
+| ![](arredamento/anteprime/0003_arredamento_d_panoramica.png) | ![](arredamento/anteprime/0004_arredamento_i_frigo_lavandino.png) | ![](arredamento/anteprime/0006_arredamento_k_armadio_comodino.png) |
 
 ## Per sviluppatori
 

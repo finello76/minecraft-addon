@@ -3,12 +3,14 @@ package com.persiane;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -34,7 +36,17 @@ public class Persiane implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		// Inventario creativo, scheda "Blocchi da costruzione", subito dopo la botola di quercia.
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(output -> {
+		if (FabricLoader.getInstance().isModLoaded("arredamento")) {
+			// Con l'Arredamento installato le persiane stanno nella scheda "Casa", insieme ai mobili.
+			ResourceKey<CreativeModeTab> casa = ResourceKey.create(Registries.CREATIVE_MODE_TAB,
+				Identifier.fromNamespaceAndPath("arredamento", "casa"));
+			CreativeModeTabEvents.modifyOutputEvent(casa).register(output -> {
+				for (Block persiana : TUTTE) {
+					output.accept(persiana);
+				}
+			});
+		} else CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(output -> {
+			// Da sole: scheda "Blocchi da costruzione", subito dopo la botola di quercia.
 			output.insertAfter(Items.OAK_TRAPDOOR, PERSIANA_VERDE);
 			output.insertAfter(PERSIANA_VERDE, PERSIANA_MARRONE);
 			output.insertAfter(PERSIANA_MARRONE, PERSIANA_BIANCA);
