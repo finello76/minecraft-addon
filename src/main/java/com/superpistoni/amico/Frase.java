@@ -57,6 +57,8 @@ public enum Frase {
 	CASA("casa", 2),
 	/** Il suo amico vola con il cappello a elica. */
 	VOLO("volo", 3),
+	/** Il suo amico ha appena fatto nascere una casa con il Cubo Casa: %1$s = giocatore. */
+	CASETTA("casetta", 3),
 	/** Si mette anche lui il cappello a elica: %1$s = giocatore. */
 	CAPPELLO("cappello", 2),
 	/** Accovacciato + clic con un cartellino scritto: %1$s = il nome con cui ti chiamera'. */

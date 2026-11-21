@@ -1,6 +1,7 @@
 package com.superpistoni;
 
 import com.superpistoni.amico.ModAmico;
+import com.superpistoni.auto.ModAuto;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.resources.Identifier;
@@ -17,6 +18,8 @@ public class SuperPistoni implements ModInitializer {
 	public void onInitialize() {
 		ModBlocks.init();
 		ModAmico.init();
+		com.superpistoni.casa.ModCasa.init();
+		ModAuto.init();
 
 		// Mette i nuovi blocchi nella scheda "Redstone" dell'inventario creativo, subito dopo il pistone appiccicoso.
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.REDSTONE_BLOCKS).register(output -> output.insertAfter(

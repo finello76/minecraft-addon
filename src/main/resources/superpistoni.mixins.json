@@ -5,7 +5,8 @@
 	"mixins": [
 		"PistonBaseBlockMixin",
 		"PistonMovingBlockEntityMixin",
-		"PistonStructureResolverMixin"
+		"PistonStructureResolverMixin",
+		"ServerGamePacketListenerImplMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

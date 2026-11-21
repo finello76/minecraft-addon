@@ -502,7 +502,7 @@ public class Rotellino extends TamableAnimal {
 	private void daiGadget(final Player player) {
 		for (Item gadget : ModGadget.GADGET) {
 			if (!player.getInventory().contains(stack -> stack.is(gadget))) {
-				ItemStack stack = new ItemStack(gadget);
+				ItemStack stack = com.superpistoni.amico.gadget.ModMattoneSegreto.dalloZainetto(gadget);
 				Component nome = stack.getHoverName();
 				if (!player.getInventory().add(stack)) {
 					this.spawnAtLocation((ServerLevel) this.level(), stack);

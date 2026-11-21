@@ -44,7 +44,7 @@ public final class ModGadget {
 	public static final Item CAPPELLO_ELICA = item("cappello_elica", Item::new, new Item.Properties().stacksTo(1).equippable(EquipmentSlot.HEAD));
 
 	/** L'ordine in cui escono dallo zainetto. */
-	public static final List<Item> GADGET = List.of(POMPA_GONFIACUBI, POMPA_SGONFIACUBI, PORTALE_CHISSADOVE_ITEM, CAPPELLO_ELICA);
+	public static final List<Item> GADGET = List.of(POMPA_GONFIACUBI, POMPA_SGONFIACUBI, PORTALE_CHISSADOVE_ITEM, CAPPELLO_ELICA, ModMattoneSegreto.MATTONE_SEGRETO_ITEM, com.superpistoni.casa.ModCasa.CUBO_CASA);
 
 	private ModGadget() {
 	}

@@ -86,6 +86,54 @@ fuori un gadget che non hai ancora. Si trovano anche nella scheda **Gattodoro** 
 
 Il cappello in multiplayer funziona solo se nel server c'è `allow-flight=true` (in giocatore singolo va sempre).
 
+#### Cubo Casa (per costruire le città)
+
+Esce anche lui dallo zainetto di Gattodoro (ricetta: `_M_` / `PSP` / `_P_`, M = mattone, P = assi di legno, S = smeraldo).
+
+- **Clic destro**: lo lanci. Dove cade nasce una casa arredata, che cresce dal basso in un secondo. La porta guarda verso
+  di te e il gradino è proprio dove è caduto il cubo: stando sulla strada e lanciando verso il lato, le case vengono
+  tutte con la porta sulla via. Il cubo resta in mano (un lancio al secondo).
+- **Accovacciato + clic** (nell'aria): sceglie la prossima casa: *a sorpresa* (una a caso) oppure un tipo preciso.
+  Nella scheda Gattodoro dell'inventario creativo c'è un cubo già pronto per ogni tipo.
+- **Accovacciato + clic su una casa** fatta con il cubo: la casa sparisce e il posto torna com'era (le cose nei bauli
+  cadono per terra). Vale per le ultime 32 case, finché non esci dal mondo.
+
+| Casa | Colori | Piani |
+|---|---|---|
+| Baita di legno | marrone (abete), tetto scuro | 1 |
+| Casa di mattoni | rossa, fasce di pietra, tetto di ardesia | 2 |
+| Villetta al mare | bianca e turchese, tetto piatto, persiane | 2 |
+| Casale giallo | gialla, tetto di coppi, persiane verdi | 1 |
+| Casa moderna | grigia, tetto piatto, grandi vetrate | 2 |
+| Casetta dei ciliegi | rosa (ciliegio), travi scure, tetto color lampone | 2 |
+
+Dentro ognuna: letto, baule, banco da lavoro, fornace, tavolo con sedia, un vaso di fiori e una luce per piano (al buio
+dentro casa non nascono mostri); al primo piano si sale con la scala a pioli. Se il terreno è in discesa o c'è
+acqua la casa si appoggia su fondamenta; erba, fiori e alberi dove nasce la casa spariscono.
+
+## Automobili
+
+I pezzi per costruire le macchine sono nella scheda **Automobili** dell'inventario creativo. Sono tutti cubi:
+
+| Pezzo | Cos'è | Ricetta |
+|---|---|---|
+| **Ruota** | Un cubo con una ruota su un lato. Mettine quante vuoi (di solito 4, agli angoli): la ruota va dalla parte di chi la piazza | `_C_` / `CIC` / `_C_` → 2 (C = carbone, I = lingotto di ferro) |
+| **Volante** | Un cubo con il volante e il **clacson** al centro. Il volante si gira verso di te: tu ti siederai lì, dietro al volante | `III` / `INI` / `_I_` (N = blocco sonoro) |
+| **Pulsante Avanti** (verde) | Serve per andare avanti | pulsante di pietra + lingotto di ferro + colorante lime |
+| **Pulsante Indietro** (rosso) | Serve per andare indietro | pulsante di pietra + lingotto di ferro + colorante rosso |
+
+Come si costruisce: metti le ruote, riempi in mezzo con i blocchi che vuoi (lana, legno, cemento, vetro...), metti il
+**Volante** con lo spazio libero dietro per sederti, e vicino i due **Pulsanti**. Poi, **a mani vuote, clic destro sul
+volante** (o su un pulsante): la macchina si accende e sei seduto al volante.
+
+- **W** avanti (ci vuole il Pulsante Avanti), **S** indietro e freno (ci vuole il Pulsante Indietro), **A / D** per sterzare.
+- **Spazio** = clacson (bip bip!).
+- **Shift** = scendi: la macchina si raddrizza e si parcheggia, tornando fatta di blocchi (così la puoi modificare).
+- Sale da sola sui gradini alti un blocco; contro un muro si ferma. Gli animali in mezzo alla strada vengono spinti via.
+- La macchina è tutto quello che è attaccato al volante, dall'altezza delle ruote in su: il terreno, l'erba, gli alberi
+  e la strada sotto non vengono mai presi. Al massimo 400 blocchi; se tocca una casa o un muro, staccala di un blocco.
+- Per ora bauli, cartelli e altri blocchi "con dentro qualcosa" non viaggiano con la macchina.
+
 ## Installazione
 
 Serve **Fabric** per Minecraft 26.3:

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " M ",
+    "PSP",
+    " P "
+  ],
+  "key": {
+    "M": "minecraft:brick",
+    "P": "#minecraft:planks",
+    "S": "minecraft:emerald"
+  },
+  "result": {
+    "id": "superpistoni:cubo_casa"
+  }
+}
