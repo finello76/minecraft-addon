@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north,half=lower,open=false": { "model": "arredamento:block/armadio_basso" },
+    "facing=north,half=lower,open=true": { "model": "arredamento:block/armadio_basso_aperto" },
+    "facing=north,half=upper,open=false": { "model": "arredamento:block/armadio_alto" },
+    "facing=north,half=upper,open=true": { "model": "arredamento:block/armadio_alto_aperto" },
+    "facing=east,half=lower,open=false": { "model": "arredamento:block/armadio_basso", "y": 90 },
+    "facing=east,half=lower,open=true": { "model": "arredamento:block/armadio_basso_aperto", "y": 90 },
+    "facing=east,half=upper,open=false": { "model": "arredamento:block/armadio_alto", "y": 90 },
+    "facing=east,half=upper,open=true": { "model": "arredamento:block/armadio_alto_aperto", "y": 90 },
+    "facing=south,half=lower,open=false": { "model": "arredamento:block/armadio_basso", "y": 180 },
+    "facing=south,half=lower,open=true": { "model": "arredamento:block/armadio_basso_aperto", "y": 180 },
+    "facing=south,half=upper,open=false": { "model": "arredamento:block/armadio_alto", "y": 180 },
+    "facing=south,half=upper,open=true": { "model": "arredamento:block/armadio_alto_aperto", "y": 180 },
+    "facing=west,half=lower,open=false": { "model": "arredamento:block/armadio_basso", "y": 270 },
+    "facing=west,half=lower,open=true": { "model": "arredamento:block/armadio_basso_aperto", "y": 270 },
+    "facing=west,half=upper,open=false": { "model": "arredamento:block/armadio_alto", "y": 270 },
+    "facing=west,half=upper,open=true": { "model": "arredamento:block/armadio_alto_aperto", "y": 270 }
+  }
+}

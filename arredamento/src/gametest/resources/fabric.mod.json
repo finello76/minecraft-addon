@@ -1,0 +1,18 @@
+{
+	"schemaVersion": 1,
+	"id": "arredamento-test",
+	"version": "1.0.0",
+	"name": "Arredamento - test automatici",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": [
+			"it.finello76.minecraft.addon.arredamento.test.ArredamentoGameTests"
+		],
+		"fabric-client-gametest": [
+			"it.finello76.minecraft.addon.arredamento.test.ArredamentoClientTest"
+		]
+	},
+	"depends": {
+		"arredamento": "*"
+	}
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": { "W": "minecraft:white_wool", "T": "minecraft:torch", "S": "minecraft:stick" },
+  "pattern": [
+    "W",
+    "T",
+    "S"
+  ],
+  "result": {
+    "count": 1,
+    "id": "arredamento:lampada_da_terra"
+  }
+}

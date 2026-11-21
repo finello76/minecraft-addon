@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "facing=north,accesa=false": { "model": "arredamento:block/interruttore" },
+    "facing=north,accesa=true": { "model": "arredamento:block/interruttore_accesa" },
+    "facing=east,accesa=false": { "model": "arredamento:block/interruttore", "y": 90 },
+    "facing=east,accesa=true": { "model": "arredamento:block/interruttore_accesa", "y": 90 },
+    "facing=south,accesa=false": { "model": "arredamento:block/interruttore", "y": 180 },
+    "facing=south,accesa=true": { "model": "arredamento:block/interruttore_accesa", "y": 180 },
+    "facing=west,accesa=false": { "model": "arredamento:block/interruttore", "y": 270 },
+    "facing=west,accesa=true": { "model": "arredamento:block/interruttore_accesa", "y": 270 }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "facing=north,acqua=false": { "model": "arredamento:block/lavandino" },
+    "facing=north,acqua=true": { "model": "arredamento:block/lavandino_acqua" },
+    "facing=east,acqua=false": { "model": "arredamento:block/lavandino", "y": 90 },
+    "facing=east,acqua=true": { "model": "arredamento:block/lavandino_acqua", "y": 90 },
+    "facing=south,acqua=false": { "model": "arredamento:block/lavandino", "y": 180 },
+    "facing=south,acqua=true": { "model": "arredamento:block/lavandino_acqua", "y": 180 },
+    "facing=west,acqua=false": { "model": "arredamento:block/lavandino", "y": 270 },
+    "facing=west,acqua=true": { "model": "arredamento:block/lavandino_acqua", "y": 270 }
+  }
+}

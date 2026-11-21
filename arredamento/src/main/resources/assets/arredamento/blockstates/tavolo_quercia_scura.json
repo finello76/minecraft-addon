@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    { "apply": { "model": "arredamento:block/tavolo_quercia_scura_piano" } },
+    { "when": { "north": "false", "west": "false" }, "apply": { "model": "arredamento:block/tavolo_quercia_scura_gamba", "y": 0 } },
+    { "when": { "north": "false", "east": "false" }, "apply": { "model": "arredamento:block/tavolo_quercia_scura_gamba", "y": 90 } },
+    { "when": { "south": "false", "east": "false" }, "apply": { "model": "arredamento:block/tavolo_quercia_scura_gamba", "y": 180 } },
+    { "when": { "south": "false", "west": "false" }, "apply": { "model": "arredamento:block/tavolo_quercia_scura_gamba", "y": 270 } }
+  ]
+}

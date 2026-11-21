@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": { "P": "minecraft:oak_planks", "C": "minecraft:chest" },
+  "pattern": [
+    "PCP",
+    "PCP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "arredamento:cassettiera"
+  }
+}

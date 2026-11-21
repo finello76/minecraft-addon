@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "half=lower,accesa=false": { "model": "arredamento:block/lampada_da_terra_bassa" },
+    "half=upper,accesa=false": { "model": "arredamento:block/lampada_da_terra_alta" },
+    "half=lower,accesa=true": { "model": "arredamento:block/lampada_da_terra_bassa" },
+    "half=upper,accesa=true": { "model": "arredamento:block/lampada_da_terra_alta_accesa" }
+  }
+}

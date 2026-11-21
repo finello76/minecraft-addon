@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": { "P": "minecraft:dark_oak_planks", "C": "minecraft:chest" },
+  "pattern": [
+    "PPP",
+    "PCP",
+    "PCP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "arredamento:armadio"
+  }
+}

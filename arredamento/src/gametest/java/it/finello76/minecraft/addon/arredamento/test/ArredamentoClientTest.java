@@ -1,0 +1,198 @@
+package it.finello76.minecraft.addon.arredamento.test;
+
+import it.finello76.minecraft.addon.arredamento.Arredamento;
+import it.finello76.minecraft.addon.arredamento.Contenitore;
+import it.finello76.minecraft.addon.arredamento.DoppioBlock;
+import it.finello76.minecraft.addon.arredamento.InterruttoreBlock;
+import it.finello76.minecraft.addon.arredamento.LavandinoBlock;
+import it.finello76.minecraft.addon.arredamento.Lampada;
+import it.finello76.minecraft.addon.arredamento.MobileBlock;
+import it.finello76.minecraft.addon.arredamento.Seduta;
+import it.finello76.minecraft.addon.arredamento.SediaBlock;
+import it.finello76.minecraft.addon.arredamento.TavoloBlock;
+import it.finello76.minecraft.addon.arredamento.TelevisoreBlock;
+import java.util.List;
+import java.util.Locale;
+import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
+import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.minecraft.client.CameraType;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * Test "visivo": arreda una casa senza tetto sospesa in aria (cucina, sala da pranzo, soggiorno, camera, bagno), poi
+ * scatta screenshot di giorno, di notte con le luci accese, da seduti e degli oggetti nella barra.
+ * Gli screenshot finiscono in build/run/clientGameTest/screenshots.
+ */
+public class ArredamentoClientTest implements FabricClientGameTest {
+	@Override
+	public void runTest(ClientGameTestContext context) {
+		try (TestSingleplayerContext sp = context.worldBuilder().create()) {
+			sp.getConnection().waitForChunksRender();
+			BlockPos feet = sp.getServer().computeOnServer(server -> server.getPlayerList().getPlayers().getFirst().blockPosition());
+			sp.getServer().runCommand("gamemode creative @p");
+			sp.getServer().runCommand("time set noon");
+			sp.getServer().runCommand("weather clear");
+			sp.getServer().runCommand("gamerule advance_time false");
+
+			BlockPos b = feet.offset(0, 30, 10);
+			sp.getServer().runOnServer(server -> casa(server.overworld(), b));
+			context.waitTicks(5);
+
+			Vec3 o = Vec3.atBottomCenterOf(b);
+			shot(context, sp, o.add(2, 2.6, -2.5), o.add(2, 0.8, 5), "a_cucina");
+			shot(context, sp, o.add(7.5, 2.4, -2), o.add(7.5, 0.8, 5), "b_soggiorno");
+			shot(context, sp, o.add(12.5, 2.6, -2), o.add(12.5, 0.8, 5), "c_camera_bagno");
+			shot(context, sp, o.add(7, 9, -9), o.add(7, 0, 3), "d_panoramica");
+			// da vicino (attenzione: guardando a sud, x grande sta a sinistra)
+			shot(context, sp, o.add(0.6, 1.7, 3.1), o.add(1.2, 0.7, 5), "i_frigo_lavandino");
+			shot(context, sp, o.add(15.1, 1.7, 3.1), o.add(15.6, 0.6, 5), "j_bagno");
+			shot(context, sp, o.add(13, 1.8, 3.2), o.add(13.6, 0.9, 5), "k_armadio_comodino");
+			shot(context, sp, o.add(2.5, 1.4, -0.8), o.add(2.5, 0.5, 2), "l_tavolo_sedie");
+
+			// di notte con tutte le luci accese dall'interruttore
+			sp.getServer().runCommand("time set midnight");
+			sp.getServer().runOnServer(server -> InterruttoreBlock.accendiStanza(server.overworld(), b.offset(7, 1, 3), true));
+			context.waitTicks(20);
+			shot(context, sp, o.add(7, 7, -7), o.add(7, 0, 3), "e_notte");
+			shot(context, sp, o.add(7.5, 2.4, -2), o.add(7.5, 0.8, 5), "f_soggiorno_notte");
+			sp.getServer().runCommand("time set noon");
+
+			// gli oggetti nella barra
+			sp.getServer().runOnServer(server -> {
+				ServerPlayer p = server.getPlayerList().getPlayers().getFirst();
+				List<Block> tutti = Arredamento.tutti();
+				Block[] scelti = { tutti.get(0), tutti.get(4), Arredamento.LAMPADA_DA_TERRA, Arredamento.ABAT_JOUR, Arredamento.ARMADIO,
+					Arredamento.FRIGORIFERO, Arredamento.LAVANDINO, Arredamento.WATER, Arredamento.TELEVISORE };
+				for (int i = 0; i < 9; i++) {
+					p.getInventory().setItem(i, new ItemStack(scelti[i]));
+				}
+			});
+			shot(context, sp, o.add(7, 9, -9), o.add(7, 0, 3), "g_oggetti");
+
+			// seduto sulla sedia, visto da dietro
+			sp.getServer().runOnServer(server -> {
+				ServerPlayer p = server.getPlayerList().getPlayers().getFirst();
+				p.getAbilities().flying = false;
+				p.onUpdateAbilities();
+				BlockPos sedia = b.offset(2, 0, 1);
+				p.teleportTo(sedia.getX() + 0.5, sedia.getY() + 1, sedia.getZ() - 0.5);
+				Seduta.siedi(server.overworld(), sedia, p, ((SediaBlock) Arredamento.SEDIE.get("quercia")).altezzaSeduta(), Direction.SOUTH);
+			});
+			context.waitTicks(10);
+			context.runOnClient(client -> client.options.setCameraType(CameraType.THIRD_PERSON_BACK));
+			context.waitTicks(10);
+			context.takeScreenshot("arredamento_h_seduto");
+			context.runOnClient(client -> client.options.setCameraType(CameraType.FIRST_PERSON));
+			boolean seduto = sp.getServer().computeOnServer(server -> server.getPlayerList().getPlayers().getFirst().getVehicle() instanceof Seduta);
+			if (!seduto) {
+				throw new AssertionError("Il giocatore non e' seduto sulla sedia");
+			}
+		}
+	}
+
+	private static BlockState girato(Block b, Direction d) {
+		return b.defaultBlockState().setValue(MobileBlock.FACING, d);
+	}
+
+	private static void doppio(ServerLevel level, BlockPos p, BlockState s) {
+		level.setBlockAndUpdate(p, s);
+		level.setBlockAndUpdate(p.above(), s.setValue(DoppioBlock.HALF, DoubleBlockHalf.UPPER));
+	}
+
+	/** La casa: pavimento 17x8, muro dietro (a sud) e a sinistra, mobili con il davanti verso nord (verso la telecamera). */
+	private static void casa(ServerLevel level, BlockPos b) {
+		for (int x = -1; x <= 16; x++) {
+			for (int z = -1; z <= 6; z++) {
+				level.setBlockAndUpdate(b.offset(x, -1, z), (x + z) % 2 == 0 ? Blocks.OAK_PLANKS.defaultBlockState() : Blocks.BIRCH_PLANKS.defaultBlockState());
+			}
+			for (int y = 0; y < 4; y++) {
+				level.setBlockAndUpdate(b.offset(x, y, 6), Blocks.QUARTZ_BLOCK.defaultBlockState());
+			}
+		}
+		for (int z = -1; z <= 6; z++) {
+			for (int y = 0; y < 4; y++) {
+				level.setBlockAndUpdate(b.offset(-1, y, z), Blocks.QUARTZ_BLOCK.defaultBlockState());
+			}
+		}
+		// pareti divisorie fra cucina, soggiorno e camera/bagno (mezze, per vederci dentro)
+		for (int z = 3; z <= 5; z++) {
+			for (int y = 0; y < 3; y++) {
+				level.setBlockAndUpdate(b.offset(5, y, z), Blocks.BOOKSHELF.defaultBlockState());
+				level.setBlockAndUpdate(b.offset(12, y, z), Blocks.BOOKSHELF.defaultBlockState());
+			}
+		}
+
+		Direction n = Direction.NORTH;
+		// ---- cucina: frigo aperto, lavandino con l'acqua, cassettiera, frigo chiuso; tavolo con 4 sedie e lampadario
+		doppio(level, b.offset(0, 0, 5), Arredamento.FRIGORIFERO.defaultBlockState().setValue(DoppioBlock.FACING, n).setValue(Contenitore.OPEN, true));
+		level.setBlockAndUpdate(b.offset(1, 0, 5), girato(Arredamento.LAVANDINO, n).setValue(LavandinoBlock.ACQUA, true));
+		level.setBlockAndUpdate(b.offset(2, 0, 5), girato(Arredamento.LAVANDINO, n));
+		level.setBlockAndUpdate(b.offset(3, 0, 5), girato(Arredamento.CASSETTIERA, n));
+		doppio(level, b.offset(4, 0, 5), Arredamento.FRIGORIFERO.defaultBlockState().setValue(DoppioBlock.FACING, n));
+		Block tavolo = Arredamento.TAVOLI.get("quercia");
+		level.setBlockAndUpdate(b.offset(2, 0, 2), tavolo.defaultBlockState().setValue(TavoloBlock.EAST, true));
+		level.setBlockAndUpdate(b.offset(3, 0, 2), tavolo.defaultBlockState().setValue(TavoloBlock.WEST, true));
+		level.setBlockAndUpdate(b.offset(2, 0, 1), girato(Arredamento.SEDIE.get("quercia"), Direction.SOUTH));
+		level.setBlockAndUpdate(b.offset(3, 0, 1), girato(Arredamento.SEDIE.get("abete"), Direction.SOUTH));
+		level.setBlockAndUpdate(b.offset(2, 0, 3), girato(Arredamento.SEDIE.get("betulla"), n));
+		level.setBlockAndUpdate(b.offset(3, 0, 3), girato(Arredamento.SEDIE.get("quercia_scura"), n));
+		level.setBlockAndUpdate(b.offset(1, 0, 2), girato(Arredamento.SEDIE.get("quercia"), Direction.EAST));
+		level.setBlockAndUpdate(b.offset(2, 3, 2), Arredamento.LAMPADARIO.defaultBlockState());
+		level.setBlockAndUpdate(b.offset(2, 4, 2), Blocks.OAK_PLANKS.defaultBlockState());
+
+		// ---- soggiorno: TV sulla cassettiera, abat-jour sul comodino, lampada da terra, sedie davanti alla TV, tavolini
+		level.setBlockAndUpdate(b.offset(7, 0, 5), girato(Arredamento.CASSETTIERA, n));
+		level.setBlockAndUpdate(b.offset(7, 1, 5), girato(Arredamento.TELEVISORE, n).setValue(TelevisoreBlock.CANALE, 1));
+		level.setBlockAndUpdate(b.offset(8, 0, 5), girato(Arredamento.CASSETTIERA, n));
+		level.setBlockAndUpdate(b.offset(8, 1, 5), girato(Arredamento.TELEVISORE, n).setValue(TelevisoreBlock.CANALE, 3));
+		level.setBlockAndUpdate(b.offset(6, 0, 5), girato(Arredamento.COMODINO, n));
+		level.setBlockAndUpdate(b.offset(6, 1, 5), girato(Arredamento.ABAT_JOUR, n));
+		doppio(level, b.offset(10, 0, 5), Arredamento.LAMPADA_DA_TERRA.defaultBlockState());
+		level.setBlockAndUpdate(b.offset(7, 0, 2), girato(Arredamento.SEDIE.get("betulla"), Direction.SOUTH));
+		level.setBlockAndUpdate(b.offset(8, 0, 2), girato(Arredamento.SEDIE.get("betulla"), Direction.SOUTH));
+		level.setBlockAndUpdate(b.offset(9, 0, 5), girato(Arredamento.TELEVISORE, n).setValue(TelevisoreBlock.CANALE, 2));
+		level.setBlockAndUpdate(b.offset(11, 0, 5), girato(Arredamento.TELEVISORE, n).setValue(TelevisoreBlock.CANALE, 4));
+		level.setBlockAndUpdate(b.offset(11, 1, 6 - 1).above(), girato(Arredamento.INTERRUTTORE, n));
+
+		// ---- camera e bagno: armadio aperto, comodino col cassetto aperto, armadio chiuso, water, lavandino del bagno
+		doppio(level, b.offset(13, 0, 5), Arredamento.ARMADIO.defaultBlockState().setValue(DoppioBlock.FACING, n).setValue(Contenitore.OPEN, true));
+		level.setBlockAndUpdate(b.offset(14, 0, 5), girato(Arredamento.COMODINO, n).setValue(Contenitore.OPEN, true));
+		level.setBlockAndUpdate(b.offset(15, 0, 5), girato(Arredamento.WATER, n));
+		level.setBlockAndUpdate(b.offset(16, 0, 5), girato(Arredamento.LAVANDINO_BAGNO, n).setValue(LavandinoBlock.ACQUA, true));
+		doppio(level, b.offset(14, 0, 2), Arredamento.ARMADIO.defaultBlockState().setValue(DoppioBlock.FACING, Direction.WEST));
+		level.setBlockAndUpdate(b.offset(16, 0, 3), girato(Arredamento.CASSETTIERA, Direction.WEST).setValue(Contenitore.OPEN, true));
+		level.setBlockAndUpdate(b.offset(13, 2, 2), Arredamento.LAMPADARIO.defaultBlockState().setValue(Lampada.ACCESA, false));
+		level.setBlockAndUpdate(b.offset(13, 3, 2), Blocks.OAK_PLANKS.defaultBlockState());
+	}
+
+	private static void guarda(ClientGameTestContext context, TestSingleplayerContext sp, Vec3 eye, Vec3 target) {
+		double dx = target.x - eye.x;
+		double dy = target.y - eye.y;
+		double dz = target.z - eye.z;
+		float yaw = (float) Math.toDegrees(Math.atan2(-dx, dz));
+		float pitch = (float) -Math.toDegrees(Math.atan2(dy, Math.sqrt(dx * dx + dz * dz)));
+		sp.getServer().runOnServer(server -> {
+			ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+			player.getAbilities().flying = true;
+			player.onUpdateAbilities();
+		});
+		sp.getServer().runCommand(String.format(Locale.ROOT, "tp @p %.2f %.2f %.2f %.1f %.1f", eye.x, eye.y - 1.62, eye.z, yaw, pitch));
+		context.waitTicks(10);
+		sp.getConnection().waitForChunksRender();
+	}
+
+	private static void shot(ClientGameTestContext context, TestSingleplayerContext sp, Vec3 eye, Vec3 target, String name) {
+		guarda(context, sp, eye, target);
+		context.takeScreenshot("arredamento_" + name);
+	}
+}

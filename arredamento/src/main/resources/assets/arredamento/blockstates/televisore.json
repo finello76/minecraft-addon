@@ -1,0 +1,24 @@
+{
+  "variants": {
+    "facing=north,canale=0": { "model": "arredamento:block/televisore" },
+    "facing=north,canale=1": { "model": "arredamento:block/televisore_1" },
+    "facing=north,canale=2": { "model": "arredamento:block/televisore_2" },
+    "facing=north,canale=3": { "model": "arredamento:block/televisore_3" },
+    "facing=north,canale=4": { "model": "arredamento:block/televisore_4" },
+    "facing=east,canale=0": { "model": "arredamento:block/televisore", "y": 90 },
+    "facing=east,canale=1": { "model": "arredamento:block/televisore_1", "y": 90 },
+    "facing=east,canale=2": { "model": "arredamento:block/televisore_2", "y": 90 },
+    "facing=east,canale=3": { "model": "arredamento:block/televisore_3", "y": 90 },
+    "facing=east,canale=4": { "model": "arredamento:block/televisore_4", "y": 90 },
+    "facing=south,canale=0": { "model": "arredamento:block/televisore", "y": 180 },
+    "facing=south,canale=1": { "model": "arredamento:block/televisore_1", "y": 180 },
+    "facing=south,canale=2": { "model": "arredamento:block/televisore_2", "y": 180 },
+    "facing=south,canale=3": { "model": "arredamento:block/televisore_3", "y": 180 },
+    "facing=south,canale=4": { "model": "arredamento:block/televisore_4", "y": 180 },
+    "facing=west,canale=0": { "model": "arredamento:block/televisore", "y": 270 },
+    "facing=west,canale=1": { "model": "arredamento:block/televisore_1", "y": 270 },
+    "facing=west,canale=2": { "model": "arredamento:block/televisore_2", "y": 270 },
+    "facing=west,canale=3": { "model": "arredamento:block/televisore_3", "y": 270 },
+    "facing=west,canale=4": { "model": "arredamento:block/televisore_4", "y": 270 }
+  }
+}

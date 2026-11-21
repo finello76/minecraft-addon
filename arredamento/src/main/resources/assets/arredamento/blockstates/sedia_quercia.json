@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "arredamento:block/sedia_quercia" },
+    "facing=east": { "model": "arredamento:block/sedia_quercia", "y": 90 },
+    "facing=south": { "model": "arredamento:block/sedia_quercia", "y": 180 },
+    "facing=west": { "model": "arredamento:block/sedia_quercia", "y": 270 }
+  }
+}

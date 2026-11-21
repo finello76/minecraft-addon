@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": { "S": "minecraft:oak_slab", "C": "minecraft:chest" },
+  "pattern": [
+    "SSS",
+    "SCS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "arredamento:comodino"
+  }
+}

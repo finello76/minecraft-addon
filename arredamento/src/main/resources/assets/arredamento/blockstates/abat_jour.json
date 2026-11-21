@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "accesa=false": { "model": "arredamento:block/abat_jour" },
+    "accesa=true": { "model": "arredamento:block/abat_jour_accesa" }
+  }
+}

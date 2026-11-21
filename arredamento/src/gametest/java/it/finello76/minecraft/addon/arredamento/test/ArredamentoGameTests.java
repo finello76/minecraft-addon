@@ -1,0 +1,206 @@
+package it.finello76.minecraft.addon.arredamento.test;
+
+import it.finello76.minecraft.addon.arredamento.Arredamento;
+import it.finello76.minecraft.addon.arredamento.Contenitore;
+import it.finello76.minecraft.addon.arredamento.DoppioBlock;
+import it.finello76.minecraft.addon.arredamento.Lampada;
+import it.finello76.minecraft.addon.arredamento.LavandinoBlock;
+import it.finello76.minecraft.addon.arredamento.MobileContenitoreBlockEntity;
+import it.finello76.minecraft.addon.arredamento.Seduta;
+import it.finello76.minecraft.addon.arredamento.TavoloBlock;
+import it.finello76.minecraft.addon.arredamento.TelevisoreBlock;
+import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+
+/** Test automatici dei mobili in un server Minecraft vero (./gradlew runGameTest). */
+public class ArredamentoGameTests {
+	/** I 20 mobili esistono, hanno l'oggetto e i contenitori hanno l'inventario della grandezza giusta. */
+	@GameTest
+	public void registrati(GameTestHelper h) {
+		h.assertTrue(Arredamento.tutti().size() == 20, "Mobili registrati: " + Arredamento.tutti().size());
+		for (Block b : Arredamento.tutti()) {
+			h.assertTrue(b.asItem() != Items.AIR, "Manca l'oggetto di " + b);
+		}
+		int[][] attese = { { 18 }, { 27 }, { 54 }, { 27 } };
+		Block[] cont = { Arredamento.COMODINO, Arredamento.CASSETTIERA, Arredamento.ARMADIO, Arredamento.FRIGORIFERO };
+		for (int i = 0; i < cont.length; i++) {
+			BlockPos p = new BlockPos(i, 1, 0);
+			h.setBlock(p, cont[i]);
+			MobileContenitoreBlockEntity be = h.getBlockEntity(p, MobileContenitoreBlockEntity.class);
+			h.assertTrue(be.getContainerSize() == attese[i][0], cont[i] + " ha " + be.getContainerSize() + " caselle");
+		}
+		h.succeed();
+	}
+
+	/** Clic destro sulla sedia: ti siedi; il posto occupato non accetta un secondo giocatore; rompendo la sedia ti alzi. */
+	@GameTest
+	public void sedersi(GameTestHelper h) {
+		BlockPos sedia = new BlockPos(1, 1, 1);
+		h.setBlock(sedia, Arredamento.SEDIE.get("quercia").defaultBlockState());
+		ServerPlayer p = h.makeMockServerPlayerInLevel();
+		h.useBlock(sedia, p);
+		h.assertTrue(Seduta.sedutoSu(p, h.absolutePos(sedia)), "Il giocatore non si e' seduto");
+		ServerPlayer altro = h.makeMockServerPlayerInLevel();
+		h.useBlock(sedia, altro);
+		h.assertFalse(altro.isPassenger(), "Due giocatori sulla stessa sedia");
+		h.destroyBlock(sedia);
+		h.runAfterDelay(3, () -> {
+			h.assertFalse(p.isPassenger(), "Rotta la sedia, il giocatore e' ancora seduto");
+			h.succeed();
+		});
+	}
+
+	/** Water: clic per sederti, clic di nuovo per lo sciacquone (resti seduto). */
+	@GameTest
+	public void water(GameTestHelper h) {
+		BlockPos w = new BlockPos(1, 1, 1);
+		h.setBlock(w, Arredamento.WATER);
+		ServerPlayer p = h.makeMockServerPlayerInLevel();
+		h.useBlock(w, p);
+		h.assertTrue(Seduta.sedutoSu(p, h.absolutePos(w)), "Non seduto sul water");
+		h.useBlock(w, p);
+		h.assertTrue(Seduta.sedutoSu(p, h.absolutePos(w)), "Lo sciacquone non deve farti alzare");
+		h.succeed();
+	}
+
+	/** Tre tavoli in fila: quello in mezzo e' unito da entrambi i lati, gli altri da uno solo. */
+	@GameTest
+	public void tavoliUniti(GameTestHelper h) {
+		Block t = Arredamento.TAVOLI.get("abete");
+		BlockPos a = new BlockPos(0, 1, 1);
+		for (int i = 0; i < 3; i++) {
+			h.setBlock(a.east(i), Blocks.AIR);
+		}
+		for (int i = 0; i < 3; i++) {
+			BlockPos p = h.absolutePos(a.east(i));
+			BlockState s = t.getStateForPlacement(new net.minecraft.world.item.context.BlockPlaceContext(h.getLevel(), null,
+				InteractionHand.MAIN_HAND, new ItemStack(t), new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(p), Direction.UP, p, false)));
+			h.getLevel().setBlockAndUpdate(p, s);
+		}
+		// lati assoluti: controllo che il pezzo centrale abbia due vicini e i bordi uno
+		BlockState mezzo = h.getLevel().getBlockState(h.absolutePos(a.east(1)));
+		int lati = 0;
+		for (Direction d : Direction.Plane.HORIZONTAL) {
+			lati += mezzo.getValue(lato(d)) ? 1 : 0;
+		}
+		h.assertTrue(lati == 2, "Il tavolo in mezzo ha " + lati + " lati uniti");
+		BlockState bordo = h.getLevel().getBlockState(h.absolutePos(a));
+		lati = 0;
+		for (Direction d : Direction.Plane.HORIZONTAL) {
+			lati += bordo.getValue(lato(d)) ? 1 : 0;
+		}
+		h.assertTrue(lati == 1, "Il tavolo al bordo ha " + lati + " lati uniti");
+		h.succeed();
+	}
+
+	private static net.minecraft.world.level.block.state.properties.BooleanProperty lato(Direction d) {
+		return switch (d) {
+			case NORTH -> TavoloBlock.NORTH;
+			case EAST -> TavoloBlock.EAST;
+			case SOUTH -> TavoloBlock.SOUTH;
+			default -> TavoloBlock.WEST;
+		};
+	}
+
+	/** L'interruttore accende tutte le lampade vicine (anche la lampada da terra, entrambe le meta') e le rispegne. */
+	@GameTest
+	public void interruttore(GameTestHelper h) {
+		BlockPos abat = new BlockPos(0, 1, 0);
+		BlockPos lampadario = new BlockPos(2, 3, 2);
+		BlockPos terra = new BlockPos(3, 1, 0);
+		BlockPos inter = new BlockPos(1, 2, 3);
+		h.setBlock(abat, Arredamento.ABAT_JOUR);
+		h.setBlock(lampadario, Arredamento.LAMPADARIO);
+		BlockState t = Arredamento.LAMPADA_DA_TERRA.defaultBlockState();
+		h.setBlock(terra, t);
+		h.setBlock(terra.above(), t.setValue(DoppioBlock.HALF, DoubleBlockHalf.UPPER));
+		h.setBlock(inter, Arredamento.INTERRUTTORE);
+		h.useBlock(inter);
+		for (BlockPos p : new BlockPos[] { abat, lampadario, terra, terra.above(), inter }) {
+			h.assertBlockProperty(p, Lampada.ACCESA, true);
+		}
+		h.assertTrue(h.getLevel().getLightEmission(h.absolutePos(terra.above())) == 15, "La lampada da terra non fa luce in alto");
+		h.assertTrue(h.getLevel().getLightEmission(h.absolutePos(terra)) == 0, "La lampada da terra fa luce anche dal palo");
+		h.useBlock(inter);
+		for (BlockPos p : new BlockPos[] { abat, lampadario, terra, terra.above() }) {
+			h.assertBlockProperty(p, Lampada.ACCESA, false);
+		}
+		// e col clic sulla lampada stessa
+		h.useBlock(terra.above());
+		h.assertBlockProperty(terra, Lampada.ACCESA, true);
+		h.succeed();
+	}
+
+	/** Frigorifero: rompendo la meta' alta sparisce tutto, cade un frigorifero e cade quello che c'era dentro. */
+	@GameTest
+	public void frigorifero(GameTestHelper h) {
+		BlockPos f = new BlockPos(1, 1, 1);
+		BlockState s = Arredamento.FRIGORIFERO.defaultBlockState();
+		h.setBlock(f, s);
+		h.setBlock(f.above(), s.setValue(DoppioBlock.HALF, DoubleBlockHalf.UPPER));
+		MobileContenitoreBlockEntity be = h.getBlockEntity(f, MobileContenitoreBlockEntity.class);
+		be.setItem(0, new ItemStack(Items.APPLE, 5));
+		h.assertTrue(h.getLevel().getBlockEntity(h.absolutePos(f.above())) == null, "La meta' alta non deve avere l'inventario");
+		h.destroyBlock(f.above());
+		h.assertBlockPresent(Blocks.AIR, f);
+		h.assertItemEntityPresent(Items.APPLE, f, 2);
+		h.assertItemEntityPresent(Arredamento.FRIGORIFERO.asItem(), f, 2);
+		h.succeed();
+	}
+
+	/** Lavandino: il secchio si riempie d'acqua, a mani vuote il rubinetto si apre e si chiude. */
+	@GameTest
+	public void lavandino(GameTestHelper h) {
+		BlockPos l = new BlockPos(1, 1, 1);
+		h.setBlock(l, Arredamento.LAVANDINO);
+		ServerPlayer p = h.makeMockServerPlayerInLevel();
+		p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BUCKET));
+		h.useBlock(l, p);
+		// in creativa il secchio vuoto resta in mano e quello pieno va nell'inventario
+		h.assertTrue(p.getMainHandItem().is(Items.WATER_BUCKET) || p.getInventory().contains(new ItemStack(Items.WATER_BUCKET)), "Il secchio non si e' riempito");
+		h.assertBlockProperty(l, LavandinoBlock.ACQUA, false);
+		p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+		h.useBlock(l, p);
+		h.assertBlockProperty(l, LavandinoBlock.ACQUA, true);
+		h.useBlock(l, p);
+		h.assertBlockProperty(l, LavandinoBlock.ACQUA, false);
+		h.succeed();
+	}
+
+	/** Televisore: i clic girano i canali 1, 2, 3, 4 e poi la spengono; accesa fa luce. */
+	@GameTest
+	public void televisore(GameTestHelper h) {
+		BlockPos tv = new BlockPos(1, 1, 1);
+		h.setBlock(tv, Arredamento.TELEVISORE);
+		for (int c = 1; c <= 5; c++) {
+			h.useBlock(tv);
+			h.assertBlockProperty(tv, TelevisoreBlock.CANALE, c % 5);
+		}
+		h.useBlock(tv);
+		h.assertTrue(h.getLevel().getLightEmission(h.absolutePos(tv)) > 0, "La TV accesa non fa luce");
+		h.succeed();
+	}
+
+	/** Comodino: aperto da un giocatore il cassetto esce (OPEN), chiudendo rientra. */
+	@GameTest
+	public void cassettoSiApre(GameTestHelper h) {
+		BlockPos c = new BlockPos(1, 1, 1);
+		h.setBlock(c, Arredamento.COMODINO);
+		ServerPlayer p = h.makeMockServerPlayerInLevel();
+		h.useBlock(c, p);
+		h.assertBlockProperty(c, Contenitore.OPEN, true);
+		p.closeContainer();
+		h.assertBlockProperty(c, Contenitore.OPEN, false);
+		h.succeed();
+	}
+}

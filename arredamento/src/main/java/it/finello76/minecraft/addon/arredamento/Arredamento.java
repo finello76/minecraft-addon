@@ -1,0 +1,188 @@
+package it.finello76.minecraft.addon.arredamento;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.phys.shapes.Shapes;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+/**
+ * I mobili di casa: sedie e tavoli di 4 legni, lampade con l'interruttore, comodino e cassettiera, armadio, frigorifero,
+ * lavandini, water e televisore. Tutti nella scheda "Casa" dell'inventario creativo.
+ */
+public class Arredamento implements ModInitializer {
+	public static final String MOD_ID = "arredamento";
+	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+
+	/** I legni di sedie e tavoli: nome del mod -> nome del legno di Minecraft. */
+	public static final Map<String, String> LEGNI = new LinkedHashMap<>();
+
+	static {
+		LEGNI.put("quercia", "oak");
+		LEGNI.put("abete", "spruce");
+		LEGNI.put("betulla", "birch");
+		LEGNI.put("quercia_scura", "dark_oak");
+	}
+
+	private static final List<Block> BLOCCHI = new ArrayList<>();
+	private static final List<Block> CONTENITORI = new ArrayList<>();
+
+	public static final Map<String, Block> SEDIE = new LinkedHashMap<>();
+	public static final Map<String, Block> TAVOLI = new LinkedHashMap<>();
+	public static Block ABAT_JOUR;
+	public static Block LAMPADA_DA_TERRA;
+	public static Block LAMPADARIO;
+	public static Block INTERRUTTORE;
+	public static Block COMODINO;
+	public static Block CASSETTIERA;
+	public static Block ARMADIO;
+	public static Block FRIGORIFERO;
+	public static Block LAVANDINO;
+	public static Block LAVANDINO_BAGNO;
+	public static Block WATER;
+	public static Block TELEVISORE;
+
+	public static BlockEntityType<MobileContenitoreBlockEntity> CONTENITORE;
+
+	public static final ResourceKey<EntityType<?>> SEDUTA_KEY = ResourceKey.create(Registries.ENTITY_TYPE, id("seduta"));
+	public static final EntityType<Seduta> SEDUTA = Registry.register(BuiltInRegistries.ENTITY_TYPE, SEDUTA_KEY,
+		EntityType.Builder.<Seduta>of(Seduta::new, MobCategory.MISC)
+			.noLootTable()
+			.noSummon()
+			.sized(0.25F, 0.25F)
+			.clientTrackingRange(10)
+			.build(SEDUTA_KEY));
+
+	@Override
+	public void onInitialize() {
+		for (String legno : LEGNI.keySet()) {
+			SEDIE.put(legno, registra("sedia_" + legno, SediaBlock::new, legno()));
+		}
+		for (String legno : LEGNI.keySet()) {
+			TAVOLI.put(legno, registra("tavolo_" + legno, TavoloBlock::new, legno()));
+		}
+
+		ABAT_JOUR = registra("abat_jour", p -> new LampadaBlock(p, Block.box(4, 0, 4, 12, 14, 12)), lampada().lightLevel(Lampada::luce));
+		LAMPADA_DA_TERRA = registra("lampada_da_terra", LampadaDaTerraBlock::new, lampada().lightLevel(LampadaDaTerraBlock::luce));
+		LAMPADARIO = registra("lampadario", p -> new LampadaBlock(p, Block.box(3, 4, 3, 13, 16, 13)), lampada().lightLevel(Lampada::luce));
+		INTERRUTTORE = registra("interruttore", InterruttoreBlock::new, BlockBehaviour.Properties.of()
+			.mapColor(MapColor.SNOW).strength(0.5F).sound(SoundType.STONE).noCollision().pushReaction(PushReaction.POPPED));
+
+		COMODINO = contenitore(registra("comodino",
+			p -> new CassettiBlock(p, Block.box(1, 0, 1, 15, 14, 15), 2, SoundEvents.BARREL_OPEN, SoundEvents.BARREL_CLOSE), legno()));
+		CASSETTIERA = contenitore(registra("cassettiera",
+			p -> new CassettiBlock(p, Shapes.block(), 3, SoundEvents.BARREL_OPEN, SoundEvents.BARREL_CLOSE), legno()));
+		ARMADIO = contenitore(registra("armadio",
+			p -> new ArmadioBlock(p, 6, SoundEvents.WOODEN_DOOR_OPEN, SoundEvents.WOODEN_DOOR_CLOSE), legno().pushReaction(PushReaction.IMMOVEABLE)));
+		FRIGORIFERO = contenitore(registra("frigorifero",
+			p -> new ArmadioBlock(p, 3, SoundEvents.IRON_DOOR_OPEN, SoundEvents.IRON_DOOR_CLOSE), elettrodomestico(MapColor.SNOW)));
+
+		LAVANDINO = registra("lavandino", p -> new LavandinoBlock(p, Shapes.block(), 10), legno());
+		LAVANDINO_BAGNO = registra("lavandino_bagno", p -> new LavandinoBlock(p, Block.box(3, 0, 3, 13, 15, 15), 11), ceramica());
+		WATER = registra("water", GabinettoBlock::new, ceramica());
+		TELEVISORE = registra("televisore", TelevisoreBlock::new, elettrodomestico(MapColor.COLOR_BLACK).lightLevel(TelevisoreBlock::luce));
+
+		CONTENITORE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id("mobile_contenitore"),
+			new BlockEntityType<>(MobileContenitoreBlockEntity::new, new HashSet<>(CONTENITORI)));
+
+		// Una scheda tutta sua nell'inventario creativo
+		ResourceKey<CreativeModeTab> scheda = ResourceKey.create(Registries.CREATIVE_MODE_TAB, id("casa"));
+		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, scheda, FabricCreativeModeTab.builder()
+			.title(Component.translatable("itemGroup.arredamento"))
+			.icon(() -> new ItemStack(SEDIE.get("quercia")))
+			.displayItems((params, output) -> BLOCCHI.forEach(output::accept))
+			.build());
+
+		LOGGER.info("Arredamento pronto: {} mobili per la casa", BLOCCHI.size());
+	}
+
+	/** Tutti i blocchi del mod, nell'ordine del menu creativo. */
+	public static List<Block> tutti() {
+		return Collections.unmodifiableList(BLOCCHI);
+	}
+
+	public static Identifier id(String path) {
+		return Identifier.fromNamespaceAndPath(MOD_ID, path);
+	}
+
+	private static BlockBehaviour.Properties legno() {
+		return BlockBehaviour.Properties.of()
+			.mapColor(MapColor.WOOD)
+			.instrument(NoteBlockInstrument.BASS)
+			.strength(2.0F, 3.0F)
+			.sound(SoundType.WOOD)
+			.noOcclusion()
+			.ignitedByLava();
+	}
+
+	private static BlockBehaviour.Properties lampada() {
+		return BlockBehaviour.Properties.of()
+			.mapColor(MapColor.WOOL)
+			.strength(0.8F)
+			.sound(SoundType.LANTERN)
+			.noOcclusion()
+			.pushReaction(PushReaction.POPPED);
+	}
+
+	private static BlockBehaviour.Properties elettrodomestico(MapColor colore) {
+		return BlockBehaviour.Properties.of()
+			.mapColor(colore)
+			.strength(2.5F, 6.0F)
+			.sound(SoundType.METAL)
+			.noOcclusion()
+			.pushReaction(PushReaction.IMMOVEABLE);
+	}
+
+	private static BlockBehaviour.Properties ceramica() {
+		return BlockBehaviour.Properties.of()
+			.mapColor(MapColor.QUARTZ)
+			.instrument(NoteBlockInstrument.BASEDRUM)
+			.strength(1.5F, 6.0F)
+			.sound(SoundType.STONE)
+			.noOcclusion();
+	}
+
+	private static Block contenitore(Block b) {
+		CONTENITORI.add(b);
+		return b;
+	}
+
+	private static Block registra(String nome, Function<BlockBehaviour.Properties, Block> fabbrica, BlockBehaviour.Properties properties) {
+		ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, id(nome));
+		Block block = Registry.register(BuiltInRegistries.BLOCK, blockKey, fabbrica.apply(properties.setId(blockKey)));
+
+		ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, id(nome));
+		BlockItem item = new BlockItem(block, new Item.Properties().setId(itemKey).useBlockDescriptionPrefix());
+		item.registerBlocks(Item.BY_BLOCK, item);
+		Registry.register(BuiltInRegistries.ITEM, itemKey, item);
+		BLOCCHI.add(block);
+		return block;
+	}
+}

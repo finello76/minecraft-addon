@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "arredamento:sedia_quercia",
+    "arredamento:sedia_abete",
+    "arredamento:sedia_betulla",
+    "arredamento:sedia_quercia_scura",
+    "arredamento:tavolo_quercia",
+    "arredamento:tavolo_abete",
+    "arredamento:tavolo_betulla",
+    "arredamento:tavolo_quercia_scura",
+    "arredamento:comodino",
+    "arredamento:cassettiera",
+    "arredamento:armadio",
+    "arredamento:lavandino"
+  ]
+}

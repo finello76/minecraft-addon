@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "arredamento:frigorifero",
+    "arredamento:lavandino_bagno",
+    "arredamento:water",
+    "arredamento:televisore"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": { "N": "minecraft:iron_nugget", "W": "minecraft:white_wool", "T": "minecraft:torch" },
+  "pattern": [
+    " N ",
+    "WTW"
+  ],
+  "result": {
+    "count": 1,
+    "id": "arredamento:lampadario"
+  }
+}

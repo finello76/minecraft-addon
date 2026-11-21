@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": { "C": "minecraft:black_concrete", "G": "minecraft:glass_pane", "R": "minecraft:redstone" },
+  "pattern": [
+    "CGC",
+    "CRC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "arredamento:televisore"
+  }
+}

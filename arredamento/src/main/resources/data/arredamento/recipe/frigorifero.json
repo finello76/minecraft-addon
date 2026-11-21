@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": { "Q": "minecraft:quartz_block", "I": "minecraft:iron_ingot", "C": "minecraft:chest", "X": "minecraft:ice" },
+  "pattern": [
+    "QIQ",
+    "QCQ",
+    "QXQ"
+  ],
+  "result": {
+    "count": 1,
+    "id": "arredamento:frigorifero"
+  }
+}

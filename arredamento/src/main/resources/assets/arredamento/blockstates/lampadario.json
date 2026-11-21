@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "accesa=false": { "model": "arredamento:block/lampadario" },
+    "accesa=true": { "model": "arredamento:block/lampadario_accesa" }
+  }
+}

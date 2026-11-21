@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": { "K": "minecraft:cauldron", "Q": "minecraft:quartz_slab" },
+  "pattern": [
+    "K",
+    "Q"
+  ],
+  "result": {
+    "count": 1,
+    "id": "arredamento:water"
+  }
+}

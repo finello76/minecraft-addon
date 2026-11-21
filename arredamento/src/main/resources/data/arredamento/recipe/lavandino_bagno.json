@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": { "I": "minecraft:iron_ingot", "K": "minecraft:cauldron", "Q": "minecraft:quartz_block" },
+  "pattern": [
+    "I",
+    "K",
+    "Q"
+  ],
+  "result": {
+    "count": 1,
+    "id": "arredamento:lavandino_bagno"
+  }
+}
