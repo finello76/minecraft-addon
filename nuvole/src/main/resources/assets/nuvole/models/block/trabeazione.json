@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "nuvole:block/marmo",
+    "side": "nuvole:block/trabeazione"
+  }
+}

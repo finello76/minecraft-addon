@@ -1,0 +1,18 @@
+{
+	"schemaVersion": 1,
+	"id": "nuvole-test",
+	"version": "1.0.0",
+	"name": "Nuvole - test automatici",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": [
+			"it.finello76.minecraft.addon.nuvole.test.NuvoleGameTests"
+		],
+		"fabric-client-gametest": [
+			"it.finello76.minecraft.addon.nuvole.test.NuvoleClientTest"
+		]
+	},
+	"depends": {
+		"nuvole": "*"
+	}
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": { "N": "nuvole:nuvola" },
+  "pattern": [
+    "NNN"
+  ],
+  "result": {
+    "count": 6,
+    "id": "nuvole:lastra_di_nuvola"
+  }
+}

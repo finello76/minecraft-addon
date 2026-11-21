@@ -1,0 +1,95 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "nuvole:block/marmo",
+    "marmo": "nuvole:block/marmo",
+    "colonna_fusto": "nuvole:block/colonna_fusto",
+    "colonna_capitello": "nuvole:block/colonna_capitello"
+  },
+  "elements": [
+{
+  "from": [ 3, 0, 3 ],
+  "to": [ 13, 6, 13 ],
+  "faces": {
+    "down": { "texture": "#marmo", "cullface": "down" },
+    "up": { "texture": "#marmo" },
+    "north": { "texture": "#colonna_fusto" },
+    "south": { "texture": "#colonna_fusto" },
+    "west": { "texture": "#colonna_fusto" },
+    "east": { "texture": "#colonna_fusto" }
+  }
+},
+{
+  "from": [ 2, 0, 4 ],
+  "to": [ 14, 6, 12 ],
+  "faces": {
+    "down": { "texture": "#marmo", "cullface": "down" },
+    "up": { "texture": "#marmo" },
+    "north": { "texture": "#colonna_fusto" },
+    "south": { "texture": "#colonna_fusto" },
+    "west": { "texture": "#colonna_fusto" },
+    "east": { "texture": "#colonna_fusto" }
+  }
+},
+{
+  "from": [ 4, 0, 2 ],
+  "to": [ 12, 6, 14 ],
+  "faces": {
+    "down": { "texture": "#marmo", "cullface": "down" },
+    "up": { "texture": "#marmo" },
+    "north": { "texture": "#colonna_fusto" },
+    "south": { "texture": "#colonna_fusto" },
+    "west": { "texture": "#colonna_fusto" },
+    "east": { "texture": "#colonna_fusto" }
+  }
+},
+{
+  "from": [ 2, 6, 2 ],
+  "to": [ 14, 10, 14 ],
+  "faces": {
+    "down": { "texture": "#marmo" },
+    "up": { "texture": "#marmo" },
+    "north": { "texture": "#marmo" },
+    "south": { "texture": "#marmo" },
+    "west": { "texture": "#marmo" },
+    "east": { "texture": "#marmo" }
+  }
+},
+{
+  "from": [ 1, 6, 3 ],
+  "to": [ 15, 10, 13 ],
+  "faces": {
+    "down": { "texture": "#marmo" },
+    "up": { "texture": "#marmo" },
+    "north": { "texture": "#marmo" },
+    "south": { "texture": "#marmo" },
+    "west": { "texture": "#marmo" },
+    "east": { "texture": "#marmo" }
+  }
+},
+{
+  "from": [ 3, 6, 1 ],
+  "to": [ 13, 10, 15 ],
+  "faces": {
+    "down": { "texture": "#marmo" },
+    "up": { "texture": "#marmo" },
+    "north": { "texture": "#marmo" },
+    "south": { "texture": "#marmo" },
+    "west": { "texture": "#marmo" },
+    "east": { "texture": "#marmo" }
+  }
+},
+{
+  "from": [ 0, 10, 0 ],
+  "to": [ 16, 16, 16 ],
+  "faces": {
+    "down": { "texture": "#marmo" },
+    "up": { "texture": "#marmo", "cullface": "up" },
+    "north": { "texture": "#colonna_capitello" },
+    "south": { "texture": "#colonna_capitello" },
+    "west": { "texture": "#colonna_capitello" },
+    "east": { "texture": "#colonna_capitello" }
+  }
+}
+  ]
+}

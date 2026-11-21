@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "nuvole:colonna_fusto"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "nuvole:blocks/colonna_fusto"
+}

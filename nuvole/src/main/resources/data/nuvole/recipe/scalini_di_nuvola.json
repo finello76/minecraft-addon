@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": { "N": "nuvole:nuvola" },
+  "pattern": [
+    "N  ",
+    "NN ",
+    "NNN"
+  ],
+  "result": {
+    "count": 4,
+    "id": "nuvole:scalini_di_nuvola"
+  }
+}

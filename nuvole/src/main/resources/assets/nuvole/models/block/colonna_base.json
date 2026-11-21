@@ -1,0 +1,95 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "nuvole:block/marmo",
+    "marmo": "nuvole:block/marmo",
+    "colonna_fusto": "nuvole:block/colonna_fusto",
+    "colonna_capitello": "nuvole:block/colonna_capitello"
+  },
+  "elements": [
+{
+  "from": [ 0, 0, 0 ],
+  "to": [ 16, 4, 16 ],
+  "faces": {
+    "down": { "texture": "#marmo", "cullface": "down" },
+    "up": { "texture": "#marmo" },
+    "north": { "texture": "#marmo" },
+    "south": { "texture": "#marmo" },
+    "west": { "texture": "#marmo" },
+    "east": { "texture": "#marmo" }
+  }
+},
+{
+  "from": [ 2, 4, 2 ],
+  "to": [ 14, 7, 14 ],
+  "faces": {
+    "down": { "texture": "#marmo" },
+    "up": { "texture": "#marmo" },
+    "north": { "texture": "#marmo" },
+    "south": { "texture": "#marmo" },
+    "west": { "texture": "#marmo" },
+    "east": { "texture": "#marmo" }
+  }
+},
+{
+  "from": [ 1, 4, 3 ],
+  "to": [ 15, 7, 13 ],
+  "faces": {
+    "down": { "texture": "#marmo" },
+    "up": { "texture": "#marmo" },
+    "north": { "texture": "#marmo" },
+    "south": { "texture": "#marmo" },
+    "west": { "texture": "#marmo" },
+    "east": { "texture": "#marmo" }
+  }
+},
+{
+  "from": [ 3, 4, 1 ],
+  "to": [ 13, 7, 15 ],
+  "faces": {
+    "down": { "texture": "#marmo" },
+    "up": { "texture": "#marmo" },
+    "north": { "texture": "#marmo" },
+    "south": { "texture": "#marmo" },
+    "west": { "texture": "#marmo" },
+    "east": { "texture": "#marmo" }
+  }
+},
+{
+  "from": [ 3, 7, 3 ],
+  "to": [ 13, 16, 13 ],
+  "faces": {
+    "down": { "texture": "#marmo" },
+    "up": { "texture": "#marmo", "cullface": "up" },
+    "north": { "texture": "#colonna_fusto" },
+    "south": { "texture": "#colonna_fusto" },
+    "west": { "texture": "#colonna_fusto" },
+    "east": { "texture": "#colonna_fusto" }
+  }
+},
+{
+  "from": [ 2, 7, 4 ],
+  "to": [ 14, 16, 12 ],
+  "faces": {
+    "down": { "texture": "#marmo" },
+    "up": { "texture": "#marmo", "cullface": "up" },
+    "north": { "texture": "#colonna_fusto" },
+    "south": { "texture": "#colonna_fusto" },
+    "west": { "texture": "#colonna_fusto" },
+    "east": { "texture": "#colonna_fusto" }
+  }
+},
+{
+  "from": [ 4, 7, 2 ],
+  "to": [ 12, 16, 14 ],
+  "faces": {
+    "down": { "texture": "#marmo" },
+    "up": { "texture": "#marmo", "cullface": "up" },
+    "north": { "texture": "#colonna_fusto" },
+    "south": { "texture": "#colonna_fusto" },
+    "west": { "texture": "#colonna_fusto" },
+    "east": { "texture": "#colonna_fusto" }
+  }
+}
+  ]
+}

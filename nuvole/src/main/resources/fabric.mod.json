@@ -1,0 +1,23 @@
+{
+	"schemaVersion": 1,
+	"id": "nuvole",
+	"version": "${version}",
+	"name": "Nuvole",
+	"description": "Il cubo delle nuvole: compare davanti a te e resta sospeso in aria, per costruire castelli e templi fra le nuvole. Con lastre e scalini di nuvola e i pezzi di marmo per le colonne dei templi greci (base, fusto, capitello) e la trabeazione.",
+	"authors": [
+		"finello76"
+	],
+	"license": "CC0-1.0",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"it.finello76.minecraft.addon.nuvole.Nuvole"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

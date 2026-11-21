@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "nuvole:block/nuvola",
+    "side": "nuvole:block/nuvola",
+    "top": "nuvole:block/nuvola"
+  }
+}

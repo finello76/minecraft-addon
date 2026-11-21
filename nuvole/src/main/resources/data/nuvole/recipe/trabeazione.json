@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": { "S": "minecraft:quartz_slab", "Q": "minecraft:quartz_block" },
+  "pattern": [
+    "SSS",
+    "QQQ"
+  ],
+  "result": {
+    "count": 3,
+    "id": "nuvole:trabeazione"
+  }
+}

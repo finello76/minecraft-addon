@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "nuvole:block/nuvola",
+    "side": "nuvole:block/nuvola",
+    "top": "nuvole:block/nuvola"
+  }
+}

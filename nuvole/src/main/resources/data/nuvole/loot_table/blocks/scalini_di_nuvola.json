@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "nuvole:scalini_di_nuvola"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "nuvole:blocks/scalini_di_nuvola"
+}

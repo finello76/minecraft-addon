@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "type=bottom": { "model": "nuvole:block/lastra_di_nuvola" },
+    "type=double": { "model": "nuvole:block/nuvola" },
+    "type=top": { "model": "nuvole:block/lastra_di_nuvola_top" }
+  }
+}

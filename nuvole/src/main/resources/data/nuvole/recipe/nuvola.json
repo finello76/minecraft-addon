@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": { "W": "minecraft:white_wool", "F": "minecraft:feather" },
+  "pattern": [
+    "WFW"
+  ],
+  "result": {
+    "count": 3,
+    "id": "nuvole:nuvola"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "nuvole:block/marmo",
+    "marmo": "nuvole:block/marmo",
+    "colonna_fusto": "nuvole:block/colonna_fusto",
+    "colonna_capitello": "nuvole:block/colonna_capitello"
+  },
+  "elements": [
+{
+  "from": [ 3, 0, 3 ],
+  "to": [ 13, 16, 13 ],
+  "faces": {
+    "down": { "texture": "#marmo", "cullface": "down" },
+    "up": { "texture": "#marmo", "cullface": "up" },
+    "north": { "texture": "#colonna_fusto" },
+    "south": { "texture": "#colonna_fusto" },
+    "west": { "texture": "#colonna_fusto" },
+    "east": { "texture": "#colonna_fusto" }
+  }
+},
+{
+  "from": [ 2, 0, 4 ],
+  "to": [ 14, 16, 12 ],
+  "faces": {
+    "down": { "texture": "#marmo", "cullface": "down" },
+    "up": { "texture": "#marmo", "cullface": "up" },
+    "north": { "texture": "#colonna_fusto" },
+    "south": { "texture": "#colonna_fusto" },
+    "west": { "texture": "#colonna_fusto" },
+    "east": { "texture": "#colonna_fusto" }
+  }
+},
+{
+  "from": [ 4, 0, 2 ],
+  "to": [ 12, 16, 14 ],
+  "faces": {
+    "down": { "texture": "#marmo", "cullface": "down" },
+    "up": { "texture": "#marmo", "cullface": "up" },
+    "north": { "texture": "#colonna_fusto" },
+    "south": { "texture": "#colonna_fusto" },
+    "west": { "texture": "#colonna_fusto" },
+    "east": { "texture": "#colonna_fusto" }
+  }
+}
+  ]
+}
