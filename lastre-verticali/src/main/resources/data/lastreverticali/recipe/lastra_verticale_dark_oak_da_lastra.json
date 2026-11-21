@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:dark_oak_slab"
+  ],
+  "result": {
+    "id": "lastreverticali:lastra_verticale_dark_oak"
+  }
+}

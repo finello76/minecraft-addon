@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "double=false,facing=north": { "model": "lastreverticali:block/lastra_verticale_magenta_terracotta", "uvlock": true },
+    "double=false,facing=east": { "model": "lastreverticali:block/lastra_verticale_magenta_terracotta", "y": 90, "uvlock": true },
+    "double=false,facing=south": { "model": "lastreverticali:block/lastra_verticale_magenta_terracotta", "y": 180, "uvlock": true },
+    "double=false,facing=west": { "model": "lastreverticali:block/lastra_verticale_magenta_terracotta", "y": 270, "uvlock": true },
+    "double=true,facing=north": { "model": "minecraft:block/magenta_terracotta" },
+    "double=true,facing=east": { "model": "minecraft:block/magenta_terracotta" },
+    "double=true,facing=south": { "model": "minecraft:block/magenta_terracotta" },
+    "double=true,facing=west": { "model": "minecraft:block/magenta_terracotta" }
+  }
+}

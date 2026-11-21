@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:andesite_slab"
+  ],
+  "result": {
+    "id": "lastreverticali:lastra_verticale_andesite"
+  }
+}

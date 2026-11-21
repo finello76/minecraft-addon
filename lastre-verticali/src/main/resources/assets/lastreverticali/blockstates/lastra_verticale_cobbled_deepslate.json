@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "double=false,facing=north": { "model": "lastreverticali:block/lastra_verticale_cobbled_deepslate", "uvlock": true },
+    "double=false,facing=east": { "model": "lastreverticali:block/lastra_verticale_cobbled_deepslate", "y": 90, "uvlock": true },
+    "double=false,facing=south": { "model": "lastreverticali:block/lastra_verticale_cobbled_deepslate", "y": 180, "uvlock": true },
+    "double=false,facing=west": { "model": "lastreverticali:block/lastra_verticale_cobbled_deepslate", "y": 270, "uvlock": true },
+    "double=true,facing=north": { "model": "minecraft:block/cobbled_deepslate" },
+    "double=true,facing=east": { "model": "minecraft:block/cobbled_deepslate" },
+    "double=true,facing=south": { "model": "minecraft:block/cobbled_deepslate" },
+    "double=true,facing=west": { "model": "minecraft:block/cobbled_deepslate" }
+  }
+}

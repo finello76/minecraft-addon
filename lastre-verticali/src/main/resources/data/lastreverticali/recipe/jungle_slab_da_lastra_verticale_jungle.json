@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "lastreverticali:lastra_verticale_jungle"
+  ],
+  "result": {
+    "id": "minecraft:jungle_slab"
+  }
+}

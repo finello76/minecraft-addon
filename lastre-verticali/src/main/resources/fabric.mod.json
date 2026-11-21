@@ -1,0 +1,23 @@
+{
+	"schemaVersion": 1,
+	"id": "lastreverticali",
+	"version": "${version}",
+	"name": "Lastre Verticali",
+	"description": "Lastre messe in piedi per rivestire muri e pareti: 101 materiali (legni, pietre, mattoni, arenaria, quarzo, calcestruzzo, lana e terracotta di tutti i colori). Due lastre nello stesso blocco fanno un blocco intero.",
+	"authors": [
+		"Lastre Verticali"
+	],
+	"license": "CC0-1.0",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.lastreverticali.LastreVerticali"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

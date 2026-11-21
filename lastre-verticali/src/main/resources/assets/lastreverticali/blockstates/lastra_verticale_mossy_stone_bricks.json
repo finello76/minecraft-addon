@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "double=false,facing=north": { "model": "lastreverticali:block/lastra_verticale_mossy_stone_bricks", "uvlock": true },
+    "double=false,facing=east": { "model": "lastreverticali:block/lastra_verticale_mossy_stone_bricks", "y": 90, "uvlock": true },
+    "double=false,facing=south": { "model": "lastreverticali:block/lastra_verticale_mossy_stone_bricks", "y": 180, "uvlock": true },
+    "double=false,facing=west": { "model": "lastreverticali:block/lastra_verticale_mossy_stone_bricks", "y": 270, "uvlock": true },
+    "double=true,facing=north": { "model": "minecraft:block/mossy_stone_bricks" },
+    "double=true,facing=east": { "model": "minecraft:block/mossy_stone_bricks" },
+    "double=true,facing=south": { "model": "minecraft:block/mossy_stone_bricks" },
+    "double=true,facing=west": { "model": "minecraft:block/mossy_stone_bricks" }
+  }
+}

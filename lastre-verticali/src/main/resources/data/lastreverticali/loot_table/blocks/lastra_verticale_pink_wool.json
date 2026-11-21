@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": [
+            {
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "lastreverticali:lastra_verticale_pink_wool",
+                "state": {
+                  "double": "true"
+                }
+              },
+              "count": 2
+            },
+            {
+              "type": "minecraft:explosion_decay"
+            }
+          ],
+          "name": "lastreverticali:lastra_verticale_pink_wool"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "lastreverticali:blocks/lastra_verticale_pink_wool"
+}

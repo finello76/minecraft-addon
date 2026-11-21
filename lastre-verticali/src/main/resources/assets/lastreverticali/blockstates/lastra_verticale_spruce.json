@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "double=false,facing=north": { "model": "lastreverticali:block/lastra_verticale_spruce", "uvlock": true },
+    "double=false,facing=east": { "model": "lastreverticali:block/lastra_verticale_spruce", "y": 90, "uvlock": true },
+    "double=false,facing=south": { "model": "lastreverticali:block/lastra_verticale_spruce", "y": 180, "uvlock": true },
+    "double=false,facing=west": { "model": "lastreverticali:block/lastra_verticale_spruce", "y": 270, "uvlock": true },
+    "double=true,facing=north": { "model": "minecraft:block/spruce_planks" },
+    "double=true,facing=east": { "model": "minecraft:block/spruce_planks" },
+    "double=true,facing=south": { "model": "minecraft:block/spruce_planks" },
+    "double=true,facing=west": { "model": "minecraft:block/spruce_planks" }
+  }
+}
