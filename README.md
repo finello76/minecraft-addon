@@ -226,7 +226,7 @@ Serve **Fabric** per Minecraft 26.3:
    - `superpistoni-1.0.0.jar` (questo mod)
    - `fabric-api-0.166.2+26.3.jar`
    - e, se li vuoi, gli altri mod di questo repository (vedi sotto): `cubodeltempo-1.0.0.jar`, `persiane-1.0.0.jar`,
-     `lastreverticali-1.0.0.jar`, `asfalto-1.0.0.jar`. Ognuno funziona anche da solo.
+     `lastreverticali-1.0.0.jar`, `asfalto-1.0.0.jar`, `nuvole-1.0.0.jar`. Ognuno funziona anche da solo.
 3. Avvia il launcher, scegli il profilo **fabric-loader-26.3** e gioca.
 
 ## Gli altri mod di questo repository
@@ -239,10 +239,15 @@ Ognuno ha la sua cartella con un progetto Gradle a parte e crea il suo jar.
 | **Persiane** | `persiane/` | Persiane alte 2 blocchi che si aprono come le botole e si appoggiano al muro, in vari colori |
 | **Lastre verticali** | `lastre-verticali/` | 101 lastre messe in piedi, per muri sottili e stanzette |
 | **Asfalto** | `asfalto/` | Asfalto pieno, con riga tratteggiata o continua, cartelli stradali, jersey e lampioni |
+| **Nuvole** | `nuvole/` | Cubo, lastra e scalini di nuvola che restano sospesi in aria (clic destro verso il cielo), colonne greche di marmo (base, fusto, capitello) e trabeazione |
 
-| Cubo del Giorno | Persiane | Lastre verticali | Asfalto |
-|---|---|---|---|
-| ![](cubo-del-tempo/anteprime/0008_cubodelgiorno_c_notte.png) | ![](persiane/anteprime/persiane_a_facciata.png) | ![](lastre-verticali/anteprime/0002_lastreverticali_c_stanzetta.png) | ![](asfalto/anteprime/0000_asfalto_a_incrocio.png) |
+| Cubo del Giorno | Persiane | Lastre verticali |
+|---|---|---|
+| ![](cubo-del-tempo/anteprime/0008_cubodelgiorno_c_notte.png) | ![](persiane/anteprime/persiane_a_facciata.png) | ![](lastre-verticali/anteprime/0002_lastreverticali_c_stanzetta.png) |
+
+| Asfalto | Nuvole |
+|---|---|
+| ![](asfalto/anteprime/0000_asfalto_a_incrocio.png) | ![](nuvole/anteprime/0002_nuvole_c_isola.png) |
 
 ## Per sviluppatori
 
