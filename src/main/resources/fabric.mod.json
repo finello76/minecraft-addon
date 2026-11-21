@@ -12,10 +12,10 @@
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"com.superpistoni.SuperPistoni"
+			"it.finello76.minecraft.addon.SuperPistoni"
 		],
 		"client": [
-			"com.superpistoni.client.SuperPistoniClient"
+			"it.finello76.minecraft.addon.client.SuperPistoniClient"
 		]
 	},
 	"mixins": [

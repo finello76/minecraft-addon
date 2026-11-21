@@ -1,0 +1,22 @@
+package it.finello76.minecraft.addon.client;
+
+import it.finello76.minecraft.addon.amico.ModAmico;
+import it.finello76.minecraft.addon.auto.ModAuto;
+import it.finello76.minecraft.addon.client.auto.AutomobileRenderer;
+import it.finello76.minecraft.addon.client.amico.RotellinoModel;
+import it.finello76.minecraft.addon.client.amico.RotellinoRenderer;
+import it.finello76.minecraft.addon.client.amico.VoloElica;
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
+
+public class SuperPistoniClient implements ClientModInitializer {
+	@Override
+	public void onInitializeClient() {
+		ModelLayerRegistry.registerModelLayer(RotellinoModel.LAYER, RotellinoModel::createBodyLayer);
+		EntityRendererRegistry.register(ModAmico.ROTELLINO, RotellinoRenderer::new);
+		EntityRendererRegistry.register(ModAuto.AUTOMOBILE, AutomobileRenderer::new);
+		VoloElica.register();
+		it.finello76.minecraft.addon.client.casa.CasaClient.register();
+	}
+}

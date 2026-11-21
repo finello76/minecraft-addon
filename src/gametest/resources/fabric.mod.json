@@ -6,20 +6,20 @@
 	"environment": "*",
 	"entrypoints": {
 		"fabric-gametest": [
-			"com.superpistoni.test.SuperPistoniGameTests",
-			"com.superpistoni.test.ElevatorGameTests",
-			"com.superpistoni.test.RotellinoGameTests",
-			"com.superpistoni.test.GadgetGameTests",
-			"com.superpistoni.test.AutoGameTests",
-			"com.superpistoni.test.MattoneSegretoGameTests",
-			"com.superpistoni.test.CuboCasaGameTests"
+			"it.finello76.minecraft.addon.test.SuperPistoniGameTests",
+			"it.finello76.minecraft.addon.test.ElevatorGameTests",
+			"it.finello76.minecraft.addon.test.RotellinoGameTests",
+			"it.finello76.minecraft.addon.test.GadgetGameTests",
+			"it.finello76.minecraft.addon.test.AutoGameTests",
+			"it.finello76.minecraft.addon.test.MattoneSegretoGameTests",
+			"it.finello76.minecraft.addon.test.CuboCasaGameTests"
 		],
 		"fabric-client-gametest": [
-			"com.superpistoni.test.SuperPistoniClientTest",
-			"com.superpistoni.test.RotellinoClientTest",
-			"com.superpistoni.test.AutoClientTest",
-			"com.superpistoni.test.MattoneSegretoClientTest",
-			"com.superpistoni.test.CuboCasaClientTest"
+			"it.finello76.minecraft.addon.test.SuperPistoniClientTest",
+			"it.finello76.minecraft.addon.test.RotellinoClientTest",
+			"it.finello76.minecraft.addon.test.AutoClientTest",
+			"it.finello76.minecraft.addon.test.MattoneSegretoClientTest",
+			"it.finello76.minecraft.addon.test.CuboCasaClientTest"
 		]
 	},
 	"depends": {

@@ -1,6 +1,6 @@
 {
 	"required": true,
-	"package": "com.superpistoni.mixin",
+	"package": "it.finello76.minecraft.addon.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
 		"PistonBaseBlockMixin",
