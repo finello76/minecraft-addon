@@ -12,6 +12,8 @@ Cinque nuovi blocchi per i circuiti di redstone. Li trovi nell'inventario creati
 
 `P` = pistone appiccicoso, `R` = polvere di redstone, `_` = casella vuota.
 
+![I pistoni accesi: a 3 lati, sinistra-destra, ad angolo, delicato e con la super colla](anteprime/pistoni_vetrina_accesi.png)
+
 ### Ascensore a piani
 
 | Blocco | Cosa fa | Ricetta |
@@ -20,6 +22,50 @@ Cinque nuovi blocchi per i circuiti di redstone. Li trovi nell'inventario creati
 | **Piano ascensore** | Si mette a ogni piano; chiama la cabina con un pulsante, una leva, una piastra o un clic. Si illumina finché la cabina non arriva | mattoni di pietra + torcia di redstone → 2 |
 | **Pulsante Su** (verde) | Manda la cabina al piano successivo sopra | pulsante di pietra + colorante lime |
 | **Pulsante Giù** (rosso) | Manda la cabina al piano successivo sotto | pulsante di pietra + colorante rosso |
+
+| 1. Cabina al piano terra | 2. Chiamata dal piano di sopra | 3. Arrivata al piano 2 |
+|---|---|---|
+| ![](anteprime/ascensore_a_piano1.png) | ![](anteprime/ascensore_b_chiamato.png) | ![](anteprime/ascensore_c_piano2.png) |
+| La cabina (al centro, con le frecce) e ai lati due blocchi di super colla con sopra i pulsanti Su (verde) e Giù (rosso). Dietro, la colonna con i due blocchi **Piano** | Il blocco **Piano** in alto si accende: la cabina è stata chiamata | La cabina è salita portandosi dietro colla e pulsanti; la luce si è spenta |
+
+**Schema** (lo stesso ascensore delle foto):
+
+```
+  Vista di fronte (la colonna dei piani è DIETRO la cabina)
+
+  y+6            [ mattoni ]
+  y+5            [ PIANO 2 ]            ← chiamata da qui: la cabina sale e si ferma a y+4
+  y+4            [ mattoni ]
+  y+3            [ mattoni ]
+  y+2            [ mattoni ]
+  y+1   [  Su ]  [ PIANO 1 ]  [ Giù ]   ← i pulsanti sono appoggiati sulla colla
+  y 0   [colla]  [ CABINA  ]  [colla]   ← tu stai in piedi sulla cabina
+```
+
+```
+  Vista dall'alto
+
+               [  PIANO  ]               ← parete del vano (un Piano per ogni piano)
+  [colla+Su]   [ CABINA  ]   [colla+Giù]
+                    ▲
+               tu entri da qui
+```
+
+Il blocco **Piano** va sempre **un blocco più in alto** di dove vuoi che si fermi la cabina: la cabina si ferma con il
+suo pavimento all'altezza delle tue gambe davanti al Piano.
+
+**Come funziona:**
+
+```
+  pulsante / leva / piastra / clic ──► sul PIANO ──► il Piano si accende ──► la cabina parte
+                                                                                  │
+         sale o scende di 1 blocco ogni 3 tick, con colla, pulsanti e tutto ◄─────┘
+         quello che c'è appoggiato sopra (ma non sopra la cabina: lì stai tu)
+                                                                                  │
+  la cabina arriva 1 blocco sotto il Piano ──► luce spenta ──► prossima chiamata ◄┘
+
+  Pulsante Su / Giù (viaggiano con la cabina) ──► il Piano subito sopra / subito sotto
+```
 
 Come costruirlo:
 1. Scava un vano verticale e metti la **Cabina** in fondo.
@@ -58,6 +104,8 @@ Un gatto rosso tigrato che cammina in piedi, ti segue, parla con i fumetti e ti 
 | Ricetta | |
 |---|---|
 | `_R_` / `IUI` / `_C_` | R = polvere di redstone, I = lingotto di ferro, U = uovo, C = lingotto di rame |
+
+![Gattodoro che saluta, con due amici colorati con le tinture e dietro i portali Chissàdove](anteprime/rotellino_a_gruppo.png)
 
 - **Uovo**: usalo su un blocco e Gattodoro nasce già tuo amico e ti saluta per nome.
 - **Clic destro sul davanti**: si siede e ti aspetta ("Ti aspetto qui!") / si rialza e ti segue. Se sta fermo e non ti segue, probabilmente è seduto: cliccalo di nuovo.
@@ -107,6 +155,8 @@ Esce anche lui dallo zainetto di Gattodoro (ricetta: `_M_` / `PSP` / `_P_`, M = 
 | Casa moderna | grigia, tetto piatto, grandi vetrate | 2 |
 | Casetta dei ciliegi | rosa (ciliegio), travi scure, tetto color lampone | 2 |
 
+![Una via con le 6 case, tutte con la porta sulla strada](anteprime/cubocasa_a_via.png)
+
 Dentro ognuna: letto, baule, banco da lavoro, fornace, tavolo con sedia, un vaso di fiori e una luce per piano (al buio
 dentro casa non nascono mostri); al primo piano si sale con la scala a pioli. Se il terreno è in discesa o c'è
 acqua la casa si appoggia su fondamenta; erba, fiori e alberi dove nasce la casa spariscono.
@@ -122,13 +172,46 @@ I pezzi per costruire le macchine sono nella scheda **Automobili** dell'inventar
 | **Pulsante Avanti** (verde) | Serve per andare avanti | pulsante di pietra + lingotto di ferro + colorante lime |
 | **Pulsante Indietro** (rosso) | Serve per andare indietro | pulsante di pietra + lingotto di ferro + colorante rosso |
 
-Come si costruisce: metti le ruote, riempi in mezzo con i blocchi che vuoi (lana, legno, cemento, vetro...), metti il
-**Volante** con lo spazio libero dietro per sederti, e vicino i due **Pulsanti**. Poi, **a mani vuote, clic destro sul
-volante** (o su un pulsante): la macchina si accende e sei seduto al volante.
+| Parcheggiata | Da dietro | In curva |
+|---|---|---|
+| ![](anteprime/auto_a_parcheggiata.png) | ![](anteprime/auto_b_dietro.png) | ![](anteprime/auto_d_curva.png) |
 
-- **W** avanti (ci vuole il Pulsante Avanti), **S** indietro e freno (ci vuole il Pulsante Indietro), **A / D** per sterzare.
-- **Spazio** = clacson (bip bip!).
-- **Shift** = scendi: la macchina si raddrizza e si parcheggia, tornando fatta di blocchi (così la puoi modificare).
+**Schema** della macchinina delle foto (3 blocchi di larghezza, 4 di lunghezza, 2 di altezza):
+
+```
+  Piano di sotto: il pianale (y 0)            Piano di sopra (y +1)
+
+           davanti ▲                                   davanti ▲
+  [Ruota ][ rosso ][ Ruota]   ← ruote davanti  [ giallo][ rosso  ][ giallo ]   ← cofano e fari
+  [ rosso][ rosso ][ rosso]                    [Avanti ][VOLANTE ][Indietro]   ← cruscotto
+  [ rosso][ rosso ][ rosso]                    [ vuoto ][ POSTO  ][ vuoto  ]   ← ti siedi qui
+  [Ruota ][ rosso ][ Ruota]   ← ruote dietro   [ rosso ][ rosso  ][ rosso  ]   ← retro
+```
+
+- Il **Volante** guarda verso il **POSTO** libero, e la macchina va avanti dalla parte opposta (verso il cofano).
+- Le **ruote** vanno agli angoli del pianale: piazzale stando **fuori** dalla macchina, così la ruota esce verso l'esterno.
+- **Avanti** e **Indietro** possono stare dove vuoi, basta che siano attaccati alla macchina (qui sono ai lati del volante).
+- Il resto (rosso, giallo) sono normali blocchi di cemento: puoi usare qualsiasi blocco, anche vetro, lana o legno.
+
+**Come si guida:**
+
+```
+   macchina fatta di blocchi ──► clic destro a mani vuote sul Volante ──► sei seduto, la macchina si muove
+             ▲                                                                       │
+             └────────── Shift: scendi, si raddrizza e torna fatta di blocchi ◄──────┘
+```
+
+| Tasto | Cosa fa | Serve |
+|---|---|---|
+| **W** | avanti | il Pulsante Avanti |
+| **S** | indietro (e freno) | il Pulsante Indietro |
+| **A / D** | sterza a sinistra / destra (il volante gira davvero) | |
+| **Spazio** | clacson (bip bip!) | |
+| **Shift** | scendi: la macchina si parcheggia e torna fatta di blocchi, così la puoi modificare | |
+
+Senza il pulsante giusto la macchina non parte e te lo dice. Mentre va, le ruote girano e i pulsanti si abbassano.
+
+Altre regole:
 - Sale da sola sui gradini alti un blocco; contro un muro si ferma. Gli animali in mezzo alla strada vengono spinti via.
 - La macchina è tutto quello che è attaccato al volante, dall'altezza delle ruote in su: il terreno, l'erba, gli alberi
   e la strada sotto non vengono mai presi. Al massimo 400 blocchi; se tocca una casa o un muro, staccala di un blocco.
@@ -142,7 +225,24 @@ Serve **Fabric** per Minecraft 26.3:
 2. Nella cartella `%APPDATA%\.minecraft\mods` devono esserci:
    - `superpistoni-1.0.0.jar` (questo mod)
    - `fabric-api-0.166.2+26.3.jar`
+   - e, se li vuoi, gli altri mod di questo repository (vedi sotto): `cubodeltempo-1.0.0.jar`, `persiane-1.0.0.jar`,
+     `lastreverticali-1.0.0.jar`, `asfalto-1.0.0.jar`. Ognuno funziona anche da solo.
 3. Avvia il launcher, scegli il profilo **fabric-loader-26.3** e gioca.
+
+## Gli altri mod di questo repository
+
+Ognuno ha la sua cartella con un progetto Gradle a parte e crea il suo jar.
+
+| Mod | Cartella | Cosa c'è |
+|---|---|---|
+| **Cubo del Tempo** | `cubo-del-tempo/` | Cubo del Tempo (sole, pioggia, temporale, neve) e Cubo del Giorno (blocca il sole a mezzogiorno o a mezzanotte) |
+| **Persiane** | `persiane/` | Persiane alte 2 blocchi che si aprono come le botole e si appoggiano al muro, in vari colori |
+| **Lastre verticali** | `lastre-verticali/` | 101 lastre messe in piedi, per muri sottili e stanzette |
+| **Asfalto** | `asfalto/` | Asfalto pieno, con riga tratteggiata o continua, cartelli stradali, jersey e lampioni |
+
+| Cubo del Giorno | Persiane | Lastre verticali | Asfalto |
+|---|---|---|---|
+| ![](cubo-del-tempo/anteprime/0008_cubodelgiorno_c_notte.png) | ![](persiane/anteprime/persiane_a_facciata.png) | ![](lastre-verticali/anteprime/0002_lastreverticali_c_stanzetta.png) | ![](asfalto/anteprime/0000_asfalto_a_incrocio.png) |
 
 ## Per sviluppatori
 
@@ -150,7 +250,7 @@ Richiede JDK 25.
 
 ```bash
 ./gradlew build             # crea build/libs/superpistoni-1.0.0.jar
-./gradlew runGameTest       # 40 test automatici in un server Minecraft
+./gradlew runGameTest       # 47 test automatici in un server Minecraft
 ./gradlew runClientGameTest # test visivo: apre il gioco e salva degli screenshot
 ./gradlew runClient         # avvia il gioco con il mod per provarlo
 ```
@@ -162,4 +262,6 @@ Quelle di Gattodoro (modello 64x64, espressioni, guscio da colorare, parti lumin
 java tools/GenRotellino.java src/main/resources/assets/superpistoni/textures
 java tools/GenGadget.java src/main/resources/assets/superpistoni/textures
 ```
-"# minecraft-addon" 
+
+Il codice Java è nel package `it.finello76.minecraft.addon`; l'id del mod resta `superpistoni`, così i mondi già salvati
+continuano a riconoscere blocchi e gadget.
