@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "axis=z": { "model": "asfalto:block/asfalto_riga_continua" },
+    "axis=x": { "model": "asfalto:block/asfalto_riga_continua", "y": 90 }
+  }
+}

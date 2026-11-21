@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": [
+            {
+              "type": "minecraft:explosion_decay"
+            }
+          ],
+          "name": "asfalto:asfalto"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "asfalto:blocks/asfalto"
+}

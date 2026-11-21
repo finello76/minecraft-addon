@@ -1,0 +1,23 @@
+{
+	"schemaVersion": 1,
+	"id": "asfalto",
+	"version": "${version}",
+	"name": "Asfalto",
+	"description": "Cubi di asfalto per fare le strade: tutto asfalto, con la riga bianca tratteggiata e con la riga bianca continua. La riga segue la direzione in cui guardi quando lo piazzi.",
+	"authors": [
+		"Asfalto"
+	],
+	"license": "CC0-1.0",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.asfalto.Asfalto"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

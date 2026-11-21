@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "asfalto:asfalto",
+    "asfalto:asfalto_riga_tratteggiata",
+    "asfalto:asfalto_riga_continua"
+  ]
+}

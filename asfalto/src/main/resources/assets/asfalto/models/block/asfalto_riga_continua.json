@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "asfalto:block/asfalto",
+    "up": "asfalto:block/asfalto_riga_continua",
+    "down": "asfalto:block/asfalto",
+    "north": "asfalto:block/asfalto",
+    "south": "asfalto:block/asfalto",
+    "east": "asfalto:block/asfalto",
+    "west": "asfalto:block/asfalto"
+  }
+}

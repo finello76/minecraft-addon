@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": { "W": "minecraft:white_dye", "A": "asfalto:asfalto" },
+  "pattern": [
+    "W W",
+    "AAA"
+  ],
+  "result": {
+    "count": 3,
+    "id": "asfalto:asfalto_riga_tratteggiata"
+  }
+}
