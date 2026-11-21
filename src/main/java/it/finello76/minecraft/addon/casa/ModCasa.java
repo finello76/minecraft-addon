@@ -37,13 +37,28 @@ public final class ModCasa {
 	public static final Item CUBO_CASA = Registry.register(
 		BuiltInRegistries.ITEM,
 		CUBO_CASA_KEY,
-		new CuboCasaItem(new Item.Properties()
+		new CuboCasaItem(List.of(TipoCasa.values()), "superpistoni.casa", new Item.Properties()
 			.setId(CUBO_CASA_KEY)
 			.stacksTo(1)
 			.component(DataComponents.LORE, new ItemLore(List.of(
 				spiegazione("superpistoni.casa.aiuto.lancia"),
 				spiegazione("superpistoni.casa.aiuto.cambia"),
 				spiegazione("superpistoni.casa.aiuto.togli")
+			))))
+	);
+
+	/** Il Cubo Castello: come il Cubo Casa, ma costruisce castelli medievali veri (in piccolo). */
+	public static final ResourceKey<Item> CUBO_CASTELLO_KEY = ResourceKey.create(Registries.ITEM, SuperPistoni.id("cubo_castello"));
+	public static final Item CUBO_CASTELLO = Registry.register(
+		BuiltInRegistries.ITEM,
+		CUBO_CASTELLO_KEY,
+		new CuboCasaItem(List.of(TipoCastello.values()), "superpistoni.castello", new Item.Properties()
+			.setId(CUBO_CASTELLO_KEY)
+			.stacksTo(1)
+			.component(DataComponents.LORE, new ItemLore(List.of(
+				spiegazione("superpistoni.castello.aiuto.lancia"),
+				spiegazione("superpistoni.castello.aiuto.cambia"),
+				spiegazione("superpistoni.castello.aiuto.togli")
 			))))
 	);
 
@@ -69,7 +84,10 @@ public final class ModCasa {
 
 		// nella scheda Gattodoro, dopo il cubo "a sorpresa" (che sta tra i gadget), un cubo per ogni tipo di casa
 		ResourceKey<CreativeModeTab> scheda = ResourceKey.create(Registries.CREATIVE_MODE_TAB, SuperPistoni.id("gattodoro"));
-		CreativeModeTabEvents.modifyOutputEvent(scheda).register(output -> output.insertAfter(CUBO_CASA, CuboCasaItem.varianti()));
+		CreativeModeTabEvents.modifyOutputEvent(scheda).register(output -> {
+			output.insertAfter(CUBO_CASA, ((CuboCasaItem) CUBO_CASA).varianti());
+			output.insertAfter(CUBO_CASTELLO, ((CuboCasaItem) CUBO_CASTELLO).varianti());
+		});
 	}
 
 	private static Component spiegazione(final String chiave) {

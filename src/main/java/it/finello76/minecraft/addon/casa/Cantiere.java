@@ -68,7 +68,7 @@ public final class Cantiere {
 	private final @Nullable ServerPlayer giocatore;
 	private final List<List<Modifica>> strati;
 	private final BoundingBox scatola;
-	private final @Nullable TipoCasa tipo;
+	private final @Nullable Modello tipo;
 	/** Costruzione: la casa da ricordare quando e' finita. */
 	private final @Nullable Casa daRicordare;
 	/** Costruzione: dove sta la casa (chi ci si trova dentro viene spostato davanti alla porta). */
@@ -84,7 +84,7 @@ public final class Cantiere {
 		final @Nullable ServerPlayer giocatore,
 		final List<List<Modifica>> strati,
 		final BoundingBox scatola,
-		final @Nullable TipoCasa tipo,
+		final @Nullable Modello tipo,
 		final @Nullable Casa daRicordare,
 		final @Nullable AABB ingombro,
 		final Vec3 uscita,
@@ -111,13 +111,13 @@ public final class Cantiere {
 	 * @return false se li' non c'e' posto (troppo in alto o troppo in basso nel mondo)
 	 */
 	public static boolean costruisci(
-		final ServerLevel level, final @Nullable ServerPlayer giocatore, final BlockPos terreno, final Direction verso, final TipoCasa tipo, final boolean subito
+		final ServerLevel level, final @Nullable ServerPlayer giocatore, final BlockPos terreno, final Direction verso, final Modello tipo, final boolean subito
 	) {
 		Progetto progetto = tipo.progetto();
 		Rotation rot = rotazione(verso);
 		BlockPos origine = origine(progetto, terreno, rot);
 		int cima = progetto.cima();
-		if (origine.getY() + cima + 2 > level.getMaxY() || origine.getY() - 1 < level.getMinY()) {
+		if (origine.getY() + cima + 2 > level.getMaxY() || origine.getY() + progetto.fondo() - 1 < level.getMinY()) {
 			return false;
 		}
 
@@ -161,14 +161,23 @@ public final class Cantiere {
 				obiettivo.put(origine.offset(ruota(progetto.portaX, y, -1, rot)), aria);
 			}
 		}
-		// 3) le fondamenta: sotto la casa e sotto il gradino, giu' finche' si trova terreno vero
+		// 3) sotto terra: i fossati e le basi delle torri del progetto, poi le fondamenta giu' finche' si trova terreno vero
+		Map<Long, Integer> fondoColonna = new HashMap<>();
+		for (Map.Entry<BlockPos, BlockState> e : blocchi.entrySet()) {
+			BlockPos l = e.getKey();
+			if (l.getY() < 0) {
+				obiettivo.put(origine.offset(ruota(l.getX(), l.getY(), l.getZ(), rot)), e.getValue().rotate(rot));
+				fondoColonna.merge(BlockPos.asLong(l.getX(), 0, l.getZ()), l.getY(), Math::min);
+			}
+		}
 		for (int x = -1; x <= progetto.larghezza; x++) {
 			for (int z = -1; z < progetto.profondita; z++) {
 				boolean gradino = z == -1 && x == progetto.portaX;
 				if (!progetto.dentro(x, z) && !gradino) {
 					continue;
 				}
-				for (int y = gradino ? 0 : -1; y >= -FONDAMENTA_MAX; y--) {
+				int inizio = gradino ? 0 : fondoColonna.getOrDefault(BlockPos.asLong(x, 0, z), 0) - 1;
+				for (int y = inizio; y >= -FONDAMENTA_MAX + Math.min(0, inizio + 1); y--) {
 					BlockPos pos = origine.offset(ruota(x, y, z, rot));
 					if (pos.getY() < level.getMinY() || !morbido(level, pos, level.getBlockState(pos))) {
 						break;
@@ -371,8 +380,8 @@ public final class Cantiere {
 			this.level.sendParticles(ParticleTypes.HAPPY_VILLAGER, cx, this.uscita.y + 2.0, cz, 40, s.getXSpan() * 0.4, 2.0, s.getZSpan() * 0.4, 0.0);
 			this.level.playSound(null, BlockPos.containing(this.uscita), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.6F, 1.3F);
 			if (this.giocatore != null && this.tipo != null) {
-				this.giocatore.sendOverlayMessage(Component.translatable("superpistoni.casa.fatta", this.tipo.nome()));
-				commenta(this.level, this.giocatore);
+				this.giocatore.sendOverlayMessage(Component.translatable(this.tipo.messaggioFatto(), this.tipo.nome()));
+				commenta(this.level, this.giocatore, this.tipo.frase());
 			}
 		} else {
 			this.level.sendParticles(ParticleTypes.POOF, cx, this.uscita.y + 1.0, cz, 60, s.getXSpan() * 0.4, 1.0, s.getZSpan() * 0.4, 0.02);
@@ -403,10 +412,10 @@ public final class Cantiere {
 	}
 
 	/** Se Gattodoro e' li' vicino, dice la sua sulla casa nuova. */
-	private static void commenta(final ServerLevel level, final ServerPlayer player) {
+	private static void commenta(final ServerLevel level, final ServerPlayer player, final Frase frase) {
 		for (Rotellino gatto : level.getEntitiesOfClass(Rotellino.class, new AABB(player.blockPosition()).inflate(24), r -> r.isOwnedBy(player))) {
 			if (!gatto.staParlando()) {
-				gatto.diciSalutando(Frase.CASETTA, Rotellino.nomeDi(player));
+				gatto.diciSalutando(frase, Rotellino.nomeDi(player));
 				return;
 			}
 		}
@@ -449,7 +458,7 @@ public final class Cantiere {
 	}
 
 	/** Per i test: i blocchi del progetto gia' girati e messi al loro posto nel mondo. */
-	public static Map<BlockPos, BlockState> progettoNelMondo(final BlockPos terreno, final Direction verso, final TipoCasa tipo) {
+	public static Map<BlockPos, BlockState> progettoNelMondo(final BlockPos terreno, final Direction verso, final Modello tipo) {
 		Progetto progetto = tipo.progetto();
 		Rotation rot = rotazione(verso);
 		BlockPos origine = origine(progetto, terreno, rot);
@@ -464,7 +473,7 @@ public final class Cantiere {
 	/**
 	 * Per i test: le caselle libere del pavimento dentro casa (a ogni piano), dove un mostro potrebbe nascere se fosse buio.
 	 */
-	public static List<BlockPos> pavimentoLibero(final BlockPos terreno, final Direction verso, final TipoCasa tipo) {
+	public static List<BlockPos> pavimentoLibero(final BlockPos terreno, final Direction verso, final Modello tipo) {
 		Progetto progetto = tipo.progetto();
 		Rotation rot = rotazione(verso);
 		BlockPos origine = origine(progetto, terreno, rot);

@@ -1,5 +1,6 @@
 package it.finello76.minecraft.addon.casa;
 
+import it.finello76.minecraft.addon.amico.Frase;
 import java.util.function.Supplier;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -14,7 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
  *
  * Le coordinate sono quelle di {@link Progetto}: x verso destra, y in su, z dalla porta (0) verso il retro; NORTH = verso la strada.
  */
-public enum TipoCasa {
+public enum TipoCasa implements Modello {
 	/** Marrone: tronchi e assi di abete, tetto scuro, un piano. */
 	BAITA("baita", TipoCasa::baita),
 	/** Rossa: mattoni con fasce di pietra, tetto di ardesia, due piani. */
@@ -42,13 +43,30 @@ public enum TipoCasa {
 		this.progetto = progetto;
 	}
 
+	@Override
+	public String id() {
+		return this.id;
+	}
+
+	@Override
 	public Component nome() {
 		return Component.translatable("superpistoni.casa.tipo." + this.id);
 	}
 
 	/** Un progetto nuovo (si rifa' ogni volta, costa poco). */
-	Progetto progetto() {
+	@Override
+	public Progetto progetto() {
 		return this.progetto.get();
+	}
+
+	@Override
+	public String messaggioFatto() {
+		return "superpistoni.casa.fatta";
+	}
+
+	@Override
+	public Frase frase() {
+		return Frase.CASETTA;
 	}
 
 	/** Larghezza della facciata, profondita' e colonna della porta (per i test e le foto). */

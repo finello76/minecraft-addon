@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "B B",
+    "BSB",
+    "BBB"
+  ],
+  "key": {
+    "B": "minecraft:stone_bricks",
+    "S": "minecraft:emerald"
+  },
+  "result": {
+    "id": "superpistoni:cubo_castello"
+  }
+}

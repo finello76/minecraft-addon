@@ -39,6 +39,9 @@ final class Progetto {
 	final BlockState fondamenta;
 	private final Map<BlockPos, BlockState> blocchi = new LinkedHashMap<>();
 	private int cima;
+	/** Il punto piu' basso scritto nel progetto (sotto zero: fossati, fondamenta, cantine). */
+	private int fondo;
+	private boolean arredo;
 
 	Progetto(final int larghezza, final int profondita, final int portaX, final Block fondamenta) {
 		this.larghezza = larghezza;
@@ -56,6 +59,11 @@ final class Progetto {
 		return this.cima;
 	}
 
+	/** Il punto piu' basso (0, o meno se ci sono fossati e cantine). */
+	int fondo() {
+		return this.fondo;
+	}
+
 	boolean dentro(final int x, final int z) {
 		return x >= 0 && x < this.larghezza && z >= 0 && z < this.profondita;
 	}
@@ -63,8 +71,23 @@ final class Progetto {
 	// ------------------------------------------------------------------ blocchi singoli e riempimenti
 
 	void set(final int x, final int y, final int z, final BlockState stato) {
-		this.blocchi.put(new BlockPos(x, y, z), stato);
+		BlockPos pos = new BlockPos(x, y, z);
+		if (this.arredo) {
+			BlockState prima = this.blocchi.get(pos);
+			if (prima != null && !prima.isAir()) {
+				throw new IllegalStateException("Il mobile " + stato + " in " + pos.toShortString() + " finirebbe dentro " + prima);
+			}
+		}
+		this.blocchi.put(pos, stato);
 		this.cima = Math.max(this.cima, y);
+		this.fondo = Math.min(this.fondo, y);
+	}
+
+	/** Mette il blocco solo se li' il progetto non ha ancora niente. */
+	void seVuoto(final int x, final int y, final int z, final Block blocco) {
+		if (!this.blocchi.containsKey(new BlockPos(x, y, z))) {
+			this.set(x, y, z, blocco);
+		}
 	}
 
 	void set(final int x, final int y, final int z, final Block blocco) {
@@ -121,18 +144,29 @@ final class Progetto {
 	 * @return l'altezza del colmo
 	 */
 	int tettoAFalde(final int gronda, final Block scale, final BlockState colmo, final Block timpano, final boolean colmoLungoX) {
-		int falda = colmoLungoX ? this.profondita : this.larghezza;
-		int lungo = colmoLungoX ? this.larghezza : this.profondita;
+		return this.tetto(0, 0, this.larghezza - 1, this.profondita - 1, gronda, 1, scale, colmo, timpano, colmoLungoX);
+	}
+
+	/**
+	 * Tetto a due falde sopra il rettangolo (x1, z1)-(x2, z2), con {@code sporgenza} blocchi di gronda (0 o 1).
+	 * Con sporgenza 1 la gronda e' all'altezza della riga piu' alta dei muri, con 0 il tetto parte subito sopra.
+	 */
+	int tetto(final int x1, final int z1, final int x2, final int z2, final int gronda, final int sporgenza,
+		final Block scale, final BlockState colmo, final Block timpano, final boolean colmoLungoX) {
+		int s1 = colmoLungoX ? z1 : x1;
+		int s2 = colmoLungoX ? z2 : x2;
+		int t1 = colmoLungoX ? x1 : z1;
+		int t2 = colmoLungoX ? x2 : z2;
 		Direction salitaA = colmoLungoX ? Direction.SOUTH : Direction.EAST;
 		int y = gronda;
 		for (int k = 0; ; k++) {
-			int a = -1 + k;
-			int b = falda - k;
+			int a = s1 - sporgenza + k;
+			int b = s2 + sporgenza - k;
 			if (a > b) {
 				break;
 			}
 			y = gronda + k;
-			for (int t = -1; t <= lungo; t++) {
+			for (int t = t1 - sporgenza; t <= t2 + sporgenza; t++) {
 				if (a == b) {
 					this.setTetto(colmoLungoX, t, y, a, colmo);
 				} else {
@@ -141,14 +175,108 @@ final class Progetto {
 				}
 			}
 			// i due triangoli di muro sotto le falde
-			if (k >= 1) {
+			if (k >= sporgenza) {
 				for (int s = a + 1; s <= b - 1; s++) {
-					this.setTetto(colmoLungoX, 0, y, s, timpano.defaultBlockState());
-					this.setTetto(colmoLungoX, lungo - 1, y, s, timpano.defaultBlockState());
+					this.setTetto(colmoLungoX, t1, y, s, timpano.defaultBlockState());
+					this.setTetto(colmoLungoX, t2, y, s, timpano.defaultBlockState());
 				}
 			}
 		}
 		return y;
+	}
+
+	// ------------------------------------------------------------------ forme (per i castelli)
+
+	void riempi(final Forma forma, final int y1, final int y2, final BlockState stato) {
+		forma.per((x, z) -> {
+			for (int y = y1; y <= y2; y++) {
+				this.set(x, y, z, stato);
+			}
+		});
+	}
+
+	void riempi(final Forma forma, final int y1, final int y2, final Block blocco) {
+		this.riempi(forma, y1, y2, blocco.defaultBlockState());
+	}
+
+	/** Solo il bordo della forma: mura chiuse. */
+	void mura(final Forma forma, final int y1, final int y2, final Block blocco) {
+		this.riempi(forma.bordo(), y1, y2, blocco);
+	}
+
+	/** Merli sul bordo della forma: un blocco si' e uno no. */
+	void merli(final Forma forma, final int y, final Block blocco) {
+		forma.bordo().per((x, z) -> {
+			if (((x + z) & 1) == 0) {
+				this.set(x, y, z, blocco);
+			}
+		});
+	}
+
+	/**
+	 * Merli a coda di rondine (ghibellini) lungo un tratto dritto di muro, da (x1, z1) a (x2, z2):
+	 * due blocchi con sopra due scalini girati a V, poi un buco.
+	 */
+	void merliGhibellini(final int x1, final int z1, final int x2, final int z2, final int y, final Block blocco, final Block scale) {
+		int dx = Integer.signum(x2 - x1);
+		int dz = Integer.signum(z2 - z1);
+		Direction avanti = Direction.getApproximateNearest(dx, 0, dz);
+		int n = Math.max(Math.abs(x2 - x1), Math.abs(z2 - z1));
+		for (int i = 0; i <= n; i++) {
+			int x = x1 + dx * i;
+			int z = z1 + dz * i;
+			switch (i % 3) {
+				case 0 -> {
+					this.set(x, y, z, blocco);
+					this.set(x, y + 1, z, scala(scale, avanti.getOpposite()));
+				}
+				case 1 -> {
+					this.set(x, y, z, blocco);
+					this.set(x, y + 1, z, scala(scale, avanti));
+				}
+				default -> {
+				}
+			}
+		}
+	}
+
+	/** Tetto a cono (a scalini) sopra una torre tonda: dischi sempre piu' piccoli. */
+	void cono(final double cx, final double cz, final double raggio, final int y, final Block blocco) {
+		int piano = 0;
+		for (double r = raggio; r >= 0.0; r -= 1.0) {
+			this.riempi(Forma.disco(cx, cz, Math.max(r, 0.4)), y + piano, y + piano, blocco);
+			piano++;
+		}
+	}
+
+	/** Tetto a piramide (a scalini) sopra un rettangolo. */
+	void piramide(final int x1, final int z1, final int x2, final int z2, final int y, final Block blocco) {
+		for (int k = 0; x1 + k <= x2 - k && z1 + k <= z2 - k; k++) {
+			this.riempi(Forma.rett(x1 + k, z1 + k, x2 - k, z2 - k), y + k, y + k, blocco);
+		}
+	}
+
+	/** Toglie (mette aria) in un parallelepipedo: porte, passaggi, buchi per le scale. */
+	void aria(final int x1, final int y1, final int z1, final int x2, final int y2, final int z2) {
+		this.riempi(x1, y1, z1, x2, y2, z2, Blocks.AIR.defaultBlockState());
+	}
+
+	/**
+	 * Da qui in poi si arreda: ogni mobile deve finire in un posto vuoto (aria), altrimenti il progetto e' sbagliato
+	 * e il test se ne accorge subito.
+	 */
+	void arredo() {
+		this.arredo = true;
+	}
+
+	/** Una porta in un muro qualsiasi: {@code verso} e' la direzione in cui guarda chi entra. */
+	void porta(final int x, final int y, final int z, final Block porta, final Direction verso, final boolean cardineDestro) {
+		BlockState sotto = porta.defaultBlockState()
+			.setValue(DoorBlock.FACING, verso)
+			.setValue(DoorBlock.HINGE, cardineDestro ? DoorHingeSide.RIGHT : DoorHingeSide.LEFT)
+			.setValue(DoorBlock.HALF, DoubleBlockHalf.LOWER);
+		this.set(x, y, z, sotto);
+		this.set(x, y + 1, z, sotto.setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER));
 	}
 
 	private void setTetto(final boolean colmoLungoX, final int lungo, final int y, final int falda, final BlockState stato) {

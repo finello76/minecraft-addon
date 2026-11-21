@@ -5,6 +5,8 @@ import it.finello76.minecraft.addon.casa.CuboCasaItem;
 import it.finello76.minecraft.addon.casa.CuboCasaLanciato;
 import it.finello76.minecraft.addon.casa.ModCasa;
 import it.finello76.minecraft.addon.casa.TipoCasa;
+import it.finello76.minecraft.addon.casa.TipoCastello;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -176,6 +178,68 @@ public class CuboCasaGameTests {
 			check(h, Cantiere.demolisci(level, null, porta[0], true), "la casa non si toglie");
 			check(h, level.getBlockState(porta[0]).isAir(), "dopo averla tolta la porta non doveva esserci piu'");
 			liberaChunk(level, min, max);
+		});
+	}
+
+	/**
+	 * I castelli del Cubo Castello, girati in due direzioni, su una piattaforma spessa (i fossati scendono sotto terra):
+	 * ogni blocco del progetto resta al suo posto (anche l'acqua dei fossati) e, togliendoli, il posto torna com'era
+	 * (se l'acqua fosse scappata dal fossato, qui ce ne accorgeremmo).
+	 */
+	@GameTest(maxTicks = 300, environment = AMBIENTE)
+	public void ogniCastelloInteroEToglibile(GameTestHelper h) {
+		ServerLevel level = h.getLevel();
+		Direction[] versi = {Direction.SOUTH, Direction.WEST};
+		BlockPos min = new BlockPos(9000, 120, 9400);
+		BlockPos max = min.offset(TipoCastello.values().length * 60, 45, versi.length * 60);
+		for (int cx = min.getX() >> 4; cx <= max.getX() >> 4; cx++) {
+			for (int cz = min.getZ() >> 4; cz <= max.getZ() >> 4; cz++) {
+				level.setChunkForced(cx, cz, true);
+			}
+		}
+		for (BlockPos p : BlockPos.betweenClosed(min, max)) {
+			level.setBlock(p, p.getY() <= min.getY() + 8 ? Blocks.STONE.defaultBlockState() : Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+		}
+
+		Map<BlockPos, BlockState> prima = new HashMap<>();
+		List<BlockPos> terreni = new ArrayList<>();
+		for (TipoCastello tipo : TipoCastello.values()) {
+			for (int v = 0; v < versi.length; v++) {
+				Direction verso = versi[v];
+				BlockPos terreno = min.offset(30 + tipo.ordinal() * 60, 8, 30 + v * 60);
+				Map<BlockPos, BlockState> progetto = Cantiere.progettoNelMondo(terreno, verso, tipo);
+				BoundingBox scatola = BoundingBox.encapsulatingPositions(progetto.keySet()).orElseThrow().inflatedBy(3);
+				for (BlockPos p : BlockPos.betweenClosed(scatola.minX(), terreno.getY() - 14, scatola.minZ(), scatola.maxX(), scatola.maxY() + 12, scatola.maxZ())) {
+					prima.putIfAbsent(p.immutable(), level.getBlockState(p));
+				}
+				check(h, Cantiere.costruisci(level, null, terreno, verso, tipo, true), "il castello " + tipo.id + " non si e' costruito");
+				for (Map.Entry<BlockPos, BlockState> e : progetto.entrySet()) {
+					BlockState ora = level.getBlockState(e.getKey());
+					BlockState voluto = e.getValue();
+					String dove = tipo.id + " verso " + verso + " in " + e.getKey().subtract(terreno).toShortString();
+					check(h, ora.getBlock() == voluto.getBlock(), dove + ": doveva esserci " + voluto.getBlock() + ", invece c'e' " + ora.getBlock());
+					stessa(h, ora, voluto, BlockStateProperties.HORIZONTAL_FACING, dove);
+					stessa(h, ora, voluto, BlockStateProperties.DOUBLE_BLOCK_HALF, dove);
+					stessa(h, ora, voluto, BlockStateProperties.BED_PART, dove);
+					stessa(h, ora, voluto, BlockStateProperties.HANGING, dove);
+				}
+				terreni.add(terreno.relative(verso, 6).above(2));
+			}
+		}
+
+		h.runAfterDelay(20, () -> {
+			for (BlockPos dentro : terreni) {
+				check(h, Cantiere.demolisci(level, null, dentro, true), "il castello in " + dentro.toShortString() + " non si toglie");
+			}
+			for (Map.Entry<BlockPos, BlockState> e : prima.entrySet()) {
+				check(h, level.getBlockState(e.getKey()) == e.getValue(), "dopo aver tolto i castelli in " + e.getKey().toShortString() + " c'e' " + level.getBlockState(e.getKey()));
+			}
+			for (int cx = min.getX() >> 4; cx <= max.getX() >> 4; cx++) {
+				for (int cz = min.getZ() >> 4; cz <= max.getZ() >> 4; cz++) {
+					level.setChunkForced(cx, cz, false);
+				}
+			}
+			h.succeed();
 		});
 	}
 }

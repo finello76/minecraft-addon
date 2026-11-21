@@ -2,6 +2,7 @@ package it.finello76.minecraft.addon.test;
 
 import it.finello76.minecraft.addon.casa.Cantiere;
 import it.finello76.minecraft.addon.casa.TipoCasa;
+import it.finello76.minecraft.addon.casa.TipoCastello;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
@@ -86,6 +87,43 @@ public class CuboCasaClientTest implements FabricClientGameTest {
 			// 4) la via di notte, con le finestre accese
 			sp.getServer().runCommand("time set midnight");
 			shot(context, sp, inizio.add(lunghezza / 2, 12, -22), inizio.add(lunghezza / 2, 3, 5), "cubocasa_g_notte");
+
+			// 5) i castelli del Cubo Castello, in fila piu' in la', con l'ingresso verso nord
+			sp.getServer().runCommand("time set noon");
+			BlockPos castelli = via.offset(0, 0, 70);
+			sp.getServer().runOnServer(server -> this.costruisciCastelli(server.overworld(), castelli));
+			context.waitTicks(10);
+			for (TipoCastello tipo : TipoCastello.values()) {
+				int[] m = tipo.misure();
+				Vec3 gradino = Vec3.atBottomCenterOf(castelli.offset(tipo.ordinal() * PASSO_CASTELLI, 1, 0));
+				Vec3 centro = gradino.add(m[0] / 2.0 - m[2] - 0.5, 3, 1 + m[1] / 2.0);
+				shot(context, sp, centro.add(-24, 26, -30), centro, "cubocastello_a_" + tipo.id);
+				shot(context, sp, gradino.add(-7, 5, -16), centro.add(0, 4, -4), "cubocastello_b_" + tipo.id);
+				shot(context, sp, gradino.add(0, 14, 4), centro.add(0, -2, 3), "cubocastello_c_" + tipo.id);
+			}
+		}
+	}
+
+	private static final int PASSO_CASTELLI = 50;
+
+	/** Un grande prato piatto e un castello di ogni tipo, tutti girati verso nord. */
+	private void costruisciCastelli(ServerLevel level, BlockPos base) {
+		int n = TipoCastello.values().length;
+		for (int x = -30; x <= (n - 1) * PASSO_CASTELLI + 30; x++) {
+			for (int z = -22; z <= 42; z++) {
+				BlockPos p = base.offset(x, 0, z);
+				for (int y = -3; y <= -1; y++) {
+					level.setBlock(p.above(y), Blocks.DIRT.defaultBlockState(), Block.UPDATE_CLIENTS);
+				}
+				level.setBlock(p, Blocks.GRASS_BLOCK.defaultBlockState(), Block.UPDATE_CLIENTS);
+				for (int y = 1; y <= 40; y++) {
+					level.setBlock(p.above(y), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+				}
+			}
+		}
+		ServerPlayer player = level.getServer().getPlayerList().getPlayers().getFirst();
+		for (TipoCastello tipo : TipoCastello.values()) {
+			Cantiere.costruisci(level, player, base.offset(tipo.ordinal() * PASSO_CASTELLI, 0, 0), Direction.SOUTH, tipo, true);
 		}
 	}
 

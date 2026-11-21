@@ -43,12 +43,9 @@ public class CuboCasaLanciato extends ThrowableItemProjectile {
 		}
 
 		ServerPlayer lanciatore = this.getOwner() instanceof ServerPlayer p ? p : null;
-		TipoCasa tipo = CuboCasaItem.tipo(this.getItem());
-		if (tipo == null) {
-			tipo = TipoCasa.casuale(level.getRandom());
-		}
+		Modello tipo = CuboCasaItem.modelloOCaso(this.getItem(), level.getRandom());
 		BlockPos terreno = terreno(level, hitResult);
-		boolean fatto = terreno != null && Cantiere.costruisci(level, lanciatore, terreno, this.verso(), tipo, false);
+		boolean fatto = tipo != null && terreno != null && Cantiere.costruisci(level, lanciatore, terreno, this.verso(), tipo, false);
 		if (!fatto && lanciatore != null) {
 			lanciatore.sendOverlayMessage(Component.translatable("superpistoni.casa.nessun_posto"));
 		}
