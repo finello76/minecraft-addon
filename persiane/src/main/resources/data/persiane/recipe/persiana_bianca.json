@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "persiana",
+  "ingredients": [
+    "#minecraft:wooden_trapdoors",
+    "#minecraft:wooden_trapdoors",
+    "minecraft:white_dye"
+  ],
+  "result": {
+    "count": 2,
+    "id": "persiane:persiana_bianca"
+  }
+}

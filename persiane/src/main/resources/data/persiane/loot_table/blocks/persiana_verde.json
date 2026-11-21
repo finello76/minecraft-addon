@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "persiane:persiana_verde",
+            "state": {
+              "half": "lower"
+            }
+          },
+          "name": "persiane:persiana_verde"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "persiane:blocks/persiana_verde"
+}

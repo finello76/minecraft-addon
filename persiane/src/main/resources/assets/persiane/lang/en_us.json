@@ -1,0 +1,7 @@
+{
+  "block.persiane.persiana_verde": "Green Shutter",
+  "block.persiane.persiana_marrone": "Brown Shutter",
+  "block.persiane.persiana_bianca": "White Shutter",
+  "persiane.bloccata": "Something is blocking the shutter!",
+  "persiane.non_si_aprirebbe": "The shutter could not open here: hang it on a wall or on the window glass"
+}

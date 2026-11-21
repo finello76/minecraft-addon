@@ -1,0 +1,24 @@
+{
+	"schemaVersion": 1,
+	"id": "persiane",
+	"version": "${version}",
+	"name": "Persiane",
+	"description": "Persiane alte due blocchi (verdi, marroni o bianche) da appendere fuori dalle finestre: col tasto destro si aprono e si chiudono come le botole, ribaltandosi contro il muro. Due persiane vicine fanno una finestra a due ante.",
+	"authors": [
+		"Persiane"
+	],
+	"license": "CC0-1.0",
+	"icon": "assets/persiane/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.persiane.Persiane"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "persiane:block/persiana_basso_dx",
+  "textures": {
+    "telaio": "persiane:block/persiana_bianca_telaio",
+    "stecca": "persiane:block/persiana_bianca_stecca",
+    "cardine": "persiane:block/cardine",
+    "particle": "persiane:block/persiana_bianca_telaio"
+  }
+}

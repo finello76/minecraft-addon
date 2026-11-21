@@ -1,0 +1,18 @@
+{
+	"schemaVersion": 1,
+	"id": "persiane-test",
+	"version": "1.0.0",
+	"name": "Persiane - test automatici",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": [
+			"com.persiane.test.PersianeGameTests"
+		],
+		"fabric-client-gametest": [
+			"com.persiane.test.PersianeClientTest"
+		]
+	},
+	"depends": {
+		"persiane": "*"
+	}
+}
