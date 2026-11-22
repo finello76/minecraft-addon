@@ -25,7 +25,6 @@ import net.minecraft.world.item.DyeColor;
 public class ConiglioRenderer extends MobRenderer<ConiglioMagichino, ConiglioRenderState, ConiglioModel> {
 	private static final Identifier NORMALE = texture("coniglio_magichino");
 	private static final Identifier OCCHI_CHIUSI = texture("coniglio_magichino_blink");
-	private static final Identifier PARLA = texture("coniglio_magichino_talk");
 	private static final RenderType PELO = RenderTypes.entityCutout(texture("coniglio_magichino_pelo"));
 
 	/** Come Gattodoro: arriva al petto del giocatore (orecchie escluse). */
@@ -82,7 +81,6 @@ public class ConiglioRenderer extends MobRenderer<ConiglioMagichino, ConiglioRen
 			state.saluta = false;
 		}
 
-		state.boccaAperta = state.parla && ((int) (eta / 3.0F)) % 2 == 0;
 		state.occhiChiusi = !state.parla && (entity.tickCount + entity.getId() * 37) % 90 < 4;
 	}
 
@@ -96,10 +94,7 @@ public class ConiglioRenderer extends MobRenderer<ConiglioMagichino, ConiglioRen
 
 	@Override
 	public Identifier getTextureLocation(final ConiglioRenderState state) {
-		if (state.occhiChiusi) {
-			return OCCHI_CHIUSI;
-		}
-		return state.boccaAperta ? PARLA : NORMALE;
+		return state.occhiChiusi ? OCCHI_CHIUSI : NORMALE;
 	}
 
 	@Override

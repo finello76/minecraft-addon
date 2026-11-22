@@ -5,6 +5,7 @@ import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
@@ -13,16 +14,19 @@ import net.minecraft.util.Mth;
 
 /**
  * Modello del Coniglio Magichino (texture 64x64, vedi tools/GenConiglio.java): testa tonda di peluche,
- * orecchie lunghe, musetto con il nasone rosa, papillon, codina e la bacchetta magica nella mano destra.
+ * orecchie lunghe, musetto con il nasino rosa e il mento che si apre, papillon, codina e la bacchetta magica nella mano destra.
  */
 public class ConiglioModel extends EntityModel<ConiglioRenderState> {
 	public static final ModelLayerLocation LAYER = new ModelLayerLocation(SuperPistoni.id("coniglio_magichino"), "main");
 
 	private static final float ORECCHIO_Z = 0.12F;
 	private static final float ORECCHIO_X = -0.12F;
+	/** Mento chiuso: tutto dentro il musetto (che va da y = -5 a y = -2). */
+	private static final float MENTO_Y = -4.05F;
 
 	private final ModelPart upper;
 	private final ModelPart head;
+	private final ModelPart jaw;
 	private final ModelPart rightEar;
 	private final ModelPart leftEar;
 	private final ModelPart tail;
@@ -35,6 +39,7 @@ public class ConiglioModel extends EntityModel<ConiglioRenderState> {
 		super(root);
 		this.upper = root.getChild("upper");
 		this.head = this.upper.getChild("head");
+		this.jaw = this.head.getChild("jaw");
 		this.rightEar = this.head.getChild("right_ear");
 		this.leftEar = this.head.getChild("left_ear");
 		this.tail = this.upper.getChild("tail");
@@ -57,9 +62,17 @@ public class ConiglioModel extends EntityModel<ConiglioRenderState> {
 				.texOffs(40, 11).addBox(-3.0F, -7.0F, -3.0F, 6.0F, 7.0F, 6.0F),
 			PartPose.ZERO
 		);
-		// papillon nero a farfallina sotto il mento (le parti trasparenti della texture gli danno la forma)
+		// papillon nero in rilievo sotto il mento: due ali larghe, la strozzatura e il nodino che sporge
 		upper.addOrReplaceChild(
-			"bow_tie", CubeListBuilder.create().texOffs(40, 45).addBox(-3.5F, 0.0F, -0.5F, 7.0F, 5.0F, 1.0F), PartPose.offset(0.0F, -7.0F, -3.5F)
+			"bow_tie",
+			CubeListBuilder.create()
+				.texOffs(40, 45).addBox(-3.5F, 0.0F, -0.5F, 2.0F, 3.0F, 1.0F)
+				.texOffs(46, 45).addBox(-1.5F, 1.0F, -0.5F, 1.0F, 1.0F, 1.0F)
+				.texOffs(50, 45).addBox(-0.5F, 0.5F, -1.0F, 1.0F, 2.0F, 1.0F)
+				.mirror()
+				.texOffs(40, 45).addBox(1.5F, 0.0F, -0.5F, 2.0F, 3.0F, 1.0F)
+				.texOffs(46, 45).addBox(0.5F, 1.0F, -0.5F, 1.0F, 1.0F, 1.0F),
+			PartPose.offset(0.0F, -7.0F, -3.5F)
 		);
 		// codina a batuffolo
 		upper.addOrReplaceChild(
@@ -72,10 +85,15 @@ public class ConiglioModel extends EntityModel<ConiglioRenderState> {
 				.texOffs(0, 0).addBox(-6.0F, -9.0F, -4.0F, 12.0F, 8.0F, 8.0F)
 				.texOffs(0, 16).addBox(-5.0F, -10.0F, -4.0F, 10.0F, 10.0F, 8.0F)
 				.texOffs(0, 34).addBox(-5.0F, -9.0F, -5.0F, 10.0F, 8.0F, 10.0F)
-				// musetto che sporge, con il nasino rosa in cima
-				.texOffs(10, 52).addBox(-2.5F, -4.5F, -6.5F, 5.0F, 3.0F, 2.0F)
-				.texOffs(24, 52).addBox(-1.5F, -5.0F, -6.9F, 3.0F, 1.0F, 1.0F),
+				// musetto da coniglio: sporge poco, con la bocca a "w" disegnata sopra
+				.texOffs(10, 52).addBox(-2.5F, -5.0F, -6.3F, 5.0F, 3.0F, 2.0F)
+				// nasino rosa piccolo, a bottone, in cima al musetto
+				.texOffs(24, 52).addBox(-0.5F, -5.3F, -6.9F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.15F)),
 			PartPose.offset(0.0F, -7.0F, 0.0F)
+		);
+		// il mento: di solito e' nascosto dentro il musetto, scende quando parla e mostra la bocca aperta
+		head.addOrReplaceChild(
+			"jaw", CubeListBuilder.create().texOffs(30, 52).addBox(-1.5F, 0.0F, -1.0F, 3.0F, 2.0F, 1.0F), PartPose.offset(0.0F, MENTO_Y, -5.1F)
 		);
 		// orecchie lunghe, vicine e un po' aperte; quella sinistra usa la stessa texture specchiata
 		head.addOrReplaceChild(
@@ -147,6 +165,8 @@ public class ConiglioModel extends EntityModel<ConiglioRenderState> {
 		this.tail.xRot = Mth.sin(age * 0.2F) * 0.1F;
 
 		if (state.parla) {
+			// la bocca si apre e si chiude mentre parla
+			this.jaw.y += (0.5F - 0.5F * Mth.cos(age * 1.1F)) * 1.9F;
 			this.head.zRot = Mth.sin(age * 0.55F) * 0.06F;
 			this.leftArm.xRot += -0.35F + Mth.sin(age * 0.5F) * 0.25F;
 		}

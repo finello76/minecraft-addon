@@ -42,8 +42,7 @@ public class GenConiglio {
 
 	enum Expr {
 		NORMAL("coniglio_magichino"),
-		BLINK("coniglio_magichino_blink"),
-		TALK("coniglio_magichino_talk");
+		BLINK("coniglio_magichino_blink");
 
 		final String file;
 
@@ -77,9 +76,13 @@ public class GenConiglio {
 	static final Box WAND = new Box(40, 37, 1, 1, 7);
 	static final Box EAR = new Box(0, 52, 4, 9, 1);
 	static final Box SNOUT = new Box(10, 52, 5, 3, 2);
-	static final Box NOSE_BOX = new Box(24, 52, 3, 1, 1);
-	/** Papillon piatto 7x5: la forma a farfallina la fanno i pixel trasparenti (vedi bowTie). */
-	static final Box BOW = new Box(40, 45, 7, 5, 1);
+	static final Box NOSE_BOX = new Box(24, 52, 1, 1, 1);
+	/** Il mento che scende quando parla: sopra nero (la bocca aperta), sotto pelo. */
+	static final Box JAW = new Box(30, 52, 3, 2, 1);
+	/** Papillon in rilievo: ala larga, strozzatura e nodino (le ali sinistre sono specchiate). */
+	static final Box BOW_WING = new Box(40, 45, 2, 3, 1);
+	static final Box BOW_NECK = new Box(46, 45, 1, 1, 1);
+	static final Box BOW_KNOT = new Box(50, 45, 1, 2, 1);
 
 	static final class Canvas {
 		final int size;
@@ -188,8 +191,8 @@ public class GenConiglio {
 	}
 
 	/**
-	 * Il muso: occhi neri tondi e lucidi (2x2), nasone rosa sul musetto e il sorriso rosa a "u"
-	 * che parte dal musetto e sale sulle guance.
+	 * Il muso: occhi neri tondi e lucidi (2x2), nasino rosa a bottone e la bocca nera a "w"
+	 * dei conigli; il mento scende quando parla.
 	 */
 	static void face(Canvas cv, Expr expr) {
 		Box b = HEAD_DEEP;
@@ -204,30 +207,31 @@ public class GenConiglio {
 				cv.face(b, Face.FRONT, ox + 1, 3, EYE, Mat.OTHER);
 			}
 		}
-		// musetto (5x3 sul davanti): bocca tutta nera. Chiusa e' un sorriso a "u", aperta (quando parla) e' piena:
-		//   chiusa      aperta
-		//   . . . . .   . . . . .
-		//   S . . . S   S S S S S
-		//   . S S S .   . S S S .
-		if (expr == Expr.TALK) {
-			for (int x = 0; x < 5; x++) {
-				cv.face(SNOUT, Face.FRONT, x, 1, SMILE, Mat.OTHER);
-			}
-		} else {
-			cv.face(SNOUT, Face.FRONT, 0, 1, SMILE, Mat.OTHER);
-			cv.face(SNOUT, Face.FRONT, 4, 1, SMILE, Mat.OTHER);
+		// musetto (5x3 sul davanti): nasino in cima e sotto la bocca nera a "w" dei conigli
+		//   . . N . .
+		//   S . S . S
+		//   . S . S .
+		for (int x = 0; x < 5; x++) {
+			cv.face(SNOUT, Face.FRONT, x, x % 2 == 0 ? 1 : 2, SMILE, Mat.OTHER);
 		}
-		for (int x = 1; x <= 3; x++) {
-			cv.face(SNOUT, Face.FRONT, x, 2, SMILE, Mat.OTHER);
-		}
+		cv.face(SNOUT, Face.FRONT, 2, 0, NOSE, Mat.OTHER);
 
-		// nasino rosa tondo appoggiato in cima al musetto (nessuna narice: cosi' non sembra un grugno)
+		// nasino rosa a bottone (nessuna narice: cosi' non sembra un grugno)
 		fill(cv, NOSE_BOX, NOSE, Mat.OTHER);
-		for (int x = 0; x < 3; x++) {
-			cv.face(NOSE_BOX, Face.TOP, x, 0, NOSE_LIGHT, Mat.OTHER);
+		cv.face(NOSE_BOX, Face.TOP, 0, 0, NOSE_LIGHT, Mat.OTHER);
+		cv.face(NOSE_BOX, Face.BOTTOM, 0, 0, NOSE_DARK, Mat.OTHER);
+
+		// mento: la riga sopra e' l'interno della bocca (tutto nero), quella sotto e' pelo
+		fill(cv, JAW, FUR, Mat.FUR);
+		for (Face f : new Face[] {Face.RIGHT, Face.FRONT, Face.LEFT, Face.BACK}) {
+			for (int x = 0; x < JAW.rect(f)[2]; x++) {
+				cv.face(JAW, f, x, 0, SMILE, Mat.OTHER);
+			}
 		}
-		cv.face(NOSE_BOX, Face.FRONT, 0, 0, NOSE_LIGHT, Mat.OTHER);
-		cv.face(NOSE_BOX, Face.FRONT, 2, 0, NOSE_DARK, Mat.OTHER);
+		for (int x = 0; x < 3; x++) {
+			cv.face(JAW, Face.TOP, x, 0, SMILE, Mat.OTHER);
+			cv.face(JAW, Face.BOTTOM, x, 0, FUR_DARK, Mat.FUR);
+		}
 	}
 
 	/** Orecchie lunghe: pelo bianco fuori, rosa acceso dentro (sul davanti). */
@@ -258,36 +262,21 @@ public class GenConiglio {
 		cv.face(LEG, Face.BOTTOM, 1, 2, PINK_DARK, Mat.OTHER);
 	}
 
-	/** Papillon nero: due ali e il nodino in mezzo un po' piu' scuro. */
+	/** Papillon nero in rilievo: ali con una piega chiara, strozzatura scura e nodino lucido. */
 	static void bowTie(Canvas cv) {
-		// la farfallina vista davanti: due ali a triangolo che si toccano nel nodino (K); "." = trasparente
-		String[] forma = {
-			"X.....X",
-			"XX.K.XX",
-			"XXXKXXX",
-			"XX.K.XX",
-			"X.....X",
-		};
-		for (Face f : new Face[] {Face.FRONT, Face.BACK}) {
-			for (int y = 0; y < 5; y++) {
-				for (int x = 0; x < 7; x++) {
-					char c = forma[y].charAt(f == Face.FRONT ? x : 6 - x);
-					if (c != '.') {
-						boolean bordo = y == 0 || y == 4 || x == 0 || x == 6;
-						cv.face(BOW, f, x, y, c == 'K' ? BLACK_LIGHT : bordo && f == Face.FRONT ? rgb(44, 44, 52) : BLACK, Mat.OTHER);
-					}
-				}
-			}
+		fill(cv, BOW_WING, BLACK, Mat.OTHER);
+		fill(cv, BOW_NECK, BLACK_DARK, Mat.OTHER);
+		fill(cv, BOW_KNOT, BLACK_LIGHT, Mat.OTHER);
+		// ala (x = 0 e' la punta esterna): bordo alto un po' piu' chiaro, piega scura verso il nodo
+		cv.face(BOW_WING, Face.FRONT, 0, 0, BLACK_LIGHT, Mat.OTHER);
+		cv.face(BOW_WING, Face.FRONT, 1, 0, rgb(44, 44, 52), Mat.OTHER);
+		cv.face(BOW_WING, Face.FRONT, 1, 1, BLACK_DARK, Mat.OTHER);
+		cv.face(BOW_WING, Face.FRONT, 0, 2, BLACK_DARK, Mat.OTHER);
+		for (int x = 0; x < 2; x++) {
+			cv.face(BOW_WING, Face.TOP, x, 0, rgb(44, 44, 52), Mat.OTHER);
+			cv.face(BOW_WING, Face.BOTTOM, x, 0, BLACK_DARK, Mat.OTHER);
 		}
-		// i lati sottili seguono la forma: sopra e sotto solo le punte delle ali, ai lati tutta l'altezza
-		for (int x : new int[] {0, 6}) {
-			cv.face(BOW, Face.TOP, x, 0, BLACK, Mat.OTHER);
-			cv.face(BOW, Face.BOTTOM, x, 0, BLACK, Mat.OTHER);
-		}
-		for (int y = 0; y < 5; y++) {
-			cv.face(BOW, Face.RIGHT, 0, y, BLACK_DARK, Mat.OTHER);
-			cv.face(BOW, Face.LEFT, 0, y, BLACK_DARK, Mat.OTHER);
-		}
+		cv.face(BOW_KNOT, Face.FRONT, 0, 1, rgb(44, 44, 52), Mat.OTHER);
 	}
 
 	/** La bacchetta magica: nera con le punte bianche (come quella dei prestigiatori). */

@@ -8,7 +8,6 @@ import net.minecraft.util.FormattedCharSequence;
 public class ConiglioRenderState extends LivingEntityRenderState {
 	public boolean seduto;
 	public boolean parla;
-	public boolean boccaAperta;
 	public boolean saluta;
 	public boolean occhiChiusi;
 	/** Sta agitando la bacchetta magica. */

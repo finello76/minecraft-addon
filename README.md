@@ -193,6 +193,11 @@ sono nella scheda **Gattodoro**, subito dopo l'uovo di Gattodoro.
 
 ![Il Coniglio Magichino con un amico rosa e il cappello magico per terra](anteprime/coniglio_a_gruppo.png)
 
+Ha il musetto da coniglio: un nasino rosa a bottone, la bocca nera a "w" e il mento che scende e risale mentre
+parla. Il papillon è un fiocco in rilievo, con le due ali e il nodino che sporge.
+
+![Il muso del Coniglio Magichino da vicino: nasino a bottone, bocca a "w" e papillon](anteprime/coniglio_b_primo_piano.png)
+
 Il **cappello a cilindro** è un oggetto a parte (quando nasce, il coniglio te ne regala uno se non ce l'hai):
 
 - **In testa** (clic destro nell'aria): è solo un bel cappello, non succede niente.
