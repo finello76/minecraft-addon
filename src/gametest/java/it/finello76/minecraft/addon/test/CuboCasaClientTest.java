@@ -101,6 +101,13 @@ public class CuboCasaClientTest implements FabricClientGameTest {
 				shot(context, sp, gradino.add(-7, 5, -16), centro.add(0, 4, -4), "cubocastello_b_" + tipo.id);
 				shot(context, sp, gradino.add(0, 14, 4), centro.add(0, -2, 3), "cubocastello_c_" + tipo.id);
 			}
+			// le scale: la chiocciola dentro il mastio di Sirmione (vista dal basso) e la scala a gradini di Bodiam
+			Vec3 sirmione = Vec3.atBottomCenterOf(castelli.offset(TipoCastello.SIRMIONE.ordinal() * PASSO_CASTELLI, 1, 0));
+			int portaS = TipoCastello.SIRMIONE.misure()[2];
+			shot(context, sp, sirmione.add(21 - portaS, 1.2, 18 + 1), sirmione.add(22.6 - portaS, 12, 19.6 + 1), "cubocastello_d_sirmione_chiocciola");
+			Vec3 bodiam = Vec3.atBottomCenterOf(castelli.offset(TipoCastello.BODIAM.ordinal() * PASSO_CASTELLI, 1, 0));
+			int portaB = TipoCastello.BODIAM.misure()[2];
+			shot(context, sp, bodiam.add(9 - portaB, 2.2, 16 + 1), bodiam.add(7 - portaB, 2.5, 10 + 1), "cubocastello_d_bodiam_scala");
 		}
 	}
 

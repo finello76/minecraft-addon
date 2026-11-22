@@ -350,6 +350,42 @@ final class Progetto {
 		}
 	}
 
+	/**
+	 * Scala a gradini dritta: il primo gradino in (x, y, z), poi uno piu' in alto a ogni passo verso {@code verso}.
+	 * Sotto i gradini mette il blocco {@code pieno}; nel solaio all'altezza {@code ySolaio} apre il buco dove passa la testa.
+	 * Dopo l'ultimo gradino, un passo piu' avanti, c'e' il pavimento del piano di sopra.
+	 */
+	void scalaDritta(final int x, final int y, final int z, final Direction verso, final int gradini, final Block scale, final Block pieno, final int ySolaio) {
+		for (int k = 0; k < gradini; k++) {
+			int gx = x + verso.getStepX() * k;
+			int gz = z + verso.getStepZ() * k;
+			for (int yy = y; yy < y + k; yy++) {
+				this.set(gx, yy, gz, pieno);
+			}
+			this.set(gx, y + k, gz, scala(scale, verso));
+			if (ySolaio == y + k + 1 || ySolaio == y + k + 2) {
+				this.set(gx, ySolaio, gz, Blocks.AIR.defaultBlockState());
+			}
+		}
+	}
+
+	/** Il giro della chiocciola in un vano 3x3: si parte dall'angolo (0, 0) e si sale verso est, poi sud, ovest, nord. */
+	static final int[][] GIRO = {{0, 0}, {1, 0}, {2, 0}, {2, 1}, {2, 2}, {1, 2}, {0, 2}, {0, 1}};
+
+	/**
+	 * Scala a chiocciola in un vano 3x3 con l'angolo in (x1, z1): un gradino per casella attorno al pilastro centrale,
+	 * il primo in (x1, y1, z1) che sale verso est.
+	 */
+	void chiocciola(final int x1, final int z1, final int y1, final int gradini, final Block scale, final Block pilastro) {
+		for (int i = 0; i < gradini; i++) {
+			int[] qui = GIRO[i % 8];
+			int[] dopo = GIRO[(i + 1) % 8];
+			Direction verso = Direction.getApproximateNearest(dopo[0] - qui[0], 0, dopo[1] - qui[1]);
+			this.set(x1 + qui[0], y1 + i, z1 + qui[1], scala(scale, verso));
+			this.set(x1 + 1, y1 + i, z1 + 1, pilastro);
+		}
+	}
+
 	// ------------------------------------------------------------------ mobili
 
 	/** Letto con i piedi in (x, y, z) e il cuscino verso {@code verso}. */

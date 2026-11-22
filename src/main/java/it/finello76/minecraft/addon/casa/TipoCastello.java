@@ -193,12 +193,11 @@ public enum TipoCastello implements Modello {
 		lampione(p, 18, 12);
 		lampione(p, 12, 18);
 		lampione(p, 18, 18);
-		// buchi per la scala a pioli (fino al cammino di ronda sul tetto)
-		p.aria(7, 5, 9, 7, 5, 9);
-		p.aria(7, 10, 9, 7, 10, 9);
+		// le scale a gradini: lungo il muro ovest fino al primo piano, poi verso est fino al cammino di ronda sul tetto
+		p.scalaDritta(7, 1, 13, N, 4, Blocks.SPRUCE_STAIRS, legno, 5);
+		p.scalaDritta(8, 6, 9, E, 4, Blocks.SPRUCE_STAIRS, legno, 10);
 
 		p.arredo();
-		p.scaletta(7, 9, 1, 10, E);
 		p.torcia(13, 3, 2, N);
 		p.torcia(17, 3, 2, N);
 		p.torcia(14, 3, 8, E);
@@ -291,19 +290,16 @@ public enum TipoCastello implements Modello {
 			p.riempi(Forma.rett(x, 27, x + 2, 29), -2, 8, s);
 			merliGhibelliniRett(p, x, 27, x + 2, 29, 9, s, gradino);
 		}
-		// il mastio: la torre altissima, cava, con 4 piani e la scala a pioli
+		// il mastio: la torre altissima, cava, con la scala a chiocciola fino in cima
 		p.riempi(Forma.rett(20, 17, 24, 21), -2, 0, s);
 		p.mura(Forma.rett(20, 17, 24, 21), 1, 22, s);
 		p.aria(21, 1, 18, 23, 21, 20);
-		for (int y : new int[] {5, 9, 13, 17}) {
-			p.riempi(Forma.rett(21, 18, 23, 20), y, y, legno);
-		}
 		p.riempi(Forma.rett(21, 18, 23, 20), 22, 22, s);
 		merliGhibelliniRett(p, 20, 17, 24, 21, 23, s, gradino);
-		for (int y : new int[] {5, 9, 13, 17, 22}) {
-			p.aria(23, y, 20, 23, y, 20);
-		}
 		p.riempi(Forma.rett(21, 18, 23, 20), 0, 0, legno);
+		p.chiocciola(21, 18, 1, 21, gradino, s);
+		// l'uscita in cima: il buco nel tetto sopra gli ultimi due gradini
+		p.aria(23, 22, 19, 23, 22, 20);
 		p.porta(20, 1, 18, Blocks.OAK_DOOR, E, false);
 		for (int y : new int[] {7, 11, 15, 19}) {
 			p.set(24, y, 19, Blocks.GLASS_PANE);
@@ -327,12 +323,11 @@ public enum TipoCastello implements Modello {
 		}
 		p.riempi(13, 2, 15, 13, 3, 15, Blocks.GLASS_PANE.defaultBlockState());
 		pozzo(p, 17, 13, s);
-		p.aria(10, 5, 10, 10, 5, 10);
-		p.aria(10, 10, 10, 10, 10, 10);
+		// scale a gradini: lungo il muro ovest al primo piano, poi lungo il muro del cortile fino al tetto
+		p.scalaDritta(9, 1, 12, S, 4, Blocks.OAK_STAIRS, legno, 5);
+		p.scalaDritta(12, 6, 15, N, 4, Blocks.OAK_STAIRS, legno, 10);
 
 		p.arredo();
-		p.scaletta(10, 10, 1, 10, S);
-		p.scaletta(23, 20, 1, 22, W);
 		p.torcia(13, 3, 4, N);
 		p.torcia(17, 3, 4, N);
 		p.torcia(14, 3, 7, E);
@@ -347,28 +342,24 @@ public enum TipoCastello implements Modello {
 		}
 		p.tappeto(11, 16, 11, 17, 1, Blocks.CARPET.red());
 		trono(p, 11, 1, 18, S, Blocks.OAK_STAIRS);
-		p.girato(9, 1, 11, Blocks.SMOKER, E);
+		p.girato(12, 1, 16, Blocks.SMOKER, W);
 		p.set(9, 1, 17, Blocks.CRAFTING_TABLE);
 		p.girato(12, 1, 17, Blocks.BARREL, SU);
 		for (int z : new int[] {11, 14, 17}) {
 			p.lampadario(11, 4, z, 0);
 		}
 		// sopra: le camere
+		p.letto(10, 6, 11, W, Blocks.BED.blue());
 		p.letto(10, 6, 13, W, Blocks.BED.blue());
-		p.letto(10, 6, 15, W, Blocks.BED.blue());
-		p.girato(12, 6, 13, Blocks.CHEST, W);
-		p.set(12, 6, 16, Blocks.BOOKSHELF);
-		p.set(12, 6, 17, Blocks.BOOKSHELF);
+		p.girato(11, 6, 17, Blocks.CHEST, N);
+		p.set(10, 6, 18, Blocks.BOOKSHELF);
+		p.set(11, 6, 18, Blocks.BOOKSHELF);
 		p.lampadario(11, 9, 12, 0);
 		p.lampadario(11, 9, 16, 0);
-		// nel mastio: un letto, un baule, libri, e una lanterna a ogni piano
-		p.letto(21, 6, 18, S, Blocks.BED.blue());
-		p.girato(22, 6, 20, Blocks.CHEST, N);
-		p.set(21, 10, 18, Blocks.BOOKSHELF);
-		p.set(21, 10, 19, Blocks.BOOKSHELF);
-		p.girato(21, 14, 18, Blocks.BARREL, SU);
-		for (int y : new int[] {4, 8, 12, 16, 21}) {
-			p.lampadario(22, y, 19, 0);
+		// nel mastio: le lanterne appese sotto i gradini della chiocciola (al 6°, 12° e 18° gradino)
+		for (int i : new int[] {6, 12, 18}) {
+			int[] g = Progetto.GIRO[i % 8];
+			p.lampadario(21 + g[0], i, 18 + g[1], 0);
 		}
 		sponde(p, lago);
 		return p;
@@ -443,10 +434,10 @@ public enum TipoCastello implements Modello {
 		p.set(10, 2, 16, Blocks.GLASS_PANE);
 		p.set(20, 2, 16, Blocks.GLASS_PANE);
 		pozzo(p, 15, 14, pietra);
-		p.aria(8, 4, 12, 8, 4, 12);
+		// scala a gradini nell'ala ovest: si sale verso il fondo e si arriva al primo piano in (9, 4, 14)
+		p.scalaDritta(9, 1, 11, S, 3, Blocks.SPRUCE_STAIRS, legno, 4);
 
 		p.arredo();
-		p.scaletta(8, 12, 1, 4, E);
 		p.torcia(13, 3, 0, N);
 		p.torcia(17, 3, 0, N);
 		lampione(p, 12, 11);
@@ -566,7 +557,8 @@ public enum TipoCastello implements Modello {
 		p.riempi(17, 6, 15, 17, 7, 15, Blocks.GLASS_PANE.defaultBlockState());
 		p.riempi(15, 6, 18, 15, 7, 18, Blocks.GLASS_PANE.defaultBlockState());
 		p.riempi(19, 6, 18, 19, 7, 18, Blocks.GLASS_PANE.defaultBlockState());
-		p.aria(16, 5, 16, 16, 5, 16);
+		// scala a gradini lungo il muro ovest: si arriva al primo piano in (16, 5, 21)
+		p.scalaDritta(16, 1, 17, S, 4, Blocks.OAK_STAIRS, Blocks.OAK_PLANKS, 5);
 
 		p.arredo();
 		p.torcia(15, 3, 0, N);
@@ -579,12 +571,11 @@ public enum TipoCastello implements Modello {
 			lampione(p, l[0], l[1]);
 		}
 		// dentro il castello del conte: il trono, poi su le camere
-		p.scaletta(16, 16, 1, 5, E);
 		p.tappeto(17, 17, 17, 20, 1, Blocks.CARPET.red());
 		trono(p, 17, 1, 21, S, Blocks.OAK_STAIRS);
 		p.lampadario(17, 4, 18, 0);
 		p.letto(18, 6, 20, S, Blocks.BED.red());
-		p.girato(16, 6, 21, Blocks.CHEST, N);
+		p.girato(17, 6, 21, Blocks.CHEST, N);
 		p.set(18, 6, 17, Blocks.BOOKSHELF);
 		p.lampadario(17, 9, 18, 0);
 		return p;

@@ -140,7 +140,8 @@ public enum TipoCasa implements Modello {
 		p.torcia(4, 2, -1, N);
 
 		// piano terra: cucina e tavolo
-		p.scaletta(1, 6, 1, 4, N);
+		// scala a gradini lungo il muro ovest: si sale verso il fondo e si arriva in (1, 4, 5)
+		p.scalaDritta(1, 1, 2, S, 3, Blocks.DARK_OAK_STAIRS, Blocks.DARK_OAK_PLANKS, 4);
 		p.girato(3, 1, 6, Blocks.BARREL, SU);
 		p.girato(4, 1, 6, Blocks.SMOKER, N);
 		p.set(5, 1, 6, Blocks.CRAFTING_TABLE);
@@ -193,7 +194,7 @@ public enum TipoCasa implements Modello {
 		p.riempi(2, 6, 6, 3, 7, 6, vetro);
 
 		// piano terra
-		p.scaletta(1, 5, 1, 4, N);
+		p.scalaDritta(1, 1, 2, S, 3, Blocks.BIRCH_STAIRS, Blocks.BIRCH_PLANKS, 4);
 		p.set(5, 1, 5, Blocks.CRAFTING_TABLE);
 		p.girato(6, 1, 5, Blocks.SMOKER, N);
 		p.girato(7, 1, 5, Blocks.BARREL, SU);
@@ -201,7 +202,7 @@ public enum TipoCasa implements Modello {
 		p.tavolo(4, 1, 3, Blocks.BIRCH_FENCE, Blocks.CARPET.cyan());
 		p.sedia(3, 1, 3, Blocks.BIRCH_STAIRS, W);
 		p.sedia(5, 1, 3, Blocks.BIRCH_STAIRS, E);
-		p.set(1, 1, 1, Blocks.POTTED_AZURE_BLUET);
+		p.set(2, 1, 1, Blocks.POTTED_AZURE_BLUET);
 		p.set(7, 1, 1, Blocks.POTTED_CORNFLOWER);
 		p.lampadario(4, 3, 3, 0);
 		// primo piano
@@ -287,7 +288,7 @@ public enum TipoCasa implements Modello {
 		p.set(4, 8, 3, Blocks.SEA_LANTERN);
 
 		// piano terra: cucina, divano, tavolo davanti alla vetrata
-		p.scaletta(7, 6, 1, 4, N);
+		p.scalaDritta(7, 1, 3, S, 3, Blocks.PALE_OAK_STAIRS, Blocks.PALE_OAK_PLANKS, 4);
 		p.set(1, 1, 6, Blocks.CRAFTING_TABLE);
 		p.girato(2, 1, 6, Blocks.SMOKER, N);
 		p.girato(1, 1, 5, Blocks.CHEST, E);
