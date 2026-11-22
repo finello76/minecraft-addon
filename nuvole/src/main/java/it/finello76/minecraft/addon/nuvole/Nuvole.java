@@ -42,6 +42,8 @@ public class Nuvole implements ModInitializer {
 	public static Block COLONNA_FUSTO;
 	public static Block COLONNA_CAPITELLO;
 	public static Block TRABEAZIONE;
+	/** Marmo liscio, come la trabeazione ma senza greca: per muri e riempimenti. */
+	public static Block BLOCCO_DI_MARMO;
 
 	@Override
 	public void onInitialize() {
@@ -54,6 +56,7 @@ public class Nuvole implements ModInitializer {
 		COLONNA_FUSTO = registra("colonna_fusto", p -> new ColonnaBlock(ColonnaBlock.Pezzo.FUSTO, p), marmo().noOcclusion(), BlockItem::new);
 		COLONNA_CAPITELLO = registra("colonna_capitello", p -> new ColonnaBlock(ColonnaBlock.Pezzo.CAPITELLO, p), marmo().noOcclusion(), BlockItem::new);
 		TRABEAZIONE = registra("trabeazione", Block::new, marmo(), BlockItem::new);
+		BLOCCO_DI_MARMO = registra("blocco_di_marmo", Block::new, marmo(), BlockItem::new);
 
 		if (FabricLoader.getInstance().isModLoaded("lastreverticali")) {
 			// Per non avere troppe schede: con le Lastre verticali installate, nuvole e colonne vanno in cima a "Costruzioni".

@@ -93,7 +93,7 @@ public class NuvoleClientTest implements FabricClientGameTest {
 	private static void tempio(ServerLevel level, BlockPos b) {
 		for (int x = -4; x <= 4; x++) {
 			for (int z = -3; z <= 3; z++) {
-				level.setBlockAndUpdate(b.offset(x, 0, z), Blocks.QUARTZ_BLOCK.defaultBlockState());
+				level.setBlockAndUpdate(b.offset(x, 0, z), Nuvole.BLOCCO_DI_MARMO.defaultBlockState());
 				boolean bordo = Math.abs(x) == 4 || Math.abs(z) == 3;
 				if (bordo && (x + 4) % 2 == 0 && (z + 3) % 2 == 0) {
 					BlockPos p = b.offset(x, 1, z);

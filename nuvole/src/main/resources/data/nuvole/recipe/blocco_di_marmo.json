@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": { "Q": "minecraft:quartz_block", "W": "minecraft:white_dye" },
+  "pattern": [
+    "QQQ",
+    "QWQ",
+    "QQQ"
+  ],
+  "result": {
+    "count": 8,
+    "id": "nuvole:blocco_di_marmo"
+  }
+}

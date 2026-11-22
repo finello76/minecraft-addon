@@ -24,6 +24,8 @@ public class GenNuvole {
 	static final Path RES = Path.of("src/main/resources");
 
 	static final List<String> PICCONE = new ArrayList<>();
+	/** I pezzi di marmo: si rompono col piccone e si fanno anche col tagliapietre. */
+	static final String[] MARMI = { "colonna_base", "colonna_fusto", "colonna_capitello", "trabeazione", "blocco_di_marmo" };
 	static final Map<String, String[]> NOMI = new LinkedHashMap<>(); // id -> { italiano, inglese }
 
 	public static void main(String[] args) throws IOException {
@@ -94,7 +96,24 @@ public class GenNuvole {
 			}
 			""".formatted(NS));
 		oggetto("trabeazione", "trabeazione", "Trabeazione", "Entablature");
-		for (String m : new String[] { "colonna_base", "colonna_fusto", "colonna_capitello", "trabeazione" }) {
+
+		// blocco di marmo: stesso marmo della trabeazione ma liscio, per muri e riempimenti
+		scrivi("assets/" + NS + "/blockstates/blocco_di_marmo.json", """
+			{
+			  "variants": {
+			    "": { "model": "%s:block/blocco_di_marmo" }
+			  }
+			}
+			""".formatted(NS));
+		scrivi("assets/" + NS + "/models/block/blocco_di_marmo.json", """
+			{
+			  "parent": "minecraft:block/cube_all",
+			  "textures": { "all": "%s:block/marmo" }
+			}
+			""".formatted(NS));
+		oggetto("blocco_di_marmo", "blocco_di_marmo", "Blocco di marmo", "Marble Block");
+
+		for (String m : MARMI) {
 			bottino(m);
 			PICCONE.add(m);
 		}
@@ -109,8 +128,10 @@ public class GenNuvole {
 		ricetta("colonna_base", new String[] { " P ", "SSS" }, quarzo, 2);
 		ricetta("colonna_capitello", new String[] { "SSS", " P " }, quarzo, 2);
 		ricetta("trabeazione", new String[] { "SSS", "QQQ" }, "\"S\": \"minecraft:quartz_slab\", \"Q\": \"minecraft:quartz_block\"", 3);
-		// con il tagliapietre: un blocco di quarzo -> un pezzo di colonna
-		for (String m : new String[] { "colonna_base", "colonna_fusto", "colonna_capitello", "trabeazione" }) {
+		// quarzo intorno alla tinta bianca -> 8 blocchi di marmo
+		ricetta("blocco_di_marmo", new String[] { "QQQ", "QWQ", "QQQ" }, "\"Q\": \"minecraft:quartz_block\", \"W\": \"minecraft:white_dye\"", 8);
+		// con il tagliapietre: un blocco di quarzo -> un pezzo di marmo
+		for (String m : MARMI) {
 			scrivi("data/" + NS + "/recipe/" + m + "_dal_tagliapietre.json", """
 				{
 				  "type": "minecraft:stonecutting",

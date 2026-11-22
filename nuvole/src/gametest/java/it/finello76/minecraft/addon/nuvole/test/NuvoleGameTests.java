@@ -24,17 +24,17 @@ import net.minecraft.world.phys.Vec3;
 
 /** Test automatici delle nuvole e delle colonne in un server Minecraft vero (./gradlew runGameTest). */
 public class NuvoleGameTests {
-	/** I 7 blocchi esistono e hanno il loro oggetto; il marmo si rompe col piccone. Le nuvole compaiono nel vuoto. */
+	/** Gli 8 blocchi esistono e hanno il loro oggetto; il marmo si rompe col piccone. Le nuvole compaiono nel vuoto. */
 	@GameTest
 	public void registrati(GameTestHelper h) {
-		h.assertTrue(Nuvole.tutti().size() == 7, "Blocchi registrati: " + Nuvole.tutti().size());
+		h.assertTrue(Nuvole.tutti().size() == 8, "Blocchi registrati: " + Nuvole.tutti().size());
 		for (Block b : Nuvole.tutti()) {
 			h.assertTrue(b.asItem() != Items.AIR, "Manca l'oggetto di " + b);
 		}
 		for (Block b : new Block[] { Nuvole.NUVOLA, Nuvole.LASTRA_DI_NUVOLA, Nuvole.SCALINI_DI_NUVOLA }) {
 			h.assertTrue(b.asItem() instanceof NuvolaItem, "La nuvola deve comparire nel vuoto: " + b);
 		}
-		for (Block b : new Block[] { Nuvole.COLONNA_BASE, Nuvole.COLONNA_FUSTO, Nuvole.COLONNA_CAPITELLO, Nuvole.TRABEAZIONE }) {
+		for (Block b : new Block[] { Nuvole.COLONNA_BASE, Nuvole.COLONNA_FUSTO, Nuvole.COLONNA_CAPITELLO, Nuvole.TRABEAZIONE, Nuvole.BLOCCO_DI_MARMO }) {
 			h.assertTrue(b.defaultBlockState().is(BlockTags.MINEABLE_WITH_PICKAXE), "Non si rompe col piccone: " + b);
 		}
 		h.succeed();
