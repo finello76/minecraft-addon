@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north,sinistra=false,destra=false": {"model": "superpistoni:block/sedile_nero_no"},
+    "facing=east,sinistra=false,destra=false": {"model": "superpistoni:block/sedile_nero_no", "y": 90},
+    "facing=south,sinistra=false,destra=false": {"model": "superpistoni:block/sedile_nero_no", "y": 180},
+    "facing=west,sinistra=false,destra=false": {"model": "superpistoni:block/sedile_nero_no", "y": 270},
+    "facing=north,sinistra=false,destra=true": {"model": "superpistoni:block/sedile_nero_d"},
+    "facing=east,sinistra=false,destra=true": {"model": "superpistoni:block/sedile_nero_d", "y": 90},
+    "facing=south,sinistra=false,destra=true": {"model": "superpistoni:block/sedile_nero_d", "y": 180},
+    "facing=west,sinistra=false,destra=true": {"model": "superpistoni:block/sedile_nero_d", "y": 270},
+    "facing=north,sinistra=true,destra=false": {"model": "superpistoni:block/sedile_nero_s"},
+    "facing=east,sinistra=true,destra=false": {"model": "superpistoni:block/sedile_nero_s", "y": 90},
+    "facing=south,sinistra=true,destra=false": {"model": "superpistoni:block/sedile_nero_s", "y": 180},
+    "facing=west,sinistra=true,destra=false": {"model": "superpistoni:block/sedile_nero_s", "y": 270},
+    "facing=north,sinistra=true,destra=true": {"model": "superpistoni:block/sedile_nero_sd"},
+    "facing=east,sinistra=true,destra=true": {"model": "superpistoni:block/sedile_nero_sd", "y": 90},
+    "facing=south,sinistra=true,destra=true": {"model": "superpistoni:block/sedile_nero_sd", "y": 180},
+    "facing=west,sinistra=true,destra=true": {"model": "superpistoni:block/sedile_nero_sd", "y": 270}
+  }
+}

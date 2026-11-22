@@ -21,6 +21,7 @@ public class SuperPistoni implements ModInitializer {
 		ModBlocks.init();
 		ModAmico.init();
 		it.finello76.minecraft.addon.casa.ModCasa.init();
+		it.finello76.minecraft.addon.coniglio.ModConiglio.init();
 		ModAuto.init();
 
 		// Scheda "Pistoni, ascensore e auto" dell'inventario creativo: tutto quello che si muove, in una scheda sola.

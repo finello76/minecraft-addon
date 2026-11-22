@@ -1,0 +1,24 @@
+{
+  "multipart": [
+    { "when": { "facing": "north" }, "apply": { "model": "arredamento:block/specchio" } },
+    { "when": { "facing": "north", "up": "false" }, "apply": { "model": "arredamento:block/specchio_bordo_su" } },
+    { "when": { "facing": "north", "down": "false" }, "apply": { "model": "arredamento:block/specchio_bordo_giu" } },
+    { "when": { "facing": "north", "sx": "false" }, "apply": { "model": "arredamento:block/specchio_bordo_sx" } },
+    { "when": { "facing": "north", "dx": "false" }, "apply": { "model": "arredamento:block/specchio_bordo_dx" } },
+    { "when": { "facing": "east" }, "apply": { "model": "arredamento:block/specchio", "y": 90 } },
+    { "when": { "facing": "east", "up": "false" }, "apply": { "model": "arredamento:block/specchio_bordo_su", "y": 90 } },
+    { "when": { "facing": "east", "down": "false" }, "apply": { "model": "arredamento:block/specchio_bordo_giu", "y": 90 } },
+    { "when": { "facing": "east", "sx": "false" }, "apply": { "model": "arredamento:block/specchio_bordo_sx", "y": 90 } },
+    { "when": { "facing": "east", "dx": "false" }, "apply": { "model": "arredamento:block/specchio_bordo_dx", "y": 90 } },
+    { "when": { "facing": "south" }, "apply": { "model": "arredamento:block/specchio", "y": 180 } },
+    { "when": { "facing": "south", "up": "false" }, "apply": { "model": "arredamento:block/specchio_bordo_su", "y": 180 } },
+    { "when": { "facing": "south", "down": "false" }, "apply": { "model": "arredamento:block/specchio_bordo_giu", "y": 180 } },
+    { "when": { "facing": "south", "sx": "false" }, "apply": { "model": "arredamento:block/specchio_bordo_sx", "y": 180 } },
+    { "when": { "facing": "south", "dx": "false" }, "apply": { "model": "arredamento:block/specchio_bordo_dx", "y": 180 } },
+    { "when": { "facing": "west" }, "apply": { "model": "arredamento:block/specchio", "y": 270 } },
+    { "when": { "facing": "west", "up": "false" }, "apply": { "model": "arredamento:block/specchio_bordo_su", "y": 270 } },
+    { "when": { "facing": "west", "down": "false" }, "apply": { "model": "arredamento:block/specchio_bordo_giu", "y": 270 } },
+    { "when": { "facing": "west", "sx": "false" }, "apply": { "model": "arredamento:block/specchio_bordo_sx", "y": 270 } },
+    { "when": { "facing": "west", "dx": "false" }, "apply": { "model": "arredamento:block/specchio_bordo_dx", "y": 270 } }
+  ]
+}

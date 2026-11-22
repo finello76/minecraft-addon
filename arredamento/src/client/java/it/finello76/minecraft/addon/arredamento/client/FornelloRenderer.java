@@ -22,10 +22,10 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
-/** Disegna il cibo appoggiato sulle griglie dei 4 fuochi (come il falo'), girato verso il davanti del fornello. */
+/** Disegna il cibo dentro le padelle sui 4 fuochi (come sul falo'), girato verso il davanti del fornello. */
 public class FornelloRenderer implements BlockEntityRenderer<FornelloBlockEntity, FornelloRenderer.Stato> {
-	/** Altezza delle griglie, in blocchi. */
-	private static final float GRIGLIA = 17.6F / 16;
+	/** Altezza del fondo delle padelle (che stanno sulle griglie), in blocchi. */
+	private static final float FONDO_PADELLA = 18.2F / 16;
 	private static final float GRANDEZZA = 0.3F;
 
 	public static class Stato extends BlockEntityRenderState {
@@ -65,7 +65,8 @@ public class FornelloRenderer implements BlockEntityRenderer<FornelloBlockEntity
 				continue;
 			}
 			pose.pushPose();
-			pose.translate(FornelloBlock.FUOCHI[i][0] / 16, GRIGLIA, FornelloBlock.FUOCHI[i][1] / 16);
+			double[] c = FornelloBlock.centro(i, stato.davanti);
+			pose.translate(c[0] / 16, FONDO_PADELLA, c[1] / 16);
 			// sdraiato sulla griglia, con il disegno leggibile da chi sta davanti al fornello
 			pose.rotateDegrees(Axis.YP, 180 - stato.davanti.toYRot());
 			pose.rotateDegrees(Axis.XP, 90.0F);

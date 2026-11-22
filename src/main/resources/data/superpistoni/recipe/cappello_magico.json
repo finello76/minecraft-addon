@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "N": "minecraft:black_wool",
+    "R": "minecraft:red_wool"
+  },
+  "pattern": [
+    "N N",
+    "NRN",
+    "NNN"
+  ],
+  "result": {
+    "id": "superpistoni:cappello_magico",
+    "count": 1
+  }
+}

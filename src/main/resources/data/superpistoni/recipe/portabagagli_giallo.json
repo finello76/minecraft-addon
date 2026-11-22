@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:chest",
+    "minecraft:iron_ingot",
+    "minecraft:yellow_dye"
+  ],
+  "result": {
+    "id": "superpistoni:portabagagli_giallo",
+    "count": 1
+  }
+}

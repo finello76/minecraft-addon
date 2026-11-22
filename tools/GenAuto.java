@@ -20,8 +20,16 @@ public class GenAuto {
 		write(cerchione(), new File(block, "auto_cerchione.png"));
 		write(volante(), new File(block, "auto_volante.png"));
 		write(clacson(), new File(block, "auto_clacson.png"));
-		write(pulsante(rgb(70, 200, 70), rgb(150, 240, 140), rgb(30, 120, 36), true), new File(block, "auto_pulsante_avanti.png"));
-		write(pulsante(rgb(220, 50, 46), rgb(255, 140, 130), rgb(130, 24, 24), false), new File(block, "auto_pulsante_indietro.png"));
+		for (String[] c : new String[][] {{"rosso", "214,40,40"}, {"blu", "40,92,214"}, {"giallo", "246,196,34"}}) {
+			String[] v = c[1].split(",");
+			int colore = rgb(Integer.parseInt(v[0]), Integer.parseInt(v[1]), Integer.parseInt(v[2]));
+			write(vernice(colore, false), new File(block, "auto_vernice_" + c[0] + ".png"));
+			write(vernice(colore, true), new File(block, "auto_baule_" + c[0] + ".png"));
+		}
+		write(sedile(rgb(44, 44, 50)), new File(block, "auto_sedile_nero.png"));
+		write(sedile(rgb(226, 206, 170)), new File(block, "auto_sedile_crema.png"));
+		write(cromo(), new File(block, "auto_cromo.png"));
+		write(vetro(), new File(block, "auto_vetro.png"));
 	}
 
 	/** Lamiera grigia con il bordo e i bulloni agli angoli. */
@@ -177,40 +185,100 @@ public class GenAuto {
 		return img;
 	}
 
-	/** Bottone rotondo colorato con una freccia bianca (su per Avanti, giu' per Indietro). */
-	static BufferedImage pulsante(int colore, int chiaro, int scuro, boolean su) {
+	/**
+	 * Lamiera verniciata e lucida (sportelli, portabagagli): piu' chiara in alto, con un riflesso.
+	 * baule = con la riga del coperchio del portabagagli.
+	 */
+	static BufferedImage vernice(int colore, boolean baule) {
+		Random r = new Random(colore);
 		BufferedImage img = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
 		for (int y = 0; y < 16; y++) {
 			for (int x = 0; x < 16; x++) {
-				double dx = x + 0.5 - 8;
-				double dy = y + 0.5 - 8;
-				double d = Math.hypot(dx, dy);
-				int c;
-				if (d > 6.6) {
-					c = scuro;
-				} else if (d > 5.6) {
-					c = dx + dy < 0 ? chiaro : scuro;
-				} else {
-					c = colore;
-				}
-				img.setRGB(x, y, c);
+				double luce = 1.12 - y * 0.018 + (r.nextDouble() - 0.5) * 0.04;
+				img.setRGB(x, y, scala(colore, luce));
 			}
 		}
-		int bianco = rgb(250, 250, 250);
-		// freccia che punta in alto (verso il "davanti" della texture), poi eventualmente capovolta:
-		// una punta a triangolo larga e un gambo largo 2
-		for (int riga = 0; riga < 4; riga++) {
-			for (int x = 7 - riga; x <= 8 + riga; x++) {
-				int y = 3 + riga;
-				img.setRGB(x, su ? y : 15 - y, bianco);
+		// riflesso obliquo
+		for (int i = 0; i < 16; i++) {
+			int x = 13 - i / 2;
+			if (x >= 0 && i < 12) {
+				img.setRGB(x, i, scala(colore, 1.32));
 			}
 		}
-		for (int y = 7; y <= 11; y++) {
-			for (int x = 7; x <= 8; x++) {
-				img.setRGB(x, su ? y : 15 - y, bianco);
+		if (baule) {
+			for (int x = 0; x < 16; x++) {
+				img.setRGB(x, 4, scala(colore, 0.55));
+				img.setRGB(x, 5, scala(colore, 1.25));
 			}
 		}
 		return img;
+	}
+
+	/** Stoffa del sedile con le cuciture. */
+	static BufferedImage sedile(int colore) {
+		Random r = new Random(colore);
+		BufferedImage img = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+		for (int y = 0; y < 16; y++) {
+			for (int x = 0; x < 16; x++) {
+				double luce = 1.0 + (r.nextDouble() - 0.5) * 0.1 + ((x + y) % 2 == 0 ? 0.03 : -0.03);
+				img.setRGB(x, y, scala(colore, luce));
+			}
+		}
+		// cuciture a righe (le "imbottiture")
+		for (int y = 0; y < 16; y++) {
+			for (int x : new int[] {4, 11}) {
+				img.setRGB(x, y, scala(colore, y % 2 == 0 ? 0.6 : 0.8));
+			}
+		}
+		for (int x = 0; x < 16; x++) {
+			img.setRGB(x, 0, scala(colore, 0.75));
+			img.setRGB(x, 15, scala(colore, 0.7));
+		}
+		return img;
+	}
+
+	/** Cromo lucido (maniglie, serratura). */
+	static BufferedImage cromo() {
+		BufferedImage img = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+		for (int y = 0; y < 16; y++) {
+			for (int x = 0; x < 16; x++) {
+				int v = 200 + (int) (40 * Math.sin((x + y) * 0.7));
+				img.setRGB(x, y, rgb(v - 6, v, v + 6));
+			}
+		}
+		return img;
+	}
+
+	/** Vetro azzurrino trasparente con qualche riflesso bianco (semitrasparente: Minecraft lo disegna trasparente). */
+	static BufferedImage vetro() {
+		BufferedImage img = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+		for (int y = 0; y < 16; y++) {
+			for (int x = 0; x < 16; x++) {
+				img.setRGB(x, y, argb(110, 170, 214, 240));
+			}
+		}
+		for (int i = 0; i < 16; i++) {
+			int x = 3 + i - 6;
+			if (x >= 0 && x < 16 && i > 1 && i < 12) {
+				img.setRGB(x, i, argb(170, 240, 250, 255));
+			}
+			int x2 = 8 + i - 6;
+			if (x2 >= 0 && x2 < 16 && i > 3 && i < 9) {
+				img.setRGB(x2, i, argb(150, 230, 245, 255));
+			}
+		}
+		return img;
+	}
+
+	static int scala(int colore, double f) {
+		int r = (int) (((colore >> 16) & 0xFF) * f);
+		int g = (int) (((colore >> 8) & 0xFF) * f);
+		int b = (int) ((colore & 0xFF) * f);
+		return rgb(r, g, b);
+	}
+
+	static int argb(int a, int r, int g, int b) {
+		return (a << 24) | (clamp(r) << 16) | (clamp(g) << 8) | clamp(b);
 	}
 
 	static int rgb(int r, int g, int b) {

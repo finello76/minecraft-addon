@@ -5,9 +5,16 @@ import it.finello76.minecraft.addon.auto.PezzoAutoBlock.Tipo;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
+import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.Clearable;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -20,6 +27,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -37,19 +45,30 @@ public final class Montaggio {
 	public static final int MAX_PEZZI = 400;
 	/** Quanto lontano (in orizzontale) dal pezzo cliccato puo' arrivare la macchina. */
 	public static final int RAGGIO = 16;
-	private static final int FLAGS_TOGLI = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS;
+	private static final int FLAGS_TOGLI = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS
+		| Block.UPDATE_SKIP_BLOCK_ENTITY_SIDEEFFECTS;
 
 	private Montaggio() {
 	}
 
 	/** Clic destro su un pezzo della macchina: la macchina si mette in moto e il giocatore si siede al volante. */
 	public static void sali(final ServerLevel level, final BlockPos cliccato, final Player player) {
+		if (player.getVehicle() instanceof PostoSedile) {
+			player.stopRiding(); // era seduto su un sedile: ora si mette al volante
+		}
 		if (player.isPassenger()) {
 			return;
 		}
 		Automobile auto = monta(level, cliccato, player);
 		if (auto != null) {
 			player.startRiding(auto, true, true);
+			// chi era seduto sui sedili della macchina parte con lei, ognuno sul suo sedile
+			for (var seduto : auto.sedutiAllaPartenza.entrySet()) {
+				if (seduto.getKey() != player) {
+					auto.faiSalire(seduto.getKey(), seduto.getValue());
+				}
+			}
+			auto.sedutiAllaPartenza.clear();
 			level.playSound(null, cliccato, SoundEvents.IRON_DOOR_CLOSE, SoundSource.BLOCKS, 0.7F, 1.3F);
 		}
 	}
@@ -111,12 +130,21 @@ public final class Montaggio {
 			}
 		}
 		List<Carrozzeria.Pezzo> pezzi = new ArrayList<>(ordinati.size());
+		List<CompoundTag> dati = new ArrayList<>(ordinati.size());
+		Map<BlockPos, Carrozzeria.Pezzo> sedili = new HashMap<>();
 		for (BlockPos pos : ordinati) {
 			Vec3 locale = new Vec3(pos.getX() + 0.5 - perX, 0.0, pos.getZ() + 0.5 - perZ).yRot((float) Math.toRadians(yaw));
 			float x = Math.round(locale.x * 2.0) / 2.0F;
 			float z = Math.round(locale.z * 2.0) / 2.0F;
 			BlockState stato = sistema(level.getBlockState(pos).rotate(versoSud), x);
-			pezzi.add(new Carrozzeria.Pezzo(x, pos.getY() - altezzaRuote, z, stato));
+			Carrozzeria.Pezzo pezzo = new Carrozzeria.Pezzo(x, pos.getY() - altezzaRuote, z, stato);
+			pezzi.add(pezzo);
+			if (stato.getBlock() instanceof SedileBlock) {
+				sedili.put(pos, pezzo);
+			}
+			// il contenuto dei portabagagli viaggia con la macchina
+			BlockEntity be = level.getBlockEntity(pos);
+			dati.add(be == null ? new CompoundTag() : be.saveWithFullMetadata(level.registryAccess()));
 		}
 
 		Automobile auto = ModAuto.AUTOMOBILE.create(level, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
@@ -124,7 +152,32 @@ public final class Montaggio {
 			return null;
 		}
 		auto.setCarrozzeria(new Carrozzeria(List.copyOf(pezzi)));
+		auto.setDati(dati);
 		auto.snapTo(perX, altezzaRuote, perZ, yaw, 0.0F);
+
+		// chi e' seduto sui sedili si alza un attimo: risalira' sulla macchina allo stesso posto
+		AABB area = new AABB(minX, altezzaRuote, minZ, maxX + 1, altezzaRuote + RAGGIO, maxZ + 1);
+		for (PostoSedile posto : level.getEntitiesOfClass(PostoSedile.class, area)) {
+			Carrozzeria.Pezzo sedile = sedili.get(posto.blockPosition());
+			Entity seduto = posto.getFirstPassenger();
+			if (sedile != null && seduto != null) {
+				List<Automobile.Posto> posti = auto.posti();
+				for (int i = 0; i < posti.size(); i++) {
+					if (posti.get(i).x() == sedile.x() && posti.get(i).z() == sedile.z() && Math.abs(posti.get(i).piedi() - sedile.y() - SedileBlock.ALTEZZA) < 0.01) {
+						seduto.stopRiding();
+						auto.sedutiAllaPartenza.put(seduto, i);
+						break;
+					}
+				}
+			}
+			posto.discard();
+		}
+
+		for (BlockPos pos : ordinati) {
+			if (level.getBlockEntity(pos) instanceof Clearable svuotabile) {
+				svuotabile.clearContent();
+			}
+		}
 		togli(level, ordinati);
 		level.addFreshEntity(auto);
 		return auto;
@@ -132,22 +185,18 @@ public final class Montaggio {
 
 	/**
 	 * Mette a posto i pezzi della macchina: le ruote guardano sempre di lato (verso l'esterno), cosi' girano nel verso
-	 * giusto; le frecce dei pulsanti puntano in avanti.
+	 * giusto; gli sportelli si chiudono quando si parte.
 	 */
 	private static BlockState sistema(BlockState stato, final float x) {
 		if (stato.getBlock() instanceof PezzoAutoBlock pezzo) {
 			stato = stato.setValue(PezzoAutoBlock.PARTE, Parte.TUTTO);
 			Direction facing = stato.getValue(PezzoAutoBlock.FACING);
-			switch (pezzo.tipo()) {
-				case RUOTA -> {
-					if (facing.getAxis() == Direction.Axis.Z) {
-						stato = stato.setValue(PezzoAutoBlock.FACING, x >= 0 ? Direction.EAST : Direction.WEST);
-					}
-				}
-				case AVANTI, INDIETRO -> stato = stato.setValue(PezzoAutoBlock.FACING, Direction.SOUTH);
-				default -> {
-				}
+			if (pezzo.tipo() == Tipo.RUOTA && facing.getAxis() == Direction.Axis.Z) {
+				stato = stato.setValue(PezzoAutoBlock.FACING, x >= 0 ? Direction.EAST : Direction.WEST);
 			}
+		}
+		if (stato.getBlock() instanceof SportelloBlock) {
+			stato = stato.setValue(SportelloBlock.APERTO, false);
 		}
 		return stato;
 	}
@@ -227,7 +276,12 @@ public final class Montaggio {
 
 	/** Puo' far parte di una macchina? (niente aria, acqua, erba, terreno, alberi, blocchi con dentro qualcosa...) */
 	public static boolean materiale(final BlockGetter level, final BlockPos pos, final BlockState state) {
-		if (state.isAir() || state.getBlock() instanceof LiquidBlock || state.canBeReplaced() || state.hasBlockEntity()) {
+		if (state.isAir() || state.getBlock() instanceof LiquidBlock || state.canBeReplaced()) {
+			return false;
+		}
+		// i blocchi con dentro qualcosa (portabagagli, barili...) solo se sono disegnati con un modello normale:
+		// i bauli e i cartelli si disegnano in un altro modo e non si vedrebbero mentre la macchina viaggia
+		if (state.hasBlockEntity() && state.getRenderShape() != RenderShape.MODEL) {
 			return false;
 		}
 		if (state.getDestroySpeed(level, pos) < 0.0F || state.is(Blocks.MOVING_PISTON) || state.is(Blocks.PISTON_HEAD)) {

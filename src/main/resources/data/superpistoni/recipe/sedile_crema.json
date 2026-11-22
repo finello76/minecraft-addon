@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:white_wool",
+    "minecraft:white_wool",
+    "minecraft:iron_ingot"
+  ],
+  "result": {
+    "id": "superpistoni:sedile_crema",
+    "count": 1
+  }
+}

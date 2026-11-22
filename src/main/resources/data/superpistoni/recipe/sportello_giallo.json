@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:iron_ingot",
+    "minecraft:iron_ingot",
+    "minecraft:glass_pane",
+    "minecraft:yellow_dye"
+  ],
+  "result": {
+    "id": "superpistoni:sportello_giallo",
+    "count": 1
+  }
+}

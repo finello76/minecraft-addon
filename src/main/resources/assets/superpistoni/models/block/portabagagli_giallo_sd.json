@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"particle": "superpistoni:block/auto_vernice_giallo", "vernice": "superpistoni:block/auto_vernice_giallo", "baule": "superpistoni:block/auto_baule_giallo", "cromo": "superpistoni:block/auto_cromo", "gomma": "superpistoni:block/auto_volante"},
+  "elements": [
+    {"from": [0, 0, 0], "to": [16, 16, 16], "faces": {"north": {"uv": [0, 0, 16, 16], "texture": "#baule", "cullface": "north"}, "south": {"uv": [0, 0, 16, 16], "texture": "#vernice", "cullface": "south"}, "east": {"uv": [0, 0, 16, 16], "texture": "#vernice", "cullface": "east"}, "west": {"uv": [0, 0, 16, 16], "texture": "#vernice", "cullface": "west"}, "up": {"uv": [0, 0, 16, 16], "texture": "#vernice", "cullface": "up"}, "down": {"uv": [0, 0, 16, 16], "texture": "#vernice", "cullface": "down"}}},
+    {"from": [7, 9, -0.5], "to": [9, 11, 0], "faces": {"north": {"uv": [7, 5, 9, 7], "texture": "#cromo"}, "south": {"uv": [7, 5, 9, 7], "texture": "#cromo"}, "east": {"uv": [0, 5, 1, 7], "texture": "#cromo"}, "west": {"uv": [0, 5, 1, 7], "texture": "#cromo"}, "up": {"uv": [7, 0, 9, 1], "texture": "#cromo"}, "down": {"uv": [7, 0, 9, 1], "texture": "#cromo"}}}
+  ]
+}

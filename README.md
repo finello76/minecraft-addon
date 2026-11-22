@@ -129,6 +129,7 @@ fuori un gadget che non hai ancora. Si trovano anche nella scheda **Gattodoro** 
 |---|---|---|
 | **Pompa Gonfiacubi** | Clic destro su un blocco = primo angolo, clic su un altro = secondo angolo (la zona brilla di arancione). Clic destro **nell'aria** = la zona raddoppia: ogni cubo diventa 2×2×2 (al massimo 16 blocchi per lato; cresce verso est, verso l'alto e verso sud). **Accovacciato + clic** = annulla l'ultima gonfiata. | pistone + palla di slime + lingotto di rame |
 | **Pompa Sgonfiacubi** (azzurra) | Il contrario: segni la zona come con l'altra pompa, clic destro **nell'aria** e la costruzione si dimezza: ogni gruppo di 2×2×2 cubi diventa un cubo solo (vince il blocco che c'è di più; al massimo 32 blocchi per lato). Gli oggetti dei bauli che spariscono cadono per terra. **Accovacciato + clic** = annulla. Le due pompe usano la stessa zona segnata. | pistone appiccicoso + palla di slime + lingotto di rame |
+| **Timbro Copiaincolla** | **Accovacciato + clic** su un blocco = primo angolo, poi sull'angolo opposto = la zona viene copiata (al massimo 48 blocchi per lato). **Clic su un blocco** = incolla: la copia parte da quel blocco (al suo livello, centrata) e si allunga **davanti a te**; se ti giri, gira anche lei (comodo per strade e curve). Mentre lo tieni in mano, un riquadro azzurro mostra dove finirà. **Accovacciato + clic nell'aria** = annulla l'ultima incollata. | sacca d'inchiostro + carta + lingotto di rame |
 | **Portale Chissàdove** | Piazzalo e passaci attraverso: ti porta in un posto a caso lontano 800-2500 blocchi, sulla terraferma. Lì compare un **portale di ritorno** (vortice dorato) che ti riporta a casa. Puoi fare avanti e indietro quante volte vuoi; Gattodoro (se non è seduto) viene con te. Se rompi il portale di casa e lo rimetti, la prossima volta porta in un posto nuovo. | `CCC` / `CEC` / `C_C`: C = lingotto di rame, E = perla di Ender |
 | **Cappello a elica** | Mettilo in testa. In aria **tieni premuto salto** per salire (l'elica accelera piano piano), **lascia** per scendere planando, **accovacciati** per scendere più in fretta, avanti/indietro per spostarti. Non si prendono danni da caduta. | `_P_` / `LLL`: P = piuma, L = lana |
 
@@ -158,7 +159,8 @@ Esce anche lui dallo zainetto di Gattodoro (ricetta: `_M_` / `PSP` / `_P_`, M = 
 ![Una via con le 6 case, tutte con la porta sulla strada](anteprime/cubocasa_a_via.png)
 
 Dentro ognuna: letto, baule, banco da lavoro, fornace, tavolo con sedia, un vaso di fiori e una luce per piano (al buio
-dentro casa non nascono mostri); al primo piano si sale con la scala a pioli. Se il terreno è in discesa o c'è
+dentro casa non nascono mostri); al primo piano si sale con una scala a gradini (nella Casetta dei ciliegi con
+la scala a pioli). Se il terreno è in discesa o c'è
 acqua la casa si appoggia su fondamenta; erba, fiori e alberi dove nasce la casa spariscono.
 
 #### Cubo Castello
@@ -174,40 +176,85 @@ castelli medievali veri, rifatti in piccolo partendo dalle loro piante. Esce anc
 | Castello di Fénis (Aosta) | bianco, corpo a pentagono con cortile, torri tonde e quadre coi tetti di ardesia, doppia cinta | 31×29 |
 | Carcassonne in piccolo | doppie mura con le torri a punta, quattro casette e il castello del conte | 35×32 |
 
-Dentro: salone con tavolata e trono, cucina, camere da letto, bauli, lanterne; si sale con le scale a pioli (a Bodiam
-fino al cammino di ronda sulle mura). Il castello nasce davanti a te: il gradino d'ingresso è dove cade il cubo.
+Dentro: salone con tavolata e trono, cucina, camere da letto, bauli, lanterne; si sale con le scale a gradini (a Bodiam e a
+Sirmione fino al cammino di ronda sulle mura) e nel mastio di Sirmione con la scala a chiocciola fino in cima. Il castello nasce davanti a te: il gradino d'ingresso è dove cade il cubo.
+
+## Coniglio Magichino
+
+Un coniglio bianco di peluche con il papillon nero e la bacchetta magica, che cammina in piedi come Gattodoro: ti segue,
+parla con i fumetti, si siede, si colora con le tinture, prende un nome con il cartellino e torna nell'uovo
+(accovacciato + clic a mani vuote). Al posto della redstone mangia le **carote**. Il suo uovo e il **Cappello magico**
+sono nella scheda **Gattodoro**, subito dopo l'uovo di Gattodoro.
+
+| Ricetta | |
+|---|---|
+| Uovo: `_C_` / `LUL` / `_N_` | C = carota, L = lana bianca, U = uovo, N = lana nera |
+| Cappello: `N_N` / `NRN` / `NNN` | N = lana nera, R = lana rossa |
+
+![Il Coniglio Magichino con un amico rosa e il cappello magico per terra](anteprime/coniglio_a_gruppo.png)
+
+Il **cappello a cilindro** è un oggetto a parte (quando nasce, il coniglio te ne regala uno se non ce l'hai):
+
+- **In testa** (clic destro nell'aria): è solo un bel cappello, non succede niente.
+- **Per terra** (clic destro su un blocco): il cappello si appoggia a testa in giù e il Coniglio Magichino più vicino
+  (fino a 24 blocchi) corre lì, agita la bacchetta dicendo le parole magiche e... puff! Dal cappello esce una sorpresa.
+- **Clic sul cappello per terra**: un'altra magia. Se lì vicino non c'è il coniglio, il cappello aspetta.
+- Per riprenderlo basta romperlo (si rompe subito, anche a mani nude).
+
+| Sorpresa | Quanto spesso |
+|---|---|
+| Un animale a caso (maiale, mucca, pecora, gallina, gatto, pappagallo, rana, cavallo, asino, lama, panda, tartaruga, armadillo, muucca, sniffer, cammello... e a volte un coniglio vero, "mio cugino!"), qualche volta cucciolo | spesso |
+| Un mazzo di fiori che salta fuori dal cappello | a volte |
+| Un giardino: fiori che spuntano sull'erba intorno al cappello | a volte |
+| Dolcetti: biscotti e una torta, una crostata, una mela o le bacche | a volte |
+| Un tesoro: un diamante, uno smeraldo o un lingotto d'oro | raramente |
+| "Ops!": la magia non riesce, solo una nuvoletta di fumo | ogni tanto |
+
+Gli animali grandi escono solo se sopra il cappello c'è abbastanza spazio, e quando intorno ce ne sono già 30 il
+coniglio fa uscire altre cose (per non riempire il mondo).
 
 ## Automobili
 
-I pezzi per costruire le macchine sono nella scheda **Pistoni, ascensore e auto** dell'inventario creativo. Sono tutti cubi:
+I pezzi per costruire le macchine sono nella scheda **Pistoni, ascensore e auto** dell'inventario creativo.
 
 | Pezzo | Cos'è | Ricetta |
 |---|---|---|
 | **Ruota** | Un cubo con una ruota su un lato. Mettine quante vuoi (di solito 4, agli angoli): la ruota va dalla parte di chi la piazza | `_C_` / `CIC` / `_C_` → 2 (C = carbone, I = lingotto di ferro) |
 | **Volante** | Un cubo con il volante e il **clacson** al centro. Il volante si gira verso di te: tu ti siederai lì, dietro al volante | `III` / `INI` / `_I_` (N = blocco sonoro) |
-| **Pulsante Avanti** (verde) | Serve per andare avanti | pulsante di pietra + lingotto di ferro + colorante lime |
-| **Pulsante Indietro** (rosso) | Serve per andare indietro | pulsante di pietra + lingotto di ferro + colorante rosso |
+| **Sedile** nero / crema | Cuscino, schienale e poggiatesta. Clic destro: ti siedi. Si gira dalla parte dove guardi quando lo piazzi | 2 lana nera (o bianca) + lingotto di ferro |
+| **Sportello** rosso / blu / giallo | Pannello con il finestrino e la maniglia. Clic destro: si apre e si chiude. Piazzalo stando **fuori** dalla macchina | 2 lingotti di ferro + pannello di vetro + colorante |
+| **Portabagagli** rosso / blu / giallo | Si apre come un baule (27 caselle) e il contenuto viaggia con la macchina | baule + lingotto di ferro + colorante |
+| **Vetro per auto** | Parabrezza (o lunotto) un po' inclinato. Piazzalo stando **dentro** la macchina: la parte alta pende verso di te | 2 pannelli di vetro + pepita di ferro → 2 |
 
-| Parcheggiata | Da dietro | In curva |
-|---|---|---|
-| ![](anteprime/auto_a_parcheggiata.png) | ![](anteprime/auto_b_dietro.png) | ![](anteprime/auto_d_curva.png) |
+**I pezzi uguali messi di fianco si uniscono**, come i tavoli:
+- due **sportelli** diventano uno sportello doppio (i cardini vanno alle estremità e si aprono insieme);
+- due **sedili** diventano un divanetto (i braccioli restano solo alle estremità);
+- due **portabagagli** diventano un baule grande da 54 caselle;
+- più **vetri** in fila diventano un parabrezza unico, senza cornici in mezzo.
 
-**Schema** della macchinina delle foto (3 blocchi di larghezza, 4 di lunghezza, 2 di altezza):
+Si uniscono solo i pezzi dello stesso colore girati dalla stessa parte.
+
+| Davanti | Da dietro | Sportelli aperti | In curva |
+|---|---|---|---|
+| ![](anteprime/auto_a_parcheggiata.png) | ![](anteprime/auto_b_dietro.png) | ![](anteprime/auto_c_sportelli_aperti.png) | ![](anteprime/auto_e_curva.png) |
+
+**Schema** della macchina delle foto (3 blocchi di larghezza, 6 di lunghezza):
 
 ```
-  Piano di sotto: il pianale (y 0)            Piano di sopra (y +1)
+  Pianale (y 0)                  Piano di sopra (y +1)                         Vetri (y +2)
 
-           davanti ▲                                   davanti ▲
-  [Ruota ][ rosso ][ Ruota]   ← ruote davanti  [ giallo][ rosso  ][ giallo ]   ← cofano e fari
-  [ rosso][ rosso ][ rosso]                    [Avanti ][VOLANTE ][Indietro]   ← cruscotto
-  [ rosso][ rosso ][ rosso]                    [ vuoto ][ POSTO  ][ vuoto  ]   ← ti siedi qui
-  [Ruota ][ rosso ][ Ruota]   ← ruote dietro   [ rosso ][ rosso  ][ rosso  ]   ← retro
+     davanti ▲                        davanti ▲
+  [Ruota][rosso][Ruota]      [ giallo  ][ rosso    ][ giallo  ]   ← cofano e fari      [vetro][vetro][vetro]
+  [rosso][rosso][rosso]      [ rosso   ][ VOLANTE  ][ rosso   ]   ← cruscotto
+  [rosso][rosso][rosso]      [sportello][sedile nero][sportello]  ← chi guida
+  [rosso][rosso][rosso]      [sportello][sedile crema][sportello] ← passeggero
+  [rosso][rosso][rosso]      [portabag.][portabag. ][portabag.]   ← portabagagli       [vetro][vetro][vetro]
+  [Ruota][rosso][Ruota]      [ rosso   ][ rosso    ][ rosso   ]   ← retro
 ```
 
-- Il **Volante** guarda verso il **POSTO** libero, e la macchina va avanti dalla parte opposta (verso il cofano).
-- Le **ruote** vanno agli angoli del pianale: piazzale stando **fuori** dalla macchina, così la ruota esce verso l'esterno.
-- **Avanti** e **Indietro** possono stare dove vuoi, basta che siano attaccati alla macchina (qui sono ai lati del volante).
-- Il resto (rosso, giallo) sono normali blocchi di cemento: puoi usare qualsiasi blocco, anche vetro, lana o legno.
+- Il **Volante** guarda verso il posto di chi guida (con o senza sedile), e la macchina va avanti dalla parte opposta.
+- Le **ruote** e gli **sportelli** si piazzano stando **fuori** dalla macchina; i **vetri** stando **dentro**.
+- Il resto (rosso, giallo) sono normali blocchi di cemento: puoi usare qualsiasi blocco, anche lana o legno.
 
 **Come si guida:**
 
@@ -217,21 +264,25 @@ I pezzi per costruire le macchine sono nella scheda **Pistoni, ascensore e auto*
              └────────── Shift: scendi, si raddrizza e torna fatta di blocchi ◄──────┘
 ```
 
-| Tasto | Cosa fa | Serve |
-|---|---|---|
-| **W** | avanti | il Pulsante Avanti |
-| **S** | indietro (e freno) | il Pulsante Indietro |
-| **A / D** | sterza a sinistra / destra (il volante gira davvero) | |
-| **Spazio** | clacson (bip bip!) | |
-| **Shift** | scendi: la macchina si parcheggia e torna fatta di blocchi, così la puoi modificare | |
+| Tasto | Cosa fa |
+|---|---|
+| **W** | avanti |
+| **S** | indietro (e freno) |
+| **A / D** | sterza a sinistra / destra (il volante gira davvero) |
+| **Spazio** | clacson (bip bip!) |
+| **Shift** | scendi: la macchina si parcheggia e torna fatta di blocchi, così la puoi modificare |
 
-Senza il pulsante giusto la macchina non parte e te lo dice. Mentre va, le ruote girano e i pulsanti si abbassano.
+**Passeggeri:** gli amici si siedono sui sedili (clic destro) prima di partire, e quando chi guida parte viaggiano con
+lui, ognuno sul suo sedile. Si può anche salire mentre la macchina è ferma ma accesa: clic destro sulla macchina vicino
+al sedile libero. Quando scende chi guida, scendono tutti e la macchina si parcheggia; un passeggero che scende da solo
+si ritrova di fianco alla macchina.
 
 Altre regole:
 - Sale da sola sui gradini alti un blocco; contro un muro si ferma. Gli animali in mezzo alla strada vengono spinti via.
 - La macchina è tutto quello che è attaccato al volante, dall'altezza delle ruote in su: il terreno, l'erba, gli alberi
   e la strada sotto non vengono mai presi. Al massimo 400 blocchi; se tocca una casa o un muro, staccala di un blocco.
-- Per ora bauli, cartelli e altri blocchi "con dentro qualcosa" non viaggiano con la macchina.
+- Quando parte, gli sportelli si chiudono da soli.
+- Il contenuto dei portabagagli (e di barili, fornaci...) viaggia con la macchina; i bauli normali e i cartelli invece no.
 
 ## Installazione
 
@@ -268,7 +319,7 @@ Se un mod è installato senza quello che possiede la scheda, i suoi oggetti torn
 | **Lastre verticali** | `lastre-verticali/` | 101 lastre messe in piedi, per muri sottili e stanzette |
 | **Asfalto** | `asfalto/` | Asfalto pieno, con riga tratteggiata o continua, cartelli stradali, jersey e lampioni |
 | **Nuvole** | `nuvole/` | Cubo, lastra e scalini di nuvola che restano sospesi in aria (clic destro verso il cielo), colonne greche di marmo (base, fusto, capitello) e trabeazione |
-| **Arredamento** | `arredamento/` | Scheda "Casa" con 21 mobili (e le persiane, se installate): sedie (ci si siede, accovacciati per alzarti) e tavoli che si uniscono in 4 legni; abat-jour, lampada da terra e lampadario che si accendono col clic o con l'interruttore della luce (accende tutte le lampade entro 8 blocchi); comodino e cassettiera coi cassetti che escono, armadio (54 caselle) e frigorifero che aprono le ante; lavandino della cucina e del bagno (acqua che scorre, riempi secchi e bottiglie); fornello a 4 fuochi con le fiamme azzurre (ci appoggi il cibo crudo, lo accendi e il cibo cotto salta fuori); water con lo sciacquone (clic da seduto); televisore con 4 canali animati |
+| **Arredamento** | `arredamento/` | Scheda "Casa" con 22 mobili (e le persiane, se installate): sedie (ci si siede, accovacciati per alzarti) e tavoli che si uniscono in 4 legni; abat-jour, lampada da terra e lampadario che si accendono col clic o con l'interruttore della luce (accende tutte le lampade entro 8 blocchi); comodino e cassettiera coi cassetti che escono, armadio (54 caselle) e frigorifero che aprono le ante; lavandino della cucina e del bagno (acqua che scorre, riempi secchi e bottiglie); fornello a 4 fuochi con le fiamme azzurre (ci metti le padelle, nelle padelle il cibo crudo, lo accendi e il cibo cotto salta fuori); specchio da muro (i pezzi vicini si uniscono in uno specchio grande) in cui vedi riflessi te stesso e gli animali; water con lo sciacquone (clic da seduto); televisore con 4 canali animati |
 
 | Cubo del Giorno | Persiane | Lastre verticali |
 |---|---|---|
@@ -278,9 +329,9 @@ Se un mod è installato senza quello che possiede la scheda, i suoi oggetti torn
 |---|---|
 | ![](asfalto/anteprime/0000_asfalto_a_incrocio.png) | ![](nuvole/anteprime/0002_nuvole_c_isola.png) |
 
-| Arredamento: la casa | Fornello acceso | Armadio aperto |
-|---|---|---|
-| ![](arredamento/anteprime/0003_arredamento_d_panoramica.png) | ![](arredamento/anteprime/0005_arredamento_m_fornello.png) | ![](arredamento/anteprime/0007_arredamento_k_armadio_comodino.png) |
+| Arredamento: la casa | Fornello con le padelle | Specchio | Armadio aperto |
+|---|---|---|---|
+| ![](arredamento/anteprime/0003_arredamento_d_panoramica.png) | ![](arredamento/anteprime/0005_arredamento_m_fornello.png) | ![](arredamento/anteprime/0007_arredamento_n_specchio.png) | ![](arredamento/anteprime/0009_arredamento_k_armadio_comodino.png) |
 
 ## Per sviluppatori
 

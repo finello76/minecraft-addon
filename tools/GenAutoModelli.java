@@ -7,7 +7,7 @@ import java.util.Locale;
 /**
  * Genera i modelli (block model, blockstate, item) dei pezzi per le automobili.
  * Ogni pezzo ha tre varianti: "tutto" (il blocco normale), "base" (solo il cubo) e "mobile" (solo la parte che si muove:
- * la ruota o il volante; per i pulsanti e' il bottone premuto).
+ * la ruota o il volante).
  *
  * Uso: java tools/GenAutoModelli.java src/main/resources/assets/superpistoni
  */
@@ -40,15 +40,7 @@ public class GenAutoModelli {
 		model(models, "volante_mobile", "cruscotto", volante);
 		blockstate(states, "volante", "volante", "volante_base", "volante_mobile");
 		item(items, "volante");
-
-		// ---- pulsanti: cubo del cruscotto + bottone sopra (alto o premuto)
-		for (String nome : new String[] {"avanti", "indietro"}) {
-			String tex = "pulsante_" + nome;
-			model(models, "pulsante_" + nome, "cruscotto", concat(cuboCruscotto, List.of(bottone(tex, 2.0))));
-			model(models, "pulsante_" + nome + "_premuto", "cruscotto", concat(cuboCruscotto, List.of(bottone(tex, 0.75))));
-			blockstate(states, "pulsante_" + nome, "pulsante_" + nome, "pulsante_" + nome, "pulsante_" + nome + "_premuto");
-			item(items, "pulsante_" + nome);
-		}
+		// sportelli, sedili, portabagagli e vetri: vedi tools/GenAutoPezzi.java
 	}
 
 	// ------------------------------------------------------------------ pezzi
@@ -151,16 +143,6 @@ public class GenAutoModelli {
 		return el;
 	}
 
-	/** Bottone rotondo sopra il cubo: alto {@code altezza} pixel. */
-	static String bottone(String tex, double altezza) {
-		return box(3, 16, 3, 13, 16 + altezza, 13,
-			face("up", 0, 0, 16, 16, tex),
-			face("north", 0, 14, 16, 16, tex),
-			face("south", 0, 14, 16, 16, tex),
-			face("east", 0, 14, 16, 16, tex),
-			face("west", 0, 14, 16, 16, tex));
-	}
-
 	// ------------------------------------------------------------------ json
 
 	static String box(double x0, double y0, double z0, double x1, double y1, double z1, String... faces) {
@@ -206,9 +188,7 @@ public class GenAutoModelli {
 			"\"battistrada\": \"" + NS + ":block/auto_battistrada\"",
 			"\"cerchione\": \"" + NS + ":block/auto_cerchione\"",
 			"\"volante\": \"" + NS + ":block/auto_volante\"",
-			"\"clacson\": \"" + NS + ":block/auto_clacson\"",
-			"\"pulsante_avanti\": \"" + NS + ":block/auto_pulsante_avanti\"",
-			"\"pulsante_indietro\": \"" + NS + ":block/auto_pulsante_indietro\"");
+			"\"clacson\": \"" + NS + ":block/auto_clacson\"");
 		String json = "{\n  \"parent\": \"minecraft:block/block\",\n  \"textures\": {" + textures + "},\n  \"elements\": [\n    "
 			+ String.join(",\n    ", elements) + "\n  ]\n}\n";
 		Files.writeString(new File(dir, name + ".json").toPath(), json);

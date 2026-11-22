@@ -2,11 +2,17 @@ package it.finello76.minecraft.addon.auto;
 
 import it.finello76.minecraft.addon.auto.PezzoAutoBlock.Tipo;
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.IdentityHashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializer;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -15,6 +21,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
+import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
@@ -27,11 +34,14 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.vehicle.DismountHelper;
 import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
@@ -42,15 +52,19 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * Una macchina in viaggio: i blocchi della macchina, tolti dal mondo e disegnati tutti insieme, che si guidano come
- * una barca (W/S avanti e indietro, A/D per sterzare, spazio per il clacson). Quando chi guida scende, la macchina si
- * parcheggia: si raddrizza sulla griglia e torna a essere fatta di blocchi.
+ * una barca (W/S avanti e indietro, A/D per sterzare, spazio per il clacson). Quando chi guida scende, scendono tutti e
+ * la macchina si parcheggia: si raddrizza sulla griglia e torna a essere fatta di blocchi.
  * <p>
  * La posizione dell'entita' e' il centro della macchina all'altezza del fondo delle ruote. Come le barche, il movimento
- * lo calcola il computer di chi guida.
+ * lo calcola il computer di chi guida. Il posto 0 e' quello di chi guida (dietro al volante); gli altri posti sono i
+ * sedili della macchina.
  */
 public class Automobile extends Entity {
 	public static final EntityDataSerializer<Carrozzeria> SERIALIZER = EntityDataSerializer.forValueType(Carrozzeria.STREAM_CODEC);
+	public static final EntityDataSerializer<List<Integer>> SERIALIZER_POSTI = EntityDataSerializer.forValueType(ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list()));
 	private static final EntityDataAccessor<Carrozzeria> DATA_CARROZZERIA = SynchedEntityData.defineId(Automobile.class, SERIALIZER);
+	/** Per ogni passeggero (nell'ordine dei passeggeri) il numero del posto dove e' seduto. */
+	private static final EntityDataAccessor<List<Integer>> DATA_POSTI = SynchedEntityData.defineId(Automobile.class, SERIALIZER_POSTI);
 
 	/** Velocita' massima in avanti (blocchi per tick): 9 blocchi al secondo. */
 	public static final float MAX_AVANTI = 0.45F;
@@ -65,15 +79,27 @@ public class Automobile extends Entity {
 	private static final double GRADINO = 1.0;
 	private static final int FLAGS_METTI = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
 
+	/** Un posto a sedere nel sistema della macchina: dove si appoggia il sedere e dove mettere i piedi quando si parcheggia. */
+	public record Posto(double x, double y, double z, double piedi) {
+	}
+
 	// ---------------------------------------------------------------- dati ricavati dalla carrozzeria
 
 	/** Le scatole di collisione nel sistema della macchina: {x, z, yBasso, yAlto}. */
 	private List<double[]> scatole = List.of();
-	private boolean haAvanti;
-	private boolean haIndietro;
-	private double sediliX;
-	private double sedileY;
-	private double sedileZ;
+	private List<Posto> posti = List.of(new Posto(0.0, 1.0, 0.0, 1.0));
+
+	/** Il contenuto dei blocchi con dentro qualcosa (portabagagli...), uno per pezzo; vuoto se non c'e' niente. Solo sul server. */
+	private List<CompoundTag> dati = List.of();
+
+	// ---------------------------------------------------------------- passeggeri (server)
+
+	private final Map<Entity, Integer> postoDi = new IdentityHashMap<>();
+	/** Chi era seduto sui sedili quando la macchina e' partita, con il suo posto (lo usa {@link Montaggio}). */
+	final Map<Entity, Integer> sedutiAllaPartenza = new LinkedHashMap<>();
+	private int postoPrenotato = -1;
+	private @Nullable Vec3 puntoCliccato;
+	private boolean scendonoTutti;
 
 	// ---------------------------------------------------------------- guida (sul computer di chi guida)
 
@@ -81,8 +107,6 @@ public class Automobile extends Entity {
 	private float sterzo;
 	private float deltaRotazione;
 	private double velocitaY;
-	private boolean premevaAvanti;
-	private boolean premevaIndietro;
 
 	// ---------------------------------------------------------------- animazioni (su tutti i computer)
 
@@ -90,7 +114,6 @@ public class Automobile extends Entity {
 	private float giroRuoteO;
 	private float sterzoVisto;
 	private float sterzoVistoO;
-	private int premuto;
 
 	// ---------------------------------------------------------------- server
 
@@ -109,6 +132,7 @@ public class Automobile extends Entity {
 	@Override
 	protected void defineSynchedData(final SynchedEntityData.Builder builder) {
 		builder.define(DATA_CARROZZERIA, Carrozzeria.VUOTA);
+		builder.define(DATA_POSTI, List.of());
 	}
 
 	public Carrozzeria getCarrozzeria() {
@@ -118,6 +142,15 @@ public class Automobile extends Entity {
 	public void setCarrozzeria(final Carrozzeria carrozzeria) {
 		this.entityData.set(DATA_CARROZZERIA, carrozzeria);
 		this.ricalcola();
+	}
+
+	/** Il contenuto salvato dei blocchi (stesso ordine dei pezzi; tag vuoto = niente). */
+	public void setDati(final List<CompoundTag> dati) {
+		this.dati = List.copyOf(dati);
+	}
+
+	public List<Posto> posti() {
+		return this.posti;
 	}
 
 	@Override
@@ -131,8 +164,6 @@ public class Automobile extends Entity {
 	private void ricalcola() {
 		Carrozzeria carrozzeria = this.getCarrozzeria();
 		List<double[]> nuove = new ArrayList<>();
-		this.haAvanti = false;
-		this.haIndietro = false;
 		Carrozzeria.Pezzo volante = null;
 		for (Carrozzeria.Pezzo pezzo : carrozzeria.pezzi()) {
 			BlockState stato = pezzo.stato();
@@ -140,32 +171,53 @@ public class Automobile extends Entity {
 			if (!forma.isEmpty()) {
 				nuove.add(new double[] {pezzo.x(), pezzo.z(), pezzo.y() + forma.min(Direction.Axis.Y), pezzo.y() + forma.max(Direction.Axis.Y)});
 			}
-			this.haAvanti |= PezzoAutoBlock.is(stato, Tipo.AVANTI);
-			this.haIndietro |= PezzoAutoBlock.is(stato, Tipo.INDIETRO);
 			if (volante == null && PezzoAutoBlock.is(stato, Tipo.VOLANTE)) {
 				volante = pezzo;
 			}
 		}
 		this.scatole = nuove;
 
-		// chi guida si siede dietro al volante (a nord, nel sistema della macchina), sul sedile se c'e'
+		// posto 0: chi guida si siede dietro al volante (a nord, nel sistema della macchina), sul sedile se c'e'
+		List<Posto> nuoviPosti = new ArrayList<>();
+		Carrozzeria.Pezzo sedileAutista = null;
 		if (volante != null) {
-			this.sediliX = volante.x();
-			this.sedileZ = volante.z() - 1.0F;
-			this.sedileY = volante.y() + 0.4;
+			double x = volante.x();
+			double z = volante.z() - 1.0;
+			double y = volante.y() + 0.4;
+			double piedi = volante.y();
 			for (Carrozzeria.Pezzo pezzo : carrozzeria.pezzi()) {
-				if (pezzo.x() == volante.x() && pezzo.z() == this.sedileZ && pezzo.y() == volante.y()) {
-					VoxelShape forma = pezzo.stato().getCollisionShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
-					if (!forma.isEmpty()) {
-						this.sedileY = pezzo.y() + forma.max(Direction.Axis.Y);
+				if (pezzo.x() == volante.x() && pezzo.z() == z && pezzo.y() == volante.y()) {
+					if (pezzo.stato().getBlock() instanceof SedileBlock) {
+						sedileAutista = pezzo;
+						y = pezzo.y() + SedileBlock.ALTEZZA;
+						piedi = y;
+					} else {
+						VoxelShape forma = pezzo.stato().getCollisionShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
+						if (!forma.isEmpty()) {
+							y = pezzo.y() + forma.max(Direction.Axis.Y);
+							piedi = y;
+						}
 					}
 				}
 			}
+			nuoviPosti.add(new Posto(x, y, z, piedi));
 		} else {
-			this.sediliX = 0.0;
-			this.sedileZ = 0.0;
-			this.sedileY = 1.0;
+			nuoviPosti.add(new Posto(0.0, 1.0, 0.0, 1.0));
 		}
+		// gli altri posti: i sedili, prima quelli davanti
+		List<Carrozzeria.Pezzo> sedili = new ArrayList<>();
+		for (Carrozzeria.Pezzo pezzo : carrozzeria.pezzi()) {
+			if (pezzo.stato().getBlock() instanceof SedileBlock && pezzo != sedileAutista) {
+				sedili.add(pezzo);
+			}
+		}
+		sedili.sort(Comparator.comparingDouble((Carrozzeria.Pezzo p) -> -p.z()).thenComparingDouble(p -> -p.x()).thenComparingInt(Carrozzeria.Pezzo::y));
+		for (Carrozzeria.Pezzo sedile : sedili) {
+			double y = sedile.y() + SedileBlock.ALTEZZA;
+			nuoviPosti.add(new Posto(sedile.x(), y, sedile.z(), y));
+		}
+		this.posti = List.copyOf(nuoviPosti);
+
 		if (this.scatole != null) {
 			this.setBoundingBox(this.makeBoundingBox());
 		}
@@ -174,11 +226,13 @@ public class Automobile extends Entity {
 	@Override
 	protected void addAdditionalSaveData(final ValueOutput output) {
 		output.store("carrozzeria", Carrozzeria.CODEC, this.getCarrozzeria());
+		output.store("dati", CompoundTag.CODEC.listOf(), this.dati);
 	}
 
 	@Override
 	protected void readAdditionalSaveData(final ValueInput input) {
 		this.setCarrozzeria(input.read("carrozzeria", Carrozzeria.CODEC).orElse(Carrozzeria.VUOTA));
+		this.dati = input.read("dati", CompoundTag.CODEC.listOf()).orElse(List.of());
 	}
 
 	// ================================================================ geometria
@@ -370,29 +424,10 @@ public class Automobile extends Entity {
 		}
 	}
 
-	/** Comandi di chi guida (sul suo computer): W/S con i pulsanti Avanti/Indietro, A/D con il volante. */
+	/** Comandi di chi guida (sul suo computer): W/S avanti e indietro, A/D sterzo. */
 	private void guida(final Player autista) {
 		boolean avanti = autista.zza > 0.1F;
 		boolean indietro = autista.zza < -0.1F;
-		if (avanti && !this.haAvanti) {
-			if (!this.premevaAvanti) {
-				autista.sendOverlayMessage(Component.translatable("auto.manca_avanti"));
-			}
-			this.premevaAvanti = true;
-			avanti = false;
-		} else {
-			this.premevaAvanti = avanti;
-		}
-		if (indietro && !this.haIndietro) {
-			if (!this.premevaIndietro) {
-				autista.sendOverlayMessage(Component.translatable("auto.manca_indietro"));
-			}
-			this.premevaIndietro = true;
-			indietro = false;
-		} else {
-			this.premevaIndietro = indietro;
-		}
-
 		if (avanti) {
 			this.velocita = this.velocita < 0.0F ? Math.min(0.0F, this.velocita + FRENATA) : Math.min(MAX_AVANTI, this.velocita + ACCELERAZIONE);
 		} else if (indietro) {
@@ -403,7 +438,6 @@ public class Automobile extends Entity {
 				this.velocita = 0.0F;
 			}
 		}
-		this.premuto = avanti ? 1 : indietro ? -1 : 0;
 
 		// A = sinistra (xxa > 0), D = destra
 		float voluto = Mth.clamp(autista.xxa, -1.0F, 1.0F);
@@ -429,7 +463,6 @@ public class Automobile extends Entity {
 			float girato = Mth.wrapDegrees(this.getYRot() - this.yRotO);
 			float voluto = Math.abs(strada) > 0.01 ? Mth.clamp(-girato / (CURVA * 0.7F) * Math.signum((float) strada), -1.0F, 1.0F) : this.sterzoVisto;
 			this.sterzoVisto += (voluto - this.sterzoVisto) * 0.4F;
-			this.premuto = strada > 0.02 ? 1 : strada < -0.02 ? -1 : 0;
 		}
 	}
 
@@ -463,14 +496,11 @@ public class Automobile extends Entity {
 
 	/** Bip! Due note insieme, come un clacson; dal volante escono le note musicali. */
 	private void clacson(final ServerLevel level) {
-		Vec3 volante = this.volanteNelMondo();
+		Posto autista = this.posti.getFirst();
+		Vec3 volante = this.position().add(this.ruota(autista.x(), autista.y() + 0.6, autista.z() + 1.0, this.getYRot()));
 		level.playSound(null, volante.x, volante.y, volante.z, SoundEvents.NOTE_BLOCK_BIT.value(), SoundSource.NEUTRAL, 1.6F, 0.71F);
 		level.playSound(null, volante.x, volante.y, volante.z, SoundEvents.NOTE_BLOCK_BIT.value(), SoundSource.NEUTRAL, 1.6F, 0.89F);
 		level.sendParticles(ParticleTypes.NOTE, volante.x, volante.y + 0.9, volante.z, 1, 0.0, 0.0, 0.0, 0.0);
-	}
-
-	private Vec3 volanteNelMondo() {
-		return this.position().add(this.ruota(this.sediliX, this.sedileY + 0.6, this.sedileZ + 1.0, this.getYRot()));
 	}
 
 	/** Gli animali e i mostri sulla strada vengono spinti via (senza farsi male). */
@@ -494,18 +524,98 @@ public class Automobile extends Entity {
 
 	@Override
 	public InteractionResult interact(final Player player, final InteractionHand hand, final Vec3 location) {
-		if (player.isSecondaryUseActive() || this.isVehicle()) {
+		if (player.isSecondaryUseActive() || player.isPassenger() || !this.canAddPassenger(player)) {
 			return InteractionResult.PASS;
 		}
 		if (!this.level().isClientSide()) {
-			return player.startRiding(this, true, true) ? InteractionResult.SUCCESS : InteractionResult.PASS;
+			this.puntoCliccato = location;
+			boolean salito = player.startRiding(this, true, true);
+			this.puntoCliccato = null;
+			return salito ? InteractionResult.SUCCESS : InteractionResult.PASS;
 		}
 		return InteractionResult.SUCCESS;
 	}
 
+	/** Fa salire {@code entity} proprio sul posto {@code posto} (usato quando la macchina parte con gente sui sedili). */
+	public boolean faiSalire(final Entity entity, final int posto) {
+		this.postoPrenotato = posto;
+		boolean salito = entity.startRiding(this, true, true);
+		this.postoPrenotato = -1;
+		return salito;
+	}
+
 	@Override
 	protected boolean canAddPassenger(final Entity passenger) {
-		return this.getPassengers().isEmpty();
+		return this.getPassengers().size() < this.posti.size();
+	}
+
+	@Override
+	protected void addPassenger(final Entity passenger) {
+		super.addPassenger(passenger);
+		if (!this.level().isClientSide()) {
+			this.postoDi.put(passenger, this.scegliPosto(passenger));
+			this.aggiornaPosti();
+		}
+	}
+
+	/** Il primo che sale guida; gli altri si siedono sul sedile prenotato, o su quello libero piu' vicino a dove hanno cliccato. */
+	private int scegliPosto(final Entity passenger) {
+		List<Integer> liberi = new ArrayList<>();
+		for (int i = 0; i < this.posti.size(); i++) {
+			if (!this.postoDi.containsValue(i)) {
+				liberi.add(i);
+			}
+		}
+		if (liberi.isEmpty()) {
+			return 0;
+		}
+		if (this.postoPrenotato >= 0 && liberi.contains(this.postoPrenotato)) {
+			return this.postoPrenotato;
+		}
+		if (liberi.contains(0) && this.getFirstPassenger() == passenger) {
+			return 0;
+		}
+		liberi.remove(Integer.valueOf(0));
+		if (liberi.isEmpty()) {
+			return 0;
+		}
+		if (this.puntoCliccato == null) {
+			return liberi.getFirst();
+		}
+		// il punto cliccato (rispetto alla macchina) riportato nel sistema della macchina
+		Vec3 locale = this.puntoCliccato.yRot((float) Math.toRadians(this.getYRot()));
+		int migliore = liberi.getFirst();
+		double distanza = Double.MAX_VALUE;
+		for (int i : liberi) {
+			Posto p = this.posti.get(i);
+			double d = Mth.square(p.x() - locale.x) + Mth.square(p.z() - locale.z);
+			if (d < distanza) {
+				distanza = d;
+				migliore = i;
+			}
+		}
+		return migliore;
+	}
+
+	private void aggiornaPosti() {
+		List<Integer> elenco = new ArrayList<>();
+		List<Entity> passeggeri = this.getPassengers();
+		for (int i = 0; i < passeggeri.size(); i++) {
+			elenco.add(this.postoDi.getOrDefault(passeggeri.get(i), i));
+		}
+		this.entityData.set(DATA_POSTI, List.copyOf(elenco));
+	}
+
+	/** Il posto dove e' seduto il passeggero (su server e client). */
+	public int postoDi(final Entity passenger) {
+		Integer server = this.postoDi.get(passenger);
+		if (server != null) {
+			return server;
+		}
+		int i = this.getPassengers().indexOf(passenger);
+		List<Integer> elenco = this.entityData.get(DATA_POSTI);
+		int posto = i >= 0 && i < elenco.size() ? elenco.get(i) : Math.max(i, 0);
+		return Mth.clamp(posto, 0, this.posti.size() - 1);
 	}
 
 	@Override
@@ -515,13 +625,14 @@ public class Automobile extends Entity {
 
 	@Override
 	protected Vec3 getPassengerAttachmentPoint(final Entity passenger, final EntityDimensions dimensions, final float scale) {
-		return this.ruota(this.sediliX, this.sedileY, this.sedileZ, this.getYRot());
+		Posto posto = this.posti.get(this.postoDi(passenger));
+		return this.ruota(posto.x(), posto.y(), posto.z(), this.getYRot());
 	}
 
 	@Override
 	protected void positionRider(final Entity passenger, final Entity.MoveFunction moveFunction) {
 		super.positionRider(passenger, moveFunction);
-		// chi guida gira insieme alla macchina
+		// chi e' seduto gira insieme alla macchina
 		if (passenger.isLocalInstanceAuthoritative()) {
 			passenger.setYRot(passenger.getYRot() + this.deltaRotazione);
 			passenger.setYHeadRot(passenger.getYHeadRot() + this.deltaRotazione);
@@ -534,7 +645,7 @@ public class Automobile extends Entity {
 		passenger.yRotO += this.limitaRotazione(passenger);
 	}
 
-	/** Chi guida puo' girare la testa ma il corpo resta seduto dritto. */
+	/** Chi e' seduto puo' girare la testa ma il corpo resta seduto dritto. */
 	private float limitaRotazione(final Entity passenger) {
 		passenger.setYBodyRot(this.getYRot());
 		float delta = Mth.wrapDegrees(passenger.getYRot() - this.getYRot());
@@ -545,32 +656,73 @@ public class Automobile extends Entity {
 
 	@Override
 	protected void removePassenger(final Entity passenger) {
+		boolean autista = this.getFirstPassenger() == passenger;
+		Integer posto = this.postoDi.remove(passenger);
 		super.removePassenger(passenger);
-		if (!this.level().isClientSide() && !this.isRemoved() && !this.isVehicle()) {
-			if (!this.parcheggia(passenger) && passenger instanceof Player player) {
-				player.sendOverlayMessage(Component.translatable("auto.niente_parcheggio"));
-				this.prossimoTentativo = 40;
-			}
+		if (this.level().isClientSide() || this.isRemoved() || this.scendonoTutti) {
+			return;
+		}
+		this.aggiornaPosti();
+		if (!autista && this.isVehicle()) {
+			return; // e' sceso solo un passeggero: la macchina resta in viaggio
+		}
+
+		// e' sceso chi guida: scendono tutti e la macchina si parcheggia (chi guida per primo nell'elenco)
+		Map<Entity, Integer> scendono = new LinkedHashMap<>();
+		scendono.put(passenger, posto == null ? 0 : posto);
+		List<Entity> altri = List.copyOf(this.getPassengers());
+		for (Entity altro : altri) {
+			scendono.put(altro, this.postoDi(altro));
+		}
+		this.scendonoTutti = true;
+		for (Entity altro : altri) {
+			altro.stopRiding();
+		}
+		this.postoDi.clear();
+		this.aggiornaPosti();
+		this.scendonoTutti = false;
+		if (!this.parcheggiaTutti(scendono) && passenger instanceof Player player) {
+			player.sendOverlayMessage(Component.translatable("auto.niente_parcheggio"));
+			this.prossimoTentativo = 40;
 		}
 	}
 
 	@Override
 	public Vec3 getDismountLocationForPassenger(final LivingEntity passenger) {
-		// se non si e' potuta parcheggiare: si scende sul tetto vicino al sedile
-		Vec3 sedile = this.position().add(this.ruota(this.sediliX, 0.0, this.sedileZ, this.getYRot()));
-		return new Vec3(sedile.x, this.getBoundingBox().maxY, sedile.z);
+		// un passeggero che scende mentre si viaggia: di fianco alla macchina, dalla parte del suo sedile
+		Posto posto = this.posti.get(this.postoDi(passenger));
+		double verso = posto.x() >= 0 ? 1.0 : -1.0;
+		for (int k = 1; k <= 8; k++) {
+			Vec3 fuori = this.position().add(this.ruota(posto.x() + verso * k, posto.piedi(), posto.z(), this.getYRot()));
+			Vec3 trovato = DismountHelper.findSafeDismountLocation(passenger.getType(), this.level(), BlockPos.containing(fuori), true);
+			if (trovato != null && !this.getBoundingBox().contains(trovato.add(0.0, 0.5, 0.0))) {
+				return trovato;
+			}
+		}
+		// se proprio non c'e' posto: sul tetto, sopra al sedile
+		Vec3 sopra = this.position().add(this.ruota(posto.x(), 0.0, posto.z(), this.getYRot()));
+		return new Vec3(sopra.x, this.getBoundingBox().maxY, sopra.z);
 	}
 
 	// ================================================================ parcheggio
+
+	/** Parcheggia senza nessuno da far scendere (la macchina e' rimasta vuota). */
+	public boolean parcheggia(final @Nullable Entity scendendo) {
+		Map<Entity, Integer> scendono = new LinkedHashMap<>();
+		if (scendendo != null) {
+			scendono.put(scendendo, 0);
+		}
+		return this.parcheggiaTutti(scendono);
+	}
 
 	/**
 	 * La macchina si raddrizza (di 90 gradi in 90 gradi), si allinea alla griglia e torna fatta di blocchi.
 	 * Se non c'e' posto (la macchina e' dentro un muro...) prova un po' piu' in alto o di lato; se proprio non ci sta resta
 	 * una macchina in viaggio, e ci si puo' risalire con un clic.
 	 *
-	 * @param scendendo chi e' appena sceso: viene messo in piedi al posto del sedile
+	 * @param scendono chi e' appena sceso, con il suo posto: viene messo in piedi al posto del suo sedile
 	 */
-	public boolean parcheggia(final @Nullable Entity scendendo) {
+	public boolean parcheggiaTutti(final Map<Entity, Integer> scendono) {
 		Level level = this.level();
 		List<Carrozzeria.Pezzo> pezzi = this.getCarrozzeria().pezzi();
 		if (pezzi.isEmpty()) {
@@ -606,13 +758,17 @@ public class Automobile extends Entity {
 				continue;
 			}
 
-			// i blocchi pieni prima, poi quelli appoggiati (torce, pulsanti...)
-			List<BlockState> stati = new ArrayList<>(pezzi.size());
-			for (Carrozzeria.Pezzo pezzo : pezzi) {
-				stati.add(pezzo.stato().rotate(rotazione));
-			}
 			for (int i = 0; i < posti.size(); i++) {
-				level.setBlock(posti.get(i), stati.get(i), FLAGS_METTI);
+				level.setBlock(posti.get(i), pezzi.get(i).stato().rotate(rotazione), FLAGS_METTI);
+			}
+			// il contenuto dei portabagagli (e degli altri blocchi con dentro qualcosa)
+			for (int i = 0; i < posti.size() && i < this.dati.size(); i++) {
+				CompoundTag tag = this.dati.get(i);
+				BlockEntity be = tag.isEmpty() ? null : level.getBlockEntity(posti.get(i));
+				if (be != null) {
+					be.loadWithComponents(TagValueInput.create(ProblemReporter.DISCARDING, level.registryAccess(), tag));
+					be.setChanged();
+				}
 			}
 			for (int i = 0; i < posti.size(); i++) {
 				BlockPos pos = posti.get(i);
@@ -628,16 +784,21 @@ public class Automobile extends Entity {
 				level.updateNeighborsAt(pos, stato.getBlock());
 			}
 
-			if (scendendo != null) {
-				Vec3 sedile = this.ruota(this.sediliX, 0.0, this.sedileZ, yaw);
-				double piede = baseY + prova[1] + this.sedileY - 0.4;
-				for (int i = 0; i < pezzi.size(); i++) {
-					// se il sedile e' un blocco (scalino, lastra...) si scende in piedi sopra
-					if (pezzi.get(i).x() == (float) this.sediliX && pezzi.get(i).z() == (float) this.sedileZ) {
-						piede = Math.max(piede, baseY + prova[1] + this.sedileY);
-					}
+			// chi scende si ritrova in piedi al suo posto
+			boolean primoCheScende = true;
+			for (Map.Entry<Entity, Integer> scende : scendono.entrySet()) {
+				Posto posto = this.posti.get(Mth.clamp(scende.getValue(), 0, this.posti.size() - 1));
+				Vec3 off = this.ruota(posto.x(), 0.0, posto.z(), yaw);
+				double x = baseX + prova[0] + off.x;
+				double y = baseY + prova[1] + posto.piedi();
+				double z = baseZ + prova[2] + off.z;
+				Entity entity = scende.getKey();
+				if (entity.getVehicle() == null && !primoCheScende) {
+					entity.teleportTo(x, y, z);
+				} else {
+					entity.setPos(x, y, z);
 				}
-				scendendo.setPos(baseX + prova[0] + sedile.x, piede, baseZ + prova[2] + sedile.z);
+				primoCheScende = false;
 			}
 			level.playSound(null, posti.getFirst(), SoundEvents.IRON_DOOR_OPEN, SoundSource.BLOCKS, 0.6F, 1.3F);
 			this.discard();
@@ -686,10 +847,5 @@ public class Automobile extends Entity {
 
 	public float sterzo(final float partialTicks) {
 		return Mth.lerp(partialTicks, this.sterzoVistoO, this.sterzoVisto);
-	}
-
-	/** 1 = si sta premendo Avanti, -1 = Indietro, 0 = niente. */
-	public int premuto() {
-		return this.premuto;
 	}
 }

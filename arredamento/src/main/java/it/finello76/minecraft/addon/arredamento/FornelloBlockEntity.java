@@ -37,7 +37,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import org.slf4j.Logger;
 
 /**
- * I 4 fuochi del fornello: come il falo', ci appoggi il cibo crudo e quando il fornello e' acceso si cuoce (3 volte piu'
+ * I 4 fuochi del fornello: come sul falo', il cibo crudo (nelle padelle) quando il fornello e' acceso si cuoce (3 volte piu'
  * in fretta del falo') e salta fuori davanti al fornello.
  */
 public class FornelloBlockEntity extends BlockEntity implements Clearable {
@@ -104,24 +104,22 @@ public class FornelloBlockEntity extends BlockEntity implements Clearable {
 		}
 	}
 
-	/** Appoggia un pezzo di cibo crudo su un fuoco libero; falso se non si cuoce o i fuochi sono pieni. */
-	public boolean metti(ServerLevel level, LivingEntity chi, ItemStack cibo) {
-		for (int i = 0; i < FUOCHI; i++) {
-			if (items.get(i).isEmpty()) {
-				Optional<RecipeHolder<CampfireCookingRecipe>> ricetta = level.recipeAccess()
-					.getRecipeFor(RecipeType.CAMPFIRE_COOKING, new SingleRecipeInput(cibo), level);
-				if (ricetta.isEmpty()) {
-					return false;
-				}
-				tempo[i] = Math.max(20, ricetta.get().value().cookingTime() / VELOCITA);
-				progresso[i] = 0;
-				items.set(i, cibo.consumeAndReturn(1, chi));
-				level.gameEvent(GameEvent.BLOCK_CHANGE, getBlockPos(), GameEvent.Context.of(chi, getBlockState()));
-				aggiorna();
-				return true;
-			}
+	/** Mette un pezzo di cibo crudo nella padella del fuoco {@code i}; falso se non si cuoce o la padella e' piena. */
+	public boolean metti(ServerLevel level, LivingEntity chi, ItemStack cibo, int i) {
+		if (!items.get(i).isEmpty()) {
+			return false;
 		}
-		return false;
+		Optional<RecipeHolder<CampfireCookingRecipe>> ricetta = level.recipeAccess()
+			.getRecipeFor(RecipeType.CAMPFIRE_COOKING, new SingleRecipeInput(cibo), level);
+		if (ricetta.isEmpty()) {
+			return false;
+		}
+		tempo[i] = Math.max(20, ricetta.get().value().cookingTime() / VELOCITA);
+		progresso[i] = 0;
+		items.set(i, cibo.consumeAndReturn(1, chi));
+		level.gameEvent(GameEvent.BLOCK_CHANGE, getBlockPos(), GameEvent.Context.of(chi, getBlockState()));
+		aggiorna();
+		return true;
 	}
 
 	/** Toglie tutto il cibo dai fuochi (accovacciato a mani vuote). */
@@ -190,6 +188,16 @@ public class FornelloBlockEntity extends BlockEntity implements Clearable {
 	public void preRemoveSideEffects(BlockPos pos, BlockState state) {
 		if (level != null) {
 			Containers.dropContents(level, pos, items);
+			// e le padelle che c'erano sui fuochi
+			int padelle = 0;
+			for (int i = 0; i < FUOCHI; i++) {
+				if (state.hasProperty(FornelloBlock.PADELLE[i]) && FornelloBlock.padella(state, i)) {
+					padelle++;
+				}
+			}
+			if (padelle > 0) {
+				Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), new ItemStack(Arredamento.PADELLA, padelle));
+			}
 		}
 	}
 }

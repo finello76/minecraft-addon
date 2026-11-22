@@ -13,5 +13,7 @@ public class ArredamentoClient implements ClientModInitializer {
 		EntityRendererRegistry.register(Arredamento.SEDUTA, NoopRenderer::new);
 		// il cibo sui fuochi del fornello
 		BlockEntityRenderers.register(Arredamento.FORNELLO_BE, FornelloRenderer::new);
+		// chi sta davanti allo specchio, riflesso
+		BlockEntityRenderers.register(Arredamento.SPECCHIO_BE, SpecchioRenderer::new);
 	}
 }

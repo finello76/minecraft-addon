@@ -5,6 +5,9 @@ import it.finello76.minecraft.addon.auto.Automobile;
 import it.finello76.minecraft.addon.auto.ModAuto;
 import it.finello76.minecraft.addon.auto.Montaggio;
 import it.finello76.minecraft.addon.auto.PezzoAutoBlock;
+import it.finello76.minecraft.addon.auto.PezzoUnibileBlock;
+import it.finello76.minecraft.addon.auto.SportelloBlock;
+import net.minecraft.world.level.block.Block;
 import java.util.Locale;
 import java.util.concurrent.CompletableFuture;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
@@ -53,16 +56,20 @@ public class AutoClientTest implements FabricClientGameTest {
 
 			// 1) la macchina parcheggiata, di tre quarti
 			Vec3 centro = Vec3.atBottomCenterOf(o);
-			shot(context, sp, centro.add(-4.0, 3.2, 5.5), centro.add(0, 0.8, 0.5), "auto_a_parcheggiata");
-			shot(context, sp, centro.add(3.5, 2.6, -4.0), centro.add(0, 1.0, 0.5), "auto_b_dietro");
+			shot(context, sp, centro.add(-4.5, 3.4, 6.5), centro.add(0, 1.0, 0.5), "auto_a_parcheggiata");
+			shot(context, sp, centro.add(4.0, 3.0, -5.5), centro.add(0, 1.0, 0.0), "auto_b_dietro");
+			// gli sportelli aperti (si aprono tutti e due i pezzi dello sportello doppio)
+			sp.getServer().runOnServer(server -> apriSportelli(server.overworld(), o, true));
+			shot(context, sp, centro.add(-5.0, 3.0, 1.5), centro.add(0, 1.0, 0.5), "auto_c_sportelli_aperti");
+			sp.getServer().runOnServer(server -> apriSportelli(server.overworld(), o, false));
 
 			// 2) si sale al volante
 			sp.getServer().runOnServer(server -> {
 				ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
 				player.getAbilities().flying = false;
 				player.onUpdateAbilities();
-				player.snapTo(o.getX() + 0.5, o.getY() + 1, o.getZ() - 0.5, 0.0F, 15.0F);
-				Montaggio.sali(server.overworld(), o.offset(0, 1, 1), player);
+				player.snapTo(o.getX() - 2.5, o.getY(), o.getZ() + 1.5, 0.0F, 15.0F);
+				Montaggio.sali(server.overworld(), o.offset(0, 1, 2), player);
 			});
 			context.waitTicks(10);
 			boolean seduto = sp.getServer().computeOnServer(server -> server.getPlayerList().getPlayers().getFirst().getVehicle() instanceof Automobile);
@@ -71,7 +78,7 @@ public class AutoClientTest implements FabricClientGameTest {
 			}
 			context.runOnClient(client -> client.player.setXRot(12.0F));
 			context.waitTicks(5);
-			context.takeScreenshot("auto_c_al_volante");
+			foto(context, "auto_d_al_volante");
 
 			// 3) si guida: W per 30 tick, poi W + A (curva a sinistra)
 			context.runOnClient(client -> client.options.setCameraType(CameraType.THIRD_PERSON_BACK));
@@ -79,7 +86,7 @@ public class AutoClientTest implements FabricClientGameTest {
 			context.waitTicks(30);
 			context.getInput().holdKey(options -> options.keyLeft);
 			context.waitTicks(10);
-			context.takeScreenshot("auto_d_curva");
+			foto(context, "auto_e_curva");
 			context.waitTicks(10);
 			context.getInput().releaseKey(options -> options.keyLeft);
 			context.getInput().releaseKey(options -> options.keyUp);
@@ -101,7 +108,7 @@ public class AutoClientTest implements FabricClientGameTest {
 			if (auto != 0 || volanti != 1) {
 				throw new AssertionError("Scendendo la macchina doveva parcheggiarsi (in viaggio: " + auto + ", volanti: " + volanti + ")");
 			}
-			shot(context, sp, dove.add(-4.5, 4.0, -4.5), dove.add(0, 0.8, 0), "auto_e_parcheggiata_dopo");
+			shot(context, sp, dove.add(-4.5, 4.0, -4.5), dove.add(0, 0.8, 0), "auto_f_parcheggiata_dopo");
 		}
 	}
 
@@ -117,29 +124,59 @@ public class AutoClientTest implements FabricClientGameTest {
 		}
 		BlockState ruota = ModAuto.RUOTA.defaultBlockState();
 		BlockState rosso = Blocks.CONCRETE.red().defaultBlockState();
-		// pianale con le 4 ruote agli angoli
-		level.setBlockAndUpdate(o.offset(-1, 0, -1), ruota.setValue(PezzoAutoBlock.FACING, Direction.WEST));
-		level.setBlockAndUpdate(o.offset(1, 0, -1), ruota.setValue(PezzoAutoBlock.FACING, Direction.EAST));
-		level.setBlockAndUpdate(o.offset(-1, 0, 2), ruota.setValue(PezzoAutoBlock.FACING, Direction.WEST));
-		level.setBlockAndUpdate(o.offset(1, 0, 2), ruota.setValue(PezzoAutoBlock.FACING, Direction.EAST));
-		for (int z = -1; z <= 2; z++) {
-			level.setBlockAndUpdate(o.offset(0, 0, z), rosso);
+		// pianale 3x6 con le 4 ruote agli angoli (la macchina guarda a sud, +z)
+		for (int x = -1; x <= 1; x++) {
+			for (int z = -2; z <= 3; z++) {
+				level.setBlockAndUpdate(o.offset(x, 0, z), rosso);
+			}
 		}
+		level.setBlockAndUpdate(o.offset(-1, 0, -2), ruota.setValue(PezzoAutoBlock.FACING, Direction.WEST));
+		level.setBlockAndUpdate(o.offset(1, 0, -2), ruota.setValue(PezzoAutoBlock.FACING, Direction.EAST));
+		level.setBlockAndUpdate(o.offset(-1, 0, 3), ruota.setValue(PezzoAutoBlock.FACING, Direction.WEST));
+		level.setBlockAndUpdate(o.offset(1, 0, 3), ruota.setValue(PezzoAutoBlock.FACING, Direction.EAST));
+		// cofano con i fari
+		level.setBlockAndUpdate(o.offset(-1, 1, 3), Blocks.CONCRETE.yellow().defaultBlockState());
+		level.setBlockAndUpdate(o.offset(0, 1, 3), rosso);
+		level.setBlockAndUpdate(o.offset(1, 1, 3), Blocks.CONCRETE.yellow().defaultBlockState());
+		// cruscotto con il volante in mezzo
+		level.setBlockAndUpdate(o.offset(-1, 1, 2), rosso);
+		level.setBlockAndUpdate(o.offset(0, 1, 2), ModAuto.VOLANTE.defaultBlockState().setValue(PezzoAutoBlock.FACING, Direction.NORTH));
+		level.setBlockAndUpdate(o.offset(1, 1, 2), rosso);
+		// sedile nero di chi guida e sedile crema dietro, con uno sportello doppio per parte
+		Block sportello = ModAuto.SPORTELLI.getFirst();
 		for (int z = 0; z <= 1; z++) {
-			level.setBlockAndUpdate(o.offset(-1, 0, z), rosso);
-			level.setBlockAndUpdate(o.offset(1, 0, z), rosso);
+			level.setBlockAndUpdate(o.offset(-1, 1, z), sportello.defaultBlockState().setValue(PezzoUnibileBlock.FACING, Direction.WEST));
+			level.setBlockAndUpdate(o.offset(1, 1, z), sportello.defaultBlockState().setValue(PezzoUnibileBlock.FACING, Direction.EAST));
 		}
-		// cruscotto: pulsante avanti, volante, pulsante indietro
-		level.setBlockAndUpdate(o.offset(-1, 1, 1), ModAuto.PULSANTE_AVANTI.defaultBlockState().setValue(PezzoAutoBlock.FACING, Direction.SOUTH));
-		level.setBlockAndUpdate(o.offset(0, 1, 1), ModAuto.VOLANTE.defaultBlockState().setValue(PezzoAutoBlock.FACING, Direction.NORTH));
-		level.setBlockAndUpdate(o.offset(1, 1, 1), ModAuto.PULSANTE_INDIETRO.defaultBlockState().setValue(PezzoAutoBlock.FACING, Direction.SOUTH));
-		// cofano con i fari e il retro
-		level.setBlockAndUpdate(o.offset(-1, 1, 2), Blocks.CONCRETE.yellow().defaultBlockState());
-		level.setBlockAndUpdate(o.offset(0, 1, 2), rosso);
-		level.setBlockAndUpdate(o.offset(1, 1, 2), Blocks.CONCRETE.yellow().defaultBlockState());
-		level.setBlockAndUpdate(o.offset(-1, 1, -1), rosso);
-		level.setBlockAndUpdate(o.offset(1, 1, -1), rosso);
-		level.setBlockAndUpdate(o.offset(0, 1, -1), rosso);
+		level.setBlockAndUpdate(o.offset(0, 1, 1), ModAuto.SEDILI.get(0).defaultBlockState().setValue(PezzoUnibileBlock.FACING, Direction.SOUTH));
+		level.setBlockAndUpdate(o.offset(0, 1, 0), ModAuto.SEDILI.get(1).defaultBlockState().setValue(PezzoUnibileBlock.FACING, Direction.SOUTH));
+		// tre portabagagli rossi uniti, dietro
+		for (int x = -1; x <= 1; x++) {
+			level.setBlockAndUpdate(o.offset(x, 1, -1), ModAuto.PORTABAGAGLI.getFirst().defaultBlockState().setValue(PezzoUnibileBlock.FACING, Direction.NORTH));
+			level.setBlockAndUpdate(o.offset(x, 1, -2), rosso);
+		}
+		// parabrezza davanti (pende verso chi guida, a nord) e lunotto dietro (pende verso sud)
+		for (int x = -1; x <= 1; x++) {
+			level.setBlockAndUpdate(o.offset(x, 2, 3), ModAuto.VETRO.defaultBlockState().setValue(PezzoUnibileBlock.FACING, Direction.NORTH));
+			level.setBlockAndUpdate(o.offset(x, 2, -1), ModAuto.VETRO.defaultBlockState().setValue(PezzoUnibileBlock.FACING, Direction.SOUTH));
+		}
+		// i pezzi si uniscono ai vicini (come quando li piazza un giocatore)
+		for (BlockPos pos : BlockPos.betweenClosed(o.offset(-1, 0, -2), o.offset(1, 2, 3))) {
+			BlockState stato = level.getBlockState(pos);
+			BlockState unito = Block.updateFromNeighbourShapes(stato, level, pos);
+			if (unito != stato) {
+				level.setBlockAndUpdate(pos, unito);
+			}
+		}
+	}
+
+	private static void apriSportelli(final ServerLevel level, final BlockPos o, final boolean apri) {
+		for (BlockPos pos : BlockPos.betweenClosed(o.offset(-1, 1, 0), o.offset(1, 1, 1))) {
+			BlockState stato = level.getBlockState(pos);
+			if (stato.getBlock() instanceof SportelloBlock) {
+				level.setBlockAndUpdate(pos, stato.setValue(SportelloBlock.APERTO, apri));
+			}
+		}
 	}
 
 	private static int conta(final ServerLevel level, final Vec3 centro, final BlockState stato) {
@@ -167,6 +204,19 @@ public class AutoClientTest implements FabricClientGameTest {
 		sp.getServer().runCommand(String.format(Locale.ROOT, "tp @p %.2f %.2f %.2f %.1f %.1f", eye.x, eye.y - 1.62, eye.z, yaw, pitch));
 		context.waitTicks(12);
 		sp.getConnection().waitForChunksRender();
-		context.takeScreenshot(name);
+		foto(context, name);
+	}
+
+	/** Scatta e copia subito la foto in anteprime/ (la cartella degli screenshot si svuota a ogni giro di test). */
+	private static void foto(final ClientGameTestContext context, final String name) {
+		java.nio.file.Path foto = context.takeScreenshot(name);
+		try {
+			java.nio.file.Path anteprime = java.nio.file.Path.of("").toAbsolutePath().resolve("../../../anteprime").normalize();
+			if (java.nio.file.Files.isDirectory(anteprime)) {
+				java.nio.file.Files.copy(foto, anteprime.resolve(name + ".png"), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+			}
+		} catch (java.io.IOException e) {
+			throw new java.io.UncheckedIOException(e);
+		}
 	}
 }

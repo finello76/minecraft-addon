@@ -29,6 +29,9 @@ public final class ModGadget {
 	/** 1b) Il contrario: dimezza una costruzione, ogni gruppo di 2x2x2 cubi diventa un cubo solo. */
 	public static final Item POMPA_SGONFIACUBI = item("pompa_sgonfiacubi", p -> new PompaGonfiacubiItem(true, p), new Item.Properties().stacksTo(1));
 
+	/** 1c) Copia una zona e la incolla da un'altra parte, girata come guardi tu (per le strade). */
+	public static final Item TIMBRO_COPIAINCOLLA = item("timbro_copiaincolla", TimbroItem::new, new Item.Properties().stacksTo(1));
+
 	/** 2) Portale che porta in un posto a caso e crea li' il portale per tornare. */
 	public static final Block PORTALE_CHISSADOVE = block("portale_chissadove", p -> new PortaleBlock(false, p), portale());
 	/** Il portale che compare all'arrivo: riporta al portale di partenza. Non si raccoglie. */
@@ -44,7 +47,7 @@ public final class ModGadget {
 	public static final Item CAPPELLO_ELICA = item("cappello_elica", Item::new, new Item.Properties().stacksTo(1).equippable(EquipmentSlot.HEAD));
 
 	/** L'ordine in cui escono dallo zainetto. */
-	public static final List<Item> GADGET = List.of(POMPA_GONFIACUBI, POMPA_SGONFIACUBI, PORTALE_CHISSADOVE_ITEM, CAPPELLO_ELICA, ModMattoneSegreto.MATTONE_SEGRETO_ITEM, it.finello76.minecraft.addon.casa.ModCasa.CUBO_CASA, it.finello76.minecraft.addon.casa.ModCasa.CUBO_CASTELLO);
+	public static final List<Item> GADGET = List.of(POMPA_GONFIACUBI, POMPA_SGONFIACUBI, TIMBRO_COPIAINCOLLA, PORTALE_CHISSADOVE_ITEM, CAPPELLO_ELICA, ModMattoneSegreto.MATTONE_SEGRETO_ITEM, it.finello76.minecraft.addon.casa.ModCasa.CUBO_CASA, it.finello76.minecraft.addon.casa.ModCasa.CUBO_CASTELLO);
 
 	private ModGadget() {
 	}

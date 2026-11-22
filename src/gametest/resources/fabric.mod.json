@@ -12,14 +12,16 @@
 			"it.finello76.minecraft.addon.test.GadgetGameTests",
 			"it.finello76.minecraft.addon.test.AutoGameTests",
 			"it.finello76.minecraft.addon.test.MattoneSegretoGameTests",
-			"it.finello76.minecraft.addon.test.CuboCasaGameTests"
+			"it.finello76.minecraft.addon.test.CuboCasaGameTests",
+			"it.finello76.minecraft.addon.test.ConiglioGameTests"
 		],
 		"fabric-client-gametest": [
 			"it.finello76.minecraft.addon.test.SuperPistoniClientTest",
 			"it.finello76.minecraft.addon.test.RotellinoClientTest",
 			"it.finello76.minecraft.addon.test.AutoClientTest",
 			"it.finello76.minecraft.addon.test.MattoneSegretoClientTest",
-			"it.finello76.minecraft.addon.test.CuboCasaClientTest"
+			"it.finello76.minecraft.addon.test.CuboCasaClientTest",
+			"it.finello76.minecraft.addon.test.ConiglioClientTest"
 		]
 	},
 	"depends": {

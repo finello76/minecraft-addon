@@ -26,10 +26,10 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
 /** Test automatici dei mobili in un server Minecraft vero (./gradlew runGameTest). */
 public class ArredamentoGameTests {
-	/** I 21 mobili esistono, hanno l'oggetto e i contenitori hanno l'inventario della grandezza giusta. */
+	/** I 22 mobili esistono, hanno l'oggetto e i contenitori hanno l'inventario della grandezza giusta. */
 	@GameTest
 	public void registrati(GameTestHelper h) {
-		h.assertTrue(Arredamento.tutti().size() == 21, "Mobili registrati: " + Arredamento.tutti().size());
+		h.assertTrue(Arredamento.tutti().size() == 22, "Mobili registrati: " + Arredamento.tutti().size());
 		for (Block b : Arredamento.tutti()) {
 			h.assertTrue(b.asItem() != Items.AIR, "Manca l'oggetto di " + b);
 		}
@@ -223,16 +223,38 @@ public class ArredamentoGameTests {
 		h.assertBlockProperty(f, FornelloBlock.ACCESO, true);
 		h.useBlock(f, p);
 		h.assertBlockProperty(f, FornelloBlock.ACCESO, false);
-		p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BEEF, 2));
+		// senza padella la carne non si mette
+		p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BEEF, 3));
+		h.useBlock(f, p);
+		h.assertTrue(be.vuoto(), "La carne e' finita sul fuoco senza padella");
+		// due padelle, poi la carne: va solo nelle padelle
+		p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Arredamento.PADELLA, 2));
 		h.useBlock(f, p);
 		h.useBlock(f, p);
-		h.assertTrue(be.getItems().get(0).is(Items.BEEF) && be.getItems().get(1).is(Items.BEEF), "La carne non e' sui fuochi");
+		h.assertBlockProperty(f, FornelloBlock.PADELLE[0], true);
+		h.assertBlockProperty(f, FornelloBlock.PADELLE[1], true);
+		h.assertBlockProperty(f, FornelloBlock.PADELLE[2], false);
+		p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BEEF, 3));
+		h.useBlock(f, p);
+		h.useBlock(f, p);
+		h.useBlock(f, p);
+		h.assertTrue(be.getItems().get(0).is(Items.BEEF) && be.getItems().get(1).is(Items.BEEF), "La carne non e' nelle padelle");
+		h.assertTrue(be.getItems().get(2).isEmpty() && be.getItems().get(3).isEmpty(), "La terza carne e' andata senza padella");
 		// accovacciato a mani vuote: la riprendi
 		p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
 		p.setShiftKeyDown(true);
 		h.useBlock(f, p);
 		h.assertTrue(be.vuoto(), "Il cibo non e' stato ripreso");
+		h.assertBlockProperty(f, FornelloBlock.PADELLE[0], true);
+		// di nuovo (a mani vuote: la carne ripresa e' finita in mano): ora riprendi le padelle vuote
+		p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+		h.useBlock(f, p);
+		h.assertBlockProperty(f, FornelloBlock.PADELLE[0], false);
+		h.assertTrue(p.getInventory().countItem(Arredamento.PADELLA) >= 2, "Le padelle non sono tornate nell'inventario");
 		p.setShiftKeyDown(false);
+		// rimetto una padella
+		p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Arredamento.PADELLA));
+		h.useBlock(f, p);
 		// ne rimetto una e accendo
 		p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.PORKCHOP));
 		h.useBlock(f, p);
@@ -244,5 +266,33 @@ public class ArredamentoGameTests {
 			h.assertItemEntityPresent(Items.COOKED_PORKCHOP, f, 3);
 			h.assertTrue(be.vuoto(), "Il fuoco non si e' liberato");
 		});
+	}
+
+	/** Rompendo il fornello cadono anche le padelle. */
+	@GameTest
+	public void fornelloRottoLasciaLePadelle(GameTestHelper h) {
+		BlockPos f = new BlockPos(1, 1, 1);
+		h.setBlock(f, Arredamento.FORNELLO.defaultBlockState().setValue(FornelloBlock.PADELLE[1], true).setValue(FornelloBlock.PADELLE[3], true));
+		h.destroyBlock(f);
+		h.succeedWhen(() -> h.assertItemEntityCountIs(Arredamento.PADELLA, f, 2, 2));
+	}
+
+	/** Specchi uno sopra l'altro e uno accanto si uniscono (la cornice resta fuori); girati diversi no. */
+	@GameTest
+	public void specchiUniti(GameTestHelper h) {
+		BlockPos a = new BlockPos(1, 1, 1);
+		net.minecraft.world.level.block.state.BlockState s = Arredamento.SPECCHIO.defaultBlockState().setValue(it.finello76.minecraft.addon.arredamento.MobileBlock.FACING, Direction.NORTH);
+		for (BlockPos p : new BlockPos[] { h.absolutePos(a), h.absolutePos(a).above(), h.absolutePos(a).above().east() }) {
+			h.getLevel().setBlockAndUpdate(p, Arredamento.SPECCHIO.getStateForPlacement(new net.minecraft.world.item.context.BlockPlaceContext(h.getLevel(), null,
+				InteractionHand.MAIN_HAND, new ItemStack(Arredamento.SPECCHIO), new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(p.south()), Direction.NORTH, p.south(), false))));
+		}
+		BlockState basso = h.getLevel().getBlockState(h.absolutePos(a));
+		BlockState alto = h.getLevel().getBlockState(h.absolutePos(a).above());
+		h.assertTrue(basso.getValue(it.finello76.minecraft.addon.arredamento.SpecchioBlock.UP) && !basso.getValue(it.finello76.minecraft.addon.arredamento.SpecchioBlock.DOWN), "Lo specchio basso non si e' unito a quello sopra: " + basso);
+		h.assertTrue(alto.getValue(it.finello76.minecraft.addon.arredamento.SpecchioBlock.DOWN), "Lo specchio alto non si e' unito a quello sotto: " + alto);
+		boolean lato = alto.getValue(it.finello76.minecraft.addon.arredamento.SpecchioBlock.SX) || alto.getValue(it.finello76.minecraft.addon.arredamento.SpecchioBlock.DX);
+		h.assertTrue(lato, "Lo specchio alto non si e' unito a quello accanto: " + alto);
+		h.assertTrue(h.getBlockEntity(a, it.finello76.minecraft.addon.arredamento.SpecchioBlockEntity.class) != null, "Manca il blocco-entita' dello specchio");
+		h.succeed();
 	}
 }

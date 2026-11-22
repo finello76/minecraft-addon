@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"particle": "superpistoni:block/auto_vernice_giallo", "vernice": "superpistoni:block/auto_vernice_giallo", "vetro": "superpistoni:block/auto_vetro", "cromo": "superpistoni:block/auto_cromo"},
+  "elements": [
+    {"from": [0, 0, 0], "to": [16, 9, 2], "faces": {"north": {"uv": [0, 7, 16, 16], "texture": "#vernice"}, "south": {"uv": [0, 7, 16, 16], "texture": "#vernice"}, "east": {"uv": [0, 7, 2, 16], "texture": "#vernice"}, "west": {"uv": [0, 7, 2, 16], "texture": "#vernice"}, "up": {"uv": [0, 0, 16, 2], "texture": "#vernice"}, "down": {"uv": [0, 0, 16, 2], "texture": "#vernice"}}},
+    {"from": [0, 14, 0], "to": [16, 16, 2], "faces": {"north": {"uv": [0, 0, 16, 2], "texture": "#vernice"}, "south": {"uv": [0, 0, 16, 2], "texture": "#vernice"}, "east": {"uv": [0, 0, 2, 2], "texture": "#vernice"}, "west": {"uv": [0, 0, 2, 2], "texture": "#vernice"}, "up": {"uv": [0, 0, 16, 2], "texture": "#vernice"}, "down": {"uv": [0, 0, 16, 2], "texture": "#vernice"}}},
+    {"from": [14, 9, 0], "to": [16, 14, 2], "faces": {"north": {"uv": [14, 2, 16, 7], "texture": "#vernice"}, "south": {"uv": [14, 2, 16, 7], "texture": "#vernice"}, "east": {"uv": [0, 2, 2, 7], "texture": "#vernice"}, "west": {"uv": [0, 2, 2, 7], "texture": "#vernice"}, "up": {"uv": [14, 0, 16, 2], "texture": "#vernice"}, "down": {"uv": [14, 0, 16, 2], "texture": "#vernice"}}},
+    {"from": [0, 9, 0.75], "to": [14, 14, 1.25], "faces": {"north": {"uv": [0, 2, 14, 7], "texture": "#vetro"}, "south": {"uv": [0, 2, 14, 7], "texture": "#vetro"}}},
+    {"from": [11, 7, -1], "to": [14, 8, 0], "faces": {"north": {"uv": [11, 8, 14, 9], "texture": "#cromo"}, "south": {"uv": [11, 8, 14, 9], "texture": "#cromo"}, "east": {"uv": [0, 8, 1, 9], "texture": "#cromo"}, "west": {"uv": [0, 8, 1, 9], "texture": "#cromo"}, "up": {"uv": [11, 0, 14, 1], "texture": "#cromo"}, "down": {"uv": [11, 0, 14, 1], "texture": "#cromo"}}}
+  ]
+}

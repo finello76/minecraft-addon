@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/block",
-  "textures": {"particle": "superpistoni:block/auto_cruscotto", "telaio": "superpistoni:block/auto_telaio", "cruscotto": "superpistoni:block/auto_cruscotto", "gomma": "superpistoni:block/auto_gomma", "battistrada": "superpistoni:block/auto_battistrada", "cerchione": "superpistoni:block/auto_cerchione", "volante": "superpistoni:block/auto_volante", "clacson": "superpistoni:block/auto_clacson", "pulsante_avanti": "superpistoni:block/auto_pulsante_avanti", "pulsante_indietro": "superpistoni:block/auto_pulsante_indietro"},
-  "elements": [
-    {"from": [0, 0, 0], "to": [16, 16, 16], "faces": {"north": {"uv": [0, 0, 16, 16], "texture": "#cruscotto", "cullface": "north"}, "south": {"uv": [0, 0, 16, 16], "texture": "#cruscotto", "cullface": "south"}, "east": {"uv": [0, 0, 16, 16], "texture": "#cruscotto", "cullface": "east"}, "west": {"uv": [0, 0, 16, 16], "texture": "#cruscotto", "cullface": "west"}, "up": {"uv": [0, 0, 16, 16], "texture": "#cruscotto", "cullface": "up"}, "down": {"uv": [0, 0, 16, 16], "texture": "#cruscotto", "cullface": "down"}}},
-    {"from": [3, 16, 3], "to": [13, 16.75, 13], "faces": {"up": {"uv": [0, 0, 16, 16], "texture": "#pulsante_indietro"}, "north": {"uv": [0, 14, 16, 16], "texture": "#pulsante_indietro"}, "south": {"uv": [0, 14, 16, 16], "texture": "#pulsante_indietro"}, "east": {"uv": [0, 14, 16, 16], "texture": "#pulsante_indietro"}, "west": {"uv": [0, 14, 16, 16], "texture": "#pulsante_indietro"}}}
-  ]
-}

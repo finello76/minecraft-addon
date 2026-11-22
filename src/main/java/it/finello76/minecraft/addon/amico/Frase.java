@@ -68,7 +68,9 @@ public enum Frase {
 	/** Accovacciato + clic con un cartellino vuoto: torna al nome del giocatore, %1$s. */
 	DIMENTICA("dimentica", 2),
 	/** Hai appena sgonfiato qualcosa con la pompa. */
-	SGONFIA("sgonfia", 3);
+	SGONFIA("sgonfia", 3),
+	/** Hai appena incollato qualcosa con il Timbro Copiaincolla. */
+	INCOLLA("incolla", 3);
 
 	private final String id;
 	private final int quante;

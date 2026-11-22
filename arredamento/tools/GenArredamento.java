@@ -194,6 +194,7 @@ public class GenArredamento {
 		// ---------------------------------------------------------------- lavandini e water
 		lavandini();
 		fornello();
+		specchio();
 		modello("water", List.of(
 			el(5, 0, 4, 11, 4, 11, CERAMICA), el(5, 0, 11, 11, 8, 13, CERAMICA),
 			el(3, 4, 1, 13, 8, 3, CERAMICA), el(3, 4, 10, 13, 8, 12, CERAMICA), el(3, 4, 3, 5, 8, 10, CERAMICA), el(11, 4, 3, 13, 8, 10, CERAMICA),
@@ -236,7 +237,7 @@ public class GenArredamento {
 		lingua("it_it", 0);
 		lingua("en_us", 1);
 
-		System.out.println("Fatto: " + (NOMI.size() - 2) + " mobili.");
+		System.out.println("Fatto: " + NOMI.keySet().stream().filter(k -> k.startsWith("block.")).count() + " mobili.");
 	}
 
 	// ================================================================ mobili complicati
@@ -429,16 +430,105 @@ public class GenArredamento {
 			}
 			modello("fornello" + (on ? "_acceso" : ""), e);
 		}
-		List<String> vv = new ArrayList<>();
-		for (int f = 0; f < 4; f++) {
-			vv.add(v("facing=" + VERSI[f] + ",acceso=false", "fornello", f * 90));
-			vv.add(v("facing=" + VERSI[f] + ",acceso=true", "fornello_acceso", f * 90));
+		// una padella per ogni fuoco, appoggiata sulla griglia (17.5), col manico verso il lato piu' vicino
+		double[][] fuochi = { { 4.5, 4.5 }, { 11.5, 4.5 }, { 4.5, 11.5 }, { 11.5, 11.5 } };
+		for (int i = 0; i < 4; i++) {
+			modello("fornello_padella_" + i, padella(fuochi[i][0], 17.5, fuochi[i][1], 1, fuochi[i][0] < 8 ? -1 : 1));
 		}
-		stati("fornello", vv);
+		// stato a pezzi: il fornello (spento o acceso) e sopra le padelle che ci sono
+		List<String> parti = new ArrayList<>();
+		for (int f = 0; f < 4; f++) {
+			String y = f == 0 ? "" : ", \"y\": " + f * 90;
+			for (boolean on : new boolean[] { false, true }) {
+				parti.add("    { \"when\": { \"facing\": \"%s\", \"acceso\": \"%s\" }, \"apply\": { \"model\": \"%s:block/fornello%s\"%s } }"
+					.formatted(VERSI[f], on, NS, on ? "_acceso" : "", y));
+			}
+			for (int i = 0; i < 4; i++) {
+				parti.add("    { \"when\": { \"facing\": \"%s\", \"padella_%d\": \"true\" }, \"apply\": { \"model\": \"%s:block/fornello_padella_%d\"%s } }"
+					.formatted(VERSI[f], i, NS, i, y));
+			}
+		}
+		scrivi("assets/" + NS + "/blockstates/fornello.json", "{\n  \"multipart\": [\n" + String.join(",\n", parti) + "\n  ]\n}\n");
 		oggetto("fornello", "fornello", "Fornello", "Stove");
 		bottino("fornello");
 		PICCONE.add("fornello");
 		ricetta("fornello", new String[] { "III", "QFQ" }, "\"I\": \"minecraft:iron_ingot\", \"Q\": \"minecraft:quartz_block\", \"F\": \"minecraft:furnace\"", 1);
+
+		// l'oggetto padella: la stessa padella, piu' grande e al centro
+		modello("padella", padella(4.8, 4, 8, 1.6, 1));
+		oggettoSemplice("padella", "padella", "Padella", "Frying Pan");
+		// nell'inventario (e per terra, nelle cornici) un disegno piatto, in mano la padella 3D
+		pngOggetto("padella", padellaImg());
+		scrivi("assets/" + NS + "/models/item/padella.json", """
+			{
+			  "parent": "minecraft:item/generated",
+			  "textures": { "layer0": "%s:item/padella" }
+			}
+			""".formatted(NS));
+		scrivi("assets/" + NS + "/items/padella.json", """
+			{
+			  "model": {
+			    "type": "minecraft:select",
+			    "property": "minecraft:display_context",
+			    "cases": [
+			      {
+			        "when": [ "gui", "ground", "fixed" ],
+			        "model": { "type": "minecraft:model", "model": "%1$s:item/padella" }
+			      }
+			    ],
+			    "fallback": { "type": "minecraft:model", "model": "%1$s:block/padella" }
+			  }
+			}
+			""".formatted(NS));
+		ricetta("padella", new String[] { "IIS" }, "\"I\": \"minecraft:iron_ingot\", \"S\": \"minecraft:stick\"", 1);
+		NOMI.put(NS + ".fornello.serve_padella", new String[] { "Metti prima una padella sul fuoco!", "Put a pan on the burner first!" });
+		NOMI.put(NS + ".fornello.padelle_piene", new String[] { "Tutte le padelle sono gia' occupate", "All the pans are already busy" });
+	}
+
+	/**
+	 * Padella nera col fondo grigio e il manico di legno. (cx, cz) centro, y0 dove poggia, k grandezza (1 = sui fuochi:
+	 * larga 6 pixel), lato del manico: -1 verso x piccola, +1 verso x grande.
+	 */
+	static List<El> padella(double cx, double y0, double cz, double k, int lato) {
+		String fondo = "minecraft:block/gray_concrete";
+		double r = 3 * k, ri = 2.5 * k, h = 1.5 * k;
+		List<El> e = new ArrayList<>(List.of(
+			el(cx - ri, y0, cz - ri, cx + ri, y0 + 0.5 * k, cz + ri, NERO).faccia("up", fondo, null),
+			el(cx - ri, y0, cz - r, cx + ri, y0 + h, cz - ri, NERO),
+			el(cx - ri, y0, cz + ri, cx + ri, y0 + h, cz + r, NERO),
+			el(cx - r, y0, cz - ri, cx - ri, y0 + h, cz + ri, NERO),
+			el(cx + ri, y0, cz - ri, cx + r, y0 + h, cz + ri, NERO)));
+		double m1 = lato > 0 ? cx + r : cx - r - 4 * k, m2 = lato > 0 ? cx + r + 4 * k : cx - r;
+		e.add(el(m1, y0 + 0.75 * k, cz - 0.5 * k, m2, y0 + h, cz + 0.5 * k, QUERCIA_SCURA));
+		return e;
+	}
+
+	/** Specchio da muro: pannello di 1 pixel dietro, cornice di ferro sui lati che non toccano un altro specchio. */
+	static void specchio() throws IOException {
+		String sp = NS + ":block/specchio";
+		El vetro = el(0, 0, 15, 16, 16, 16, FERRO).faccia("north", sp, null);
+		modello("specchio", List.of(vetro));
+		El su = el(0, 15, 14.5, 16, 16, 15, FERRO), giu = el(0, 0, 14.5, 16, 1, 15, FERRO);
+		El sx = el(0, 0, 14.5, 1, 16, 15, FERRO), dx = el(15, 0, 14.5, 16, 16, 15, FERRO);
+		modello("specchio_bordo_su", List.of(su));
+		modello("specchio_bordo_giu", List.of(giu));
+		modello("specchio_bordo_sx", List.of(sx));
+		modello("specchio_bordo_dx", List.of(dx));
+		modello("specchio_oggetto", List.of(vetro, su, giu, sx, dx));
+		List<String> parti = new ArrayList<>();
+		String[][] bordi = { { "up", "su" }, { "down", "giu" }, { "sx", "sx" }, { "dx", "dx" } };
+		for (int f = 0; f < 4; f++) {
+			String y = f == 0 ? "" : ", \"y\": " + f * 90;
+			parti.add("    { \"when\": { \"facing\": \"%s\" }, \"apply\": { \"model\": \"%s:block/specchio\"%s } }".formatted(VERSI[f], NS, y));
+			for (String[] b : bordi) {
+				parti.add("    { \"when\": { \"facing\": \"%s\", \"%s\": \"false\" }, \"apply\": { \"model\": \"%s:block/specchio_bordo_%s\"%s } }"
+					.formatted(VERSI[f], b[0], NS, b[1], y));
+			}
+		}
+		scrivi("assets/" + NS + "/blockstates/specchio.json", "{\n  \"multipart\": [\n" + String.join(",\n", parti) + "\n  ]\n}\n");
+		oggetto("specchio", "specchio_oggetto", "Specchio", "Mirror");
+		bottino("specchio");
+		ricetta("specchio", new String[] { "P", "I" }, "\"P\": \"minecraft:glass_pane\", \"I\": \"minecraft:iron_ingot\"", 2);
 	}
 
 	/** Tavolo a pezzi: il piano sempre, ogni gamba solo se i due lati del suo angolo sono liberi. */
@@ -644,6 +734,12 @@ public class GenArredamento {
 			""".formatted(NS, modello));
 	}
 
+	/** Un oggetto che non e' un blocco (la padella). */
+	static void oggettoSemplice(String nome, String modello, String it, String en) throws IOException {
+		oggetto(nome, modello, it, en);
+		NOMI.put("item." + NS + "." + nome, NOMI.remove("block." + NS + "." + nome));
+	}
+
 	static void bottino(String nome) throws IOException {
 		scrivi("data/" + NS + "/loot_table/blocks/" + nome + ".json", """
 			{
@@ -738,6 +834,7 @@ public class GenArredamento {
 	static void texture() throws IOException {
 		png("acqua", acquaImg());
 		png("schermo_spento", spentoImg());
+		png("specchio", specchioImg());
 		animata("canale_1", acquario(), 3);
 		animata("canale_2", palla(), 2);
 		animata("canale_3", fuochi(), 3);
@@ -772,6 +869,53 @@ public class GenArredamento {
 			}
 		}
 		return img;
+	}
+
+	/** Specchio: argento chiaro un po' azzurro, piu' scuro in basso, con due riflessi in diagonale. */
+	static BufferedImage specchioImg() {
+		BufferedImage img = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+		for (int y = 0; y < 16; y++) {
+			for (int x = 0; x < 16; x++) {
+				int c = mix(rgb(214, 226, 234), rgb(160, 176, 190), y / 15.0);
+				int d = x + y;
+				if (d == 9 || d == 10 || d == 13) {
+					c = mix(c, rgb(255, 255, 255), d == 13 ? 0.45 : 0.7);
+				}
+				img.setRGB(x, y, c);
+			}
+		}
+		return img;
+	}
+
+	/** Icona della padella vista da sopra: tonda e nera col fondo grigio, manico di legno in diagonale. */
+	static BufferedImage padellaImg() {
+		BufferedImage img = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+		double cx = 6, cy = 9.5;
+		for (int y = 0; y < 16; y++) {
+			for (int x = 0; x < 16; x++) {
+				double d = Math.hypot(x + 0.5 - cx, y + 0.5 - cy);
+				if (d < 4.2) {
+					img.setRGB(x, y, (x + y) % 5 == 0 ? rgb(105, 105, 110) : rgb(88, 88, 94));
+				} else if (d < 5.6) {
+					img.setRGB(x, y, d < 4.9 ? rgb(40, 40, 44) : rgb(20, 20, 22));
+				}
+			}
+		}
+		// manico dal bordo in alto a destra verso l'angolo
+		for (int i = 0; i < 6; i++) {
+			int x = 10 + i, y = 5 - i;
+			img.setRGB(x, y, rgb(110, 72, 40));
+			if (y + 1 < 16) {
+				img.setRGB(x, y + 1, rgb(80, 50, 28));
+			}
+		}
+		return img;
+	}
+
+	static void pngOggetto(String nome, BufferedImage img) throws IOException {
+		Path p = RES.resolve("assets/" + NS + "/textures/item/" + nome + ".png");
+		Files.createDirectories(p.getParent());
+		ImageIO.write(img, "png", p.toFile());
 	}
 
 	static BufferedImage spentoImg() {

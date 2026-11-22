@@ -79,7 +79,6 @@ public class AutomobileRenderer extends EntityRenderer<Automobile, AutomobileRen
 
 		Level level = auto.level();
 		Vec3 posizione = auto.getPosition(partialTicks);
-		int premuto = auto.premuto();
 		for (Carrozzeria.Pezzo pezzo : auto.getCarrozzeria().pezzi()) {
 			Vec3 off = auto.ruota(pezzo.x(), pezzo.y() + 0.5, pezzo.z(), stato.yRot);
 			BlockPos pos = BlockPos.containing(posizione.add(off));
@@ -87,13 +86,8 @@ public class AutomobileRenderer extends EntityRenderer<Automobile, AutomobileRen
 			BlockState blocco = pezzo.stato();
 			if (blocco.getBlock() instanceof PezzoAutoBlock parte) {
 				Tipo tipo = parte.tipo();
-				if (tipo == Tipo.RUOTA || tipo == Tipo.VOLANTE) {
-					this.aggiungi(stato, blocco.setValue(PezzoAutoBlock.PARTE, Parte.BASE), pezzo, luce, 0);
-					this.aggiungi(stato, blocco.setValue(PezzoAutoBlock.PARTE, Parte.MOBILE), pezzo, luce, tipo == Tipo.RUOTA ? 1 : 2);
-				} else {
-					boolean giu = tipo == Tipo.AVANTI ? premuto > 0 : premuto < 0;
-					this.aggiungi(stato, blocco.setValue(PezzoAutoBlock.PARTE, giu ? Parte.MOBILE : Parte.TUTTO), pezzo, luce, 0);
-				}
+				this.aggiungi(stato, blocco.setValue(PezzoAutoBlock.PARTE, Parte.BASE), pezzo, luce, 0);
+				this.aggiungi(stato, blocco.setValue(PezzoAutoBlock.PARTE, Parte.MOBILE), pezzo, luce, tipo == Tipo.RUOTA ? 1 : 2);
 			} else if (blocco.getRenderShape() != RenderShape.INVISIBLE) {
 				this.aggiungi(stato, blocco, pezzo, luce, 0);
 			}

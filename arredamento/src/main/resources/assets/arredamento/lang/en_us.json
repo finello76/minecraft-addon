@@ -20,6 +20,10 @@
   "block.arredamento.lavandino": "Kitchen Sink",
   "block.arredamento.lavandino_bagno": "Bathroom Sink",
   "block.arredamento.fornello": "Stove",
+  "item.arredamento.padella": "Frying Pan",
+  "arredamento.fornello.serve_padella": "Put a pan on the burner first!",
+  "arredamento.fornello.padelle_piene": "All the pans are already busy",
+  "block.arredamento.specchio": "Mirror",
   "block.arredamento.water": "Toilet",
   "block.arredamento.televisore": "Television"
 }

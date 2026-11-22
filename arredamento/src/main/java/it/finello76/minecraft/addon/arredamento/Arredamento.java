@@ -53,6 +53,8 @@ public class Arredamento implements ModInitializer {
 
 	private static final List<Block> BLOCCHI = new ArrayList<>();
 	private static final List<Block> CONTENITORI = new ArrayList<>();
+	/** Blocchi e oggetti nell'ordine del menu creativo. */
+	private static final List<net.minecraft.world.level.ItemLike> MENU = new ArrayList<>();
 
 	public static final Map<String, Block> SEDIE = new LinkedHashMap<>();
 	public static final Map<String, Block> TAVOLI = new LinkedHashMap<>();
@@ -66,12 +68,15 @@ public class Arredamento implements ModInitializer {
 	public static Block FRIGORIFERO;
 	public static Block LAVANDINO;
 	public static Block FORNELLO;
+	public static Item PADELLA;
+	public static Block SPECCHIO;
 	public static Block LAVANDINO_BAGNO;
 	public static Block WATER;
 	public static Block TELEVISORE;
 
 	public static BlockEntityType<MobileContenitoreBlockEntity> CONTENITORE;
 	public static BlockEntityType<FornelloBlockEntity> FORNELLO_BE;
+	public static BlockEntityType<SpecchioBlockEntity> SPECCHIO_BE;
 
 	public static final ResourceKey<EntityType<?>> SEDUTA_KEY = ResourceKey.create(Registries.ENTITY_TYPE, id("seduta"));
 	public static final EntityType<Seduta> SEDUTA = Registry.register(BuiltInRegistries.ENTITY_TYPE, SEDUTA_KEY,
@@ -108,7 +113,10 @@ public class Arredamento implements ModInitializer {
 
 		LAVANDINO = registra("lavandino", p -> new LavandinoBlock(p, Shapes.block(), 10), legno());
 		FORNELLO = registra("fornello", FornelloBlock::new, elettrodomestico(MapColor.SNOW).lightLevel(FornelloBlock::luce));
+		PADELLA = oggetto("padella");
 		LAVANDINO_BAGNO = registra("lavandino_bagno", p -> new LavandinoBlock(p, Block.box(3, 0, 3, 13, 15, 15), 11), ceramica());
+		SPECCHIO = registra("specchio", SpecchioBlock::new, BlockBehaviour.Properties.of()
+			.mapColor(MapColor.METAL).strength(0.5F).sound(SoundType.GLASS).noOcclusion().pushReaction(PushReaction.POPPED));
 		WATER = registra("water", GabinettoBlock::new, ceramica());
 		TELEVISORE = registra("televisore", TelevisoreBlock::new, elettrodomestico(MapColor.COLOR_BLACK).lightLevel(TelevisoreBlock::luce));
 
@@ -116,13 +124,15 @@ public class Arredamento implements ModInitializer {
 			new BlockEntityType<>(MobileContenitoreBlockEntity::new, new HashSet<>(CONTENITORI)));
 		FORNELLO_BE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id("fornello"),
 			new BlockEntityType<>(FornelloBlockEntity::new, java.util.Set.of(FORNELLO)));
+		SPECCHIO_BE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id("specchio"),
+			new BlockEntityType<>(SpecchioBlockEntity::new, java.util.Set.of(SPECCHIO)));
 
 		// Una scheda tutta sua nell'inventario creativo
 		ResourceKey<CreativeModeTab> scheda = ResourceKey.create(Registries.CREATIVE_MODE_TAB, id("casa"));
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, scheda, FabricCreativeModeTab.builder()
 			.title(Component.translatable("itemGroup.arredamento"))
 			.icon(() -> new ItemStack(SEDIE.get("quercia")))
-			.displayItems((params, output) -> BLOCCHI.forEach(output::accept))
+			.displayItems((params, output) -> MENU.forEach(output::accept))
 			.build());
 
 		LOGGER.info("Arredamento pronto: {} mobili per la casa", BLOCCHI.size());
@@ -188,6 +198,15 @@ public class Arredamento implements ModInitializer {
 		item.registerBlocks(Item.BY_BLOCK, item);
 		Registry.register(BuiltInRegistries.ITEM, itemKey, item);
 		BLOCCHI.add(block);
+		MENU.add(block);
 		return block;
+	}
+
+	/** Un oggetto semplice (non un blocco), come la padella. */
+	private static Item oggetto(String nome) {
+		ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, id(nome));
+		Item item = Registry.register(BuiltInRegistries.ITEM, itemKey, new Item(new Item.Properties().setId(itemKey).stacksTo(16)));
+		MENU.add(item);
+		return item;
 	}
 }

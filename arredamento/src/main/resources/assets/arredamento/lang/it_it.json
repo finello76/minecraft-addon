@@ -20,6 +20,10 @@
   "block.arredamento.lavandino": "Lavandino della cucina",
   "block.arredamento.lavandino_bagno": "Lavandino del bagno",
   "block.arredamento.fornello": "Fornello",
+  "item.arredamento.padella": "Padella",
+  "arredamento.fornello.serve_padella": "Metti prima una padella sul fuoco!",
+  "arredamento.fornello.padelle_piene": "Tutte le padelle sono gia' occupate",
+  "block.arredamento.specchio": "Specchio",
   "block.arredamento.water": "Water",
   "block.arredamento.televisore": "Televisore"
 }

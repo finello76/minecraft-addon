@@ -33,6 +33,7 @@ public class GenGadget {
 
 		write(pompa(false), new File(item, "pompa_gonfiacubi.png"));
 		write(pompa(true), new File(item, "pompa_sgonfiacubi.png"));
+		write(timbro(), new File(item, "timbro_copiaincolla.png"));
 		write(iconaPortale(), new File(item, "portale_chissadove.png"));
 		write(cornice(), new File(block, "portale_cornice.png"));
 		animated(vortice(false), new File(block, "portale_vortice.png"), 2);
@@ -44,6 +45,44 @@ public class GenGadget {
 	}
 
 	// ------------------------------------------------------------------ pompa
+
+	/** Timbro di gomma: pomello rosso, manico di legno, gomma scura e sotto due quadratini azzurri uguali (la copia). */
+	static BufferedImage timbro() {
+		BufferedImage img = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+		int rosso = rgb(220, 60, 50);
+		int rossoChiaro = rgb(255, 140, 120);
+		int legno = rgb(170, 116, 64);
+		int legnoChiaro = rgb(206, 156, 98);
+		int legnoScuro = rgb(122, 80, 42);
+		int azzurro = rgb(70, 170, 230);
+		int azzurroChiaro = rgb(150, 215, 250);
+		int[][] pomello = {{7, 1}, {8, 1}, {6, 2}, {7, 2}, {8, 2}, {9, 2}, {6, 3}, {7, 3}, {8, 3}, {9, 3}, {7, 4}, {8, 4}};
+		for (int[] p : pomello) {
+			img.setRGB(p[0], p[1], rosso);
+		}
+		img.setRGB(7, 2, rossoChiaro);
+		for (int y = 5; y <= 6; y++) {
+			img.setRGB(7, y, legnoChiaro);
+			img.setRGB(8, y, legnoScuro);
+		}
+		for (int y = 7; y <= 10; y++) {
+			for (int x = 4; x <= 11; x++) {
+				img.setRGB(x, y, x <= 5 ? legnoChiaro : x == 11 ? legnoScuro : legno);
+			}
+		}
+		for (int x = 3; x <= 12; x++) {
+			img.setRGB(x, 11, GRAPHITE);
+			img.setRGB(x, 12, GRAPHITE_DARK);
+		}
+		for (int ox : new int[] {4, 9}) {
+			for (int y = 13; y <= 15; y++) {
+				for (int x = ox; x <= ox + 2; x++) {
+					img.setRGB(x, y, x == ox && y == 13 ? azzurroChiaro : azzurro);
+				}
+			}
+		}
+		return img;
+	}
 
 	/** sgonfia = cilindro azzurro con un cubetto piccolo, invece che arancione con il cubetto grande. */
 	static BufferedImage pompa(boolean sgonfia) {

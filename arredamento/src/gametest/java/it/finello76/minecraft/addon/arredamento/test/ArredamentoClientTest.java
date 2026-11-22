@@ -59,6 +59,11 @@ public class ArredamentoClientTest implements FabricClientGameTest {
 			shot(context, sp, o.add(0.6, 1.7, 3.1), o.add(1.2, 0.7, 5), "i_frigo_lavandino");
 			shot(context, sp, o.add(2, 2.1, 3.6), o.add(2, 1, 5), "m_fornello");
 			shot(context, sp, o.add(15.1, 1.7, 3.1), o.add(15.6, 0.6, 5), "j_bagno");
+			// davanti allo specchio, con un maialino accanto
+			sp.getServer().runCommand(String.format(Locale.ROOT, "summon pig %.2f %d %.2f {NoAI:1b,Rotation:[0f,0f]}", b.getX() + 16.7, b.getY(), b.getZ() + 3.9));
+			shot(context, sp, o.add(15, 1.62, 2.5), o.add(15.5, 1.5, 5), "n_specchio");
+			shot(context, sp, o.add(13, 2.2, 2.4), o.add(15.6, 1.5, 5.5), "o_specchio_di_lato");
+			sp.getServer().runCommand("kill @e[type=pig]");
 			shot(context, sp, o.add(13, 1.8, 3.2), o.add(13.6, 0.9, 5), "k_armadio_comodino");
 			shot(context, sp, o.add(2.5, 1.4, -0.8), o.add(2.5, 0.5, 2), "l_tavolo_sedie");
 
@@ -74,8 +79,8 @@ public class ArredamentoClientTest implements FabricClientGameTest {
 			sp.getServer().runOnServer(server -> {
 				ServerPlayer p = server.getPlayerList().getPlayers().getFirst();
 				List<Block> tutti = Arredamento.tutti();
-				Block[] scelti = { tutti.get(0), tutti.get(4), Arredamento.LAMPADA_DA_TERRA, Arredamento.ABAT_JOUR, Arredamento.ARMADIO,
-					Arredamento.FRIGORIFERO, Arredamento.LAVANDINO, Arredamento.WATER, Arredamento.TELEVISORE };
+				net.minecraft.world.level.ItemLike[] scelti = { tutti.get(0), tutti.get(4), Arredamento.LAMPADA_DA_TERRA, Arredamento.PADELLA, Arredamento.ARMADIO,
+					Arredamento.FRIGORIFERO, Arredamento.FORNELLO, Arredamento.SPECCHIO, Arredamento.TELEVISORE };
 				for (int i = 0; i < 9; i++) {
 					p.getInventory().setItem(i, new ItemStack(scelti[i]));
 				}
@@ -139,10 +144,19 @@ public class ArredamentoClientTest implements FabricClientGameTest {
 		// ---- cucina: frigo aperto, lavandino con l'acqua, cassettiera, frigo chiuso; tavolo con 4 sedie e lampadario
 		doppio(level, b.offset(0, 0, 5), Arredamento.FRIGORIFERO.defaultBlockState().setValue(DoppioBlock.FACING, n).setValue(Contenitore.OPEN, true));
 		level.setBlockAndUpdate(b.offset(1, 0, 5), girato(Arredamento.LAVANDINO, n).setValue(LavandinoBlock.ACQUA, true));
-		level.setBlockAndUpdate(b.offset(2, 0, 5), girato(Arredamento.FORNELLO, n).setValue(FornelloBlock.ACCESO, true));
+		BlockState fs = girato(Arredamento.FORNELLO, n).setValue(FornelloBlock.ACCESO, true);
+		for (int i = 0; i < 4; i++) {
+			fs = fs.setValue(FornelloBlock.PADELLE[i], true);
+		}
+		level.setBlockAndUpdate(b.offset(2, 0, 5), fs);
 		if (level.getBlockEntity(b.offset(2, 0, 5)) instanceof FornelloBlockEntity fornello) {
 			for (net.minecraft.world.item.Item cibo : new net.minecraft.world.item.Item[] { net.minecraft.world.item.Items.BEEF, net.minecraft.world.item.Items.SALMON, net.minecraft.world.item.Items.POTATO }) {
-				fornello.metti(level, null, new ItemStack(cibo));
+				for (int i = 0; i < 4; i++) {
+					if (fornello.getItems().get(i).isEmpty()) {
+						fornello.metti(level, null, new ItemStack(cibo), i);
+						break;
+					}
+				}
 			}
 		}
 		level.setBlockAndUpdate(b.offset(3, 0, 5), girato(Arredamento.CASSETTIERA, n));
@@ -177,6 +191,14 @@ public class ArredamentoClientTest implements FabricClientGameTest {
 		level.setBlockAndUpdate(b.offset(14, 0, 5), girato(Arredamento.COMODINO, n).setValue(Contenitore.OPEN, true));
 		level.setBlockAndUpdate(b.offset(15, 0, 5), girato(Arredamento.WATER, n));
 		level.setBlockAndUpdate(b.offset(16, 0, 5), girato(Arredamento.LAVANDINO_BAGNO, n).setValue(LavandinoBlock.ACQUA, true));
+		// specchio 2x2 sopra water e lavandino
+		BlockPos[] specchi = { b.offset(15, 1, 5), b.offset(16, 1, 5), b.offset(15, 2, 5), b.offset(16, 2, 5) };
+		for (BlockPos p : specchi) {
+			level.setBlockAndUpdate(p, girato(Arredamento.SPECCHIO, n));
+		}
+		for (BlockPos p : specchi) {
+			level.setBlockAndUpdate(p, Block.updateFromNeighbourShapes(level.getBlockState(p), level, p));
+		}
 		doppio(level, b.offset(14, 0, 2), Arredamento.ARMADIO.defaultBlockState().setValue(DoppioBlock.FACING, Direction.WEST));
 		level.setBlockAndUpdate(b.offset(16, 0, 3), girato(Arredamento.CASSETTIERA, Direction.WEST).setValue(Contenitore.OPEN, true));
 		level.setBlockAndUpdate(b.offset(13, 2, 2), Arredamento.LAMPADARIO.defaultBlockState().setValue(Lampada.ACCESA, false));

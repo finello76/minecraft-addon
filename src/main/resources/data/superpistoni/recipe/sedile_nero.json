@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:black_wool",
+    "minecraft:black_wool",
+    "minecraft:iron_ingot"
+  ],
+  "result": {
+    "id": "superpistoni:sedile_nero",
+    "count": 1
+  }
+}

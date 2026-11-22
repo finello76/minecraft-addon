@@ -87,6 +87,35 @@ public class GadgetGameTests {
 		h.succeed();
 	}
 
+	@GameTest(maxTicks = 40)
+	public void timbroCopiaIncollaEGira(GameTestHelper h) {
+		ServerPlayer player = h.makeMockServerPlayerInLevel();
+		// una "strada" lunga 2 verso sud: pietra e poi legno
+		h.setBlock(new BlockPos(1, 1, 1), Blocks.STONE);
+		h.setBlock(new BlockPos(1, 1, 2), Blocks.OAK_PLANKS);
+
+		player.setYRot(0.0F); // guarda a sud
+		it.finello76.minecraft.addon.amico.gadget.Timbro.segnaAngolo(h.getLevel(), player, h.absolutePos(new BlockPos(1, 1, 1)));
+		it.finello76.minecraft.addon.amico.gadget.Timbro.segnaAngolo(h.getLevel(), player, h.absolutePos(new BlockPos(1, 1, 2)));
+
+		// incollata dritta: continua verso sud dal blocco cliccato
+		it.finello76.minecraft.addon.amico.gadget.Timbro.incolla(h.getLevel(), player, h.absolutePos(new BlockPos(4, 1, 1)));
+		h.assertBlockPresent(Blocks.STONE, new BlockPos(4, 1, 1));
+		h.assertBlockPresent(Blocks.OAK_PLANKS, new BlockPos(4, 1, 2));
+
+		// guardando a est la copia gira: si allunga verso est
+		player.setYRot(-90.0F);
+		it.finello76.minecraft.addon.amico.gadget.Timbro.incolla(h.getLevel(), player, h.absolutePos(new BlockPos(4, 1, 5)));
+		h.assertBlockPresent(Blocks.STONE, new BlockPos(4, 1, 5));
+		h.assertBlockPresent(Blocks.OAK_PLANKS, new BlockPos(5, 1, 5));
+
+		it.finello76.minecraft.addon.amico.gadget.Timbro.annulla(h.getLevel(), player);
+		h.assertBlockPresent(Blocks.AIR, new BlockPos(4, 1, 5));
+		h.assertBlockPresent(Blocks.AIR, new BlockPos(5, 1, 5));
+		h.assertBlockPresent(Blocks.STONE, new BlockPos(4, 1, 1));
+		h.succeed();
+	}
+
 	@GameTest(maxTicks = 400)
 	public void portaleAndataERitorno(GameTestHelper h) {
 		ServerPlayer player = h.makeMockServerPlayerInLevel();

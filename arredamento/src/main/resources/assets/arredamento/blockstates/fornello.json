@@ -1,12 +1,28 @@
 {
-  "variants": {
-    "facing=north,acceso=false": { "model": "arredamento:block/fornello" },
-    "facing=north,acceso=true": { "model": "arredamento:block/fornello_acceso" },
-    "facing=east,acceso=false": { "model": "arredamento:block/fornello", "y": 90 },
-    "facing=east,acceso=true": { "model": "arredamento:block/fornello_acceso", "y": 90 },
-    "facing=south,acceso=false": { "model": "arredamento:block/fornello", "y": 180 },
-    "facing=south,acceso=true": { "model": "arredamento:block/fornello_acceso", "y": 180 },
-    "facing=west,acceso=false": { "model": "arredamento:block/fornello", "y": 270 },
-    "facing=west,acceso=true": { "model": "arredamento:block/fornello_acceso", "y": 270 }
-  }
+  "multipart": [
+    { "when": { "facing": "north", "acceso": "false" }, "apply": { "model": "arredamento:block/fornello" } },
+    { "when": { "facing": "north", "acceso": "true" }, "apply": { "model": "arredamento:block/fornello_acceso" } },
+    { "when": { "facing": "north", "padella_0": "true" }, "apply": { "model": "arredamento:block/fornello_padella_0" } },
+    { "when": { "facing": "north", "padella_1": "true" }, "apply": { "model": "arredamento:block/fornello_padella_1" } },
+    { "when": { "facing": "north", "padella_2": "true" }, "apply": { "model": "arredamento:block/fornello_padella_2" } },
+    { "when": { "facing": "north", "padella_3": "true" }, "apply": { "model": "arredamento:block/fornello_padella_3" } },
+    { "when": { "facing": "east", "acceso": "false" }, "apply": { "model": "arredamento:block/fornello", "y": 90 } },
+    { "when": { "facing": "east", "acceso": "true" }, "apply": { "model": "arredamento:block/fornello_acceso", "y": 90 } },
+    { "when": { "facing": "east", "padella_0": "true" }, "apply": { "model": "arredamento:block/fornello_padella_0", "y": 90 } },
+    { "when": { "facing": "east", "padella_1": "true" }, "apply": { "model": "arredamento:block/fornello_padella_1", "y": 90 } },
+    { "when": { "facing": "east", "padella_2": "true" }, "apply": { "model": "arredamento:block/fornello_padella_2", "y": 90 } },
+    { "when": { "facing": "east", "padella_3": "true" }, "apply": { "model": "arredamento:block/fornello_padella_3", "y": 90 } },
+    { "when": { "facing": "south", "acceso": "false" }, "apply": { "model": "arredamento:block/fornello", "y": 180 } },
+    { "when": { "facing": "south", "acceso": "true" }, "apply": { "model": "arredamento:block/fornello_acceso", "y": 180 } },
+    { "when": { "facing": "south", "padella_0": "true" }, "apply": { "model": "arredamento:block/fornello_padella_0", "y": 180 } },
+    { "when": { "facing": "south", "padella_1": "true" }, "apply": { "model": "arredamento:block/fornello_padella_1", "y": 180 } },
+    { "when": { "facing": "south", "padella_2": "true" }, "apply": { "model": "arredamento:block/fornello_padella_2", "y": 180 } },
+    { "when": { "facing": "south", "padella_3": "true" }, "apply": { "model": "arredamento:block/fornello_padella_3", "y": 180 } },
+    { "when": { "facing": "west", "acceso": "false" }, "apply": { "model": "arredamento:block/fornello", "y": 270 } },
+    { "when": { "facing": "west", "acceso": "true" }, "apply": { "model": "arredamento:block/fornello_acceso", "y": 270 } },
+    { "when": { "facing": "west", "padella_0": "true" }, "apply": { "model": "arredamento:block/fornello_padella_0", "y": 270 } },
+    { "when": { "facing": "west", "padella_1": "true" }, "apply": { "model": "arredamento:block/fornello_padella_1", "y": 270 } },
+    { "when": { "facing": "west", "padella_2": "true" }, "apply": { "model": "arredamento:block/fornello_padella_2", "y": 270 } },
+    { "when": { "facing": "west", "padella_3": "true" }, "apply": { "model": "arredamento:block/fornello_padella_3", "y": 270 } }
+  ]
 }

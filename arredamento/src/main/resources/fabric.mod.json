@@ -3,7 +3,7 @@
 	"id": "arredamento",
 	"version": "${version}",
 	"name": "Arredamento",
-	"description": "I mobili di casa, in una scheda \"Casa\" dell'inventario creativo: sedie (ci si siede!) e tavoli che si uniscono, in 4 legni; abat-jour, lampada da terra e lampadario che si accendono col clic o con l'interruttore della stanza; comodino e cassettiera con i cassetti, armadio e frigorifero che si aprono; lavandini con l'acqua che scorre, un fornello a 4 fuochi che cuoce il cibo, water con lo sciacquone e un televisore con 4 canali.",
+	"description": "I mobili di casa, in una scheda \"Casa\" dell'inventario creativo: sedie (ci si siede!) e tavoli che si uniscono, in 4 legni; abat-jour, lampada da terra e lampadario che si accendono col clic o con l'interruttore della stanza; comodino e cassettiera con i cassetti, armadio e frigorifero che si aprono; lavandini con l'acqua che scorre, un fornello a 4 fuochi con le padelle che cuoce il cibo, uno specchio in cui ti vedi riflesso, water con lo sciacquone e un televisore con 4 canali.",
 	"authors": [
 		"finello76"
 	],
