@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": { "I": "minecraft:iron_ingot", "G": "minecraft:glass_pane", "K": "minecraft:cauldron" },
+  "pattern": [
+    "III",
+    "IGI",
+    "IKI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "arredamento:lavatrice"
+  }
+}

@@ -2,6 +2,7 @@ package it.finello76.minecraft.addon.client.coniglio;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import it.finello76.minecraft.addon.SuperPistoni;
+import it.finello76.minecraft.addon.amico.Maglietta;
 import it.finello76.minecraft.addon.coniglio.ConiglioMagichino;
 import java.util.List;
 import net.minecraft.client.gui.Font;
@@ -20,12 +21,15 @@ import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.ItemStack;
 
 /** Disegna il Coniglio Magichino: espressioni (occhi che sbattono, bocca che parla), colore del pelo e il fumetto. */
 public class ConiglioRenderer extends MobRenderer<ConiglioMagichino, ConiglioRenderState, ConiglioModel> {
 	private static final Identifier NORMALE = texture("coniglio_magichino");
 	private static final Identifier OCCHI_CHIUSI = texture("coniglio_magichino_blink");
 	private static final RenderType PELO = RenderTypes.entityCutout(texture("coniglio_magichino_pelo"));
+
+	private static final RenderType MAGLIETTA = RenderTypes.entityCutout(SuperPistoni.id("textures/entity/maglietta_amici.png"));
 
 	/** Come Gattodoro: arriva al petto del giocatore (orecchie escluse). */
 	private static final float SCALA = 0.75F;
@@ -44,6 +48,7 @@ public class ConiglioRenderer extends MobRenderer<ConiglioMagichino, ConiglioRen
 	public ConiglioRenderer(final EntityRendererProvider.Context context) {
 		super(context, new ConiglioModel(context.bakeLayer(ConiglioModel.LAYER)), 0.35F);
 		this.addLayer(new StratoPelo(this));
+		this.addLayer(new StratoMaglietta(this));
 	}
 
 	private static Identifier texture(final String name) {
@@ -60,6 +65,8 @@ public class ConiglioRenderer extends MobRenderer<ConiglioMagichino, ConiglioRen
 		super.extractRenderState(entity, state, partialTicks);
 		state.seduto = entity.isInSittingPose();
 		state.bacchetta = entity.agitaBacchetta();
+		ItemStack maglietta = entity.getMaglietta();
+		state.maglietta = maglietta.isEmpty() ? 0 : Maglietta.colore(maglietta);
 		DyeColor colore = entity.getColore();
 		state.colorato = colore != null;
 		state.colorePelo = colore != null ? colore.getTextureDiffuseColor() : -1;
@@ -184,6 +191,34 @@ public class ConiglioRenderer extends MobRenderer<ConiglioMagichino, ConiglioRen
 					lightCoords,
 					LivingEntityRenderer.getOverlayCoords(state, 0.0F),
 					state.colorePelo,
+					null,
+					state.outlineColor
+				);
+		}
+	}
+	/** La maglietta: busto e maniche corte ridisegnati sopra al pelo, del colore della maglietta. */
+	private static final class StratoMaglietta extends RenderLayer<ConiglioRenderState, ConiglioModel> {
+		StratoMaglietta(final RenderLayerParent<ConiglioRenderState, ConiglioModel> parent) {
+			super(parent);
+		}
+
+		@Override
+		public void submit(
+			final PoseStack poseStack, final SubmitNodeCollector collector, final int lightCoords, final ConiglioRenderState state, final float yRot, final float xRot
+		) {
+			if (state.maglietta == 0 || state.isInvisible) {
+				return;
+			}
+
+			collector.order(3)
+				.submitModel(
+					this.getParentModel(),
+					state,
+					poseStack,
+					MAGLIETTA,
+					lightCoords,
+					LivingEntityRenderer.getOverlayCoords(state, 0.0F),
+					state.maglietta,
 					null,
 					state.outlineColor
 				);

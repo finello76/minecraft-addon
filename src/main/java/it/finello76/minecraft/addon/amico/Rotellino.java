@@ -57,6 +57,7 @@ import org.jspecify.annotations.Nullable;
  *   <li>clic destro: si siede / ti segue</li>
  *   <li>clic destro con la redstone: si ricarica (recupera vita)</li>
  *   <li>clic destro con una tintura: cambia colore</li>
+ *   <li>clic destro con una maglietta (del mod Arredamento): la indossa; accovacciato a mani vuote se la toglie</li>
  *   <li>accovacciato + clic destro a mani vuote: torna nell'uovo (con nome e colore)</li>
  *   <li>accovacciato + clic destro con il cartellino: ti chiama con il nome scritto sul cartellino (vuoto = nome di Minecraft)</li>
  * </ul>
@@ -75,6 +76,8 @@ public class Rotellino extends TamableAnimal {
 	private static final EntityDataAccessor<Integer> DATA_GESTO = SynchedEntityData.defineId(Rotellino.class, EntityDataSerializers.INT);
 	/** -1 = arancione originale, altrimenti l'id della tintura. */
 	private static final EntityDataAccessor<Integer> DATA_COLORE = SynchedEntityData.defineId(Rotellino.class, EntityDataSerializers.INT);
+	/** La maglietta che indossa (vuoto = nessuna). */
+	private static final EntityDataAccessor<ItemStack> DATA_MAGLIETTA = SynchedEntityData.defineId(Rotellino.class, EntityDataSerializers.ITEM_STACK);
 	private static final EntityDataAccessor<Boolean> DATA_CAPPELLO = SynchedEntityData.defineId(Rotellino.class, EntityDataSerializers.BOOLEAN);
 	private static final EntityDataAccessor<Boolean> DATA_VOLA = SynchedEntityData.defineId(Rotellino.class, EntityDataSerializers.BOOLEAN);
 
@@ -129,6 +132,7 @@ public class Rotellino extends TamableAnimal {
 		entityData.define(DATA_NUMERO_FRASE, 0);
 		entityData.define(DATA_GESTO, GESTO_PARLA);
 		entityData.define(DATA_COLORE, -1);
+		entityData.define(DATA_MAGLIETTA, ItemStack.EMPTY);
 		entityData.define(DATA_CAPPELLO, false);
 		entityData.define(DATA_VOLA, false);
 	}
@@ -137,12 +141,16 @@ public class Rotellino extends TamableAnimal {
 	protected void addAdditionalSaveData(final ValueOutput output) {
 		super.addAdditionalSaveData(output);
 		output.storeNullable("Colore", DyeColor.CODEC, this.getColore());
+		if (!this.getMaglietta().isEmpty()) {
+			output.store("Maglietta", ItemStack.CODEC, this.getMaglietta());
+		}
 	}
 
 	@Override
 	protected void readAdditionalSaveData(final ValueInput input) {
 		super.readAdditionalSaveData(input);
 		this.setColore(input.read("Colore", DyeColor.CODEC).orElse(null));
+		this.setMaglietta(input.read("Maglietta", ItemStack.CODEC).orElse(ItemStack.EMPTY));
 	}
 
 	// ------------------------------------------------------------------ nascita
@@ -229,6 +237,15 @@ public class Rotellino extends TamableAnimal {
 
 	public void setColore(final @Nullable DyeColor color) {
 		this.entityData.set(DATA_COLORE, color == null ? -1 : color.getId());
+	}
+
+	public ItemStack getMaglietta() {
+		return this.entityData.get(DATA_MAGLIETTA);
+	}
+
+	/** Gli mette addosso una maglietta (vuoto = la toglie). */
+	public void setMaglietta(final ItemStack maglietta) {
+		this.entityData.set(DATA_MAGLIETTA, maglietta.copyWithCount(maglietta.isEmpty() ? 0 : 1));
 	}
 
 	// ------------------------------------------------------------------ comportamento
@@ -555,6 +572,28 @@ public class Rotellino extends TamableAnimal {
 			return InteractionResult.SUCCESS;
 		}
 
+		if (Maglietta.eMaglietta(stack)) {
+			if (server) {
+				ItemStack vecchia = this.getMaglietta();
+				// la stessa maglietta che ha gia' addosso: se la toglie
+				boolean toglie = ItemStack.isSameItem(vecchia, stack);
+				if (toglie) {
+					this.setMaglietta(ItemStack.EMPTY);
+				} else {
+					this.setMaglietta(stack);
+					stack.consume(1, player);
+					this.diciSalutando(Frase.MAGLIETTA);
+					((ServerLevel) this.level()).sendParticles(ParticleTypes.HEART, this.getX(), this.getY() + 1.1, this.getZ(), 3, 0.3, 0.2, 0.3, 0.0);
+				}
+				this.playSound(SoundEvents.ARMOR_EQUIP_LEATHER.value(), 1.0F, 1.2F);
+				// quella di prima torna al suo amico (in creativa resta gia' in mano)
+				if (!vecchia.isEmpty() && !(toglie && player.hasInfiniteMaterials()) && !player.getInventory().add(vecchia)) {
+					this.spawnAtLocation((ServerLevel) this.level(), vecchia);
+				}
+			}
+			return InteractionResult.SUCCESS;
+		}
+
 		DyeColor dye = stack.get(DataComponents.DYE);
 		if (dye != null) {
 			if (dye == this.getColore()) {
@@ -571,6 +610,17 @@ public class Rotellino extends TamableAnimal {
 		}
 
 		if (player.isSecondaryUseActive() && stack.isEmpty()) {
+			if (!this.getMaglietta().isEmpty()) {
+				if (server) {
+					ItemStack maglietta = this.getMaglietta();
+					this.setMaglietta(ItemStack.EMPTY);
+					this.playSound(SoundEvents.ARMOR_EQUIP_LEATHER.value(), 1.0F, 1.2F);
+					if (!player.getInventory().add(maglietta)) {
+						this.spawnAtLocation((ServerLevel) this.level(), maglietta);
+					}
+				}
+				return InteractionResult.SUCCESS;
+			}
 			if (server) {
 				this.diciSalutando(Frase.UOVO);
 				this.ticksAllUovo = TICK_PER_TORNARE_NELL_UOVO;
@@ -609,6 +659,10 @@ public class Rotellino extends TamableAnimal {
 	private void tornaNellUovo(final ServerLevel level) {
 		ItemStack egg = this.creaUovo();
 		Player player = this.chiHaChiestoLUovo != null ? level.getPlayerByUUID(this.chiHaChiestoLUovo) : null;
+		ItemStack maglietta = this.getMaglietta();
+		if (!maglietta.isEmpty() && (player == null || !player.getInventory().add(maglietta))) {
+			this.spawnAtLocation(level, maglietta);
+		}
 		level.sendParticles(ParticleTypes.POOF, this.getX(), this.getY() + 0.5, this.getZ(), 14, 0.25, 0.4, 0.25, 0.02);
 		this.playSound(SoundEvents.CHICKEN_EGG, 1.0F, 1.3F);
 		if (player == null || !player.getInventory().add(egg)) {
@@ -654,6 +708,9 @@ public class Rotellino extends TamableAnimal {
 	protected void dropCustomDeathLoot(final ServerLevel level, final DamageSource source, final boolean killedByPlayer) {
 		super.dropCustomDeathLoot(level, source, killedByPlayer);
 		this.spawnAtLocation(level, this.creaUovo());
+		if (!this.getMaglietta().isEmpty()) {
+			this.spawnAtLocation(level, this.getMaglietta());
+		}
 	}
 
 	@Override

@@ -16,7 +16,11 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.equipment.EquipmentAssets;
+import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
@@ -35,7 +39,7 @@ import org.slf4j.LoggerFactory;
 
 /**
  * I mobili di casa: sedie e tavoli di 4 legni, lampade con l'interruttore, comodino e cassettiera, armadio, frigorifero,
- * lavandini, fornello, water e televisore. Tutti nella scheda "Casa" dell'inventario creativo.
+ * lavandini, fornello, water, televisore e lavatrice, piu' i vestiti da indossare (magliette, pantaloni, calzini). Tutti nella scheda "Casa" dell'inventario creativo.
  */
 public class Arredamento implements ModInitializer {
 	public static final String MOD_ID = "arredamento";
@@ -73,10 +77,14 @@ public class Arredamento implements ModInitializer {
 	public static Block LAVANDINO_BAGNO;
 	public static Block WATER;
 	public static Block TELEVISORE;
+	public static Block LAVATRICE;
+	/** I vestiti che si indossano (e si lavano): nome -> oggetto. Gli stessi nomi di tools/GenArredamento.java. */
+	public static final Map<String, Item> VESTITI = new LinkedHashMap<>();
 
 	public static BlockEntityType<MobileContenitoreBlockEntity> CONTENITORE;
 	public static BlockEntityType<FornelloBlockEntity> FORNELLO_BE;
 	public static BlockEntityType<SpecchioBlockEntity> SPECCHIO_BE;
+	public static BlockEntityType<LavatriceBlockEntity> LAVATRICE_BE;
 
 	public static final ResourceKey<EntityType<?>> SEDUTA_KEY = ResourceKey.create(Registries.ENTITY_TYPE, id("seduta"));
 	public static final EntityType<Seduta> SEDUTA = Registry.register(BuiltInRegistries.ENTITY_TYPE, SEDUTA_KEY,
@@ -119,6 +127,16 @@ public class Arredamento implements ModInitializer {
 			.mapColor(MapColor.METAL).strength(0.5F).sound(SoundType.GLASS).noOcclusion().pushReaction(PushReaction.POPPED));
 		WATER = registra("water", GabinettoBlock::new, ceramica());
 		TELEVISORE = registra("televisore", TelevisoreBlock::new, elettrodomestico(MapColor.COLOR_BLACK).lightLevel(TelevisoreBlock::luce));
+		LAVATRICE = registra("lavatrice", LavatriceBlock::new, elettrodomestico(MapColor.SNOW));
+		for (String colore : new String[] { "rossa", "blu", "gialla", "verde" }) {
+			vestito("maglietta_" + colore, EquipmentSlot.CHEST);
+		}
+		for (String colore : new String[] { "blu", "neri", "verdi" }) {
+			vestito("pantaloni_" + colore, EquipmentSlot.LEGS);
+		}
+		for (String colore : new String[] { "bianchi", "rossi", "a_righe" }) {
+			vestito("calzini_" + colore, EquipmentSlot.FEET);
+		}
 
 		CONTENITORE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id("mobile_contenitore"),
 			new BlockEntityType<>(MobileContenitoreBlockEntity::new, new HashSet<>(CONTENITORI)));
@@ -126,6 +144,8 @@ public class Arredamento implements ModInitializer {
 			new BlockEntityType<>(FornelloBlockEntity::new, java.util.Set.of(FORNELLO)));
 		SPECCHIO_BE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id("specchio"),
 			new BlockEntityType<>(SpecchioBlockEntity::new, java.util.Set.of(SPECCHIO)));
+		LAVATRICE_BE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id("lavatrice"),
+			new BlockEntityType<>(LavatriceBlockEntity::new, java.util.Set.of(LAVATRICE)));
 
 		// Una scheda tutta sua nell'inventario creativo
 		ResourceKey<CreativeModeTab> scheda = ResourceKey.create(Registries.CREATIVE_MODE_TAB, id("casa"));
@@ -200,6 +220,20 @@ public class Arredamento implements ModInitializer {
 		BLOCCHI.add(block);
 		MENU.add(block);
 		return block;
+	}
+
+	/** Un vestito da indossare: il disegno addosso e' in assets/arredamento/equipment/<nome>.json. */
+	private static Item vestito(String nome, EquipmentSlot slot) {
+		ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, id(nome));
+		Equippable indossabile = Equippable.builder(slot)
+			.setEquipSound(SoundEvents.ARMOR_EQUIP_LEATHER)
+			.setAsset(ResourceKey.create(EquipmentAssets.ROOT_ID, id(nome)))
+			.build();
+		Item item = Registry.register(BuiltInRegistries.ITEM, itemKey,
+			new Item(new Item.Properties().setId(itemKey).stacksTo(1).component(DataComponents.EQUIPPABLE, indossabile)));
+		VESTITI.put(nome, item);
+		MENU.add(item);
+		return item;
 	}
 
 	/** Un oggetto semplice (non un blocco), come la padella. */

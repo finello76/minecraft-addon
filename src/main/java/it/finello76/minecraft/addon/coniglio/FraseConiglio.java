@@ -30,6 +30,8 @@ public enum FraseConiglio {
 	/** Gli dai una carota ma sta gia' bene. */
 	SAZIO("sazio", 2),
 	COLORE("colore", 2),
+	/** Gli metti una maglietta. */
+	MAGLIETTA("maglietta", 2),
 	/** Gli dai un nome con il cartellino: %1$s = nuovo nome. */
 	NOME("nome", 2),
 	UOVO("uovo", 2),

@@ -211,4 +211,24 @@ public class ConiglioGameTests {
 			check(h, uova.size() == 1, "deve restare il suo uovo");
 		});
 	}
+	/** La maglietta: si mette, si salva col colore giusto e accovacciato a mani vuote torna al suo amico. */
+	@GameTest
+	public void magliettaSiMetteESiToglie(GameTestHelper h) {
+		Player player = h.makeMockPlayer(GameType.SURVIVAL);
+		ConiglioMagichino amico = h.spawn(ModConiglio.CONIGLIO, new BlockPos(2, 2, 2));
+		amico.tame(player);
+		ItemStack maglietta = new ItemStack(Items.LEATHER_CHESTPLATE);
+		maglietta.set(net.minecraft.core.component.DataComponents.DYED_COLOR, new net.minecraft.world.item.component.DyedItemColor(0xD63030));
+		h.assertTrue(!it.finello76.minecraft.addon.amico.Maglietta.eMaglietta(maglietta), Component.literal("una corazza di cuoio non e' una maglietta"));
+		amico.setMaglietta(maglietta);
+		h.assertTrue(amico.getMaglietta().is(Items.LEATHER_CHESTPLATE), Component.literal("la maglietta non e' addosso"));
+		h.assertTrue(it.finello76.minecraft.addon.amico.Maglietta.colore(amico.getMaglietta()) == 0xFFD63030, Component.literal("colore della maglietta sbagliato"));
+		player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+		player.setShiftKeyDown(true);
+		amico.mobInteract(player, InteractionHand.MAIN_HAND);
+		h.assertTrue(amico.getMaglietta().isEmpty(), Component.literal("accovacciato a mani vuote doveva togliersi la maglietta"));
+		h.assertTrue(player.getInventory().contains(s -> s.is(Items.LEATHER_CHESTPLATE)), Component.literal("la maglietta doveva tornare al suo amico"));
+		h.assertTrue(amico.isAlive(), Component.literal("non doveva tornare nell'uovo"));
+		h.succeed();
+	}
 }

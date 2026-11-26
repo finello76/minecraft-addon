@@ -12,6 +12,8 @@ public class ConiglioRenderState extends LivingEntityRenderState {
 	public boolean occhiChiusi;
 	/** Sta agitando la bacchetta magica. */
 	public boolean bacchetta;
+	/** Colore (ARGB) della maglietta che indossa, 0 = nessuna. */
+	public int maglietta;
 	public boolean colorato;
 	public int colorePelo = -1;
 	/** Le righe del fumetto (vuoto = niente fumetto). */

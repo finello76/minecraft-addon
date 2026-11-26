@@ -16,6 +16,8 @@ public class RotellinoRenderState extends LivingEntityRenderState {
 	/** Sta volando dietro al suo amico. */
 	public boolean vola;
 	/** true se e' stato colorato con una tintura. */
+	/** Colore (ARGB) della maglietta che indossa, 0 = nessuna. */
+	public int maglietta;
 	public boolean colorato;
 	public int coloreGuscio = -1;
 	/** Le righe del fumetto (vuoto = niente fumetto). */

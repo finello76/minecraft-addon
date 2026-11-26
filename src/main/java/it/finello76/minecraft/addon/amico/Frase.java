@@ -39,6 +39,8 @@ public enum Frase {
 	CARICO("carico", 2),
 	/** Lo colori con una tintura. */
 	COLORE("colore", 3),
+	/** Gli metti una maglietta. */
+	MAGLIETTA("maglietta", 2),
 	/** Gli dai un nome con il cartellino: %1$s = nuovo nome. */
 	NOME("nome", 2),
 	/** Torna nell'uovo. */

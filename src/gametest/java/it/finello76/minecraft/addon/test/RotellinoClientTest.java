@@ -71,6 +71,23 @@ public class RotellinoClientTest implements FabricClientGameTest {
 			// 3) di tre quarti da dietro: zainetto, orecchie e antenna
 			shot(context, sp, center.add(0.4, 1.5, 3.3), center.add(0, 0.7, 0), "rotellino_c_dietro", null);
 
+			// 3b) con le magliette: rossa, gialla e blu, davanti e dietro
+			sp.getServer().runOnServer(server -> {
+				this.robots.get(0).setMaglietta(ConiglioClientTest.maglietta(0xD63030));
+				this.robots.get(1).setMaglietta(ConiglioClientTest.maglietta(0xF4D034));
+				this.robots.get(2).setMaglietta(ConiglioClientTest.maglietta(0x345CD6));
+			});
+			java.nio.file.Path foto = shot(context, sp, center.add(0, 1.5, -3.6), center.add(0, 0.7, 0), "rotellino_h_magliette", null);
+			try {
+				java.nio.file.Path anteprime = java.nio.file.Path.of("").toAbsolutePath().resolve("../../../anteprime").normalize();
+				if (java.nio.file.Files.isDirectory(anteprime)) {
+					java.nio.file.Files.copy(foto, anteprime.resolve("rotellino_h_magliette.png"), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+				}
+			} catch (java.io.IOException e) {
+				throw new java.io.UncheckedIOException(e);
+			}
+			sp.getServer().runOnServer(server -> this.robots.forEach(r -> r.setMaglietta(net.minecraft.world.item.ItemStack.EMPTY)));
+
 			// 4) di notte: occhi e lampadina che si illuminano
 			sp.getServer().runCommand("time set midnight");
 			shot(context, sp, center.add(0, 1.4, -3.4), center.add(0, 0.8, 0), "rotellino_d_notte", () -> this.say(sp, 0, Frase.NOTTE));
@@ -174,7 +191,7 @@ public class RotellinoClientTest implements FabricClientGameTest {
 	 * Mette la telecamera in {@code eye} (in volo) puntata verso {@code target} e scatta.
 	 * {@code action} (se c'e') viene eseguita a telecamera pronta, poco prima dello scatto: cosi' il fumetto e' gia' aperto.
 	 */
-	private static void shot(ClientGameTestContext context, TestSingleplayerContext sp, Vec3 eye, Vec3 target, String name, @Nullable Runnable action) {
+	private static java.nio.file.Path shot(ClientGameTestContext context, TestSingleplayerContext sp, Vec3 eye, Vec3 target, String name, @Nullable Runnable action) {
 		double dx = target.x - eye.x;
 		double dy = target.y - eye.y;
 		double dz = target.z - eye.z;
@@ -192,6 +209,6 @@ public class RotellinoClientTest implements FabricClientGameTest {
 			action.run();
 			context.waitTicks(14);
 		}
-		context.takeScreenshot(name);
+		return context.takeScreenshot(name);
 	}
 }

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": { "W": "minecraft:white_wool", "R": "minecraft:red_wool" },
+  "pattern": [
+    "R R",
+    "W W"
+  ],
+  "result": {
+    "count": 1,
+    "id": "arredamento:calzini_a_righe"
+  }
+}

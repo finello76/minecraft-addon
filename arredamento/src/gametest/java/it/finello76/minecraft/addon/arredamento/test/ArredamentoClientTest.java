@@ -7,6 +7,7 @@ import it.finello76.minecraft.addon.arredamento.FornelloBlock;
 import it.finello76.minecraft.addon.arredamento.FornelloBlockEntity;
 import it.finello76.minecraft.addon.arredamento.InterruttoreBlock;
 import it.finello76.minecraft.addon.arredamento.LavandinoBlock;
+import it.finello76.minecraft.addon.arredamento.LavatriceBlock;
 import it.finello76.minecraft.addon.arredamento.Lampada;
 import it.finello76.minecraft.addon.arredamento.MobileBlock;
 import it.finello76.minecraft.addon.arredamento.Seduta;
@@ -67,6 +68,10 @@ public class ArredamentoClientTest implements FabricClientGameTest {
 			shot(context, sp, o.add(13, 1.8, 3.2), o.add(13.6, 0.9, 5), "k_armadio_comodino");
 			shot(context, sp, o.add(2.5, 1.4, -0.8), o.add(2.5, 0.5, 2), "l_tavolo_sedie");
 
+			// la lavanderia: lavatrice vuota, con i panni, accesa (vuota e piena), aperta coi panni e aperta vuota
+			shot(context, sp, o.add(20.5, 1.9, 1.6), o.add(20.5, 0.6, 5), "p_lavanderia");
+			shot(context, sp, o.add(19.2, 1.3, 3.4), o.add(20.3, 0.5, 5), "q_lavatrice_da_vicino");
+
 			// di notte con tutte le luci accese dall'interruttore
 			sp.getServer().runCommand("time set midnight");
 			sp.getServer().runOnServer(server -> InterruttoreBlock.accendiStanza(server.overworld(), b.offset(7, 1, 3), true));
@@ -86,6 +91,38 @@ public class ArredamentoClientTest implements FabricClientGameTest {
 				}
 			});
 			shot(context, sp, o.add(7, 9, -9), o.add(7, 0, 3), "g_oggetti");
+
+			// i vestiti addosso: maglietta rossa, pantaloni blu e calzini a righe, davanti alle lavatrici
+			sp.getServer().runOnServer(server -> {
+				ServerPlayer p = server.getPlayerList().getPlayers().getFirst();
+				p.getAbilities().flying = false;
+				p.onUpdateAbilities();
+				p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, new ItemStack(Arredamento.VESTITI.get("maglietta_rossa")));
+				p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.LEGS, new ItemStack(Arredamento.VESTITI.get("pantaloni_blu")));
+				p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET, new ItemStack(Arredamento.VESTITI.get("calzini_a_righe")));
+				int i = 0;
+				for (net.minecraft.world.item.Item v : Arredamento.VESTITI.values()) {
+					if (i < 9) {
+						p.getInventory().setItem(i++, new ItemStack(v));
+					}
+				}
+			});
+			sp.getServer().runCommand(String.format(Locale.ROOT, "tp @p %.2f %.2f %.2f 180 10", o.x + 20.5, o.y, o.z + 3.0));
+			context.runOnClient(client -> client.options.setCameraType(CameraType.THIRD_PERSON_FRONT));
+			context.waitTicks(20);
+			sp.getConnection().waitForChunksRender();
+			context.takeScreenshot("arredamento_r_vestiti");
+			context.runOnClient(client -> client.options.setCameraType(CameraType.THIRD_PERSON_BACK));
+			context.waitTicks(10);
+			context.takeScreenshot("arredamento_s_vestiti_dietro");
+			context.runOnClient(client -> client.options.setCameraType(CameraType.FIRST_PERSON));
+			sp.getServer().runOnServer(server -> {
+				ServerPlayer p = server.getPlayerList().getPlayers().getFirst();
+				for (net.minecraft.world.entity.EquipmentSlot slot : new net.minecraft.world.entity.EquipmentSlot[] {
+					net.minecraft.world.entity.EquipmentSlot.CHEST, net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET }) {
+					p.setItemSlot(slot, ItemStack.EMPTY);
+				}
+			});
 
 			// seduto sulla sedia, visto da dietro
 			sp.getServer().runOnServer(server -> {
@@ -203,6 +240,27 @@ public class ArredamentoClientTest implements FabricClientGameTest {
 		level.setBlockAndUpdate(b.offset(16, 0, 3), girato(Arredamento.CASSETTIERA, Direction.WEST).setValue(Contenitore.OPEN, true));
 		level.setBlockAndUpdate(b.offset(13, 2, 2), Arredamento.LAMPADARIO.defaultBlockState().setValue(Lampada.ACCESA, false));
 		level.setBlockAndUpdate(b.offset(13, 3, 2), Blocks.OAK_PLANKS.defaultBlockState());
+
+		// ---- lavanderia, a destra della casa: 6 lavatrici in tutti gli stati
+		for (int x = 17; x <= 24; x++) {
+			for (int z = -1; z <= 6; z++) {
+				level.setBlockAndUpdate(b.offset(x, -1, z), Blocks.SMOOTH_STONE.defaultBlockState());
+			}
+			for (int y = 0; y < 4; y++) {
+				level.setBlockAndUpdate(b.offset(x, y, 6), Blocks.QUARTZ_BLOCK.defaultBlockState());
+			}
+		}
+		BlockState lav = girato(Arredamento.LAVATRICE, n);
+		BlockState[] stati = {
+			lav,
+			lav.setValue(LavatriceBlock.PANNI, true),
+			lav.setValue(LavatriceBlock.ACCESA, true),
+			lav.setValue(LavatriceBlock.ACCESA, true).setValue(LavatriceBlock.PANNI, true),
+			lav.setValue(LavatriceBlock.OPEN, true).setValue(LavatriceBlock.PANNI, true),
+			lav.setValue(LavatriceBlock.OPEN, true) };
+		for (int i = 0; i < stati.length; i++) {
+			level.setBlockAndUpdate(b.offset(18 + i, 0, 5), stati[i]);
+		}
 	}
 
 	private static void guarda(ClientGameTestContext context, TestSingleplayerContext sp, Vec3 eye, Vec3 target) {

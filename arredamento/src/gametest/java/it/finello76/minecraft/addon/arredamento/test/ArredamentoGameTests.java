@@ -7,6 +7,8 @@ import it.finello76.minecraft.addon.arredamento.FornelloBlock;
 import it.finello76.minecraft.addon.arredamento.FornelloBlockEntity;
 import it.finello76.minecraft.addon.arredamento.Lampada;
 import it.finello76.minecraft.addon.arredamento.LavandinoBlock;
+import it.finello76.minecraft.addon.arredamento.LavatriceBlock;
+import it.finello76.minecraft.addon.arredamento.LavatriceBlockEntity;
 import it.finello76.minecraft.addon.arredamento.MobileContenitoreBlockEntity;
 import it.finello76.minecraft.addon.arredamento.Seduta;
 import it.finello76.minecraft.addon.arredamento.TavoloBlock;
@@ -26,10 +28,10 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
 /** Test automatici dei mobili in un server Minecraft vero (./gradlew runGameTest). */
 public class ArredamentoGameTests {
-	/** I 22 mobili esistono, hanno l'oggetto e i contenitori hanno l'inventario della grandezza giusta. */
+	/** I 23 mobili esistono, hanno l'oggetto e i contenitori hanno l'inventario della grandezza giusta. */
 	@GameTest
 	public void registrati(GameTestHelper h) {
-		h.assertTrue(Arredamento.tutti().size() == 22, "Mobili registrati: " + Arredamento.tutti().size());
+		h.assertTrue(Arredamento.tutti().size() == 23, "Mobili registrati: " + Arredamento.tutti().size());
 		for (Block b : Arredamento.tutti()) {
 			h.assertTrue(b.asItem() != Items.AIR, "Manca l'oggetto di " + b);
 		}
@@ -293,6 +295,104 @@ public class ArredamentoGameTests {
 		boolean lato = alto.getValue(it.finello76.minecraft.addon.arredamento.SpecchioBlock.SX) || alto.getValue(it.finello76.minecraft.addon.arredamento.SpecchioBlock.DX);
 		h.assertTrue(lato, "Lo specchio alto non si e' unito a quello accanto: " + alto);
 		h.assertTrue(h.getBlockEntity(a, it.finello76.minecraft.addon.arredamento.SpecchioBlockEntity.class) != null, "Manca il blocco-entita' dello specchio");
+		h.succeed();
+	}
+	/**
+	 * Lavatrice: col vestito in mano lo sportello si apre e il vestito va dentro; a sportello aperto non parte; chiusa e
+	 * accesa lo sportello resta bloccato; finito il lavaggio si spegne da sola; accovacciato a mani vuote riprendi i panni.
+	 */
+	@GameTest(maxTicks = 400)
+	public void lavatrice(GameTestHelper h) {
+		BlockPos l = new BlockPos(1, 1, 1);
+		h.setBlock(l, Arredamento.LAVATRICE);
+		LavatriceBlockEntity be = h.getBlockEntity(l, LavatriceBlockEntity.class);
+		ServerPlayer p = h.makeMockServerPlayerInLevel();
+		// un sasso non si lava: il clic apre solo lo sportello; lo richiudo
+		p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.COBBLESTONE));
+		h.useBlock(l, p);
+		h.assertTrue(be.vuota(), "Il sasso e' finito in lavatrice");
+		h.assertBlockProperty(l, LavatriceBlock.OPEN, true);
+		h.useBlock(l, p);
+		h.assertBlockProperty(l, LavatriceBlock.OPEN, false);
+		// la maglietta si': lo sportello si apre da solo e si vedono i panni
+		p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Arredamento.VESTITI.get("maglietta_rossa")));
+		h.useBlock(l, p);
+		h.assertBlockProperty(l, LavatriceBlock.OPEN, true);
+		h.assertBlockProperty(l, LavatriceBlock.PANNI, true);
+		h.assertTrue(be.getItems().get(0).is(Arredamento.VESTITI.get("maglietta_rossa")), "La maglietta non e' nel cestello");
+		p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Arredamento.VESTITI.get("calzini_a_righe")));
+		h.useBlock(l, p);
+		h.assertTrue(be.getItems().get(1).is(Arredamento.VESTITI.get("calzini_a_righe")), "I calzini non sono nel cestello");
+		// a sportello aperto non parte
+		p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+		pulsante(h, l, p);
+		h.assertBlockProperty(l, LavatriceBlock.ACCESA, false);
+		// chiudo (clic sull'oblo') e accendo (clic sul pannello in alto)
+		h.useBlock(l, p);
+		h.assertBlockProperty(l, LavatriceBlock.OPEN, false);
+		pulsante(h, l, p);
+		h.assertBlockProperty(l, LavatriceBlock.ACCESA, true);
+		// mentre lava lo sportello e' bloccato
+		h.useBlock(l, p);
+		h.assertBlockProperty(l, LavatriceBlock.OPEN, false);
+		h.assertBlockProperty(l, LavatriceBlock.ACCESA, true);
+		// si puo' spegnere e riaccendere dal pannello
+		pulsante(h, l, p);
+		h.assertBlockProperty(l, LavatriceBlock.ACCESA, false);
+		pulsante(h, l, p);
+		h.assertBlockProperty(l, LavatriceBlock.ACCESA, true);
+		h.runAfterDelay(LavatriceBlockEntity.DURATA + 5, () -> {
+			h.assertBlockProperty(l, LavatriceBlock.ACCESA, false);
+			h.assertBlockProperty(l, LavatriceBlock.PANNI, true);
+			// apro e, accovacciato, riprendo i panni
+			h.useBlock(l, p);
+			h.assertBlockProperty(l, LavatriceBlock.OPEN, true);
+			p.setShiftKeyDown(true);
+			h.useBlock(l, p);
+			h.assertTrue(be.vuota(), "I panni non sono stati ripresi");
+			h.assertBlockProperty(l, LavatriceBlock.PANNI, false);
+			h.assertTrue(p.getInventory().contains(new ItemStack(Arredamento.VESTITI.get("maglietta_rossa")))
+				&& p.getInventory().contains(new ItemStack(Arredamento.VESTITI.get("calzini_a_righe"))), "I panni non sono tornati nell'inventario");
+			h.succeed();
+		});
+	}
+
+	/** Clic a mani vuote sul pannello dei comandi (la fascia in alto sul davanti). */
+	private static void pulsante(GameTestHelper h, BlockPos pos, ServerPlayer p) {
+		BlockPos abs = h.absolutePos(pos);
+		BlockState s = h.getLevel().getBlockState(abs);
+		s.useWithoutItem(h.getLevel(), p, new net.minecraft.world.phys.BlockHitResult(
+			new net.minecraft.world.phys.Vec3(abs.getX() + 0.5, abs.getY() + 0.9, abs.getZ()), Direction.NORTH, abs, false));
+	}
+
+	/** Rompendo la lavatrice cadono i panni che c'erano dentro. */
+	@GameTest
+	public void lavatriceRottaLasciaIPanni(GameTestHelper h) {
+		BlockPos l = new BlockPos(1, 1, 1);
+		h.setBlock(l, Arredamento.LAVATRICE);
+		ServerPlayer p = h.makeMockServerPlayerInLevel();
+		p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Arredamento.VESTITI.get("pantaloni_blu")));
+		h.useBlock(l, p);
+		h.destroyBlock(l);
+		h.succeedWhen(() -> h.assertItemEntityPresent(Arredamento.VESTITI.get("pantaloni_blu"), l, 2));
+	}
+
+	/** I 10 vestiti: ognuno va nel posto giusto (maglietta sul petto, pantaloni sulle gambe, calzini ai piedi) e si lava. */
+	@GameTest
+	public void vestiti(GameTestHelper h) {
+		h.assertTrue(Arredamento.VESTITI.size() == 10, "Vestiti registrati: " + Arredamento.VESTITI.size());
+		ServerPlayer p = h.makeMockServerPlayerInLevel();
+		Arredamento.VESTITI.forEach((nome, oggetto) -> {
+			ItemStack s = new ItemStack(oggetto);
+			net.minecraft.world.entity.EquipmentSlot atteso = nome.startsWith("maglietta") ? net.minecraft.world.entity.EquipmentSlot.CHEST
+				: nome.startsWith("pantaloni") ? net.minecraft.world.entity.EquipmentSlot.LEGS : net.minecraft.world.entity.EquipmentSlot.FEET;
+			h.assertTrue(p.getEquipmentSlotForItem(s) == atteso, nome + " va su " + p.getEquipmentSlotForItem(s));
+			h.assertTrue(LavatriceBlock.siLava(s), nome + " non si lava");
+		});
+		// clic destro in aria: la indossi
+		p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Arredamento.VESTITI.get("maglietta_blu")));
+		p.getMainHandItem().use(h.getLevel(), p, InteractionHand.MAIN_HAND);
+		h.assertTrue(p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).is(Arredamento.VESTITI.get("maglietta_blu")), "La maglietta non e' stata indossata");
 		h.succeed();
 	}
 }

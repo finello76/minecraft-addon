@@ -25,5 +25,19 @@
   "arredamento.fornello.padelle_piene": "All the pans are already busy",
   "block.arredamento.specchio": "Mirror",
   "block.arredamento.water": "Toilet",
-  "block.arredamento.televisore": "Television"
+  "block.arredamento.televisore": "Television",
+  "block.arredamento.lavatrice": "Washing Machine",
+  "arredamento.lavatrice.sta_lavando": "It's washing! Turn it off on the panel at the top",
+  "arredamento.lavatrice.chiudi_sportello": "Close the door first!",
+  "arredamento.lavatrice.piena": "The washing machine is full",
+  "item.arredamento.maglietta_rossa": "Red T-Shirt",
+  "item.arredamento.maglietta_blu": "Blue T-Shirt",
+  "item.arredamento.maglietta_gialla": "Yellow T-Shirt",
+  "item.arredamento.maglietta_verde": "Green T-Shirt",
+  "item.arredamento.pantaloni_blu": "Blue Trousers",
+  "item.arredamento.pantaloni_neri": "Black Trousers",
+  "item.arredamento.pantaloni_verdi": "Green Trousers",
+  "item.arredamento.calzini_bianchi": "White Socks",
+  "item.arredamento.calzini_rossi": "Red Socks",
+  "item.arredamento.calzini_a_righe": "Striped Socks"
 }

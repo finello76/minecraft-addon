@@ -79,6 +79,18 @@ public class ConiglioClientTest implements FabricClientGameTest {
 			camera(context, sp, center.add(0.6, 1.5, 3.0), center.add(0, 0.7, 0));
 			foto(context, "coniglio_c_dietro");
 
+			// 3b) con le magliette: rossa a quello bianco, blu a quello rosa
+			sp.getServer().runOnServer(server -> {
+				this.bianco.setMaglietta(maglietta(0xD63030));
+				this.rosa.setMaglietta(maglietta(0x345CD6));
+			});
+			camera(context, sp, center.add(-1.0, 1.5, -3.4), center.add(-1.0, 0.7, 0.5));
+			foto(context, "coniglio_i_magliette");
+			sp.getServer().runOnServer(server -> {
+				this.bianco.setMaglietta(net.minecraft.world.item.ItemStack.EMPTY);
+				this.rosa.setMaglietta(net.minecraft.world.item.ItemStack.EMPTY);
+			});
+
 			// 4) e 5) la magia: bacchetta, parole magiche... e l'animale che salta fuori dal cappello
 			Vec3 hat = Vec3.atBottomCenterOf(this.cappello);
 			camera(context, sp, hat.add(-1.2, 1.9, -3.6), hat.add(0, 0.7, 0.6));
@@ -160,6 +172,13 @@ public class ConiglioClientTest implements FabricClientGameTest {
 		}
 		level.addFreshEntity(coniglio);
 		return coniglio;
+	}
+
+	/** Una "maglietta" di prova del colore dato (quelle vere sono nel mod Arredamento). */
+	static net.minecraft.world.item.ItemStack maglietta(int rgb) {
+		net.minecraft.world.item.ItemStack s = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.LEATHER_CHESTPLATE);
+		s.set(net.minecraft.core.component.DataComponents.DYED_COLOR, new net.minecraft.world.item.component.DyedItemColor(rgb));
+		return s;
 	}
 
 	private static void say(TestSingleplayerContext sp, ConiglioMagichino coniglio, FraseConiglio frase) {

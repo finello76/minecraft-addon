@@ -2,6 +2,7 @@ package it.finello76.minecraft.addon.client.amico;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import it.finello76.minecraft.addon.SuperPistoni;
+import it.finello76.minecraft.addon.amico.Maglietta;
 import it.finello76.minecraft.addon.amico.Rotellino;
 import java.util.List;
 import net.minecraft.client.gui.Font;
@@ -21,6 +22,7 @@ import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.ItemStack;
 
 /** Disegna Rotellino: espressioni (occhi che sbattono, bocca che parla), colore, occhi luminosi e il fumetto. */
 public class RotellinoRenderer extends MobRenderer<Rotellino, RotellinoRenderState, RotellinoModel> {
@@ -31,6 +33,8 @@ public class RotellinoRenderer extends MobRenderer<Rotellino, RotellinoRenderSta
 	private static final RenderType LUCE_NORMALE = RenderTypes.eyes(texture("rotellino_glow"));
 	private static final RenderType LUCE_OCCHI_CHIUSI = RenderTypes.eyes(texture("rotellino_glow_blink"));
 	private static final RenderType LUCE_PARLA = RenderTypes.eyes(texture("rotellino_glow_talk"));
+
+	private static final RenderType MAGLIETTA = RenderTypes.entityCutout(SuperPistoni.id("textures/entity/maglietta_amici.png"));
 
 	/** Rotellino e' un po' piu' piccolo dei pixel "normali": arriva al petto del giocatore. */
 	private static final float SCALA = 0.75F;
@@ -50,6 +54,7 @@ public class RotellinoRenderer extends MobRenderer<Rotellino, RotellinoRenderSta
 		super(context, new RotellinoModel(context.bakeLayer(RotellinoModel.LAYER)), 0.35F);
 		this.addLayer(new StratoGuscio(this));
 		this.addLayer(new StratoLuce(this));
+		this.addLayer(new StratoMaglietta(this));
 	}
 
 	private static Identifier texture(final String name) {
@@ -67,6 +72,8 @@ public class RotellinoRenderer extends MobRenderer<Rotellino, RotellinoRenderSta
 		state.seduto = entity.isInSittingPose();
 		state.cappello = entity.haCappello();
 		state.vola = entity.staVolando();
+		ItemStack maglietta = entity.getMaglietta();
+		state.maglietta = maglietta.isEmpty() ? 0 : Maglietta.colore(maglietta);
 		DyeColor colore = entity.getColore();
 		state.colorato = colore != null;
 		state.coloreGuscio = colore != null ? colore.getTextureDiffuseColor() : -1;
@@ -223,6 +230,34 @@ public class RotellinoRenderer extends MobRenderer<Rotellino, RotellinoRenderSta
 
 			RenderType tipo = state.occhiChiusi ? LUCE_OCCHI_CHIUSI : state.boccaAperta ? LUCE_PARLA : LUCE_NORMALE;
 			collector.order(2).submitModel(this.getParentModel(), state, poseStack, tipo, lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
+		}
+	}
+	/** La maglietta: busto e maniche corte ridisegnati sopra al pelo, del colore della maglietta. */
+	private static final class StratoMaglietta extends RenderLayer<RotellinoRenderState, RotellinoModel> {
+		StratoMaglietta(final RenderLayerParent<RotellinoRenderState, RotellinoModel> parent) {
+			super(parent);
+		}
+
+		@Override
+		public void submit(
+			final PoseStack poseStack, final SubmitNodeCollector collector, final int lightCoords, final RotellinoRenderState state, final float yRot, final float xRot
+		) {
+			if (state.maglietta == 0 || state.isInvisible) {
+				return;
+			}
+
+			collector.order(3)
+				.submitModel(
+					this.getParentModel(),
+					state,
+					poseStack,
+					MAGLIETTA,
+					lightCoords,
+					LivingEntityRenderer.getOverlayCoords(state, 0.0F),
+					state.maglietta,
+					null,
+					state.outlineColor
+				);
 		}
 	}
 }

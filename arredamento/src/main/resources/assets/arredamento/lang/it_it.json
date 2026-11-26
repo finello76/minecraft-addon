@@ -25,5 +25,19 @@
   "arredamento.fornello.padelle_piene": "Tutte le padelle sono gia' occupate",
   "block.arredamento.specchio": "Specchio",
   "block.arredamento.water": "Water",
-  "block.arredamento.televisore": "Televisore"
+  "block.arredamento.televisore": "Televisore",
+  "block.arredamento.lavatrice": "Lavatrice",
+  "arredamento.lavatrice.sta_lavando": "Sta lavando! Spegnila dal pannello in alto",
+  "arredamento.lavatrice.chiudi_sportello": "Chiudi prima lo sportello!",
+  "arredamento.lavatrice.piena": "La lavatrice e' piena",
+  "item.arredamento.maglietta_rossa": "Maglietta rossa",
+  "item.arredamento.maglietta_blu": "Maglietta blu",
+  "item.arredamento.maglietta_gialla": "Maglietta gialla",
+  "item.arredamento.maglietta_verde": "Maglietta verde",
+  "item.arredamento.pantaloni_blu": "Pantaloni blu",
+  "item.arredamento.pantaloni_neri": "Pantaloni neri",
+  "item.arredamento.pantaloni_verdi": "Pantaloni verdi",
+  "item.arredamento.calzini_bianchi": "Calzini bianchi",
+  "item.arredamento.calzini_rossi": "Calzini rossi",
+  "item.arredamento.calzini_a_righe": "Calzini a righe"
 }

@@ -231,6 +231,10 @@ public class GenArredamento {
 		ricetta("televisore", new String[] { "CGC", "CRC" },
 			"\"C\": \"minecraft:black_concrete\", \"G\": \"minecraft:glass_pane\", \"R\": \"minecraft:redstone\"", 1);
 
+		// ---------------------------------------------------------------- lavatrice e vestiti
+		lavatrice();
+		vestiti();
+
 		// ---------------------------------------------------------------- tag e traduzioni
 		tag("axe", ASCIA);
 		tag("pickaxe", PICCONE);
@@ -546,6 +550,360 @@ public class GenArredamento {
 				.formatted(a[0], a[1], NS, nome, a[2]));
 		}
 		scrivi("assets/" + NS + "/blockstates/" + nome + ".json", "{\n  \"multipart\": [\n" + p + "\n  ]\n}\n");
+	}
+
+	// ================================================================ lavatrice e vestiti
+
+	/**
+	 * Lavatrice: scocca bianca col cestello vero (un buco profondo dietro l'oblo'), sportello che da chiuso sporge di un
+	 * pixel e da aperto e' girato sul cardine. Il davanti e' tutto disegnato (pannello dei comandi, oblo', panni).
+	 */
+	static void lavatrice() throws IOException {
+		String buio = "minecraft:block/gray_concrete";
+		for (boolean aperta : new boolean[] { false, true }) {
+			for (boolean panni : new boolean[] { false, true }) {
+				for (boolean accesa : new boolean[] { false, true }) {
+					if (aperta && accesa) {
+						continue;
+					}
+					String davanti = NS + ":block/" + (aperta ? "lavatrice_aperta" : (accesa ? "lavatrice_gira" : "lavatrice_davanti") + (panni ? "_panni" : ""));
+					int l = accesa ? 6 : 0;
+					List<El> e = new ArrayList<>(List.of(
+						el(0, 9.5, 1, 16, 16, 6, BIANCO).faccia("north", davanti, null).faccia("down", FERRO, null).luce(l),
+						el(0, 0, 1, 16, 3.5, 6, BIANCO).faccia("north", davanti, null).faccia("up", FERRO, null),
+						el(0, 3.5, 1, 5, 9.5, 6, BIANCO).faccia("north", davanti, null).faccia("east", FERRO, null),
+						el(11, 3.5, 1, 16, 9.5, 6, BIANCO).faccia("north", davanti, null).faccia("west", FERRO, null),
+						el(0, 0, 6, 16, 16, 16, BIANCO).faccia("north", buio, null)));
+					if (!aperta) {
+						e.add(el(3, 1.5, 0, 13, 11.5, 1, BIANCO).faccia("north", davanti, null).luce(l));
+					} else {
+						// sportello girato sul cardine (x grande, a sinistra di chi guarda): l'oblo' si vede dai due lati
+						String vetro = NS + ":block/lavatrice_davanti";
+						double[] oblo = { 3, 4.5, 13, 14.5 };
+						e.add(el(13, 1.5, -10, 14, 11.5, 0, BIANCO).faccia("east", vetro, oblo).faccia("west", vetro, oblo));
+						if (panni) {
+							e.add(el(5, 3.5, 2, 9, 5.5, 6, "minecraft:block/red_wool"));
+							e.add(el(8, 3.5, 2.5, 11, 5, 6, "minecraft:block/blue_wool"));
+							e.add(el(6, 5, 3, 10, 6.5, 6, "minecraft:block/yellow_wool"));
+						}
+					}
+					modello("lavatrice" + (aperta ? "_aperta" : "") + (panni ? "_panni" : "") + (accesa ? "_accesa" : ""), e);
+				}
+			}
+		}
+		List<String> vv = new ArrayList<>();
+		for (int f = 0; f < 4; f++) {
+			for (boolean aperta : new boolean[] { false, true }) {
+				for (boolean panni : new boolean[] { false, true }) {
+					for (boolean accesa : new boolean[] { false, true }) {
+						vv.add(v("facing=" + VERSI[f] + ",open=" + aperta + ",panni=" + panni + ",accesa=" + accesa,
+							"lavatrice" + (aperta ? "_aperta" : "") + (panni ? "_panni" : "") + (accesa && !aperta ? "_accesa" : ""), f * 90));
+					}
+				}
+			}
+		}
+		stati("lavatrice", vv);
+		oggetto("lavatrice", "lavatrice_panni", "Lavatrice", "Washing Machine");
+		bottino("lavatrice");
+		PICCONE.add("lavatrice");
+		ricetta("lavatrice", new String[] { "III", "IGI", "IKI" }, "\"I\": \"minecraft:iron_ingot\", \"G\": \"minecraft:glass_pane\", \"K\": \"minecraft:cauldron\"", 1);
+		NOMI.put(NS + ".lavatrice.sta_lavando", new String[] { "Sta lavando! Spegnila dal pannello in alto", "It's washing! Turn it off on the panel at the top" });
+		NOMI.put(NS + ".lavatrice.chiudi_sportello", new String[] { "Chiudi prima lo sportello!", "Close the door first!" });
+		NOMI.put(NS + ".lavatrice.piena", new String[] { "La lavatrice e' piena", "The washing machine is full" });
+
+		png("lavatrice_davanti", lavatriceImg(false, false, false, 0, 1));
+		png("lavatrice_davanti_panni", lavatriceImg(false, true, false, 0, 1));
+		png("lavatrice_aperta", lavatriceImg(true, false, false, 0, 1));
+		for (boolean panni : new boolean[] { false, true }) {
+			BufferedImage[] f = new BufferedImage[8];
+			for (int i = 0; i < f.length; i++) {
+				f[i] = lavatriceImg(false, panni, true, i, f.length);
+			}
+			animata("lavatrice_gira" + (panni ? "_panni" : ""), f, 2);
+		}
+	}
+
+	static final int[] PANNI = { rgb(215, 50, 50), rgb(50, 90, 210), rgb(240, 205, 50), rgb(70, 180, 70), rgb(240, 240, 240) };
+
+	/** Il davanti della lavatrice, 32x32: pannello dei comandi in alto e l'oblo' (centro 16,19) con quello che c'e' dentro. */
+	static BufferedImage lavatriceImg(boolean aperta, boolean panni, boolean accesa, int f, int n) {
+		BufferedImage img = new BufferedImage(32, 32, BufferedImage.TYPE_INT_ARGB);
+		double giro = 2 * Math.PI * f / n;
+		for (int y = 0; y < 32; y++) {
+			for (int x = 0; x < 32; x++) {
+				int c = rgb(244, 244, 246);
+				if (x == 0 || x == 31) {
+					c = rgb(216, 216, 222);
+				}
+				if (y == 28) {
+					c = rgb(172, 174, 180);
+				} else if (y > 28) {
+					c = rgb(202, 204, 210);
+				}
+				// pannello dei comandi: cassetto del detersivo, display, lucina, manopola
+				if (y < 8) {
+					c = rgb(224, 227, 233);
+					if (x >= 2 && x <= 10 && y >= 2 && y <= 5) {
+						c = x == 2 || x == 10 || y == 2 || y == 5 ? rgb(168, 171, 180) : rgb(238, 240, 244);
+					}
+					if (x >= 13 && x <= 19 && y >= 2 && y <= 5) {
+						c = rgb(24, 32, 40);
+						if (accesa && (y == 3 || y == 4) && (x == 14 || x == 15 || x == 17 || x == 18) && !(f % 4 >= 2 && x == 15)) {
+							c = rgb(70, 235, 120);
+						}
+					}
+					if ((x == 22 || x == 23) && (y == 3 || y == 4)) {
+						c = accesa ? rgb(70, 235, 100) : rgb(120, 72, 72);
+					}
+					double dm = Math.hypot(x + 0.5 - 27.5, y + 0.5 - 4);
+					if (dm < 2.7) {
+						c = dm > 1.9 ? rgb(120, 123, 132) : rgb(168, 171, 180);
+						// la tacca della manopola gira mentre lava
+						double a = accesa ? giro : 0;
+						if (Math.hypot(x + 0.5 - (27.5 + Math.sin(a) * 1.2), y + 0.5 - (4 - Math.cos(a) * 1.2)) < 0.75) {
+							c = rgb(40, 42, 48);
+						}
+					}
+				} else if (y == 8) {
+					c = rgb(182, 185, 192);
+				}
+				double dx = x + 0.5 - 16, dy = y + 0.5 - 19, d = Math.hypot(dx, dy);
+				if (d < 10) {
+					if (d >= 9) {
+						c = rgb(138, 143, 154);
+					} else if (d >= 8) {
+						c = rgb(206, 210, 218);
+					} else if (aperta) {
+						c = d >= 6.5 ? rgb(84, 84, 92) : rgb(56, 56, 62); // la guarnizione di gomma
+					} else {
+						c = vetro(x, y, dx, dy, d, panni, accesa, f, giro);
+					}
+				}
+				img.setRGB(x, y, c);
+			}
+		}
+		return img;
+	}
+
+	/** Dentro all'oblo': cestello buio, panni fermi in basso oppure acqua, schiuma e panni che girano. */
+	static int vetro(int x, int y, double dx, double dy, double d, boolean panni, boolean accesa, int f, double giro) {
+		int c = mix(rgb(58, 72, 96), rgb(22, 28, 40), Math.max(0, Math.min(1, (dy + 8) / 16)));
+		if ((x + y) % 4 == 0 && d < 6.5) {
+			c = mix(c, rgb(150, 160, 175), 0.25); // i forellini del cestello
+		}
+		if (accesa) {
+			double livello = 0.5 + Math.sin((x + f * 2) * 0.8) * 1.3;
+			if (dy > livello) {
+				c = mix(rgb(70, 145, 225), rgb(35, 85, 180), Math.min(1, (dy - livello) / 7));
+				if (dy - livello < 1.4) {
+					c = rgb(235, 245, 255); // schiuma
+				}
+			}
+			// la scia dell'acqua che gira
+			double a = Math.atan2(dy, dx) - giro;
+			a -= Math.floor(a / (Math.PI / 2)) * (Math.PI / 2);
+			if (a < 0.35 && d > 2 && d < 7) {
+				c = mix(c, rgb(255, 255, 255), 0.35);
+			}
+			if (panni) {
+				for (int k = 0; k < 4; k++) {
+					double ak = giro + k * Math.PI / 2;
+					double px = Math.cos(ak) * 4, py = Math.sin(ak) * 4;
+					double dp = Math.hypot(dx - px, dy - py);
+					if (dp < 2.3) {
+						c = dp > 1.5 ? mix(PANNI[k], rgb(0, 0, 0), 0.25) : PANNI[k];
+					}
+				}
+			}
+			if (((x * 7 + y * 13 + f * 5) % 23) == 0) {
+				c = rgb(245, 250, 255); // bollicine
+			}
+		} else if (panni) {
+			double mucchio = 1.5 + Math.sin(x * 0.9) * 1.2;
+			if (dy > mucchio) {
+				int k = Math.floorMod((x + (y / 2) * 2) / 3, PANNI.length);
+				c = (x + y) % 3 == 0 ? mix(PANNI[k], rgb(0, 0, 0), 0.2) : PANNI[k];
+			}
+		}
+		// riflesso del vetro in alto a sinistra
+		if (d > 5.3 && d < 6.5 && dx < -1.5 && dy < -1.5) {
+			c = mix(c, rgb(255, 255, 255), 0.55);
+		}
+		return c;
+	}
+
+	// nome, italiano, inglese, colore, lana della ricetta
+	static final Object[][] MAGLIETTE = {
+		{ "rossa", "Maglietta rossa", "Red T-Shirt", rgb(214, 48, 48), "red" },
+		{ "blu", "Maglietta blu", "Blue T-Shirt", rgb(52, 92, 214), "blue" },
+		{ "gialla", "Maglietta gialla", "Yellow T-Shirt", rgb(244, 208, 52), "yellow" },
+		{ "verde", "Maglietta verde", "Green T-Shirt", rgb(70, 180, 70), "lime" } };
+	static final Object[][] PANTALONI = {
+		{ "blu", "Pantaloni blu", "Blue Trousers", rgb(58, 86, 150), "blue" },
+		{ "neri", "Pantaloni neri", "Black Trousers", rgb(48, 48, 56), "black" },
+		{ "verdi", "Pantaloni verdi", "Green Trousers", rgb(84, 122, 62), "green" } };
+	static final Object[][] CALZINI = {
+		{ "bianchi", "Calzini bianchi", "White Socks", rgb(240, 240, 240), "white" },
+		{ "rossi", "Calzini rossi", "Red Socks", rgb(214, 48, 48), "red" },
+		{ "a_righe", "Calzini a righe", "Striped Socks", rgb(240, 240, 240), "white" } };
+
+	/** Magliette, pantaloni e calzini: icona, disegno addosso (come le armature) e ricetta con la lana. */
+	static void vestiti() throws IOException {
+		String[] maglia = {
+			"................", "................", "....###..###....", "..############..", ".##############.", ".##############.", ".###.######.###.",
+			"..#..######..#..", ".....######.....", ".....######.....", ".....######.....", ".....######.....", ".....######.....", ".....######.....",
+			"................", "................" };
+		String[] braghe = {
+			"................", "....########....", "....########....", "....########....", "....########....", "....###..###....", "....###..###....",
+			"....###..###....", "....###..###....", "....###..###....", "....###..###....", "....###..###....", "....###..###....", "....###..###....",
+			"....###..###....", "................" };
+		String[] calze = {
+			"................", "................", "..###.....###...", "..###.....###...", "..###.....###...", "..###.....###...", "..###.....###...",
+			"..###.....###...", "..###.....###...", "..####....####..", "..######..######", "..######..######", "...#####...#####", "................",
+			"................", "................" };
+		int rosso = rgb(214, 48, 48);
+		for (Object[] m : MAGLIETTE) {
+			String nome = "maglietta_" + m[0];
+			int c = (int) m[3];
+			vestito(nome, (String) m[1], (String) m[2], icona(maglia, c, c, -1), "humanoid", magliettaAddosso(c));
+			ricetta(nome, new String[] { "W W", "WWW", "WWW" }, "\"W\": \"minecraft:" + m[4] + "_wool\"", 1);
+		}
+		for (Object[] m : PANTALONI) {
+			String nome = "pantaloni_" + m[0];
+			int c = (int) m[3];
+			vestito(nome, (String) m[1], (String) m[2], icona(braghe, c, c, 1), "humanoid_leggings", pantaloniAddosso(c));
+			ricetta(nome, new String[] { "WWW", "W W", "W W" }, "\"W\": \"minecraft:" + m[4] + "_wool\"", 1);
+		}
+		for (Object[] m : CALZINI) {
+			String nome = "calzini_" + m[0];
+			int c = (int) m[3];
+			boolean righe = m[0].equals("a_righe");
+			vestito(nome, (String) m[1], (String) m[2], icona(calze, c, righe ? rosso : c, righe ? -1 : 2), "humanoid", calziniAddosso(c, righe ? rosso : c));
+			if (righe) {
+				ricetta(nome, new String[] { "R R", "W W" }, "\"W\": \"minecraft:white_wool\", \"R\": \"minecraft:red_wool\"", 1);
+			} else {
+				ricetta(nome, new String[] { "W W", "W W" }, "\"W\": \"minecraft:" + m[4] + "_wool\"", 1);
+			}
+		}
+	}
+
+	static void vestito(String nome, String it, String en, BufferedImage icona, String strato, BufferedImage addosso) throws IOException {
+		NOMI.put("item." + NS + "." + nome, new String[] { it, en });
+		pngOggetto(nome, icona);
+		scrivi("assets/" + NS + "/models/item/" + nome + ".json", """
+			{
+			  "parent": "minecraft:item/generated",
+			  "textures": { "layer0": "%s:item/%s" }
+			}
+			""".formatted(NS, nome));
+		scrivi("assets/" + NS + "/items/" + nome + ".json", """
+			{
+			  "model": {
+			    "type": "minecraft:model",
+			    "model": "%s:item/%s"
+			  }
+			}
+			""".formatted(NS, nome));
+		scrivi("assets/" + NS + "/equipment/" + nome + ".json", """
+			{
+			  "layers": {
+			    "%s": [
+			      {
+			        "texture": "%s:%s"
+			      }
+			    ]
+			  }
+			}
+			""".formatted(strato, NS, nome));
+		Path p = RES.resolve("assets/" + NS + "/textures/entity/equipment/" + strato + "/" + nome + ".png");
+		Files.createDirectories(p.getParent());
+		ImageIO.write(addosso, "png", p.toFile());
+	}
+
+	/** Icona da una sagoma: bordo piu' scuro, righe alternate col secondo colore, una riga in evidenza (bordo/cintura). */
+	static BufferedImage icona(String[] sagoma, int c, int c2, int rigaScura) {
+		BufferedImage img = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+		for (int y = 0; y < 16; y++) {
+			for (int x = 0; x < 16; x++) {
+				if (!pieno(sagoma, x, y)) {
+					continue;
+				}
+				int k = y % 2 == 0 ? c : c2;
+				boolean bordo = !pieno(sagoma, x - 1, y) || !pieno(sagoma, x + 1, y) || !pieno(sagoma, x, y - 1) || !pieno(sagoma, x, y + 1);
+				if (bordo) {
+					k = mix(k, rgb(0, 0, 0), 0.35);
+				} else if (y == rigaScura) {
+					k = mix(k, rgb(0, 0, 0), 0.2);
+				} else if (!pieno(sagoma, x - 2, y) || !pieno(sagoma, x, y - 2)) {
+					k = mix(k, rgb(255, 255, 255), 0.25);
+				}
+				img.setRGB(x, y, k);
+			}
+		}
+		return img;
+	}
+
+	static boolean pieno(String[] sagoma, int x, int y) {
+		return x >= 0 && x < 16 && y >= 0 && y < 16 && sagoma[y].charAt(x) == '#';
+	}
+
+	static void riempi(BufferedImage img, int x1, int y1, int x2, int y2, int c) {
+		for (int y = y1; y <= y2; y++) {
+			for (int x = x1; x <= x2; x++) {
+				img.setRGB(x, y, c);
+			}
+		}
+	}
+
+	// Le texture addosso hanno la disposizione delle armature (64x32): busto da (16,16), braccio da (40,16), gamba da (0,16);
+	// i lati di ogni pezzo sono le righe 20..31 (20 = in alto).
+
+	/** Maglietta: tutto il busto con lo scollo davanti, e solo la parte alta delle braccia (maniche corte). */
+	static BufferedImage magliettaAddosso(int c) {
+		BufferedImage img = new BufferedImage(64, 32, BufferedImage.TYPE_INT_ARGB);
+		int scuro = mix(c, rgb(0, 0, 0), 0.25);
+		riempi(img, 20, 16, 35, 19, c);
+		riempi(img, 16, 20, 39, 31, c);
+		riempi(img, 16, 31, 39, 31, scuro);
+		// scollo: davanti il busto va da x 20 a 27
+		riempi(img, 22, 20, 25, 20, 0);
+		riempi(img, 23, 21, 24, 21, 0);
+		riempi(img, 21, 20, 21, 20, scuro);
+		riempi(img, 26, 20, 26, 20, scuro);
+		riempi(img, 22, 21, 22, 21, scuro);
+		riempi(img, 25, 21, 25, 21, scuro);
+		riempi(img, 23, 22, 24, 22, scuro);
+		// maniche corte
+		riempi(img, 44, 16, 47, 19, c);
+		riempi(img, 40, 20, 55, 24, c);
+		riempi(img, 40, 24, 55, 24, scuro);
+		return img;
+	}
+
+	/** Pantaloni: la vita con la cintura e le gambe intere. */
+	static BufferedImage pantaloniAddosso(int c) {
+		BufferedImage img = new BufferedImage(64, 32, BufferedImage.TYPE_INT_ARGB);
+		int scuro = mix(c, rgb(0, 0, 0), 0.3);
+		riempi(img, 16, 27, 39, 31, c);
+		riempi(img, 16, 27, 39, 27, scuro);
+		riempi(img, 28, 16, 35, 19, c);
+		riempi(img, 4, 16, 11, 19, c);
+		riempi(img, 0, 20, 15, 31, c);
+		riempi(img, 0, 31, 15, 31, scuro);
+		return img;
+	}
+
+	/** Calzini: il piede e la caviglia, con l'elastico in alto (a righe se i due colori sono diversi). */
+	static BufferedImage calziniAddosso(int c, int c2) {
+		BufferedImage img = new BufferedImage(64, 32, BufferedImage.TYPE_INT_ARGB);
+		riempi(img, 8, 16, 11, 19, c);
+		for (int y = 26; y <= 31; y++) {
+			riempi(img, 0, y, 15, y, y % 2 == 0 ? c2 : c);
+		}
+		if (c == c2) {
+			riempi(img, 0, 26, 15, 26, mix(c, rgb(0, 0, 0), 0.2));
+		}
+		return img;
 	}
 
 	// ================================================================ modelli a scatole
