@@ -80,6 +80,18 @@ public class Arredamento implements ModInitializer {
 	public static Block LAVATRICE;
 	/** I vestiti che si indossano (e si lavano): nome -> oggetto. Gli stessi nomi di tools/GenArredamento.java. */
 	public static final Map<String, Item> VESTITI = new LinkedHashMap<>();
+	/** I regali: il pacco col fiocco e cosa ci puo' essere dentro. */
+	public static Block PACCO_REGALO;
+	public static final Map<String, Block> MATTONCINI = new LinkedHashMap<>();
+	public static Block ORSACCHIOTTO;
+	public static Block BAMBOLA;
+	public static Block MACCHININA;
+	public static Block PAPPAGALLO;
+	public static Block MATITE;
+	public static final Map<String, Block> ADESIVI = new LinkedHashMap<>();
+	/** Il pacco postale alto 3 che, rotto, lascia l'albero di Natale. */
+	public static Block PACCO_DI_NATALE;
+	public static Block ALBERO_DI_NATALE;
 
 	public static BlockEntityType<MobileContenitoreBlockEntity> CONTENITORE;
 	public static BlockEntityType<FornelloBlockEntity> FORNELLO_BE;
@@ -138,6 +150,24 @@ public class Arredamento implements ModInitializer {
 			vestito("calzini_" + colore, EquipmentSlot.FEET);
 		}
 
+		// ---- regali
+		PACCO_REGALO = registra("pacco_regalo", RegaloBlock::new, carta());
+		for (String colore : new String[] { "rosso", "blu", "giallo", "verde" }) {
+			MATTONCINI.put(colore, registra("mattoncino_" + colore, p -> new MobileBlock(p, Shapes.block()), plastica()));
+		}
+		ORSACCHIOTTO = registra("orsacchiotto", p -> new GiocattoloBlock(p, Block.box(3, 0, 2, 13, 15, 12)), peluche());
+		BAMBOLA = registra("bambola", p -> new GiocattoloBlock(p, Block.box(4, 0, 5, 12, 17, 11)), peluche());
+		MACCHININA = registra("macchinina", MacchininaBlock::new, plastica().noOcclusion().pushReaction(PushReaction.POPPED));
+		PAPPAGALLO = registra("pappagallo_di_peluche", p -> new GiocattoloBlock(p, Block.box(4, 0, 4, 12, 14, 15), SoundEvents.PARROT_AMBIENT, 1.2F, true), peluche());
+		MATITE = registra("matite_colorate", p -> new GiocattoloBlock(p, Block.box(3, 0, 2, 13, 13, 12), SoundEvents.BOOK_PAGE_TURN, 1.3F, false), plastica().noOcclusion().pushReaction(PushReaction.POPPED));
+		for (String disegno : ADESIVI_DISEGNI) {
+			ADESIVI.put(disegno, registra("adesivo_" + disegno, AdesivoBlock::new, BlockBehaviour.Properties.of()
+				.mapColor(MapColor.SNOW).instabreak().noCollision().noOcclusion().sound(SoundType.WOOL).pushReaction(PushReaction.POPPED)));
+		}
+		PACCO_DI_NATALE = registra("pacco_di_natale", PaccoNataleBlock::new, carta().mapColor(MapColor.COLOR_BROWN).strength(0.6F).pushReaction(PushReaction.IMMOVEABLE));
+		ALBERO_DI_NATALE = registra("albero_di_natale", AlberoDiNataleBlock::new, BlockBehaviour.Properties.of()
+			.mapColor(MapColor.PLANT).strength(0.6F).sound(SoundType.AZALEA_LEAVES).noOcclusion().lightLevel(s -> 11).pushReaction(PushReaction.IMMOVEABLE));
+
 		CONTENITORE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id("mobile_contenitore"),
 			new BlockEntityType<>(MobileContenitoreBlockEntity::new, new HashSet<>(CONTENITORI)));
 		FORNELLO_BE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id("fornello"),
@@ -175,6 +205,21 @@ public class Arredamento implements ModInitializer {
 			.sound(SoundType.WOOD)
 			.noOcclusion()
 			.ignitedByLava();
+	}
+
+	/** I disegni degli adesivi (gli stessi di tools/GenArredamento.java). */
+	public static final String[] ADESIVI_DISEGNI = { "stella", "cuore", "arcobaleno", "fiore", "gattino", "faccina" };
+
+	private static BlockBehaviour.Properties carta() {
+		return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.4F).sound(SoundType.WOOL).noOcclusion().ignitedByLava();
+	}
+
+	private static BlockBehaviour.Properties plastica() {
+		return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.3F).sound(SoundType.BAMBOO_WOOD);
+	}
+
+	private static BlockBehaviour.Properties peluche() {
+		return BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).strength(0.3F).sound(SoundType.WOOL).noOcclusion().pushReaction(PushReaction.POPPED);
 	}
 
 	private static BlockBehaviour.Properties lampada() {

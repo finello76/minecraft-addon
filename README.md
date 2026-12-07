@@ -1,6 +1,18 @@
 # Super Pistoni — mod per Minecraft Java 26.3 (Fabric)
 
-Cinque nuovi blocchi per i circuiti di redstone. Li trovi nell'inventario creativo, nella scheda **Pistoni, ascensore e auto**, insieme ai blocchi dell'ascensore e ai pezzi della macchina.
+> **Scarica i mod già pronti:** <https://pixepoly.com/minecraft/>, uno zip per ogni sezione (Redstone, Mezzi, Gadget,
+> Amici, Abitanti, Costruzioni, Casa) oppure tutto insieme. In ogni zip ci sono i jar, Fabric API, l'installer di Fabric
+> e un LEGGIMI con le istruzioni. Ti piacciono? [Offrimi un caffè](https://pixepoly.com/dona/).
+
+Questo repository contiene più mod. Il più grande è **Super Pistoni** (questa pagina), con dentro i pistoni, l'ascensore,
+le automobili, le navi, Gattodoro e i suoi gadget, il Coniglio Magichino, la Scimmietta, le persone e Babbo Natale.
+Gli altri sono in cartelle a parte: [Cubo del Tempo](cubo-del-tempo/README.md), [Persiane](persiane/README.md),
+[Lastre verticali](lastre-verticali/README.md), [Asfalto](asfalto/README.md), [Nuvole](nuvole/README.md),
+[Arredamento](arredamento/README.md).
+
+## Super pistoni
+
+Cinque nuovi blocchi per i circuiti di redstone. Li trovi nell'inventario creativo, nella scheda **Pistoni, ascensore, auto e navi**, insieme ai blocchi dell'ascensore e ai pezzi della macchina.
 
 | # | Blocco | Cosa fa | Ricetta |
 |---|--------|---------|---------|
@@ -132,6 +144,7 @@ fuori un gadget che non hai ancora. Si trovano anche nella scheda **Gattodoro** 
 | **Timbro Copiaincolla** | **Accovacciato + clic** su un blocco = primo angolo, poi sull'angolo opposto = la zona viene copiata (al massimo 48 blocchi per lato). **Clic su un blocco** = incolla: la copia parte da quel blocco (al suo livello, centrata) e si allunga **davanti a te**; se ti giri, gira anche lei (comodo per strade e curve). Mentre lo tieni in mano, un riquadro azzurro mostra dove finirà. **Accovacciato + clic nell'aria** = annulla l'ultima incollata. | sacca d'inchiostro + carta + lingotto di rame |
 | **Portale Chissàdove** | Piazzalo e passaci attraverso: ti porta in un posto a caso lontano 800-2500 blocchi, sulla terraferma. Lì compare un **portale di ritorno** (vortice dorato) che ti riporta a casa. Puoi fare avanti e indietro quante volte vuoi; Gattodoro (se non è seduto) viene con te. Se rompi il portale di casa e lo rimetti, la prossima volta porta in un posto nuovo. | `CCC` / `CEC` / `C_C`: C = lingotto di rame, E = perla di Ender |
 | **Cappello a elica** | Mettilo in testa. In aria **tieni premuto salto** per salire (l'elica accelera piano piano), **lascia** per scendere planando, **accovacciati** per scendere più in fretta, avanti/indietro per spostarti. Non si prendono danni da caduta. | `_P_` / `LLL`: P = piuma, L = lana |
+| **Mattone segreto** | Sembra un normale blocco di mattoni (con qualche scintilla dorata), ma **i giocatori ci passano attraverso**: i mostri e gli animali no. Ci si può stare sopra come su un pavimento; **accovacciati** e ci cadi dentro, come una botola segreta. Perfetto per porte e passaggi nascosti. Dallo zainetto ne escono 16 alla volta | `BBB` / `BEB` / `BBB`: B = blocco di mattoni, E = perla di Ender → 8 |
 
 Il cappello in multiplayer funziona solo se nel server c'è `allow-flight=true` (in giocatore singolo va sempre).
 
@@ -218,9 +231,53 @@ Il **cappello a cilindro** è un oggetto a parte (quando nasce, il coniglio te n
 Gli animali grandi escono solo se sopra il cappello c'è abbastanza spazio, e quando intorno ce ne sono già 30 il
 coniglio fa uscire altre cose (per non riempire il mondo).
 
+## Persone e bambini
+
+Due uova nella scheda **Gattodoro** (dopo il Cappello magico): **Uovo generatore della persona** e **Uovo generatore del
+bambino**. Le persone vivono come i villici (girano, vanno a dormire, si prendono un mestiere e allora ci puoi
+commerciare) ma hanno la faccia come Steve e Alex, senza nasone.
+
+Ogni persona che nasce è diversa, scelta a caso:
+
+- **maschio** (braccia larghe, come Steve) o **femmina** (braccia sottili, come Alex, con le ciglia e le guance rosa);
+- **pelle** di 6 colori, **occhi** marroni, azzurri, verdi, scuri o nocciola, qualche volta gli **occhiali**
+  (neri, rossi o da sole);
+- **capelli** neri, castani, biondi, rossi o grigi (i grigi solo ai grandi), corti, rasati, ricci o col ciuffo per i
+  maschi; lunghi, a coda di cavallo, a caschetto o con le trecce per le femmine;
+- **vestiti** di 12 colori: maglietta, maniche lunghe, felpa col cappuccio, canottiera o vestito; pantaloni,
+  pantaloncini o gonna; scarpe di 5 colori, a volte la maglia a righe.
+
+Il **bambino** è piccolo con la testa grande e resta bambino per sempre (con il dente di leone d'oro lo lasci crescere).
+La pelle si disegna da sola nel gioco: non serve nessun file di texture.
+
+![Una fila di persone tutte diverse, con i bambini davanti](anteprime/persona_a_fila.png)
+
+## Babbo Natale, gli elfi, le renne e la slitta
+
+Nella scheda **Gattodoro** (dopo l'uovo del bambino): **Uovo generatore di Babbo Natale**, **dell'elfo**, **della
+renna** e la **Slitta di Babbo Natale** (click su un blocco per metterla giù, girata come guardi tu).
+
+- **Renne**: sono cavalli con le corna (si sellano, si cavalcano, si addomesticano). Col **guinzaglio**: tieni una renna
+  al guinzaglio e fai **Shift + click** su un'altra renna per legarla a lei, oppure **Shift + click sulla slitta** per
+  attaccarla alla slitta. Le renne attaccate (anche in catena, una dietro l'altra) si mettono a coppie davanti alla slitta.
+- **Slitta**: due posti, davanti chi guida e dietro un passeggero. **Shift + click** apre il cassone dei regali (27
+  posti); i pacchi colorati nel cassone si vedono. Vola solo con le renne attaccate. Se la guidi tu: **W** vola dove
+  guardi (guarda in su per salire), **S** indietro, **spazio** su, **Shift** scendi. Se scendi in aria, le renne la
+  portano giù piano piano.
+- **Elfi**: stanno vicino a Babbo Natale e di giorno costruiscono giocattoli (pacchi regalo, orsacchiotti, bambole,
+  macchinine, mattoncini del mod Arredamento) e li mettono nel cassone della slitta finché c'è posto.
+- **Babbo Natale**: di giorno passeggia e parla nel fumetto (dagli un biscotto o il latte!). Di **notte**, se c'è una
+  slitta vicina con le renne e i regali e ci sono **bambini che dormono**, sale sulla slitta e fa il giro: vola sopra la
+  casa di ogni bambino, scende "dal camino", lascia un regalo accanto al letto e risale. Ai bambini svegli niente
+  regalo! Quando ha finito torna dove ha preso la slitta. **Puoi salire dietro di lui** e fare il giro insieme.
+  I bambini vanno a letto da soli quando fa buio, se hanno un letto libero vicino (come i bambini dei villici).
+
+![Babbo Natale in volo con le renne, e il giocatore seduto dietro](anteprime/natale_f_in_volo_di_fianco.png)
+![Babbo Natale e l'elfo accanto alla slitta piena di regali](anteprime/natale_b_babbo_ed_elfo.png)
+
 ## Automobili
 
-I pezzi per costruire le macchine sono nella scheda **Pistoni, ascensore e auto** dell'inventario creativo.
+I pezzi per costruire le macchine sono nella scheda **Pistoni, ascensore, auto e navi** dell'inventario creativo.
 
 | Pezzo | Cos'è | Ricetta |
 |---|---|---|
@@ -289,6 +346,90 @@ Altre regole:
 - Quando parte, gli sportelli si chiudono da soli.
 - Il contenuto dei portabagagli (e di barili, fornaci...) viaggia con la macchina; i bauli normali e i cartelli invece no.
 
+## Navi e galeoni
+
+I pezzi per costruire barche, velieri e galeoni sono nella scheda **Pistoni, ascensore, auto e navi** dell'inventario
+creativo. Si naviga come si guida la macchina: clic destro sul **timone**.
+
+| Pezzo | Cos'è | Ricetta |
+|---|---|---|
+| **Cubo galleggiante** (legno, rosso, blu, bianco, nero) | Il fasciame dello scafo. **Si piazza direttamente sull'acqua**: guardando il mare fai clic destro e il cubo prende il posto dell'acqua della superficie. Da lì costruisci lo scafo | 8 assi intorno ad alga secca → 8 (colorati: 8 cubi intorno a un colorante) |
+| **Lastra** e **Scalini galleggianti** (stessi colori) | Per la prua a punta, la poppa e i ponti | `CCC` → 6 lastre; scalini a gradino → 4 |
+| **Oblò** | Fasciame con la finestrella rotonda d'ottone | cubo galleggiante + pannello di vetro |
+| **Timone** | La ruota con le maniglie. Si gira verso di te: il capitano sta dietro | 4 bastoni intorno a un cubo galleggiante |
+| **Albero della nave** | Palo di legno. In piedi è l'**albero maestro**; cliccando sul fianco di un blocco si corica e diventa il **pennone** che regge le vele (o il bompresso a prua) | 3 tronchi di abete scortecciati in colonna → 6 |
+| **Vela** bianca / rossa / a strisce / nera | Telo sottile: le vele vicine formano una vela unica. **Più vele ha la nave, più va veloce** | 6 lana (bianca, rossa, nera; per le strisce rossa-bianca-rossa) → 6 |
+| **Sartiame** | La rete di corde per **arrampicarsi** sugli alberi (come una scala a pioli) | 5 fili a X → 4 |
+| **Bandiera dei pirati** / **Bandiera italiana** | Si mette in cima all'albero e sventola di lato | bastone + lana (nera + osso, oppure verde, bianca e rossa) |
+| **Ancora** | Si appoggia al fianco della nave | 6 lingotti di ferro |
+| **Cannone** | Sull'affusto con le ruote, punta dove guardi. Clic destro: **BUM!** (palla di cannone, fumo e fiammata, non fa male a nessuno) | 3 lingotti di ferro sopra, tronco-polvere da sparo-tronco sotto |
+| **Parapetto** | La staccionata di bordo, si unisce come le staccionate | cubo-bastone-cubo, 2 righe → 3 |
+| **Palla di cannone** | Quella che vola dal cannone | lingotto di ferro + polvere da sparo → 4 |
+
+| Il galeone | Di fianco | La poppa | Il ponte | Scimmietta sul pennone |
+|---|---|---|---|---|
+| ![](anteprime/nave_a_galeone.png) | ![](anteprime/nave_b_fianco.png) | ![](anteprime/nave_c_poppa.png) | ![](anteprime/nave_d_ponte.png) | ![](anteprime/nave_k_scimmia_sul_pennone.png) |
+
+**Come si costruisce:** metti i cubi galleggianti sull'acqua per il fondo dello scafo (la **linea di galleggiamento**),
+poi alza i fianchi e il ponte con qualsiasi blocco. Sul ponte metti il timone, gli alberi con i pennoni, le vele, il
+sartiame, i cannoni sui fianchi e la bandiera in cima.
+
+```
+  Il galeone delle foto, visto di fianco (poppa a sinistra, prua a destra):
+
+                            🏴 bandiera dei pirati
+       albero di mezzana    │                    🇮🇹
+             │          ════╪════  pennone       │   trinchetto
+         ════╪════      [  vela  ]           ═══╪═══
+         [ vela  ]      [  vela  ]           [ vela ]
+             │          ════╪════            ═══╪═══
+   lanterna  │          [ vela a ]           [ vela ]
+   [  cassero  ] timone [strisce ] cannone   [castello]═══ bompresso
+   [ponte ══════════════════════════════════════════════]
+   [fasciame rosso   ○ oblò     ○      ○      ○        ] ⚓ ancora
+ ~~[~~~~~~~ chiglia nera: cubi galleggianti ~~~~~~~~~~~]~~~~~~~ mare
+```
+
+**Come si naviga:**
+
+```
+   nave fatta di blocchi ──► clic destro sul Timone ──► sei al timone, la nave salpa
+             ▲                                                       │
+             └──── Shift: scendi, la nave ormeggia e torna fatta di blocchi ◄──┘
+```
+
+| Tasto | Cosa fa |
+|---|---|
+| **W** | avanti (senza vele piano, come a remi; con tante vele molto veloce) |
+| **S** | indietro (e freno) |
+| **A / D** | gira il timone a sinistra / destra |
+| **Spazio** | **fuoco!** sparano tutti i cannoni, ognuno dalla sua parte (senza cannoni suona la campana) |
+| **Shift** | scendi: la nave ormeggia e torna fatta di blocchi |
+
+Altre regole:
+- La nave è tutto quello che è attaccato al timone, dalla linea di galleggiamento in su (al massimo 4000 blocchi). Il
+  fondale, le alghe e i pali del molo non vengono presi; se la nave tocca il molo o una casa, staccala di un blocco.
+- Deve toccare l'acqua per salpare. Dove c'era la nave torna il mare.
+- Naviga solo dove sotto lo scafo c'è acqua: non si arena sulla spiaggia e si ferma contro i blocchi. Mentre naviga
+  dondola piano sulle onde e fa gli spruzzi.
+- Come in macchina, gli amici seduti sui **sedili** possono viaggiare come passeggeri.
+
+### La Scimmietta, amica dei marinai
+
+Un'amica come Gattodoro: l'**Uovo generatore della Scimmietta** (nella scheda di Gattodoro e in quella delle navi) la
+fa nascere gia' tua amica.
+
+- Ti segue dappertutto (ma non mentre navighi: ti aspetta a terra). **Clic destro**: si siede e aspetta, un altro clic e
+  riparte.
+- **Si arrampica su qualsiasi blocco**, come i ragni: muri, alberi della nave, sartiame. Ogni tanto, per gioco, va in
+  cima all'albero o sul pennone piu' alto li' vicino e resta un po' lassu' a guardare il mare.
+- Non si fa mai male cadendo. Mangia **mele, bacche e fette di anguria** (le curano; con due scimmiette piene nasce un
+  cucciolo).
+
+| Si arrampica sull'albero | Seduta sul pennone |
+|---|---|
+| ![](anteprime/nave_j_scimmia_si_arrampica.png) | ![](anteprime/nave_k_scimmia_sul_pennone.png) |
+
 ## Installazione
 
 Serve **Fabric** per Minecraft 26.3:
@@ -313,18 +454,18 @@ Per non riempire l'inventario creativo di pagine, con tutti i mod installati le 
 | **Gattodoro** | uovo, gadget dello zainetto, Cubo Casa e Cubo Castello, Cubo del Tempo e Cubo del Giorno |
 | **Pistoni, ascensore e auto** | pistoni, super colla, ascensore e pezzi della macchina |
 | **Costruzioni** | nuvole e colonne greche, asfalto, cartelli, jersey e lampioni, e le 101 lastre verticali |
-| **Casa** | mobili e persiane |
+| **Casa** | mobili, regali e persiane |
 
 Se un mod è installato senza quello che possiede la scheda, i suoi oggetti tornano nella loro scheda di prima.
 
 | Mod | Cartella | Cosa c'è |
 |---|---|---|
-| **Cubo del Tempo** | `cubo-del-tempo/` | Cubo del Tempo (sole, pioggia, temporale, neve) e Cubo del Giorno (blocca il sole a mezzogiorno o a mezzanotte). Con Super Pistoni installato stanno nella scheda **Gattodoro**, altrimenti in Redstone |
-| **Persiane** | `persiane/` | Persiane alte 2 blocchi che si aprono come le botole e si appoggiano al muro, in vari colori |
-| **Lastre verticali** | `lastre-verticali/` | 101 lastre messe in piedi, per muri sottili e stanzette |
-| **Asfalto** | `asfalto/` | Asfalto pieno, con riga tratteggiata o continua, cartelli stradali, jersey e lampioni |
-| **Nuvole** | `nuvole/` | Cubo, lastra e scalini di nuvola che restano sospesi in aria (clic destro verso il cielo), colonne greche di marmo (base, fusto, capitello) e trabeazione |
-| **Arredamento** | `arredamento/` | Scheda "Casa" con 22 mobili (e le persiane, se installate): sedie (ci si siede, accovacciati per alzarti) e tavoli che si uniscono in 4 legni; abat-jour, lampada da terra e lampadario che si accendono col clic o con l'interruttore della luce (accende tutte le lampade entro 8 blocchi); comodino e cassettiera coi cassetti che escono, armadio (54 caselle) e frigorifero che aprono le ante; lavandino della cucina e del bagno (acqua che scorre, riempi secchi e bottiglie); fornello a 4 fuochi con le fiamme azzurre (ci metti le padelle, nelle padelle il cibo crudo, lo accendi e il cibo cotto salta fuori); specchio da muro (i pezzi vicini si uniscono in uno specchio grande) in cui vedi riflessi te stesso e gli animali; water con lo sciacquone (clic da seduto); televisore con 4 canali animati |
+| **Cubo del Tempo** | [`cubo-del-tempo/`](cubo-del-tempo/README.md) | Cubo del Tempo (sole, pioggia, temporale, neve) e Cubo del Giorno (blocca il sole a mezzogiorno o a mezzanotte). Con Super Pistoni installato stanno nella scheda **Gattodoro**, altrimenti in Redstone |
+| **Persiane** | [`persiane/`](persiane/README.md) | Persiane alte 2 blocchi che si aprono come le botole e si appoggiano al muro, in vari colori |
+| **Lastre verticali** | [`lastre-verticali/`](lastre-verticali/README.md) | 101 lastre messe in piedi, per muri sottili e stanzette |
+| **Asfalto** | [`asfalto/`](asfalto/README.md) | Asfalto pieno, con riga tratteggiata o continua, cartelli stradali, jersey e lampioni |
+| **Nuvole** | [`nuvole/`](nuvole/README.md) | Cubo, lastra e scalini di nuvola che restano sospesi in aria (clic destro verso il cielo), colonne greche di marmo (base, fusto, capitello) e trabeazione |
+| **Arredamento** | [`arredamento/`](arredamento/README.md) | Scheda "Casa" con 22 mobili (e le persiane, se installate): sedie (ci si siede, accovacciati per alzarti) e tavoli che si uniscono in 4 legni; abat-jour, lampada da terra e lampadario che si accendono col clic o con l'interruttore della luce (accende tutte le lampade entro 8 blocchi); comodino e cassettiera coi cassetti che escono, armadio (54 caselle) e frigorifero che aprono le ante; lavandino della cucina e del bagno (acqua che scorre, riempi secchi e bottiglie); fornello a 4 fuochi con le fiamme azzurre (ci metti le padelle, nelle padelle il cibo crudo, lo accendi e il cibo cotto salta fuori); specchio da muro (i pezzi vicini si uniscono in uno specchio grande) in cui vedi riflessi te stesso e gli animali; water con lo sciacquone (clic da seduto); televisore con 4 canali animati; **pacco regalo** col fiocco (ogni pacco una carta diversa) che col clic destro si apre e lascia mattoncini da costruzione, un orsacchiotto, una bambola, una macchinina, un pappagallo di peluche, le matite colorate o 3 adesivi; la **macchinina** col clic fa "bip bip" e va avanti di un blocco (accovacciato si gira), il **pappagallo** fa il verso, le **matite** stanno nel loro barattolo; i **mattoncini** (4 colori) si impilano, l'orsacchiotto e la bambola si appoggiano dove vuoi e fanno i cuoricini se li coccoli, gli **adesivi** (stella, cuore, arcobaleno, fiore, gattino, faccina) si attaccano su qualunque faccia di qualunque blocco; **pacco di Natale** di cartone alto 3 blocchi con l'etichetta della posta (da Babbo Natale, per te): rompilo e al suo posto c'e' un **albero di Natale** addobbato con palline, lucine che lampeggiano e la stella |
 
 | Cubo del Giorno | Persiane | Lastre verticali |
 |---|---|---|
@@ -337,6 +478,10 @@ Se un mod è installato senza quello che possiede la scheda, i suoi oggetti torn
 | Arredamento: la casa | Fornello con le padelle | Specchio | Armadio aperto |
 |---|---|---|---|
 | ![](arredamento/anteprime/0003_arredamento_d_panoramica.png) | ![](arredamento/anteprime/0005_arredamento_m_fornello.png) | ![](arredamento/anteprime/0007_arredamento_n_specchio.png) | ![](arredamento/anteprime/0009_arredamento_k_armadio_comodino.png) |
+
+| Regali | Giocattoli e adesivi | Pacco di Natale aperto | Alberi di notte |
+|---|---|---|---|
+| ![](arredamento/anteprime/0013_arredamento_t_regali.png) | ![](arredamento/anteprime/0014_arredamento_u_giocattoli.png) | ![](arredamento/anteprime/0016_arredamento_w_due_alberi.png) | ![](arredamento/anteprime/0017_arredamento_x_alberi_di_notte.png) |
 
 ## Per sviluppatori
 
@@ -359,3 +504,11 @@ java tools/GenGadget.java src/main/resources/assets/superpistoni/textures
 
 Il codice Java è nel package `it.finello76.minecraft.addon`; l'id del mod resta `superpistoni`, così i mondi già salvati
 continuano a riconoscere blocchi e gadget.
+
+Gli zip per [pixepoly.com/minecraft](https://pixepoly.com/minecraft/) si rifanno con
+`powershell -ExecutionPolicy Bypass -File pixepoly-minecraft\make-zip.ps1` (dopo `gradlew build` in ogni mod);
+in [`pixepoly-minecraft/`](pixepoly-minecraft/SEO.md) ci sono anche i tag SEO della pagina.
+
+---
+
+Mod non ufficiale. NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.

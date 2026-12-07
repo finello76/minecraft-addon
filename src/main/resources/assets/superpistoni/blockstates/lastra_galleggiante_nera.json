@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "type=bottom": { "model": "superpistoni:block/lastra_galleggiante_nera" },
+    "type=double": { "model": "superpistoni:block/cubo_galleggiante_nero" },
+    "type=top": { "model": "superpistoni:block/lastra_galleggiante_nera_top" }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "arredamento:block/pappagallo_di_peluche" },
+    "facing=east": { "model": "arredamento:block/pappagallo_di_peluche", "y": 90 },
+    "facing=south": { "model": "arredamento:block/pappagallo_di_peluche", "y": 180 },
+    "facing=west": { "model": "arredamento:block/pappagallo_di_peluche", "y": 270 }
+  }
+}

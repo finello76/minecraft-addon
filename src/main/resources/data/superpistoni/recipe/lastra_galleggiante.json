@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": { "C": "superpistoni:cubo_galleggiante" },
+  "pattern": [
+    "CCC"
+  ],
+  "result": {
+    "count": 6,
+    "id": "superpistoni:lastra_galleggiante"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "arredamento:block/mattoncino_blu" },
+    "facing=east": { "model": "arredamento:block/mattoncino_blu", "y": 90 },
+    "facing=south": { "model": "arredamento:block/mattoncino_blu", "y": 180 },
+    "facing=west": { "model": "arredamento:block/mattoncino_blu", "y": 270 }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "arredamento:block/bambola" },
+    "facing=east": { "model": "arredamento:block/bambola", "y": 90 },
+    "facing=south": { "model": "arredamento:block/bambola", "y": 180 },
+    "facing=west": { "model": "arredamento:block/bambola", "y": 270 }
+  }
+}

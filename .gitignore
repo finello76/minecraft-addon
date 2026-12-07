@@ -44,3 +44,6 @@ da-installare/
 
 # lucchetto dei build tra chat parallele
 .lock-gradle/
+
+# zip generati per pixepoly.com/minecraft (si rifanno con pixepoly-minecraft/make-zip.ps1)
+pixepoly-minecraft/download/

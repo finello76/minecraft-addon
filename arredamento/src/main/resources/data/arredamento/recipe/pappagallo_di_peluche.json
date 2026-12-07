@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": { "R": "minecraft:red_wool", "B": "minecraft:blue_wool", "Y": "minecraft:yellow_wool" },
+  "pattern": [
+    " R ",
+    "BRY",
+    " R "
+  ],
+  "result": {
+    "count": 1,
+    "id": "arredamento:pappagallo_di_peluche"
+  }
+}

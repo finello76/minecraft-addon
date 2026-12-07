@@ -1,0 +1,107 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "superpistoni:block/nave_cannone",
+    "affusto": "minecraft:block/dark_oak_planks",
+    "ferro": "superpistoni:block/nave_cannone",
+    "ruote": "minecraft:block/dark_oak_log"
+  },
+  "elements": [
+    {
+      "from": [ 3, 0, 3 ],
+      "to": [ 13, 4, 14 ],
+      "faces": {
+        "north": { "texture": "#affusto" },
+        "south": { "texture": "#affusto" },
+        "east": { "texture": "#affusto" },
+        "west": { "texture": "#affusto" },
+        "up": { "texture": "#affusto" },
+        "down": { "texture": "#affusto", "cullface": "down" }
+      }
+    },
+    {
+      "from": [ 2, 0, 3.5 ],
+      "to": [ 3, 4, 7.5 ],
+      "faces": {
+        "north": { "texture": "#ruote" },
+        "south": { "texture": "#ruote" },
+        "east": { "texture": "#ruote" },
+        "west": { "texture": "#ruote" },
+        "up": { "texture": "#ruote" },
+        "down": { "texture": "#ruote" }
+      }
+    },
+    {
+      "from": [ 13, 0, 3.5 ],
+      "to": [ 14, 4, 7.5 ],
+      "faces": {
+        "north": { "texture": "#ruote" },
+        "south": { "texture": "#ruote" },
+        "east": { "texture": "#ruote" },
+        "west": { "texture": "#ruote" },
+        "up": { "texture": "#ruote" },
+        "down": { "texture": "#ruote" }
+      }
+    },
+    {
+      "from": [ 2, 0, 9.5 ],
+      "to": [ 3, 4, 13.5 ],
+      "faces": {
+        "north": { "texture": "#ruote" },
+        "south": { "texture": "#ruote" },
+        "east": { "texture": "#ruote" },
+        "west": { "texture": "#ruote" },
+        "up": { "texture": "#ruote" },
+        "down": { "texture": "#ruote" }
+      }
+    },
+    {
+      "from": [ 13, 0, 9.5 ],
+      "to": [ 14, 4, 13.5 ],
+      "faces": {
+        "north": { "texture": "#ruote" },
+        "south": { "texture": "#ruote" },
+        "east": { "texture": "#ruote" },
+        "west": { "texture": "#ruote" },
+        "up": { "texture": "#ruote" },
+        "down": { "texture": "#ruote" }
+      }
+    },
+    {
+      "from": [ 5, 4, 1 ],
+      "to": [ 11, 10, 13 ],
+      "faces": {
+        "north": { "texture": "#ferro" },
+        "south": { "texture": "#ferro" },
+        "east": { "texture": "#ferro" },
+        "west": { "texture": "#ferro" },
+        "up": { "texture": "#ferro" },
+        "down": { "texture": "#ferro" }
+      }
+    },
+    {
+      "from": [ 4.5, 3.5, 0 ],
+      "to": [ 11.5, 10.5, 1.5 ],
+      "faces": {
+        "north": { "texture": "#ferro" },
+        "south": { "texture": "#ferro" },
+        "east": { "texture": "#ferro" },
+        "west": { "texture": "#ferro" },
+        "up": { "texture": "#ferro" },
+        "down": { "texture": "#ferro" }
+      }
+    },
+    {
+      "from": [ 6.5, 5.5, 13 ],
+      "to": [ 9.5, 8.5, 15.5 ],
+      "faces": {
+        "north": { "texture": "#ferro" },
+        "south": { "texture": "#ferro" },
+        "east": { "texture": "#ferro" },
+        "west": { "texture": "#ferro" },
+        "up": { "texture": "#ferro" },
+        "down": { "texture": "#ferro" }
+      }
+    }
+  ]
+}

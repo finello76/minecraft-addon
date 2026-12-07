@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "superpistoni:block/vela_rossa" },
+    "facing=east": { "model": "superpistoni:block/vela_rossa", "y": 90 },
+    "facing=south": { "model": "superpistoni:block/vela_rossa", "y": 180 },
+    "facing=west": { "model": "superpistoni:block/vela_rossa", "y": 270 }
+  }
+}

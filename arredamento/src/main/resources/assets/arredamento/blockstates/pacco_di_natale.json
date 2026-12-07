@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north,parte=0": { "model": "arredamento:block/pacco_di_natale_0" },
+    "facing=east,parte=0": { "model": "arredamento:block/pacco_di_natale_0", "y": 90 },
+    "facing=south,parte=0": { "model": "arredamento:block/pacco_di_natale_0", "y": 180 },
+    "facing=west,parte=0": { "model": "arredamento:block/pacco_di_natale_0", "y": 270 },
+    "facing=north,parte=1": { "model": "arredamento:block/pacco_di_natale_1" },
+    "facing=east,parte=1": { "model": "arredamento:block/pacco_di_natale_1", "y": 90 },
+    "facing=south,parte=1": { "model": "arredamento:block/pacco_di_natale_1", "y": 180 },
+    "facing=west,parte=1": { "model": "arredamento:block/pacco_di_natale_1", "y": 270 },
+    "facing=north,parte=2": { "model": "arredamento:block/pacco_di_natale_2" },
+    "facing=east,parte=2": { "model": "arredamento:block/pacco_di_natale_2", "y": 90 },
+    "facing=south,parte=2": { "model": "arredamento:block/pacco_di_natale_2", "y": 180 },
+    "facing=west,parte=2": { "model": "arredamento:block/pacco_di_natale_2", "y": 270 }
+  }
+}

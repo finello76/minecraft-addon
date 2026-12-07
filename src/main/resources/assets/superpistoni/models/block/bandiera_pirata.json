@@ -1,0 +1,45 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "minecraft:block/stripped_spruce_log",
+    "palo": "minecraft:block/stripped_spruce_log",
+    "pomo": "minecraft:block/gold_block",
+    "stoffa": "superpistoni:block/nave_bandiera_pirata"
+  },
+  "elements": [
+    {
+      "from": [ 7, 0, 7 ],
+      "to": [ 9, 16, 9 ],
+      "faces": {
+        "north": { "texture": "#palo", "uv": [ 7, 0, 9, 16 ] },
+        "south": { "texture": "#palo", "uv": [ 7, 0, 9, 16 ] },
+        "east": { "texture": "#palo", "uv": [ 7, 0, 9, 16 ] },
+        "west": { "texture": "#palo", "uv": [ 7, 0, 9, 16 ] },
+        "down": { "texture": "#palo", "uv": [ 7, 7, 9, 9 ], "cullface": "down" }
+      }
+    },
+    {
+      "from": [ 6.5, 16, 6.5 ],
+      "to": [ 9.5, 17, 9.5 ],
+      "faces": {
+        "north": { "texture": "#pomo" },
+        "south": { "texture": "#pomo" },
+        "east": { "texture": "#pomo" },
+        "west": { "texture": "#pomo" },
+        "up": { "texture": "#pomo" },
+        "down": { "texture": "#pomo" }
+      }
+    },
+    {
+      "from": [ 9, 6, 7.75 ],
+      "to": [ 25, 16, 8.25 ],
+      "faces": {
+        "north": { "texture": "#stoffa", "uv": [ 16, 0, 0, 10 ] },
+        "south": { "texture": "#stoffa", "uv": [ 0, 0, 16, 10 ] },
+        "up": { "texture": "#stoffa", "uv": [ 0, 0, 16, 1 ] },
+        "down": { "texture": "#stoffa", "uv": [ 0, 9, 16, 10 ] },
+        "east": { "texture": "#stoffa", "uv": [ 15, 0, 16, 10 ] }
+      }
+    }
+  ]
+}

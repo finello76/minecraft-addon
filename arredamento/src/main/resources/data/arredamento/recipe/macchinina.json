@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": { "R": "minecraft:red_concrete", "N": "minecraft:black_concrete" },
+  "pattern": [
+    " R ",
+    "RRR",
+    "N N"
+  ],
+  "result": {
+    "count": 1,
+    "id": "arredamento:macchinina"
+  }
+}

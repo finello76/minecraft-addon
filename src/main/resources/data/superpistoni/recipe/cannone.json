@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": { "I": "minecraft:iron_ingot", "G": "minecraft:gunpowder", "L": "#minecraft:logs" },
+  "pattern": [
+    "III",
+    "LGL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "superpistoni:cannone"
+  }
+}

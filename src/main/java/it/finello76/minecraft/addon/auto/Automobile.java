@@ -171,7 +171,7 @@ public class Automobile extends Entity {
 			if (!forma.isEmpty()) {
 				nuove.add(new double[] {pezzo.x(), pezzo.z(), pezzo.y() + forma.min(Direction.Axis.Y), pezzo.y() + forma.max(Direction.Axis.Y)});
 			}
-			if (volante == null && PezzoAutoBlock.is(stato, Tipo.VOLANTE)) {
+			if (volante == null && this.eVolante(stato)) {
 				volante = pezzo;
 			}
 		}
@@ -221,6 +221,26 @@ public class Automobile extends Entity {
 		if (this.scatole != null) {
 			this.setBoundingBox(this.makeBoundingBox());
 		}
+	}
+
+	/** Il pezzo davanti a cui si mette chi guida (per le navi e' il timone). */
+	protected boolean eVolante(final BlockState stato) {
+		return PezzoAutoBlock.is(stato, Tipo.VOLANTE);
+	}
+
+	/** Velocita' massima in avanti (le navi vanno piu' forte con piu' vele). */
+	protected float maxAvanti() {
+		return MAX_AVANTI;
+	}
+
+	/** Gradi per tick di curva a velocita' piena. */
+	protected float curva() {
+		return CURVA;
+	}
+
+	/** Chiave dei messaggi: "auto.comandi", "auto.niente_parcheggio"... (le navi usano "nave."). */
+	protected String messaggio(final String nome) {
+		return "auto." + nome;
 	}
 
 	@Override
@@ -292,7 +312,7 @@ public class Automobile extends Entity {
 	}
 
 	/** La macchina in quella posizione e con quella rotazione non tocca nessun blocco? */
-	private boolean ciSta(final Vec3 posizione, final float yaw) {
+	protected boolean ciSta(final Vec3 posizione, final float yaw) {
 		for (AABB box : this.scatoleNelMondo(posizione, yaw)) {
 			if (!this.level().noBlockCollision(this, box.deflate(1.0E-4))) {
 				return false;
@@ -401,17 +421,7 @@ public class Automobile extends Entity {
 				this.sterzo = 0.0F;
 				this.deltaRotazione = 0.0F;
 			}
-			if (this.onGround()) {
-				this.velocitaY = -0.08;
-			} else {
-				this.velocitaY = Math.max(-3.0, (this.velocitaY - 0.08) * 0.98);
-			}
-			Vec3 avanti = this.ruota(0.0, 0.0, 1.0, this.getYRot());
-			this.setDeltaMovement(avanti.x * this.velocita, this.velocitaY, avanti.z * this.velocita);
-			this.move(MoverType.SELF, this.getDeltaMovement());
-			if (this.horizontalCollision) {
-				this.velocita = 0.0F;
-			}
+			this.avanza();
 		} else {
 			this.setDeltaMovement(Vec3.ZERO);
 			this.deltaRotazione = 0.0F;
@@ -424,12 +434,35 @@ public class Automobile extends Entity {
 		}
 	}
 
+	/** Muove la macchina di un tick alla sua velocita', con la gravita' (sul computer che comanda). */
+	protected void avanza() {
+		if (this.onGround()) {
+			this.velocitaY = -0.08;
+		} else {
+			this.velocitaY = Math.max(-3.0, (this.velocitaY - 0.08) * 0.98);
+		}
+		Vec3 avanti = this.ruota(0.0, 0.0, 1.0, this.getYRot());
+		this.setDeltaMovement(avanti.x * this.velocita, this.velocitaY, avanti.z * this.velocita);
+		this.move(MoverType.SELF, this.getDeltaMovement());
+		if (this.horizontalCollision) {
+			this.velocita = 0.0F;
+		}
+	}
+
+	protected float velocita() {
+		return this.velocita;
+	}
+
+	protected void fermati() {
+		this.velocita = 0.0F;
+	}
+
 	/** Comandi di chi guida (sul suo computer): W/S avanti e indietro, A/D sterzo. */
 	private void guida(final Player autista) {
 		boolean avanti = autista.zza > 0.1F;
 		boolean indietro = autista.zza < -0.1F;
 		if (avanti) {
-			this.velocita = this.velocita < 0.0F ? Math.min(0.0F, this.velocita + FRENATA) : Math.min(MAX_AVANTI, this.velocita + ACCELERAZIONE);
+			this.velocita = this.velocita < 0.0F ? Math.min(0.0F, this.velocita + FRENATA) : Math.min(this.maxAvanti(), this.velocita + ACCELERAZIONE);
 		} else if (indietro) {
 			this.velocita = this.velocita > 0.0F ? Math.max(0.0F, this.velocita - FRENATA) : Math.max(-MAX_INDIETRO, this.velocita - ACCELERAZIONE_INDIETRO);
 		} else {
@@ -442,7 +475,7 @@ public class Automobile extends Entity {
 		// A = sinistra (xxa > 0), D = destra
 		float voluto = Mth.clamp(autista.xxa, -1.0F, 1.0F);
 		this.sterzo += Mth.clamp(voluto - this.sterzo, -0.15F, 0.15F);
-		float giro = -this.sterzo * CURVA * Mth.clamp(this.velocita / 0.2F, -1.0F, 1.0F);
+		float giro = -this.sterzo * this.curva() * Mth.clamp(this.velocita / 0.2F, -1.0F, 1.0F);
 		this.deltaRotazione = 0.0F;
 		if (Math.abs(giro) > 1.0E-3F && this.ciSta(this.position(), this.getYRot() + giro)) {
 			this.setYRot(this.getYRot() + giro);
@@ -470,7 +503,7 @@ public class Automobile extends Entity {
 		if (this.getControllingPassenger() instanceof ServerPlayer autista) {
 			this.tickAlVolante++;
 			if (this.tickAlVolante == 30) {
-				autista.sendOverlayMessage(Component.translatable("auto.comandi"));
+				autista.sendOverlayMessage(Component.translatable(this.messaggio("comandi")));
 			}
 			// clacson: spazio
 			if (this.clacsonPausa > 0) {
@@ -495,7 +528,7 @@ public class Automobile extends Entity {
 	}
 
 	/** Bip! Due note insieme, come un clacson; dal volante escono le note musicali. */
-	private void clacson(final ServerLevel level) {
+	protected void clacson(final ServerLevel level) {
 		Posto autista = this.posti.getFirst();
 		Vec3 volante = this.position().add(this.ruota(autista.x(), autista.y() + 0.6, autista.z() + 1.0, this.getYRot()));
 		level.playSound(null, volante.x, volante.y, volante.z, SoundEvents.NOTE_BLOCK_BIT.value(), SoundSource.NEUTRAL, 1.6F, 0.71F);
@@ -682,7 +715,7 @@ public class Automobile extends Entity {
 		this.aggiornaPosti();
 		this.scendonoTutti = false;
 		if (!this.parcheggiaTutti(scendono) && passenger instanceof Player player) {
-			player.sendOverlayMessage(Component.translatable("auto.niente_parcheggio"));
+			player.sendOverlayMessage(Component.translatable(this.messaggio("niente_parcheggio")));
 			this.prossimoTentativo = 40;
 		}
 	}

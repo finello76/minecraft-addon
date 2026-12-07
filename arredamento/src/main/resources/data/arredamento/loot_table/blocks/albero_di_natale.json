@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "arredamento:albero_di_natale",
+            "state": { "parte": "0" }
+          },
+          "name": "arredamento:albero_di_natale"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "arredamento:blocks/albero_di_natale"
+}

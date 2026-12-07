@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": { "P": "minecraft:paper", "D": "minecraft:orange_dye" },
+  "pattern": [
+    "PD"
+  ],
+  "result": {
+    "count": 4,
+    "id": "arredamento:adesivo_gattino"
+  }
+}

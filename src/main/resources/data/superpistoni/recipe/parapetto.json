@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": { "S": "minecraft:stick", "C": "superpistoni:cubo_galleggiante" },
+  "pattern": [
+    "CSC",
+    "CSC"
+  ],
+  "result": {
+    "count": 3,
+    "id": "superpistoni:parapetto"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "arredamento:block/macchinina" },
+    "facing=east": { "model": "arredamento:block/macchinina", "y": 90 },
+    "facing=south": { "model": "arredamento:block/macchinina", "y": 180 },
+    "facing=west": { "model": "arredamento:block/macchinina", "y": 270 }
+  }
+}

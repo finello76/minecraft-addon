@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "superpistoni:block/vela_a_strisce" },
+    "facing=east": { "model": "superpistoni:block/vela_a_strisce", "y": 90 },
+    "facing=south": { "model": "superpistoni:block/vela_a_strisce", "y": 180 },
+    "facing=west": { "model": "superpistoni:block/vela_a_strisce", "y": 270 }
+  }
+}

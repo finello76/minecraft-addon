@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "facing=north": { "model": "arredamento:block/adesivo_gattino" },
+    "facing=east": { "model": "arredamento:block/adesivo_gattino", "y": 90 },
+    "facing=south": { "model": "arredamento:block/adesivo_gattino", "y": 180 },
+    "facing=west": { "model": "arredamento:block/adesivo_gattino", "y": 270 },
+    "facing=up": { "model": "arredamento:block/adesivo_gattino", "x": 270 },
+    "facing=down": { "model": "arredamento:block/adesivo_gattino", "x": 90 }
+  }
+}

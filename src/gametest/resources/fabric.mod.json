@@ -13,7 +13,10 @@
 			"it.finello76.minecraft.addon.test.AutoGameTests",
 			"it.finello76.minecraft.addon.test.MattoneSegretoGameTests",
 			"it.finello76.minecraft.addon.test.CuboCasaGameTests",
-			"it.finello76.minecraft.addon.test.ConiglioGameTests"
+			"it.finello76.minecraft.addon.test.ConiglioGameTests",
+			"it.finello76.minecraft.addon.test.PersonaGameTests",
+			"it.finello76.minecraft.addon.test.NataleGameTests",
+			"it.finello76.minecraft.addon.test.NaveGameTests"
 		],
 		"fabric-client-gametest": [
 			"it.finello76.minecraft.addon.test.SuperPistoniClientTest",
@@ -21,7 +24,10 @@
 			"it.finello76.minecraft.addon.test.AutoClientTest",
 			"it.finello76.minecraft.addon.test.MattoneSegretoClientTest",
 			"it.finello76.minecraft.addon.test.CuboCasaClientTest",
-			"it.finello76.minecraft.addon.test.ConiglioClientTest"
+			"it.finello76.minecraft.addon.test.ConiglioClientTest",
+			"it.finello76.minecraft.addon.test.PersonaClientTest",
+			"it.finello76.minecraft.addon.test.NataleClientTest",
+			"it.finello76.minecraft.addon.test.NaveClientTest"
 		]
 	},
 	"depends": {

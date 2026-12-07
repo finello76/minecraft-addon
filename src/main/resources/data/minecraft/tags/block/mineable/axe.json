@@ -1,0 +1,24 @@
+{
+  "replace": false,
+  "values": [
+    "superpistoni:cubo_galleggiante",
+    "superpistoni:cubo_galleggiante_rosso",
+    "superpistoni:cubo_galleggiante_blu",
+    "superpistoni:cubo_galleggiante_bianco",
+    "superpistoni:cubo_galleggiante_nero",
+    "superpistoni:lastra_galleggiante",
+    "superpistoni:lastra_galleggiante_rossa",
+    "superpistoni:lastra_galleggiante_blu",
+    "superpistoni:lastra_galleggiante_bianca",
+    "superpistoni:lastra_galleggiante_nera",
+    "superpistoni:scalini_galleggianti",
+    "superpistoni:scalini_galleggianti_rossi",
+    "superpistoni:scalini_galleggianti_blu",
+    "superpistoni:scalini_galleggianti_bianchi",
+    "superpistoni:scalini_galleggianti_neri",
+    "superpistoni:oblo",
+    "superpistoni:timone",
+    "superpistoni:albero",
+    "superpistoni:parapetto"
+  ]
+}

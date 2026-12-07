@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "axis=x": { "model": "superpistoni:block/albero", "x": 90, "y": 90 },
+    "axis=y": { "model": "superpistoni:block/albero" },
+    "axis=z": { "model": "superpistoni:block/albero", "x": 90 }
+  }
+}

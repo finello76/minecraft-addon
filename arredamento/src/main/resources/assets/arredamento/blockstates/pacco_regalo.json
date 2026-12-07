@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north,carta=0": { "model": "arredamento:block/pacco_regalo_0" },
+    "facing=east,carta=0": { "model": "arredamento:block/pacco_regalo_0", "y": 90 },
+    "facing=south,carta=0": { "model": "arredamento:block/pacco_regalo_0", "y": 180 },
+    "facing=west,carta=0": { "model": "arredamento:block/pacco_regalo_0", "y": 270 },
+    "facing=north,carta=1": { "model": "arredamento:block/pacco_regalo_1" },
+    "facing=east,carta=1": { "model": "arredamento:block/pacco_regalo_1", "y": 90 },
+    "facing=south,carta=1": { "model": "arredamento:block/pacco_regalo_1", "y": 180 },
+    "facing=west,carta=1": { "model": "arredamento:block/pacco_regalo_1", "y": 270 },
+    "facing=north,carta=2": { "model": "arredamento:block/pacco_regalo_2" },
+    "facing=east,carta=2": { "model": "arredamento:block/pacco_regalo_2", "y": 90 },
+    "facing=south,carta=2": { "model": "arredamento:block/pacco_regalo_2", "y": 180 },
+    "facing=west,carta=2": { "model": "arredamento:block/pacco_regalo_2", "y": 270 },
+    "facing=north,carta=3": { "model": "arredamento:block/pacco_regalo_3" },
+    "facing=east,carta=3": { "model": "arredamento:block/pacco_regalo_3", "y": 90 },
+    "facing=south,carta=3": { "model": "arredamento:block/pacco_regalo_3", "y": 180 },
+    "facing=west,carta=3": { "model": "arredamento:block/pacco_regalo_3", "y": 270 }
+  }
+}

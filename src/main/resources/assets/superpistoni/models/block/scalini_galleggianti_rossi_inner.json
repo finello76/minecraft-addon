@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "superpistoni:block/nave_scafo_rosso",
+    "side": "superpistoni:block/nave_scafo_rosso",
+    "top": "superpistoni:block/nave_scafo_rosso"
+  }
+}

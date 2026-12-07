@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": { "G": "minecraft:gold_nugget", "L": "minecraft:spruce_leaves", "T": "minecraft:spruce_log" },
+  "pattern": [
+    " G ",
+    "LLL",
+    " T "
+  ],
+  "result": {
+    "count": 1,
+    "id": "arredamento:albero_di_natale"
+  }
+}

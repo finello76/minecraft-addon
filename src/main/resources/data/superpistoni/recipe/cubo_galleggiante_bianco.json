@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": { "C": "superpistoni:cubo_galleggiante", "T": "minecraft:white_dye" },
+  "pattern": [
+    "CCC",
+    "CTC",
+    "CCC"
+  ],
+  "result": {
+    "count": 8,
+    "id": "superpistoni:cubo_galleggiante_bianco"
+  }
+}

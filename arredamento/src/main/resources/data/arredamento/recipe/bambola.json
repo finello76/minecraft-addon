@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": { "Y": "minecraft:yellow_wool", "P": "minecraft:pink_wool", "W": "minecraft:white_wool" },
+  "pattern": [
+    " Y ",
+    "PWP",
+    " W "
+  ],
+  "result": {
+    "count": 1,
+    "id": "arredamento:bambola"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:stick",
+    "minecraft:green_wool",
+    "minecraft:white_wool",
+    "minecraft:red_wool"
+  ],
+  "result": {
+    "count": 1,
+    "id": "superpistoni:bandiera_italiana"
+  }
+}

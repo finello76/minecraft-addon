@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": { "W": "minecraft:brown_wool" },
+  "pattern": [
+    "W W",
+    "WWW",
+    "W W"
+  ],
+  "result": {
+    "count": 1,
+    "id": "arredamento:orsacchiotto"
+  }
+}

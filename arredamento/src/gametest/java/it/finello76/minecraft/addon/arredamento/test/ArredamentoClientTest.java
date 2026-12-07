@@ -72,6 +72,21 @@ public class ArredamentoClientTest implements FabricClientGameTest {
 			shot(context, sp, o.add(20.5, 1.9, 1.6), o.add(20.5, 0.6, 5), "p_lavanderia");
 			shot(context, sp, o.add(19.2, 1.3, 3.4), o.add(20.3, 0.5, 5), "q_lavatrice_da_vicino");
 
+			// i regali: pacchi delle 4 carte, giocattoli, adesivi, pacco di Natale e albero
+			sp.getServer().runOnServer(server -> regali(server.overworld(), b.offset(26, 0, 0)));
+			context.waitTicks(5);
+			shot(context, sp, o.add(29.5, 2.6, -1.5), o.add(29.5, 0.6, 4), "t_regali");
+			shot(context, sp, o.add(28.5, 1.6, 0.6), o.add(28.5, 0.4, 3.5), "u_giocattoli");
+			shot(context, sp, o.add(33, 3.2, -2), o.add(33, 1.5, 4), "v_albero_e_pacco");
+			// apro il pacco di Natale rompendolo: diventa un albero
+			sp.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst().gameMode.destroyBlock(b.offset(34, 1, 4)));
+			context.waitTicks(5);
+			shot(context, sp, o.add(33, 3.2, -2), o.add(33, 1.5, 4), "w_due_alberi");
+			sp.getServer().runCommand("time set midnight");
+			context.waitTicks(5);
+			shot(context, sp, o.add(33, 3.2, -2), o.add(33, 1.5, 4), "x_alberi_di_notte");
+			sp.getServer().runCommand("time set noon");
+
 			// di notte con tutte le luci accese dall'interruttore
 			sp.getServer().runCommand("time set midnight");
 			sp.getServer().runOnServer(server -> InterruttoreBlock.accendiStanza(server.overworld(), b.offset(7, 1, 3), true));
@@ -152,6 +167,45 @@ public class ArredamentoClientTest implements FabricClientGameTest {
 	private static void doppio(ServerLevel level, BlockPos p, BlockState s) {
 		level.setBlockAndUpdate(p, s);
 		level.setBlockAndUpdate(p.above(), s.setValue(DoppioBlock.HALF, DoubleBlockHalf.UPPER));
+	}
+
+	/** Angolo dei regali: pavimento 10x7 col muro dietro (a sud), adesivi su muro e pavimento, albero e pacco di Natale. */
+	private static void regali(ServerLevel level, BlockPos b) {
+		for (int x = -1; x <= 10; x++) {
+			for (int z = -1; z <= 6; z++) {
+				level.setBlockAndUpdate(b.offset(x, -1, z), Blocks.SPRUCE_PLANKS.defaultBlockState());
+			}
+			for (int y = 0; y < 5; y++) {
+				level.setBlockAndUpdate(b.offset(x, y, 6), Blocks.BIRCH_PLANKS.defaultBlockState());
+			}
+		}
+		Direction n = Direction.NORTH;
+		for (int c = 0; c < 4; c++) {
+			level.setBlockAndUpdate(b.offset(1 + c, 0, 4), girato(Arredamento.PACCO_REGALO, n).setValue(it.finello76.minecraft.addon.arredamento.RegaloBlock.CARTA, c));
+		}
+		// i mattoncini a sinistra, impilati a scaletta
+		int[][] posti = { { -1, 0, 1 }, { 0, 0, 1 }, { -1, 1, 1 }, { -1, 0, 2 } };
+		int x = 0;
+		for (Block m : Arredamento.MATTONCINI.values()) {
+			int[] q = posti[x++];
+			level.setBlockAndUpdate(b.offset(q[0], q[1], q[2]), girato(m, n));
+		}
+		level.setBlockAndUpdate(b.offset(1, 0, 3), girato(Arredamento.ORSACCHIOTTO, n));
+		level.setBlockAndUpdate(b.offset(3, 0, 3), girato(Arredamento.BAMBOLA, n));
+		level.setBlockAndUpdate(b.offset(2, 0, 3), girato(Arredamento.PAPPAGALLO, n));
+		level.setBlockAndUpdate(b.offset(0, 0, 3), girato(Arredamento.MATITE, n));
+		level.setBlockAndUpdate(b.offset(5, 0, 2), girato(Arredamento.MACCHININA, Direction.WEST));
+		// adesivi sul muro (che guardano a nord) e uno sul pavimento
+		int i = 0;
+		for (Block a : Arredamento.ADESIVI.values()) {
+			level.setBlockAndUpdate(b.offset(i % 3 + 1, 1 + i / 3, 5), a.defaultBlockState().setValue(it.finello76.minecraft.addon.arredamento.AdesivoBlock.FACING, n));
+			i++;
+		}
+		level.setBlockAndUpdate(b.offset(4, 0, 3), Arredamento.ADESIVI.get("stella").defaultBlockState().setValue(it.finello76.minecraft.addon.arredamento.AdesivoBlock.FACING, Direction.UP));
+		it.finello76.minecraft.addon.arredamento.TriploBlock.costruisci(level, b.offset(6, 0, 4),
+			Arredamento.ALBERO_DI_NATALE.defaultBlockState().setValue(it.finello76.minecraft.addon.arredamento.TriploBlock.FACING, n));
+		it.finello76.minecraft.addon.arredamento.TriploBlock.costruisci(level, b.offset(8, 0, 4),
+			Arredamento.PACCO_DI_NATALE.defaultBlockState().setValue(it.finello76.minecraft.addon.arredamento.TriploBlock.FACING, n));
 	}
 
 	/** La casa: pavimento 17x8, muro dietro (a sud) e a sinistra, mobili con il davanti verso nord (verso la telecamera). */

@@ -28,10 +28,10 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
 /** Test automatici dei mobili in un server Minecraft vero (./gradlew runGameTest). */
 public class ArredamentoGameTests {
-	/** I 23 mobili esistono, hanno l'oggetto e i contenitori hanno l'inventario della grandezza giusta. */
+	/** I 41 mobili esistono, hanno l'oggetto e i contenitori hanno l'inventario della grandezza giusta. */
 	@GameTest
 	public void registrati(GameTestHelper h) {
-		h.assertTrue(Arredamento.tutti().size() == 23, "Mobili registrati: " + Arredamento.tutti().size());
+		h.assertTrue(Arredamento.tutti().size() == 41, "Mobili registrati: " + Arredamento.tutti().size());
 		for (Block b : Arredamento.tutti()) {
 			h.assertTrue(b.asItem() != Items.AIR, "Manca l'oggetto di " + b);
 		}
@@ -393,6 +393,108 @@ public class ArredamentoGameTests {
 		p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Arredamento.VESTITI.get("maglietta_blu")));
 		p.getMainHandItem().use(h.getLevel(), p, InteractionHand.MAIN_HAND);
 		h.assertTrue(p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).is(Arredamento.VESTITI.get("maglietta_blu")), "La maglietta non e' stata indossata");
+		h.succeed();
+	}
+
+	/** Il pacco regalo si apre: 0..2 diventa il giocattolo girato come il pacco, 3 lascia 3 adesivi per terra. */
+	@GameTest
+	public void regaliSiAprono(GameTestHelper h) {
+		for (int quale = 0; quale < it.finello76.minecraft.addon.arredamento.RegaloBlock.REGALI; quale++) {
+			BlockPos p = new BlockPos(quale, 1, 1);
+			BlockState pacco = Arredamento.PACCO_REGALO.defaultBlockState().setValue(it.finello76.minecraft.addon.arredamento.MobileBlock.FACING, Direction.EAST);
+			h.setBlock(p, pacco);
+			it.finello76.minecraft.addon.arredamento.RegaloBlock.apri(h.getLevel(), h.absolutePos(p), pacco, quale);
+			BlockState dopo = h.getBlockState(p);
+			switch (quale) {
+				case 0 -> h.assertTrue(Arredamento.MATTONCINI.containsValue(dopo.getBlock()), "Niente mattoncino: " + dopo);
+				case 1 -> h.assertTrue(dopo.is(Arredamento.ORSACCHIOTTO), "Niente orsacchiotto: " + dopo);
+				case 2 -> h.assertTrue(dopo.is(Arredamento.BAMBOLA), "Niente bambola: " + dopo);
+				case 4 -> h.assertTrue(dopo.is(Arredamento.MACCHININA), "Niente macchinina: " + dopo);
+				case 5 -> h.assertTrue(dopo.is(Arredamento.PAPPAGALLO), "Niente pappagallo: " + dopo);
+				case 6 -> h.assertTrue(dopo.is(Arredamento.MATITE), "Niente matite: " + dopo);
+				default -> h.assertTrue(dopo.isAir(), "Il pacco degli adesivi non e' sparito");
+			}
+			if (quale != 3) {
+				h.assertTrue(dopo.getValue(it.finello76.minecraft.addon.arredamento.MobileBlock.FACING) == Direction.EAST, "Giocattolo girato male");
+			}
+		}
+		h.assertTrue(h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, h.getBounds(),
+			e -> e.getItem().getItem() instanceof net.minecraft.world.item.BlockItem bi && bi.getBlock() instanceof it.finello76.minecraft.addon.arredamento.AdesivoBlock)
+			.stream().mapToInt(e -> e.getItem().getCount()).sum() == 3, "Non sono usciti 3 adesivi");
+		// e col clic destro di un giocatore il pacco si apre davvero
+		BlockPos q = new BlockPos(1, 1, 3);
+		h.setBlock(q, Arredamento.PACCO_REGALO);
+		h.useBlock(q, h.makeMockServerPlayerInLevel());
+		h.assertFalse(h.getBlockState(q).is(Arredamento.PACCO_REGALO), "Il pacco non si e' aperto");
+		h.succeed();
+	}
+
+	/** L'adesivo si attacca ovunque (muro, pavimento, soffitto) e cade se togli il blocco dietro. */
+	@GameTest
+	public void adesivi(GameTestHelper h) {
+		Block adesivo = Arredamento.ADESIVI.get("gattino");
+		BlockPos muro = new BlockPos(1, 2, 1);
+		h.setBlock(muro, Blocks.GLASS);
+		Direction[] lati = { Direction.NORTH, Direction.UP, Direction.DOWN, Direction.WEST };
+		for (Direction d : lati) {
+			BlockState s = adesivo.defaultBlockState().setValue(it.finello76.minecraft.addon.arredamento.AdesivoBlock.FACING, d);
+			h.assertTrue(s.canSurvive(h.getLevel(), h.absolutePos(muro.relative(d))), "L'adesivo non si attacca verso " + d);
+			h.setBlock(muro.relative(d), s);
+		}
+		h.assertFalse(adesivo.defaultBlockState().canSurvive(h.getLevel(), h.absolutePos(new BlockPos(3, 3, 3))), "Adesivo attaccato all'aria");
+		h.setBlock(muro, Blocks.AIR);
+		h.runAfterDelay(2, () -> {
+			for (Direction d : lati) {
+				h.assertTrue(h.getBlockState(muro.relative(d)).isAir(), "Adesivo verso " + d + " ancora attaccato al niente");
+			}
+			h.succeed();
+		});
+	}
+
+	/** Il pacco di Natale si piazza alto 3; rompendolo (anche dal pezzo in alto) al suo posto c'e' l'albero addobbato. */
+	@GameTest
+	public void paccoDiNatale(GameTestHelper h) {
+		ServerPlayer p = h.makeMockServerPlayerInLevel();
+		for (int parte = 0; parte < 3; parte++) {
+			BlockPos b = new BlockPos(parte * 2, 1, 1);
+			BlockState pacco = Arredamento.PACCO_DI_NATALE.defaultBlockState().setValue(it.finello76.minecraft.addon.arredamento.TriploBlock.FACING, Direction.SOUTH);
+			h.assertTrue(it.finello76.minecraft.addon.arredamento.TriploBlock.costruisci(h.getLevel(), h.absolutePos(b), pacco), "Pacco non costruito");
+			for (int i = 0; i < 3; i++) {
+				h.assertTrue(h.getBlockState(b.above(i)).is(Arredamento.PACCO_DI_NATALE), "Manca il pezzo " + i + " del pacco");
+			}
+			p.gameMode.destroyBlock(h.absolutePos(b.above(parte)));
+			for (int i = 0; i < 3; i++) {
+				BlockState s = h.getBlockState(b.above(i));
+				h.assertTrue(s.is(Arredamento.ALBERO_DI_NATALE) && s.getValue(it.finello76.minecraft.addon.arredamento.TriploBlock.PARTE) == i,
+					"Rompendo il pezzo " + parte + ", al posto " + i + " c'e' " + s);
+			}
+			h.assertTrue(h.getBlockState(b).getValue(it.finello76.minecraft.addon.arredamento.TriploBlock.FACING) == Direction.SOUTH, "Albero girato male");
+		}
+		// togliendo un pezzo dell'albero sparisce tutto
+		h.setBlock(new BlockPos(0, 2, 1), Blocks.AIR);
+		h.assertTrue(h.getBlockState(new BlockPos(0, 1, 1)).isAir() && h.getBlockState(new BlockPos(0, 3, 1)).isAir(), "L'albero e' rimasto a pezzi");
+		h.succeed();
+	}
+
+	/** La macchinina: clic = va avanti di un blocco; contro un muro resta ferma; accovacciato si gira. */
+	@GameTest
+	public void macchinina(GameTestHelper h) {
+		net.minecraft.server.level.ServerLevel l = h.getLevel();
+		BlockPos a = h.absolutePos(new BlockPos(2, 1, 2));
+		for (int i = -1; i <= 3; i++) {
+			l.setBlockAndUpdate(a.east(i).below(), Blocks.STONE.defaultBlockState());
+			l.setBlockAndUpdate(a.east(i), Blocks.AIR.defaultBlockState());
+		}
+		l.setBlockAndUpdate(a, Arredamento.MACCHININA.defaultBlockState().setValue(it.finello76.minecraft.addon.arredamento.MobileBlock.FACING, Direction.EAST));
+		BlockPos b = it.finello76.minecraft.addon.arredamento.MacchininaBlock.avanti(l, a, l.getBlockState(a));
+		h.assertTrue(b.equals(a.east()) && l.getBlockState(a).isAir() && l.getBlockState(b).is(Arredamento.MACCHININA), "La macchinina non e' andata avanti");
+		l.setBlockAndUpdate(b.east(), Blocks.STONE.defaultBlockState());
+		h.assertTrue(it.finello76.minecraft.addon.arredamento.MacchininaBlock.avanti(l, b, l.getBlockState(b)).equals(b), "La macchinina e' passata nel muro");
+		// e col clic del giocatore va avanti davvero (verso dove guarda)
+		l.setBlockAndUpdate(b, Blocks.AIR.defaultBlockState());
+		l.setBlockAndUpdate(a, Arredamento.MACCHININA.defaultBlockState().setValue(it.finello76.minecraft.addon.arredamento.MobileBlock.FACING, Direction.EAST));
+		h.useBlock(new BlockPos(2, 1, 2), h.makeMockServerPlayerInLevel());
+		h.assertTrue(l.getBlockState(a).isAir() && l.getBlockState(a.east()).is(Arredamento.MACCHININA), "Col clic la macchinina non si e' mossa");
 		h.succeed();
 	}
 }

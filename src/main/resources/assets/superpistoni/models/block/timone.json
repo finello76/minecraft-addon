@@ -1,0 +1,55 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "superpistoni:block/nave_scafo_legno",
+    "base": "minecraft:block/dark_oak_planks",
+    "legno": "superpistoni:block/nave_scafo_legno",
+    "ruota": "superpistoni:block/nave_timone"
+  },
+  "elements": [
+    {
+      "from": [ 4, 0, 5 ],
+      "to": [ 12, 2, 13 ],
+      "faces": {
+        "north": { "texture": "#base" },
+        "south": { "texture": "#base" },
+        "east": { "texture": "#base" },
+        "west": { "texture": "#base" },
+        "up": { "texture": "#base" },
+        "down": { "texture": "#base", "cullface": "down" }
+      }
+    },
+    {
+      "from": [ 6, 2, 7 ],
+      "to": [ 10, 9, 11 ],
+      "faces": {
+        "north": { "texture": "#legno" },
+        "south": { "texture": "#legno" },
+        "east": { "texture": "#legno" },
+        "west": { "texture": "#legno" },
+        "up": { "texture": "#legno" },
+        "down": { "texture": "#legno" }
+      }
+    },
+    {
+      "from": [ 7.5, 9.5, 5.5 ],
+      "to": [ 8.5, 10.5, 7 ],
+      "faces": {
+        "north": { "texture": "#legno" },
+        "south": { "texture": "#legno" },
+        "east": { "texture": "#legno" },
+        "west": { "texture": "#legno" },
+        "up": { "texture": "#legno" },
+        "down": { "texture": "#legno" }
+      }
+    },
+    {
+      "from": [ 0, 2, 4.5 ],
+      "to": [ 16, 18, 5.5 ],
+      "faces": {
+        "north": { "texture": "#ruota", "uv": [ 16, 0, 0, 16 ] },
+        "south": { "texture": "#ruota", "uv": [ 0, 0, 16, 16 ] }
+      }
+    }
+  ]
+}

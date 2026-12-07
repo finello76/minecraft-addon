@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "superpistoni:block/sartiame" },
+    "facing=east": { "model": "superpistoni:block/sartiame", "y": 90 },
+    "facing=south": { "model": "superpistoni:block/sartiame", "y": 180 },
+    "facing=west": { "model": "superpistoni:block/sartiame", "y": 270 }
+  }
+}

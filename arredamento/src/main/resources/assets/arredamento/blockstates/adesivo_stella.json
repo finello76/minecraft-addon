@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "facing=north": { "model": "arredamento:block/adesivo_stella" },
+    "facing=east": { "model": "arredamento:block/adesivo_stella", "y": 90 },
+    "facing=south": { "model": "arredamento:block/adesivo_stella", "y": 180 },
+    "facing=west": { "model": "arredamento:block/adesivo_stella", "y": 270 },
+    "facing=up": { "model": "arredamento:block/adesivo_stella", "x": 270 },
+    "facing=down": { "model": "arredamento:block/adesivo_stella", "x": 90 }
+  }
+}

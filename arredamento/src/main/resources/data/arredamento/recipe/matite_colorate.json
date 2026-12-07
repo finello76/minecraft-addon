@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": { "R": "minecraft:red_dye", "Y": "minecraft:yellow_dye", "B": "minecraft:blue_dye", "S": "minecraft:stick", "F": "minecraft:flower_pot" },
+  "pattern": [
+    "RYB",
+    "SSS",
+    " F "
+  ],
+  "result": {
+    "count": 1,
+    "id": "arredamento:matite_colorate"
+  }
+}

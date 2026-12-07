@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": { "P": "#minecraft:planks", "K": "minecraft:dried_kelp" },
+  "pattern": [
+    "PPP",
+    "PKP",
+    "PPP"
+  ],
+  "result": {
+    "count": 8,
+    "id": "superpistoni:cubo_galleggiante"
+  }
+}

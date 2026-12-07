@@ -22,9 +22,12 @@ public class SuperPistoni implements ModInitializer {
 		ModAmico.init();
 		it.finello76.minecraft.addon.casa.ModCasa.init();
 		it.finello76.minecraft.addon.coniglio.ModConiglio.init();
+		it.finello76.minecraft.addon.persona.ModPersona.init();
+		it.finello76.minecraft.addon.natale.ModNatale.init();
 		ModAuto.init();
+		it.finello76.minecraft.addon.nave.ModNave.init();
 
-		// Scheda "Pistoni, ascensore e auto" dell'inventario creativo: tutto quello che si muove, in una scheda sola.
+		// Scheda "Pistoni, ascensore, auto e navi" dell'inventario creativo: tutto quello che si muove, in una scheda sola.
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, id("pistoni"), FabricCreativeModeTab.builder()
 			.title(Component.translatable("itemGroup.superpistoni.pistoni"))
 			.icon(() -> new ItemStack(ModBlocks.PISTONE_TRE_LATI))
@@ -39,6 +42,9 @@ public class SuperPistoni implements ModInitializer {
 				output.accept(ModBlocks.PULSANTE_SU);
 				output.accept(ModBlocks.PULSANTE_GIU);
 				ModAuto.PEZZI.forEach(output::accept);
+				it.finello76.minecraft.addon.nave.ModNave.PEZZI.forEach(output::accept);
+				output.accept(it.finello76.minecraft.addon.nave.ModNave.PALLA_DI_CANNONE);
+				output.accept(it.finello76.minecraft.addon.nave.ModNave.UOVO_SCIMMIA);
 			})
 			.build());
 

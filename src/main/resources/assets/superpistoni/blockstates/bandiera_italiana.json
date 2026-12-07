@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "superpistoni:block/bandiera_italiana" },
+    "facing=east": { "model": "superpistoni:block/bandiera_italiana", "y": 90 },
+    "facing=south": { "model": "superpistoni:block/bandiera_italiana", "y": 180 },
+    "facing=west": { "model": "superpistoni:block/bandiera_italiana", "y": 270 }
+  }
+}

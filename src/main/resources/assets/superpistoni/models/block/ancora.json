@@ -1,0 +1,17 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "superpistoni:block/nave_ancora",
+    "ancora": "superpistoni:block/nave_ancora"
+  },
+  "elements": [
+    {
+      "from": [ 0, 0, 14.5 ],
+      "to": [ 16, 16, 15.5 ],
+      "faces": {
+        "north": { "texture": "#ancora", "uv": [ 0, 0, 16, 16 ] },
+        "south": { "texture": "#ancora", "uv": [ 16, 0, 0, 16 ] }
+      }
+    }
+  ]
+}

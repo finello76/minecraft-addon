@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "superpistoni:cubo_galleggiante",
+    "minecraft:glass_pane"
+  ],
+  "result": {
+    "count": 1,
+    "id": "superpistoni:oblo"
+  }
+}

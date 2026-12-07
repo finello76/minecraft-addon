@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": { "P": "minecraft:paper", "S": "minecraft:string", "C": "minecraft:chest" },
+  "pattern": [
+    "PSP",
+    "PCP",
+    "PPP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "arredamento:pacco_regalo"
+  }
+}

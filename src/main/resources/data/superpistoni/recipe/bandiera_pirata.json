@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:stick",
+    "minecraft:black_wool",
+    "minecraft:bone"
+  ],
+  "result": {
+    "count": 1,
+    "id": "superpistoni:bandiera_pirata"
+  }
+}

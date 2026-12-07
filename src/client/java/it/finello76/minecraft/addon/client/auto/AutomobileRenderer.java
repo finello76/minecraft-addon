@@ -58,6 +58,10 @@ public class AutomobileRenderer extends EntityRenderer<Automobile, AutomobileRen
 		public float yRot;
 		public float giroRuote;
 		public float sterzo;
+		/** Solo per le navi: dondolio sulle onde (gradi di rollio e beccheggio, altezza dell'onda). */
+		public float rollio;
+		public float beccheggio;
+		public float onda;
 	}
 
 	/** Un blocco da disegnare: {@code gira} 0 = fermo, 1 = ruota che rotola, 2 = volante che sterza. */
@@ -75,6 +79,15 @@ public class AutomobileRenderer extends EntityRenderer<Automobile, AutomobileRen
 		stato.yRot = auto.getYRot(partialTicks);
 		stato.giroRuote = auto.giroRuote(partialTicks);
 		stato.sterzo = auto.sterzo(partialTicks);
+		if (auto instanceof it.finello76.minecraft.addon.nave.Nave nave) {
+			stato.rollio = nave.rollio(partialTicks);
+			stato.beccheggio = nave.beccheggio(partialTicks);
+			stato.onda = nave.onda(partialTicks);
+		} else {
+			stato.rollio = 0.0F;
+			stato.beccheggio = 0.0F;
+			stato.onda = 0.0F;
+		}
 		stato.pezzi.clear();
 
 		Level level = auto.level();
@@ -109,6 +122,11 @@ public class AutomobileRenderer extends EntityRenderer<Automobile, AutomobileRen
 	public void submit(final Stato stato, final PoseStack poseStack, final SubmitNodeCollector collector, final CameraRenderState camera) {
 		poseStack.pushPose();
 		poseStack.rotate(Axis.YP.rotationDegrees(-stato.yRot));
+		if (stato.rollio != 0.0F || stato.onda != 0.0F) {
+			poseStack.translate(0.0F, stato.onda, 0.0F);
+			poseStack.rotate(Axis.ZP.rotationDegrees(stato.rollio));
+			poseStack.rotate(Axis.XP.rotationDegrees(stato.beccheggio));
+		}
 		Quaternionf rotolo = Axis.XP.rotation(stato.giroRuote);
 		Vector3f asseVolante = new Vector3f(0.0F, 0.0F, 1.0F).rotateX((float) Math.toRadians(INCLINAZIONE_VOLANTE));
 		Quaternionf sterzata = new Quaternionf().rotationAxis((float) Math.toRadians(-stato.sterzo * 100.0F), asseVolante);

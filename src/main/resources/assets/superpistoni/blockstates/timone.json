@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "superpistoni:block/timone" },
+    "facing=east": { "model": "superpistoni:block/timone", "y": 90 },
+    "facing=south": { "model": "superpistoni:block/timone", "y": 180 },
+    "facing=west": { "model": "superpistoni:block/timone", "y": 270 }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": { "C": "minecraft:lime_concrete" },
+  "pattern": [
+    "CC"
+  ],
+  "result": {
+    "count": 4,
+    "id": "arredamento:mattoncino_verde"
+  }
+}

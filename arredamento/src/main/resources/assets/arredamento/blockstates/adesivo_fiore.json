@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "facing=north": { "model": "arredamento:block/adesivo_fiore" },
+    "facing=east": { "model": "arredamento:block/adesivo_fiore", "y": 90 },
+    "facing=south": { "model": "arredamento:block/adesivo_fiore", "y": 180 },
+    "facing=west": { "model": "arredamento:block/adesivo_fiore", "y": 270 },
+    "facing=up": { "model": "arredamento:block/adesivo_fiore", "x": 270 },
+    "facing=down": { "model": "arredamento:block/adesivo_fiore", "x": 90 }
+  }
+}

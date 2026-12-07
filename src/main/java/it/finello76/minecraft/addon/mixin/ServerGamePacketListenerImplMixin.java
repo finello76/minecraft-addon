@@ -42,7 +42,7 @@ public abstract class ServerGamePacketListenerImplMixin {
 	)
 	private void superpistoni$muoviAutomobile(final ServerboundMoveVehiclePacket packet, final CallbackInfo ci) {
 		Entity vehicle = this.player.getRootVehicle();
-		if (!(vehicle instanceof Automobile) || vehicle.getControllingPassenger() != this.player) {
+		if (!(vehicle instanceof Automobile || vehicle instanceof it.finello76.minecraft.addon.natale.Slitta) || vehicle.getControllingPassenger() != this.player) {
 			return;
 		}
 		ci.cancel();

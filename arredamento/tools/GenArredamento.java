@@ -235,6 +235,9 @@ public class GenArredamento {
 		lavatrice();
 		vestiti();
 
+		// ---------------------------------------------------------------- regali (tools/GenRegali.java)
+		GenRegali.genera();
+
 		// ---------------------------------------------------------------- tag e traduzioni
 		tag("axe", ASCIA);
 		tag("pickaxe", PICCONE);
@@ -915,6 +918,17 @@ public class GenArredamento {
 		final double[] da, a;
 		final Map<String, Faccia> facce = new LinkedHashMap<>();
 		int luce;
+		/** Rotazione facoltativa: asse, angolo, centro. */
+		String asse;
+		double angolo;
+		double[] centro;
+
+		El ruota(String asse, double angolo, double cx, double cy, double cz) {
+			this.asse = asse;
+			this.angolo = angolo;
+			this.centro = new double[] { cx, cy, cz };
+			return this;
+		}
 
 		El(double[] da, double[] a) {
 			this.da = da;
@@ -1011,6 +1025,10 @@ public class GenArredamento {
 				.append(" ],\n      \"to\": [ ").append(n(e.a[0])).append(", ").append(n(e.a[1])).append(", ").append(n(e.a[2])).append(" ],\n");
 			if (e.luce > 0) {
 				el.append("      \"light_emission\": ").append(e.luce).append(",\n");
+			}
+			if (e.asse != null) {
+				el.append("      \"rotation\": { \"angle\": ").append(n(e.angolo)).append(", \"axis\": \"").append(e.asse).append("\", \"origin\": [ ")
+					.append(n(e.centro[0])).append(", ").append(n(e.centro[1])).append(", ").append(n(e.centro[2])).append(" ] },\n");
 			}
 			el.append("      \"faces\": {\n").append(fc).append("      }\n    }").append(i + 1 < els.size() ? ",\n" : "\n");
 		}

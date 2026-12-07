@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "arredamento:block/matite_colorate" },
+    "facing=east": { "model": "arredamento:block/matite_colorate", "y": 90 },
+    "facing=south": { "model": "arredamento:block/matite_colorate", "y": 180 },
+    "facing=west": { "model": "arredamento:block/matite_colorate", "y": 270 }
+  }
+}
