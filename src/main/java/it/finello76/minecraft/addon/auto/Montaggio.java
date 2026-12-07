@@ -78,16 +78,31 @@ public final class Montaggio {
 	 * giocatore, se c'e') quando non e' una macchina completa.
 	 */
 	public static @Nullable Automobile monta(final ServerLevel level, final BlockPos cliccato, final @Nullable Player player) {
-		// 1) l'altezza delle ruote: quella della ruota "piu' vicina" al pezzo cliccato
-		Integer altezzaRuote = cercaRuota(level, cliccato);
-		if (altezzaRuote == null) {
-			return errore(level, cliccato, player, "auto.manca_ruota");
-		}
+		AutoParcheggiate libretto = AutoParcheggiate.di(level);
+		Integer altezzaRuote;
+		Set<BlockPos> blocchi = dalLibretto(level, libretto, cliccato);
+		if (blocchi != null) {
+			// una macchina che si era parcheggiata: prende solo i suoi blocchi, non quelli che la toccano per caso
+			altezzaRuote = Integer.MAX_VALUE;
+			for (BlockPos pos : blocchi) {
+				if (PezzoAutoBlock.is(level.getBlockState(pos), Tipo.RUOTA)) {
+					altezzaRuote = Math.min(altezzaRuote, pos.getY());
+				}
+			}
+			final int sotto = altezzaRuote;
+			blocchi.removeIf(pos -> pos.getY() < sotto);
+		} else {
+			// 1) l'altezza delle ruote: quella della ruota "piu' vicina" al pezzo cliccato
+			altezzaRuote = cercaRuota(level, cliccato);
+			if (altezzaRuote == null) {
+				return errore(level, cliccato, player, "auto.manca_ruota");
+			}
 
-		// 2) tutti i blocchi attaccati, ma mai sotto le ruote
-		Set<BlockPos> blocchi = collegati(level, cliccato, altezzaRuote);
-		if (blocchi == null) {
-			return errore(level, cliccato, player, "auto.troppo_grande");
+			// 2) tutti i blocchi attaccati, ma mai sotto le ruote
+			blocchi = collegati(level, cliccato, altezzaRuote);
+			if (blocchi == null) {
+				return errore(level, cliccato, player, "auto.troppo_grande");
+			}
 		}
 		BlockPos volante = null;
 		if (PezzoAutoBlock.is(level.getBlockState(cliccato), Tipo.VOLANTE)) {
@@ -179,8 +194,37 @@ public final class Montaggio {
 			}
 		}
 		togli(level, ordinati);
+		libretto.dimentica(ordinati);
 		level.addFreshEntity(auto);
 		return auto;
+	}
+
+	/**
+	 * I blocchi della macchina parcheggiata a cui appartiene il pezzo cliccato, presi dal libretto (solo quelli che ci
+	 * sono ancora). Null se il pezzo non e' di una macchina parcheggiata, o se nel libretto non c'e' piu' una macchina
+	 * completa (ruota e volante): allora la macchina si cerca come al solito, guardando i blocchi attaccati.
+	 */
+	private static @Nullable Set<BlockPos> dalLibretto(final ServerLevel level, final AutoParcheggiate libretto, final BlockPos cliccato) {
+		List<BlockPos> registrati = libretto.macchina(cliccato);
+		if (registrati == null) {
+			return null;
+		}
+		Set<BlockPos> blocchi = new LinkedHashSet<>();
+		boolean ruota = false;
+		boolean volante = false;
+		for (BlockPos pos : registrati) {
+			BlockState stato = level.getBlockState(pos);
+			if (materiale(level, pos, stato)) {
+				blocchi.add(pos);
+				ruota |= PezzoAutoBlock.is(stato, Tipo.RUOTA);
+				volante |= PezzoAutoBlock.is(stato, Tipo.VOLANTE);
+			}
+		}
+		if (!ruota || !volante) {
+			libretto.dimentica(registrati);
+			return null;
+		}
+		return blocchi;
 	}
 
 	/**

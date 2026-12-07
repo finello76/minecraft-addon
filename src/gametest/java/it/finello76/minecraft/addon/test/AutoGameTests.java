@@ -129,6 +129,40 @@ public class AutoGameTests {
 		});
 	}
 
+	/**
+	 * Una macchina parcheggiata vicino a un muro non se lo porta via quando riparte; un blocco messo da un giocatore
+	 * cliccando sulla macchina invece diventa un pezzo della macchina.
+	 */
+	@GameTest(maxTicks = 40)
+	public void ripartendoNonPrendeIBlocchiCheLaToccano(final GameTestHelper h) {
+		costruisci(h);
+		Automobile auto = Montaggio.monta(h.getLevel(), h.absolutePos(VOLANTE), null);
+		h.assertTrue(auto != null, "la macchina non si e' montata");
+		int pezzi = auto.getCarrozzeria().pezzi().size();
+		h.assertTrue(auto.parcheggia(null), "non si e' parcheggiata");
+		h.assertBlockPresent(ModAuto.VOLANTE, VOLANTE);
+
+		// un muro che tocca la macchina parcheggiata (ruota e sportello)
+		for (int y = 1; y <= 3; y++) {
+			h.setBlock(new BlockPos(5, y, 2), Blocks.STONE_BRICKS);
+			h.setBlock(new BlockPos(5, y, 3), Blocks.STONE_BRICKS);
+		}
+		// un blocco d'oro messo dal giocatore sopra al sedile, cliccando sul sedile
+		h.setBlock(new BlockPos(3, 3, 2), Blocks.GOLD_BLOCK);
+		it.finello76.minecraft.addon.auto.AutoParcheggiate.di(h.getLevel()).bloccoMesso(h.absolutePos(new BlockPos(3, 3, 2)), h.absolutePos(SEDILE));
+
+		Automobile ancora = Montaggio.monta(h.getLevel(), h.absolutePos(VOLANTE), null);
+		h.assertTrue(ancora != null, "la macchina non e' ripartita");
+		h.assertTrue(ancora.getCarrozzeria().pezzi().size() == pezzi + 1, "pezzi: " + ancora.getCarrozzeria().pezzi().size() + " invece di " + (pezzi + 1));
+		for (int y = 1; y <= 3; y++) {
+			h.assertBlockPresent(Blocks.STONE_BRICKS, new BlockPos(5, y, 2));
+			h.assertBlockPresent(Blocks.STONE_BRICKS, new BlockPos(5, y, 3));
+		}
+		h.assertBlockPresent(Blocks.AIR, new BlockPos(3, 3, 2));
+		ancora.discard();
+		h.succeed();
+	}
+
 	/** Contro un gradino alto un blocco la macchina ci sale sopra; contro un muro alto si ferma. */
 	@GameTest(maxTicks = 60)
 	public void saleIlGradinoESiFermaAlMuro(final GameTestHelper h) {

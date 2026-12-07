@@ -761,6 +761,10 @@ public class Automobile extends Entity {
 			for (int i = 0; i < posti.size(); i++) {
 				level.setBlock(posti.get(i), pezzi.get(i).stato().rotate(rotazione), FLAGS_METTI);
 			}
+			// il libretto si ricorda quali blocchi sono della macchina: quando riparte non si porta via quelli che la toccano
+			if (level instanceof ServerLevel serverLevel) {
+				AutoParcheggiate.di(serverLevel).parcheggiata(posti);
+			}
 			// il contenuto dei portabagagli (e degli altri blocchi con dentro qualcosa)
 			for (int i = 0; i < posti.size() && i < this.dati.size(); i++) {
 				CompoundTag tag = this.dati.get(i);
