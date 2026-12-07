@@ -85,6 +85,7 @@ public final class ModAuto {
 	public static void init() {
 		FabricEntityDataRegistry.register(SuperPistoni.id("carrozzeria"), Automobile.SERIALIZER);
 		FabricEntityDataRegistry.register(SuperPistoni.id("posti_auto"), Automobile.SERIALIZER_POSTI);
+		FabricEntityDataRegistry.register(SuperPistoni.id("appesi_auto"), Automobile.SERIALIZER_APPESI);
 	}
 
 	private static List<Block> elenco() {

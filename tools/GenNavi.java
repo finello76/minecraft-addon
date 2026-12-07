@@ -82,10 +82,10 @@ public class GenNavi {
 			    { "when": { "axis": "x" }, "apply": { "model": "%1$s:block/albero", "x": 90, "y": 90 } },
 			    { "when": { "axis": "y" }, "apply": { "model": "%1$s:block/albero" } },
 			    { "when": { "axis": "z" }, "apply": { "model": "%1$s:block/albero", "x": 90 } },
-			    { "when": { "north": "true" }, "apply": { "model": "%1$s:block/albero_braccio" } },
-			    { "when": { "east": "true" }, "apply": { "model": "%1$s:block/albero_braccio", "y": 90 } },
-			    { "when": { "south": "true" }, "apply": { "model": "%1$s:block/albero_braccio", "y": 180 } },
-			    { "when": { "west": "true" }, "apply": { "model": "%1$s:block/albero_braccio", "y": 270 } }
+			    { "when": { "north": "true", "axis": "x|y" }, "apply": { "model": "%1$s:block/albero_braccio" } },
+			    { "when": { "east": "true", "axis": "y|z" }, "apply": { "model": "%1$s:block/albero_braccio", "y": 90 } },
+			    { "when": { "south": "true", "axis": "x|y" }, "apply": { "model": "%1$s:block/albero_braccio", "y": 180 } },
+			    { "when": { "west": "true", "axis": "y|z" }, "apply": { "model": "%1$s:block/albero_braccio", "y": 270 } }
 			  ]
 			}
 			""".formatted(NS));

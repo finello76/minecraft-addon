@@ -188,6 +188,9 @@ public final class Montaggio {
 			posto.discard();
 		}
 
+		// le cornici e i quadri appesi alla macchina viaggiano con lei
+		auto.setAppesi(Appeso.raccogli(level, blocchi, perX, perZ, altezzaRuote, yaw, versoSud));
+
 		for (BlockPos pos : ordinati) {
 			if (level.getBlockEntity(pos) instanceof Clearable svuotabile) {
 				svuotabile.clearContent();

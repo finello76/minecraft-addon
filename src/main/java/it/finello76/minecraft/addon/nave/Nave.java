@@ -167,16 +167,99 @@ public class Nave extends Automobile {
 		return List.copyOf(scelti);
 	}
 
+	// ================================================================ chi sta sul ponte
+
+	/**
+	 * Chi era sul ponte quando la nave e' salpata (persone, animali...): parte con la nave, seduto dov'era, e quando la
+	 * nave ormeggia si ritrova in piedi nello stesso punto del ponte. x, y, z: dove ha i piedi, nel sistema della nave.
+	 */
+	public record AlBordo(java.util.UUID chi, float x, float y, float z) {
+		public static final com.mojang.serialization.Codec<AlBordo> CODEC = com.mojang.serialization.codecs.RecordCodecBuilder.create(i -> i.group(
+			net.minecraft.core.UUIDUtil.CODEC.fieldOf("chi").forGetter(AlBordo::chi),
+			com.mojang.serialization.Codec.FLOAT.fieldOf("x").forGetter(AlBordo::x),
+			com.mojang.serialization.Codec.FLOAT.fieldOf("y").forGetter(AlBordo::y),
+			com.mojang.serialization.Codec.FLOAT.fieldOf("z").forGetter(AlBordo::z)
+		).apply(i, AlBordo::new));
+		public static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, AlBordo> STREAM_CODEC = net.minecraft.network.codec.StreamCodec.composite(
+			net.minecraft.core.UUIDUtil.STREAM_CODEC, AlBordo::chi,
+			net.minecraft.network.codec.ByteBufCodecs.FLOAT, AlBordo::x,
+			net.minecraft.network.codec.ByteBufCodecs.FLOAT, AlBordo::y,
+			net.minecraft.network.codec.ByteBufCodecs.FLOAT, AlBordo::z,
+			AlBordo::new
+		);
+	}
+
+	public static final net.minecraft.network.syncher.EntityDataSerializer<List<AlBordo>> SERIALIZER_AL_BORDO =
+		net.minecraft.network.syncher.EntityDataSerializer.forValueType(AlBordo.STREAM_CODEC.apply(net.minecraft.network.codec.ByteBufCodecs.list()));
+	private static final net.minecraft.network.syncher.EntityDataAccessor<List<AlBordo>> DATA_AL_BORDO =
+		net.minecraft.network.syncher.SynchedEntityData.defineId(Nave.class, SERIALIZER_AL_BORDO);
+	/** Sul server: chi e' sul ponte e aspetta di salire, appena il capitano e' al timone (il capitano sale per primo). */
+	private final List<net.minecraft.world.entity.Entity> daImbarcare = new ArrayList<>();
+
+	@Override
+	protected void defineSynchedData(final net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
+		super.defineSynchedData(builder);
+		builder.define(DATA_AL_BORDO, List.of());
+	}
+
+	@Override
+	protected void addAdditionalSaveData(final net.minecraft.world.level.storage.ValueOutput output) {
+		super.addAdditionalSaveData(output);
+		output.store("al_bordo", AlBordo.CODEC.listOf(), this.entityData.get(DATA_AL_BORDO));
+	}
+
+	@Override
+	protected void readAdditionalSaveData(final net.minecraft.world.level.storage.ValueInput input) {
+		super.readAdditionalSaveData(input);
+		this.entityData.set(DATA_AL_BORDO, input.read("al_bordo", AlBordo.CODEC.listOf()).orElse(List.of()));
+	}
+
+	/** {@code entity} e' sul ponte, con i piedi in (x, y, z) del sistema della nave: salira' con {@link #imbarca()}. */
+	public void sulPonte(final net.minecraft.world.entity.Entity entity, final float x, final float y, final float z) {
+		List<AlBordo> elenco = new ArrayList<>(this.entityData.get(DATA_AL_BORDO));
+		elenco.add(new AlBordo(entity.getUUID(), x, y, z));
+		this.entityData.set(DATA_AL_BORDO, List.copyOf(elenco));
+		this.daImbarcare.add(entity);
+	}
+
+	/** Fa salire chi era sul ponte (dopo il capitano, che deve essere il primo a bordo per guidare). */
+	public void imbarca() {
+		for (net.minecraft.world.entity.Entity entity : this.daImbarcare) {
+			if (entity.isAlive() && !entity.isPassenger()) {
+				entity.startRiding(this, true, true);
+			}
+		}
+		this.daImbarcare.clear();
+	}
+
+	/** Dove sta sul ponte chi e' salito cosi' (null se e' salito in un altro modo: al timone, su un sedile, su un albero). */
+	public @org.jspecify.annotations.Nullable AlBordo alBordo(final net.minecraft.world.entity.Entity entity) {
+		for (AlBordo a : this.entityData.get(DATA_AL_BORDO)) {
+			if (a.chi().equals(entity.getUUID())) {
+				return a;
+			}
+		}
+		return null;
+	}
+
+	/** Le persone viaggiano sedute sul ponte: un po' piu' in basso, se no sembrerebbero sedute nell'aria. */
+	private static double seduto(final net.minecraft.world.entity.Entity entity) {
+		return entity instanceof it.finello76.minecraft.addon.persona.Persona ? 0.55 * entity.getBbHeight() / 1.95 : 0.0;
+	}
+
 	// ================================================================ scimmiette a bordo
 
-	/** Le scimmiette non occupano un sedile: stanno in cima agli alberi. */
+	/** Le scimmiette non occupano un sedile: stanno in cima agli alberi. Nemmeno chi sta sul ponte. */
 	@Override
 	protected boolean haPosto(final net.minecraft.world.entity.Entity passenger) {
-		return !(passenger instanceof Scimmia);
+		return !(passenger instanceof Scimmia) && this.alBordo(passenger) == null;
 	}
 
 	@Override
 	protected boolean canAddPassenger(final net.minecraft.world.entity.Entity passenger) {
+		if (this.alBordo(passenger) != null) {
+			return true;
+		}
 		if (passenger instanceof Scimmia) {
 			return this.getPassengers().stream().filter(p -> p instanceof Scimmia).count() < 8;
 		}
@@ -212,6 +295,10 @@ public class Nave extends Automobile {
 
 	@Override
 	protected Vec3 getPassengerAttachmentPoint(final net.minecraft.world.entity.Entity passenger, final net.minecraft.world.entity.EntityDimensions dimensions, final float scale) {
+		AlBordo sulPonte = this.alBordo(passenger);
+		if (sulPonte != null) {
+			return this.ruota(sulPonte.x(), sulPonte.y() - seduto(passenger), sulPonte.z(), this.getYRot());
+		}
 		if (passenger instanceof Scimmia) {
 			Posto t = this.trespolo(passenger);
 			return this.ruota(t.x(), t.y(), t.z(), this.getYRot());
@@ -222,6 +309,10 @@ public class Nave extends Automobile {
 	/** Quando si ormeggia, la scimmietta resta sul suo trespolo (e poi scende da sola, arrampicandosi). */
 	@Override
 	protected Posto postoDiArrivo(final net.minecraft.world.entity.Entity entity, final int posto) {
+		AlBordo sulPonte = this.alBordo(entity);
+		if (sulPonte != null) {
+			return new Posto(sulPonte.x(), sulPonte.y(), sulPonte.z(), sulPonte.y());
+		}
 		return entity instanceof Scimmia ? this.trespolo(entity) : super.postoDiArrivo(entity, posto);
 	}
 

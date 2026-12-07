@@ -65,6 +65,9 @@ public class Automobile extends Entity {
 	private static final EntityDataAccessor<Carrozzeria> DATA_CARROZZERIA = SynchedEntityData.defineId(Automobile.class, SERIALIZER);
 	/** Per ogni passeggero (nell'ordine dei passeggeri) il numero del posto dove e' seduto. */
 	private static final EntityDataAccessor<List<Integer>> DATA_POSTI = SynchedEntityData.defineId(Automobile.class, SERIALIZER_POSTI);
+	public static final EntityDataSerializer<List<Appeso>> SERIALIZER_APPESI = EntityDataSerializer.forValueType(Appeso.STREAM_CODEC.apply(ByteBufCodecs.list()));
+	/** Le cornici e i quadri appesi alla macchina. */
+	private static final EntityDataAccessor<List<Appeso>> DATA_APPESI = SynchedEntityData.defineId(Automobile.class, SERIALIZER_APPESI);
 
 	/** Velocita' massima in avanti (blocchi per tick): 9 blocchi al secondo. */
 	public static final float MAX_AVANTI = 0.45F;
@@ -91,6 +94,9 @@ public class Automobile extends Entity {
 
 	/** Il contenuto dei blocchi con dentro qualcosa (portabagagli...), uno per pezzo; vuoto se non c'e' niente. Solo sul server. */
 	private List<CompoundTag> dati = List.of();
+	/** Sul client: le cornici finte da disegnare e la lista di {@link Appeso} da cui sono state fatte. */
+	private List<@Nullable Entity> finti = List.of();
+	private @Nullable List<Appeso> fintiDi;
 
 	// ---------------------------------------------------------------- passeggeri (server)
 
@@ -133,6 +139,7 @@ public class Automobile extends Entity {
 	protected void defineSynchedData(final SynchedEntityData.Builder builder) {
 		builder.define(DATA_CARROZZERIA, Carrozzeria.VUOTA);
 		builder.define(DATA_POSTI, List.of());
+		builder.define(DATA_APPESI, List.of());
 	}
 
 	public Carrozzeria getCarrozzeria() {
@@ -151,6 +158,36 @@ public class Automobile extends Entity {
 
 	public List<Posto> posti() {
 		return this.posti;
+	}
+
+	public List<Appeso> appesi() {
+		return this.entityData.get(DATA_APPESI);
+	}
+
+	public void setAppesi(final List<Appeso> appesi) {
+		this.entityData.set(DATA_APPESI, List.copyOf(appesi));
+	}
+
+	/**
+	 * Per il disegno (sul client): le cornici e i quadri appesi, come entita' finte che non stanno nel mondo, nello stesso
+	 * ordine di {@link #appesi()} (null se una non si e' potuta creare).
+	 */
+	public List<@Nullable Entity> appesiFinti() {
+		List<Appeso> appesi = this.appesi();
+		if (appesi != this.fintiDi) {
+			List<@Nullable Entity> finti = new ArrayList<>(appesi.size());
+			for (Appeso appeso : appesi) {
+				Entity finto = appeso.crea(this.level());
+				if (finto != null) {
+					// un numero tutto suo (negativo, cosi' non si confonde con le entita' vere): Minecraft lo chiede disegnando
+					finto.setId(-1 - this.getId() * 64 - finti.size());
+				}
+				finti.add(finto);
+			}
+			this.finti = finti;
+			this.fintiDi = appesi;
+		}
+		return this.finti;
 	}
 
 	@Override
@@ -247,12 +284,14 @@ public class Automobile extends Entity {
 	protected void addAdditionalSaveData(final ValueOutput output) {
 		output.store("carrozzeria", Carrozzeria.CODEC, this.getCarrozzeria());
 		output.store("dati", CompoundTag.CODEC.listOf(), this.dati);
+		output.store("appesi", Appeso.CODEC.listOf(), this.appesi());
 	}
 
 	@Override
 	protected void readAdditionalSaveData(final ValueInput input) {
 		this.setCarrozzeria(input.read("carrozzeria", Carrozzeria.CODEC).orElse(Carrozzeria.VUOTA));
 		this.dati = input.read("dati", CompoundTag.CODEC.listOf()).orElse(List.of());
+		this.setAppesi(input.read("appesi", Appeso.CODEC.listOf()).orElse(List.of()));
 	}
 
 	// ================================================================ geometria
@@ -831,6 +870,13 @@ public class Automobile extends Entity {
 				BlockState stato = level.getBlockState(pos);
 				stato.updateNeighbourShapes(level, pos, Block.UPDATE_CLIENTS);
 				level.updateNeighborsAt(pos, stato.getBlock());
+			}
+			// le cornici e i quadri si riappendono al loro posto
+			if (level instanceof ServerLevel serverLevel) {
+				for (Appeso appeso : this.appesi()) {
+					Vec3 off = this.ruota(appeso.x(), 0.0, appeso.z(), yaw);
+					appeso.riappendi(serverLevel, BlockPos.containing(baseX + prova[0] + off.x, baseY + prova[1] + appeso.y() + 0.5, baseZ + prova[2] + off.z), rotazione);
+				}
 			}
 
 			// chi scende si ritrova in piedi al suo posto

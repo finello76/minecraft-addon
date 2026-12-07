@@ -3,9 +3,9 @@
     { "when": { "axis": "x" }, "apply": { "model": "superpistoni:block/albero", "x": 90, "y": 90 } },
     { "when": { "axis": "y" }, "apply": { "model": "superpistoni:block/albero" } },
     { "when": { "axis": "z" }, "apply": { "model": "superpistoni:block/albero", "x": 90 } },
-    { "when": { "north": "true" }, "apply": { "model": "superpistoni:block/albero_braccio" } },
-    { "when": { "east": "true" }, "apply": { "model": "superpistoni:block/albero_braccio", "y": 90 } },
-    { "when": { "south": "true" }, "apply": { "model": "superpistoni:block/albero_braccio", "y": 180 } },
-    { "when": { "west": "true" }, "apply": { "model": "superpistoni:block/albero_braccio", "y": 270 } }
+    { "when": { "north": "true", "axis": "x|y" }, "apply": { "model": "superpistoni:block/albero_braccio" } },
+    { "when": { "east": "true", "axis": "y|z" }, "apply": { "model": "superpistoni:block/albero_braccio", "y": 90 } },
+    { "when": { "south": "true", "axis": "x|y" }, "apply": { "model": "superpistoni:block/albero_braccio", "y": 180 } },
+    { "when": { "west": "true", "axis": "y|z" }, "apply": { "model": "superpistoni:block/albero_braccio", "y": 270 } }
   ]
 }

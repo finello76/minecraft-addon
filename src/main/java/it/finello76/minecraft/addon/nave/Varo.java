@@ -1,5 +1,6 @@
 package it.finello76.minecraft.addon.nave;
 
+import it.finello76.minecraft.addon.auto.Appeso;
 import it.finello76.minecraft.addon.auto.Carrozzeria;
 import it.finello76.minecraft.addon.auto.Montaggio;
 import it.finello76.minecraft.addon.auto.PostoSedile;
@@ -17,9 +18,11 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.Clearable;
 import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
@@ -67,6 +70,8 @@ public final class Varo {
 				scimmia.getNavigation().stop();
 				scimmia.startRiding(nave, true, true);
 			}
+			// e chi era sul ponte si siede dov'era
+			nave.imbarca();
 			level.playSound(null, timone, SoundEvents.BELL_BLOCK, SoundSource.BLOCKS, 0.8F, 1.2F);
 		}
 	}
@@ -159,6 +164,11 @@ public final class Varo {
 			posto.discard();
 		}
 
+		// le cornici e i quadri appesi alla nave viaggiano con lei (se no cadrebbero in acqua)
+		nave.setAppesi(Appeso.raccogli(level, blocchi, perX, perZ, galleggiamento, yaw, versoSud));
+		// chi sta sul ponte (persone, animali...) parte con la nave, invece di restare in mare
+		sulPonte(level, nave, blocchi, player, perX, perZ, galleggiamento, yaw);
+
 		for (BlockPos pos : ordinati) {
 			if (level.getBlockEntity(pos) instanceof Clearable svuotabile) {
 				svuotabile.clearContent();
@@ -167,7 +177,45 @@ public final class Varo {
 		togli(level, ordinati);
 		riempiDAcqua(level, ordinati, superficie);
 		level.addFreshEntity(nave);
+		if (player == null) {
+			nave.imbarca(); // senza capitano salgono subito (col capitano, dopo di lui: vedi salpa)
+		}
 		return nave;
+	}
+
+	/**
+	 * Chi ha i piedi su un blocco della nave (non i giocatori, e non le scimmiette amiche del capitano, che vanno in cima
+	 * agli alberi): si segna dove sta, nel sistema della nave.
+	 */
+	private static void sulPonte(final ServerLevel level, final Nave nave, final Set<BlockPos> blocchi, final @Nullable Player capitano,
+		final double perX, final double perZ, final int galleggiamento, final float yaw) {
+		int minX = Integer.MAX_VALUE;
+		int minY = Integer.MAX_VALUE;
+		int minZ = Integer.MAX_VALUE;
+		int maxX = Integer.MIN_VALUE;
+		int maxY = Integer.MIN_VALUE;
+		int maxZ = Integer.MIN_VALUE;
+		for (BlockPos pos : blocchi) {
+			minX = Math.min(minX, pos.getX());
+			minY = Math.min(minY, pos.getY());
+			minZ = Math.min(minZ, pos.getZ());
+			maxX = Math.max(maxX, pos.getX());
+			maxY = Math.max(maxY, pos.getY());
+			maxZ = Math.max(maxZ, pos.getZ());
+		}
+		AABB zona = new AABB(minX, minY, minZ, maxX + 1, maxY + 2, maxZ + 1);
+		for (LivingEntity chi : level.getEntitiesOfClass(LivingEntity.class, zona, e -> e.isAlive() && !(e instanceof Player)
+			&& !e.isPassenger() && !e.isVehicle())) {
+			if (chi instanceof Scimmia scimmia && capitano != null && scimmia.isOwnedBy(capitano) && !scimmia.isOrderedToSit()) {
+				continue;
+			}
+			BlockPos sotto = BlockPos.containing(chi.getX(), chi.getY() - 0.2, chi.getZ());
+			if (!blocchi.contains(sotto) && !blocchi.contains(chi.blockPosition())) {
+				continue;
+			}
+			Vec3 locale = new Vec3(chi.getX() - perX, 0.0, chi.getZ() - perZ).yRot((float) Math.toRadians(yaw));
+			nave.sulPonte(chi, (float) locale.x, (float) (chi.getY() - galleggiamento), (float) locale.z);
+		}
 	}
 
 	/**
@@ -312,12 +360,27 @@ public final class Varo {
 		return visti;
 	}
 
-	/** Puo' far parte di una nave? Come per le macchine, ma niente alghe o altre piante del mare. */
+	/**
+	 * Puo' far parte di una nave? Come per le macchine, ma niente alghe o altre piante del mare; e i tronchi si' (alberi
+	 * maestri, coffe...), tranne quelli degli alberi veri, piantati nella terra della riva.
+	 */
 	public static boolean materiale(final BlockGetter level, final BlockPos pos) {
 		BlockState state = level.getBlockState(pos);
+		if (state.is(BlockTags.OVERWORLD_NATURAL_LOGS)) {
+			return !alberoVero(level, pos);
+		}
 		if (!Montaggio.materiale(level, pos, state)) {
 			return false;
 		}
 		return state.getFluidState().isEmpty() || ModNave.PEZZI.contains(state.getBlock()) || state.hasProperty(BlockStateProperties.WATERLOGGED);
+	}
+
+	/** Il tronco e' di un albero vero: scendendo lungo il tronco si arriva alla terra (o all'erba, o al muschio). */
+	private static boolean alberoVero(final BlockGetter level, final BlockPos pos) {
+		BlockPos.MutableBlockPos sotto = pos.mutable();
+		for (int i = 0; i < 32 && level.getBlockState(sotto).is(BlockTags.OVERWORLD_NATURAL_LOGS); i++) {
+			sotto.move(Direction.DOWN);
+		}
+		return level.getBlockState(sotto).is(BlockTags.DIRT);
 	}
 }

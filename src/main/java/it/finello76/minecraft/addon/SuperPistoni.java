@@ -44,6 +44,7 @@ public class SuperPistoni implements ModInitializer {
 				ModAuto.PEZZI.forEach(output::accept);
 				it.finello76.minecraft.addon.nave.ModNave.PEZZI.forEach(output::accept);
 				output.accept(it.finello76.minecraft.addon.nave.ModNave.PALLA_DI_CANNONE);
+				output.accept(it.finello76.minecraft.addon.nave.ModNave.CAPPELLO_PIRATA);
 				output.accept(it.finello76.minecraft.addon.nave.ModNave.UOVO_SCIMMIA);
 			})
 			.build());

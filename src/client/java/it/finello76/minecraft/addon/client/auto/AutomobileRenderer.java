@@ -50,12 +50,15 @@ public class AutomobileRenderer extends EntityRenderer<Automobile, AutomobileRen
 	private final net.minecraft.client.model.Model.Simple maschera;
 
 	private final BlockModelResolver risolutore;
+	/** Per disegnare le cornici e i quadri appesi, con i disegni di Minecraft. */
+	private final net.minecraft.client.renderer.entity.EntityRenderDispatcher disegnatore;
 	/** Un modello pronto per ogni stato di blocco (le macchine usano quasi sempre gli stessi blocchi). */
 	private final Map<BlockState, BlockModelRenderState> modelli = new HashMap<>();
 
 	public AutomobileRenderer(final EntityRendererProvider.Context context) {
 		super(context);
 		this.risolutore = context.getBlockModelResolver();
+		this.disegnatore = context.getEntityRenderDispatcher();
 		this.maschera = new net.minecraft.client.model.Model.Simple(context.bakeLayer(MASCHERA), t -> net.minecraft.client.renderer.rendertype.RenderTypes.waterMask());
 		this.shadowRadius = 0.0F;
 	}
@@ -71,10 +74,16 @@ public class AutomobileRenderer extends EntityRenderer<Automobile, AutomobileRen
 		public float onda;
 		/** Le caselle della nave dove nascondere il mare {x, y, z}. */
 		public java.util.List<float[]> maschera = java.util.List.of();
+		/** Le cornici e i quadri appesi, ciascuno con la sua posizione nel sistema della macchina. */
+		public final List<Disegno> appesi = new ArrayList<>();
 	}
 
 	/** Un blocco da disegnare: {@code gira} 0 = fermo, 1 = ruota che rotola, 2 = volante che sterza. */
 	public record Pezzo(BlockModelRenderState modello, float x, int y, float z, int luce, int gira) {
+	}
+
+	/** Una cornice o un quadro da disegnare: come lo disegna Minecraft, nel punto (x, y, z) della macchina. */
+	public record Disegno(EntityRenderState stato, double x, double y, double z) {
 	}
 
 	/** Il cubo della maschera: un blocco intero, un pelo piu' alto (l'acqua non spunta quando la nave dondola). */
@@ -125,6 +134,29 @@ public class AutomobileRenderer extends EntityRenderer<Automobile, AutomobileRen
 				this.aggiungi(stato, blocco, pezzo, luce, 0);
 			}
 		}
+
+		// le cornici e i quadri: entita' finte, messe nel blocco del mondo dove sono adesso (per la luce) ma girate come
+		// nel sistema della macchina, e disegnate da Minecraft
+		stato.appesi.clear();
+		List<it.finello76.minecraft.addon.auto.Appeso> appesi = auto.appesi();
+		List<net.minecraft.world.entity.Entity> finti = auto.appesiFinti();
+		for (int i = 0; i < appesi.size() && i < finti.size(); i++) {
+			net.minecraft.world.entity.Entity finto = finti.get(i);
+			if (finto == null) {
+				continue;
+			}
+			it.finello76.minecraft.addon.auto.Appeso appeso = appesi.get(i);
+			BlockPos pos = BlockPos.containing(posizione.add(auto.ruota(appeso.x(), appeso.y() + 0.5, appeso.z(), stato.yRot)));
+			finto.setPos(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5);
+			Vec3 dentro = finto.position().subtract(pos.getX(), pos.getY(), pos.getZ());
+			EntityRenderState disegno = this.disegnatore.extractEntity(finto, partialTicks);
+			int luce = LightCoordsUtil.pack(level.getBrightness(LightLayer.BLOCK, pos), level.getBrightness(LightLayer.SKY, pos));
+			disegno.lightCoords = luce;
+			if (disegno instanceof net.minecraft.client.renderer.entity.state.PaintingRenderState quadro) {
+				java.util.Arrays.fill(quadro.lightCoordsPerBlock, luce);
+			}
+			stato.appesi.add(new Disegno(disegno, appeso.x() - 0.5 + dentro.x, appeso.y() + dentro.y, appeso.z() - 0.5 + dentro.z));
+		}
 	}
 
 	private void aggiungi(final Stato stato, final BlockState blocco, final Carrozzeria.Pezzo pezzo, final int luce, final int gira) {
@@ -164,6 +196,9 @@ public class AutomobileRenderer extends EntityRenderer<Automobile, AutomobileRen
 			}
 			pezzo.modello().submit(poseStack, collector, pezzo.luce(), OverlayTexture.NO_OVERLAY, stato.outlineColor);
 			poseStack.popPose();
+		}
+		for (Disegno appeso : stato.appesi) {
+			this.disegnatore.submit(appeso.stato(), camera, appeso.x(), appeso.y(), appeso.z(), poseStack, collector);
 		}
 		for (float[] casella : stato.maschera) {
 			poseStack.pushPose();

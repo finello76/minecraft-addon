@@ -362,7 +362,7 @@ creativo. Si naviga come si guida la macchina: clic destro sul **timone**.
 | **Sartiame** | La rete di corde per **arrampicarsi** sugli alberi (come una scala a pioli) | 5 fili a X → 4 |
 | **Bandiera dei pirati** / **Bandiera italiana** | Si mette in cima all'albero e sventola di lato | bastone + lana (nera + osso, oppure verde, bianca e rossa) |
 | **Ancora** | Si appoggia al fianco della nave | 6 lingotti di ferro |
-| **Cannone** | Sull'affusto con le ruote, punta dove guardi. Clic destro: **BUM!** (palla di cannone, fumo e fiammata, non fa male a nessuno) | 3 lingotti di ferro sopra, tronco-polvere da sparo-tronco sotto |
+| **Cannone** | Sull'affusto con le ruote, punta dove guardi. Clic destro: **BUM!** (palla di cannone, fumo e fiammata: dove arriva scoppia e rompe i blocchi, fa male solo ai mostri) | 3 lingotti di ferro sopra, tronco-polvere da sparo-tronco sotto |
 | **Parapetto** | La staccionata di bordo, si unisce come le staccionate | cubo-bastone-cubo, 2 righe → 3 |
 | **Palla di cannone** | Quella che vola dal cannone | lingotto di ferro + polvere da sparo → 4 |
 
@@ -419,6 +419,15 @@ Altre regole:
 - Naviga solo dove sotto lo scafo c'è acqua: non si arena sulla spiaggia e si ferma contro i blocchi. Mentre naviga
   dondola piano sulle onde e fa gli spruzzi.
 - Come in macchina, gli amici seduti sui **sedili** possono viaggiare come passeggeri.
+- **Chi sta sul ponte viaggia con la nave**: persone, bambini, animali (e le scimmiette sedute) che hanno i piedi sulla
+  nave quando salpi si siedono dove sono e vengono con te; quando ormeggi si ritrovano in piedi nello stesso punto del
+  ponte, invece di restare in mare.
+- **Cornici e quadri** appesi alla nave viaggiano con lei (con dentro quello che c'e') e si riappendono al loro posto
+  quando ormeggi. Vale anche per le macchine.
+- Anche i **tronchi** fanno parte della nave (alberi maestri, coffe...); un albero vero sulla riva, piantato nella terra,
+  no.
+- I **cannoni** sparano palle che dove arrivano scoppiano e rompono i blocchi (come un creeper); fanno male solo ai
+  mostri, non a te, alle persone o agli animali. In acqua non rompono niente.
 
 ### La Scimmietta, amica dei marinai
 
@@ -427,7 +436,7 @@ fa nascere gia' tua amica.
 
 - Ti segue dappertutto. **Clic destro**: si siede e aspetta, un altro clic e riparte.
 - **Naviga con te**: quando salpi, le tue scimmiette li' vicino salgono a bordo e stanno sedute in cima agli alberi o sui
-  pennoni (quelle a cui hai detto di sedersi restano ad aspettarti a terra). Quando ormeggi restano un po' lassu', poi
+  pennoni (quelle a cui hai detto di sedersi restano ad aspettarti a terra, o sedute sul ponte se ci sono gia'). Quando ormeggi restano un po' lassu', poi
   scendono arrampicandosi.
 - **Si arrampica su qualsiasi blocco**, come i ragni: muri, alberi della nave, sartiame. Ogni tanto (non troppo spesso), per gioco, va in
   cima all'albero o sul pennone piu' alto li' vicino e resta un po' lassu' a guardare il mare.

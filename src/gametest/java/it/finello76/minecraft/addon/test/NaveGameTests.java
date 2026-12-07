@@ -7,6 +7,9 @@ import it.finello76.minecraft.addon.nave.Nave;
 import it.finello76.minecraft.addon.nave.PezzoNaveBlock;
 import it.finello76.minecraft.addon.nave.Scimmia;
 import it.finello76.minecraft.addon.nave.Varo;
+import it.finello76.minecraft.addon.persona.ModPersona;
+import it.finello76.minecraft.addon.persona.Persona;
+import java.util.List;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -19,6 +22,9 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.decoration.ItemFrame;
+import net.minecraft.world.entity.decoration.painting.Painting;
+import net.minecraft.world.entity.decoration.painting.PaintingVariants;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -192,8 +198,126 @@ public class NaveGameTests {
 	}
 
 	/**
-	 * Quando il capitano salpa, la scimmietta amica li' vicino sale a bordo in cima all'albero (quella seduta resta a
-	 * terra); quando il capitano scende e la nave ormeggia, la scimmietta si ritrova in cima all'albero.
+	 * Una coffa di tronco d'abete in cima all'albero, con le botole intorno e la bandiera sopra: salpa con la nave (prima
+	 * il tronco restava sospeso in aria, incastrato tra le botole, e la nave non si muoveva piu').
+	 */
+	@GameTest(maxTicks = 40)
+	public void coffaDiTronco(final GameTestHelper h) {
+		vasca(h);
+		barchetta(h, 2);
+		BlockPos coffa = new BlockPos(4, 5, 4);
+		h.setBlock(coffa, Blocks.SPRUCE_LOG);
+		h.setBlock(coffa.above(), ModNave.BANDIERA_PIRATA.defaultBlockState().setValue(PezzoNaveBlock.FACING, Direction.EAST));
+		h.setBlock(coffa.south(), Blocks.SPRUCE_TRAPDOOR.defaultBlockState()
+			.setValue(net.minecraft.world.level.block.TrapDoorBlock.OPEN, true).setValue(net.minecraft.world.level.block.TrapDoorBlock.FACING, Direction.SOUTH));
+		Nave nave = Varo.vara(h.getLevel(), h.absolutePos(TIMONE), null);
+		h.assertTrue(nave != null, "la nave non e' salpata");
+		h.assertTrue(nave.getCarrozzeria().pezzi().size() == 16, "pezzi: " + nave.getCarrozzeria().pezzi().size());
+		h.assertBlockPresent(Blocks.AIR, coffa);
+		h.assertBlockPresent(Blocks.AIR, coffa.above());
+		h.assertTrue(nave.puoAndare(new Vec3(0.0, 0.0, 0.5)), "la nave doveva poter andare avanti");
+		nave.discard();
+		h.succeed();
+	}
+
+	/**
+	 * Un'asse sul ponte con una cornice (con dentro un diamante) a ovest e un quadro a nord: salpano con la nave (non
+	 * cadono in acqua), e quando la nave ormeggia un blocco piu' in la' si riappendono al loro posto, e ci restano.
+	 */
+	@GameTest(maxTicks = 200)
+	public void corniciEQuadriViaggiano(final GameTestHelper h) {
+		vasca(h);
+		barchetta(h, 2);
+		appendiCorniceEQuadro(h);
+		Nave nave = Varo.vara(h.getLevel(), h.absolutePos(TIMONE), null);
+		h.assertTrue(nave != null, "la nave non e' salpata");
+		h.assertTrue(nave.appesi().size() == 2, "appesi alla nave: " + nave.appesi().size());
+		h.assertEntityNotPresent(EntityTypes.ITEM_FRAME);
+		h.assertEntityNotPresent(EntityTypes.PAINTING);
+		h.assertEntityNotPresent(EntityTypes.ITEM);
+
+		nave.setPos(nave.position().add(0.0, 0.0, 1.0));
+		h.runAfterDelay(3, () -> {
+			h.assertTrue(nave.isRemoved(), "senza capitano la nave doveva ormeggiarsi");
+			h.assertBlockPresent(Blocks.OAK_PLANKS, new BlockPos(3, 3, 6));
+			ItemFrame cornice = h.getLevel().getEntitiesOfClass(ItemFrame.class, new net.minecraft.world.phys.AABB(h.absolutePos(new BlockPos(2, 3, 6)))).stream().findFirst().orElse(null);
+			h.assertTrue(cornice != null, "la cornice non e' tornata al suo posto");
+			h.assertTrue(cornice.getDirection() == Direction.WEST, "cornice girata: " + cornice.getDirection());
+			h.assertTrue(cornice.getItem().is(Items.DIAMOND), "nella cornice doveva esserci il diamante: " + cornice.getItem());
+			Painting quadro = h.getLevel().getEntitiesOfClass(Painting.class, new net.minecraft.world.phys.AABB(h.absolutePos(new BlockPos(3, 3, 5)))).stream().findFirst().orElse(null);
+			h.assertTrue(quadro != null, "il quadro non e' tornato al suo posto");
+			h.assertTrue(quadro.getDirection() == Direction.NORTH, "quadro girato: " + quadro.getDirection());
+			// dopo un po' Minecraft controlla che siano ben appesi: devono restare li'
+			h.runAfterDelay(110, () -> {
+				h.assertTrue(cornice.isAlive() && quadro.isAlive(), "la cornice o il quadro sono caduti");
+				h.assertEntityNotPresent(EntityTypes.ITEM);
+				h.succeed();
+			});
+		});
+	}
+
+	/** La nave ormeggia girata di un quarto: la cornice e il quadro si riappendono girati anche loro, sempre all'asse. */
+	@GameTest(maxTicks = 40)
+	public void corniciGiranoConLaNave(final GameTestHelper h) {
+		vasca(h);
+		barchetta(h, 2);
+		appendiCorniceEQuadro(h);
+		Nave nave = Varo.vara(h.getLevel(), h.absolutePos(TIMONE), null);
+		h.assertTrue(nave != null, "la nave non e' salpata");
+		nave.setYRot(90.0F);
+		h.runAfterDelay(3, () -> {
+			h.assertTrue(nave.isRemoved(), "senza capitano la nave doveva ormeggiarsi");
+			var area = new net.minecraft.world.phys.AABB(h.absolutePos(BlockPos.ZERO)).expandTowards(8.0, 7.0, 8.0);
+			List<ItemFrame> cornici = h.getLevel().getEntitiesOfClass(ItemFrame.class, area);
+			List<Painting> quadri = h.getLevel().getEntitiesOfClass(Painting.class, area);
+			h.assertTrue(cornici.size() == 1 && quadri.size() == 1, "cornici " + cornici.size() + ", quadri " + quadri.size());
+			h.assertTrue(cornici.getFirst().getDirection() == Direction.NORTH, "cornice: " + cornici.getFirst().getDirection());
+			h.assertTrue(quadri.getFirst().getDirection() == Direction.EAST, "quadro: " + quadri.getFirst().getDirection());
+			for (net.minecraft.world.entity.decoration.HangingEntity appeso : List.of(cornici.getFirst(), quadri.getFirst())) {
+				h.assertTrue(appeso.survives(), "non e' appeso bene: " + appeso);
+				BlockPos muro = appeso.getPos().relative(appeso.getDirection().getOpposite());
+				h.assertTrue(h.getLevel().getBlockState(muro).is(Blocks.OAK_PLANKS), "doveva essere appeso all'asse: " + h.getLevel().getBlockState(muro));
+			}
+			h.assertTrue(cornici.getFirst().getItem().is(Items.DIAMOND), "il diamante e' sparito");
+			h.succeed();
+		});
+	}
+
+	/** Un'asse sul ponte della barchetta (3, 3, 5), con una cornice col diamante a ovest e un quadro 1x1 a nord. */
+	private static void appendiCorniceEQuadro(final GameTestHelper h) {
+		BlockPos asse = new BlockPos(3, 3, 5);
+		h.setBlock(asse, Blocks.OAK_PLANKS);
+		ItemFrame cornice = new ItemFrame(h.getLevel(), h.absolutePos(asse.west()), Direction.WEST);
+		cornice.setItem(new ItemStack(Items.DIAMOND));
+		h.getLevel().addFreshEntity(cornice);
+		var variante = h.getLevel().registryAccess().lookupOrThrow(Registries.PAINTING_VARIANT).getOrThrow(PaintingVariants.KEBAB);
+		h.getLevel().addFreshEntity(new Painting(h.getLevel(), h.absolutePos(asse.north()), Direction.NORTH, variante));
+		h.assertTrue(cornice.survives(), "la cornice non sta appesa all'asse");
+	}
+
+	/** Un albero vero sulla riva, attaccato alla nave da una passerella: la passerella parte, l'albero resta piantato. */
+	@GameTest(maxTicks = 40)
+	public void alberoDellaRivaResta(final GameTestHelper h) {
+		vasca(h);
+		barchetta(h, 2);
+		h.setBlock(new BlockPos(7, 2, 4), Blocks.DIRT);
+		h.setBlock(new BlockPos(7, 3, 4), Blocks.OAK_LOG);
+		h.setBlock(new BlockPos(7, 4, 4), Blocks.OAK_LOG);
+		h.setBlock(new BlockPos(5, 3, 4), Blocks.OAK_PLANKS);
+		h.setBlock(new BlockPos(6, 3, 4), Blocks.OAK_PLANKS);
+		Nave nave = Varo.vara(h.getLevel(), h.absolutePos(TIMONE), null);
+		h.assertTrue(nave != null, "la nave non e' salpata");
+		h.assertBlockPresent(Blocks.AIR, new BlockPos(6, 3, 4));
+		h.assertBlockPresent(Blocks.OAK_LOG, new BlockPos(7, 3, 4));
+		h.assertBlockPresent(Blocks.OAK_LOG, new BlockPos(7, 4, 4));
+		nave.discard();
+		h.succeed();
+	}
+
+	/**
+	 * Quando il capitano salpa, la scimmietta amica li' vicino sale a bordo in cima all'albero (quella seduta sul ponte
+	 * resta seduta dov'e', e viaggia con la nave); quando il capitano scende e la nave ormeggia, la scimmietta si ritrova
+	 * in cima all'albero.
 	 */
 	@GameTest(maxTicks = 40)
 	public void scimmiaSaleABordo(final GameTestHelper h) {
@@ -211,7 +335,7 @@ public class NaveGameTests {
 		h.assertTrue(capitano.getVehicle() instanceof Nave, "il capitano doveva essere al timone");
 		Nave nave = (Nave) capitano.getVehicle();
 		h.assertTrue(amica.getVehicle() == nave, "la scimmietta doveva salire a bordo");
-		h.assertTrue(seduta.getVehicle() == null, "la scimmietta seduta doveva restare ad aspettare");
+		h.assertTrue(seduta.getVehicle() == nave && nave.alBordo(seduta) != null, "la scimmietta seduta sul ponte doveva viaggiare seduta al suo posto");
 		h.assertTrue(nave.getControllingPassenger() == capitano, "a guidare dev'essere il capitano");
 		// il trespolo e' la cima dell'albero: x=4, z=4, sopra al pezzo d'albero a y=4
 		BlockPos cima = h.absolutePos(new BlockPos(4, 5, 4));
@@ -286,12 +410,69 @@ public class NaveGameTests {
 		});
 	}
 
-	/** Il cannone spara una palla di cannone. */
-	@GameTest
+	/**
+	 * Il cannone spara una palla di cannone contro un muro di assi: la palla scoppia e ci fa un buco, ma la persona li'
+	 * vicino non si fa niente.
+	 */
+	@GameTest(maxTicks = 60)
 	public void cannoneSpara(final GameTestHelper h) {
+		for (int x = 0; x < 8; x++) {
+			for (int z = 0; z < 8; z++) {
+				h.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
+			}
+		}
+		for (int y = 1; y <= 4; y++) {
+			for (int z = 0; z < 8; z++) {
+				h.setBlock(new BlockPos(6, y, z), Blocks.OAK_PLANKS);
+			}
+		}
 		h.setBlock(new BlockPos(1, 1, 1), ModNave.CANNONE.defaultBlockState().setValue(PezzoNaveBlock.FACING, Direction.EAST));
+		Persona persona = h.spawn(ModPersona.PERSONA, new Vec3(4.5, 1.0, 5.5));
+		persona.setNoAi(true);
 		CannoneBlock.spara(h.getLevel(), h.absoluteVec(new Vec3(2.1, 1.5, 1.5)), new Vec3(1.0, 0.0, 0.0), null);
 		h.assertEntityPresent(EntityTypes.SNOWBALL);
-		h.succeed();
+		h.succeedWhen(() -> {
+			int assi = 0;
+			for (int y = 1; y <= 4; y++) {
+				for (int z = 0; z < 8; z++) {
+					assi += h.getBlockState(new BlockPos(6, y, z)).is(Blocks.OAK_PLANKS) ? 1 : 0;
+				}
+			}
+			h.assertTrue(assi <= 28, "la palla doveva fare un buco nel muro: assi rimaste " + assi);
+			h.assertTrue(persona.isAlive() && persona.getHealth() == persona.getMaxHealth(), "la persona si e' fatta male: " + persona.getHealth());
+		});
+	}
+
+	/**
+	 * Una persona e un maiale sul ponte della barchetta salpano con lei (invece di restare in acqua); quando il capitano
+	 * scende e la nave ormeggia un blocco piu' in la', si ritrovano in piedi sul ponte, nello stesso punto.
+	 */
+	@GameTest(maxTicks = 40)
+	public void personeSulPonteViaggiano(final GameTestHelper h) {
+		vasca(h);
+		barchetta(h, 2);
+		Persona persona = h.spawn(ModPersona.PERSONA, new Vec3(3.5, 3.0, 4.5));
+		persona.setNoAi(true);
+		var maiale = h.spawn(EntityTypes.PIG, new Vec3(3.5, 3.0, 5.5));
+		maiale.setNoAi(true);
+		Player capitano = h.makeMockPlayer(GameType.CREATIVE);
+		capitano.snapTo(h.absoluteVec(new Vec3(3.5, 3.0, 2.5)), 0.0F, 0.0F);
+		Varo.salpa(h.getLevel(), h.absolutePos(TIMONE), capitano);
+		h.assertTrue(capitano.getVehicle() instanceof Nave, "il capitano doveva essere al timone");
+		Nave nave = (Nave) capitano.getVehicle();
+		h.assertTrue(nave.getControllingPassenger() == capitano, "a guidare doveva essere il capitano");
+		h.assertTrue(persona.getVehicle() == nave && maiale.getVehicle() == nave, "la persona e il maiale dovevano salire a bordo");
+		h.assertTrue(persona.position().distanceTo(h.absoluteVec(new Vec3(3.5, 3.0, 4.5))) < 0.7, "la persona doveva restare al suo posto: " + h.relativeVec(persona.position()));
+
+		nave.setPos(nave.position().add(0.0, 0.0, 1.0));
+		capitano.stopRiding();
+		h.runAfterDelay(2, () -> {
+			h.assertTrue(nave.isRemoved(), "scendendo il capitano la nave doveva ormeggiarsi");
+			h.assertTrue(!persona.isPassenger() && !maiale.isPassenger(), "persona e maiale dovevano scendere");
+			Vec3 dove = h.relativeVec(persona.position());
+			h.assertTrue(dove.distanceTo(new Vec3(3.5, 3.0, 5.5)) < 0.05, "la persona doveva ritrovarsi sul ponte, un blocco piu' in la': " + dove);
+			h.assertTrue(h.relativeVec(maiale.position()).distanceTo(new Vec3(3.5, 3.0, 6.5)) < 0.05, "il maiale: " + h.relativeVec(maiale.position()));
+			h.succeed();
+		});
 	}
 }

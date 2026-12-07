@@ -207,6 +207,102 @@ public class NaveClientTest implements FabricClientGameTest {
 			if (!stiva.equals("aria aria aria ")) {
 				throw new AssertionError("Ormeggiata, la stiva doveva essere asciutta: " + stiva);
 			}
+
+			// la barchetta con due cornici a destra, un quadro a sinistra e una persona sul ponte: viaggiano con lei
+			BlockPos bb = o.offset(-14, 0, -6);
+			sp.getServer().runOnServer(server -> {
+				ServerLevel level = server.overworld();
+				net.minecraft.world.entity.decoration.ItemFrame spada = new net.minecraft.world.entity.decoration.ItemFrame(level, bb.offset(2, 1, 0), Direction.EAST);
+				spada.setItem(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_SWORD));
+				level.addFreshEntity(spada);
+				net.minecraft.world.entity.decoration.GlowItemFrame torta = new net.minecraft.world.entity.decoration.GlowItemFrame(level, bb.offset(2, 1, 1), Direction.EAST);
+				torta.setItem(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.CAKE));
+				level.addFreshEntity(torta);
+				var kebab = level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.PAINTING_VARIANT)
+					.getOrThrow(net.minecraft.world.entity.decoration.painting.PaintingVariants.KEBAB);
+				level.addFreshEntity(new net.minecraft.world.entity.decoration.painting.Painting(level, bb.offset(-2, 1, 0), Direction.WEST, kebab));
+				it.finello76.minecraft.addon.persona.Persona persona = it.finello76.minecraft.addon.persona.ModPersona.PERSONA.create(level, EntitySpawnReason.COMMAND);
+				persona.snapTo(bb.getX() + 0.5, bb.getY() + 1.0, bb.getZ() + 0.5, 180.0F, 0.0F);
+				persona.setNoAi(true);
+				level.addFreshEntity(persona);
+			});
+			context.waitTicks(5);
+			sp.getServer().runOnServer(server -> {
+				ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+				player.getAbilities().flying = false;
+				player.onUpdateAbilities();
+				player.snapTo(bb.getX() + 0.5, bb.getY() + 1.0, bb.getZ() - 1.5, 0.0F, 10.0F);
+				Varo.salpa(server.overworld(), bb.offset(0, 1, -1), player);
+			});
+			context.waitTicks(5);
+			String aBordoBarchetta = sp.getServer().computeOnServer(server -> {
+				net.minecraft.world.entity.Entity nave = server.getPlayerList().getPlayers().getFirst().getVehicle();
+				if (!(nave instanceof Nave n)) {
+					return "il capitano non e' al timone";
+				}
+				long persone = n.getPassengers().stream().filter(e -> e instanceof it.finello76.minecraft.addon.persona.Persona).count();
+				return "appesi " + n.appesi().size() + ", persone " + persone;
+			});
+			if (!aBordoBarchetta.equals("appesi 3, persone 1")) {
+				throw new AssertionError("Sulla barchetta dovevano esserci 3 cose appese e una persona: " + aBordoBarchetta);
+			}
+			context.getInput().holdKey(options -> options.keyUp);
+			context.waitTicks(40);
+			context.getInput().releaseKey(options -> options.keyUp);
+			context.runOnClient(client -> {
+				client.player.setYRot(client.player.getVehicle().getYRot() + 55.0F);
+				client.player.setXRot(40.0F);
+			});
+			context.waitTicks(3);
+			foto(context, "nave_n_cornici_in_viaggio");
+			context.runOnClient(client -> {
+				client.player.setYRot(client.player.getVehicle().getYRot() - 50.0F);
+				client.player.setXRot(38.0F);
+			});
+			context.waitTicks(3);
+			foto(context, "nave_o_quadro_e_persona");
+			context.getInput().holdKeyFor(options -> options.keyShift, 5);
+			context.waitTicks(10);
+			// ormeggiata: le cornici e il quadro sono di nuovo appesi, la persona e' in piedi sul ponte
+			String ormeggiata = sp.getServer().computeOnServer(server -> {
+				ServerLevel level = server.overworld();
+				Vec3 qui = server.getPlayerList().getPlayers().getFirst().position();
+				net.minecraft.world.phys.AABB zona = new net.minecraft.world.phys.AABB(qui, qui).inflate(8.0);
+				long cornici = level.getEntitiesOfClass(net.minecraft.world.entity.decoration.HangingEntity.class, zona, e -> e.isAlive() && e.survives()).size();
+				var persone = level.getEntitiesOfClass(it.finello76.minecraft.addon.persona.Persona.class, zona);
+				String persona = persone.isEmpty() ? "nessuna persona" : persone.getFirst().isPassenger() ? "ancora seduta" : "y=" + Math.round((persone.getFirst().getY() - bb.getY()) * 100) / 100.0;
+				return "appesi " + cornici + ", " + persona;
+			});
+			SuperPistoni.LOGGER.info("[TEST NAVE] barchetta ormeggiata: {}", ormeggiata);
+			if (!ormeggiata.equals("appesi 3, y=1.0")) {
+				throw new AssertionError("Ormeggiata, la barchetta doveva avere 3 cose appese e la persona in piedi sul ponte: " + ormeggiata);
+			}
+
+			// confronto: la stessa inquadratura dal ponte con la barchetta ormeggiata (cornici vere) e in viaggio (cornici
+			// disegnate dalla nave); poi la vista da fuori, con la barchetta in viaggio girata un po'
+			BlockPos timoneOrmeggiato = sp.getServer().computeOnServer(server -> {
+				BlockPos qui = server.getPlayerList().getPlayers().getFirst().blockPosition();
+				for (BlockPos pos : BlockPos.betweenClosed(qui.offset(-3, -2, -3), qui.offset(3, 2, 3))) {
+					if (server.overworld().getBlockState(pos).is(ModNave.TIMONE)) {
+						return pos.immutable();
+					}
+				}
+				throw new AssertionError("Non trovo il timone della barchetta ormeggiata");
+			});
+			Vec3 occhio = Vec3.atCenterOf(timoneOrmeggiato).add(0.0, 1.5, -1.0);
+			Vec3 guardo = Vec3.atCenterOf(timoneOrmeggiato).add(2.0, 0.0, 1.5);
+			shot(context, sp, occhio, guardo, "nave_r_cornici_vere");
+			sp.getServer().runOnServer(server -> Varo.vara(server.overworld(), timoneOrmeggiato, null));
+			context.waitTicks(3);
+			shot(context, sp, occhio, guardo, "nave_s_cornici_in_nave");
+			Vec3 viaggio = sp.getServer().computeOnServer(server -> {
+				Nave n = server.overworld().getEntities(ModNave.NAVE, e -> !e.appesi().isEmpty()).getFirst();
+				n.setYRot(n.getYRot() + 30.0F);
+				return n.position();
+			});
+			context.waitTicks(5);
+			shot(context, sp, viaggio.add(6.0, 3.0, 2.0), viaggio.add(0.0, 1.0, 0.0), "nave_p_cornici_da_fuori");
+			shot(context, sp, viaggio.add(-6.0, 3.0, -1.0), viaggio.add(0.0, 1.0, 0.0), "nave_q_quadro_da_fuori");
 		}
 	}
 

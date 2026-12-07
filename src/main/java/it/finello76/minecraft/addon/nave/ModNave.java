@@ -93,6 +93,11 @@ public final class ModNave {
 	/** La palla del cannone (si vede volare quando il cannone spara). */
 	public static final Item PALLA_DI_CANNONE = oggetto("palla_di_cannone");
 
+	/** Il cappello da pirata con la benda sull'occhio gia' attaccata: si mette in testa (il modello 3D e' in models/item). */
+	public static final ResourceKey<Item> CAPPELLO_PIRATA_KEY = ResourceKey.create(Registries.ITEM, SuperPistoni.id("cappello_pirata"));
+	public static final Item CAPPELLO_PIRATA = Registry.register(BuiltInRegistries.ITEM, CAPPELLO_PIRATA_KEY,
+		new Item(new Item.Properties().setId(CAPPELLO_PIRATA_KEY).stacksTo(1).equippable(net.minecraft.world.entity.EquipmentSlot.HEAD)));
+
 	public static final ResourceKey<EntityType<?>> NAVE_KEY = ResourceKey.create(Registries.ENTITY_TYPE, SuperPistoni.id("nave"));
 	public static final EntityType<Nave> NAVE = Registry.register(
 		BuiltInRegistries.ENTITY_TYPE,
@@ -127,6 +132,7 @@ public final class ModNave {
 
 	/** I pezzi stanno nella scheda "Pistoni, ascensore, auto e navi" (vedi SuperPistoni). */
 	public static void init() {
+		net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityDataRegistry.register(SuperPistoni.id("al_bordo_nave"), Nave.SERIALIZER_AL_BORDO);
 		net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry.register(SCIMMIA, Scimmia.createAttributes());
 		// l'uovo della scimmietta sta anche nella scheda di Gattodoro, con gli altri amici
 		net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents.modifyOutputEvent(

@@ -87,7 +87,7 @@ public class AlberoBlock extends RotatedPillarBlock {
 	public BlockState getStateForPlacement(final BlockPlaceContext context) {
 		BlockState stato = super.getStateForPlacement(context);
 		for (Direction d : Direction.Plane.HORIZONTAL) {
-			stato = stato.setValue(LATI.get(d), collega(context.getLevel().getBlockState(context.getClickedPos().relative(d))));
+			stato = stato.setValue(LATI.get(d), collega(stato, d, context.getLevel().getBlockState(context.getClickedPos().relative(d))));
 		}
 		return stato;
 	}
@@ -96,14 +96,17 @@ public class AlberoBlock extends RotatedPillarBlock {
 	protected BlockState updateShape(final BlockState state, final LevelReader level, final ScheduledTickAccess ticks, final BlockPos pos,
 		final Direction direction, final BlockPos neighbourPos, final BlockState neighbour, final RandomSource random) {
 		if (direction.getAxis().isHorizontal()) {
-			return state.setValue(LATI.get(direction), collega(neighbour));
+			return state.setValue(LATI.get(direction), collega(state, direction, neighbour));
 		}
 		return state;
 	}
 
-	/** Ci si collega solo agli altri alberi e pennoni. */
-	private static boolean collega(final BlockState vicino) {
-		return vicino.getBlock() instanceof AlberoBlock;
+	/**
+	 * Ci si collega solo agli altri alberi e pennoni, e solo di lato: nella direzione del palo stesso (un pennone accanto
+	 * a un altro pennone in fila) il palo arriva gia' al bordo, e un braccio disegnato sopra al palo sfarfallerebbe.
+	 */
+	private static boolean collega(final BlockState stato, final Direction verso, final BlockState vicino) {
+		return verso.getAxis() != stato.getValue(AXIS) && vicino.getBlock() instanceof AlberoBlock;
 	}
 
 	@Override
