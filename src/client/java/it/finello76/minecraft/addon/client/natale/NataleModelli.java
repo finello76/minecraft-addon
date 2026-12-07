@@ -26,13 +26,14 @@ public final class NataleModelli {
 
 	/** Il cappello a punta che si piega all'indietro, con il pon pon (o il campanellino dell'elfo). */
 	private static void cappello(final PartDefinition head) {
+		// niente facce a filo tra un pezzo e l'altro (sfarfallerebbero): il secondo cono e' un po' piu' avanti, il pon pon un po' gonfio
 		head.addOrReplaceChild("hat",
 			CubeListBuilder.create()
 				.texOffs(64, 0).addBox(-4.5F, -9.0F, -4.5F, 9.0F, 2.0F, 9.0F)
 				.texOffs(64, 12).addBox(-3.5F, -12.0F, -3.0F, 7.0F, 3.0F, 7.0F)
-				.texOffs(92, 12).addBox(-2.5F, -14.0F, -1.0F, 5.0F, 3.0F, 5.0F)
+				.texOffs(92, 12).addBox(-2.5F, -14.0F, -1.4F, 5.0F, 3.0F, 5.0F)
 				.texOffs(112, 12).addBox(-1.5F, -15.0F, 2.0F, 3.0F, 2.0F, 3.0F)
-				.texOffs(100, 0).addBox(-1.5F, -15.5F, 4.5F, 3.0F, 3.0F, 3.0F),
+				.texOffs(100, 0).addBox(-1.5F, -15.5F, 4.5F, 3.0F, 3.0F, 3.0F, new CubeDeformation(0.3F)),
 			PartPose.ZERO);
 	}
 
@@ -41,10 +42,10 @@ public final class NataleModelli {
 		PartDefinition root = mesh.getRoot();
 		PartDefinition head = root.getChild("head");
 		cappello(head);
-		// barba bianca e baffi
+		// barba bianca e baffi (la barba un po' gonfia: i suoi lati non sono a filo con quelli della testa)
 		head.addOrReplaceChild("barba",
 			CubeListBuilder.create()
-				.texOffs(64, 24).addBox(-4.0F, -3.5F, -5.0F, 8.0F, 7.0F, 2.0F)
+				.texOffs(64, 24).addBox(-4.0F, -3.5F, -5.0F, 8.0F, 7.0F, 2.0F, new CubeDeformation(0.3F))
 				.texOffs(84, 24).addBox(-3.5F, -4.5F, -5.5F, 7.0F, 1.0F, 1.0F)
 				.texOffs(104, 24).addBox(-3.0F, 3.5F, -4.6F, 6.0F, 2.0F, 2.0F),
 			PartPose.ZERO);
