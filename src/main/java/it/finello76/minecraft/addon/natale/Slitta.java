@@ -51,6 +51,9 @@ public class Slitta extends Entity {
 	public static final int POSTI_REGALI = 27;
 	private static final EntityDataAccessor<Integer> DATA_REGALI = SynchedEntityData.defineId(Slitta.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Boolean> DATA_ATTESA = SynchedEntityData.defineId(Slitta.class, EntityDataSerializers.BOOLEAN);
+	private static final EntityDataAccessor<Integer> DATA_SCOSSA = SynchedEntityData.defineId(Slitta.class, EntityDataSerializers.INT);
+	/** Quanti colpi di fila servono per smontare la slitta (cosi' non si rompe per sbaglio). */
+	public static final int COLPI_PER_ROMPERE = 3;
 
 	/** Posto davanti (chi guida) e dietro (passeggero), in blocchi rispetto al centro, z = avanti. */
 	public static final double ALTEZZA_SEDILE = 0.8;
@@ -70,6 +73,8 @@ public class Slitta extends Entity {
 	/** Il comando di Babbo Natale (velocita' voluta), dato a ogni tick. */
 	private Vec3 comando = Vec3.ZERO;
 	private int tickSenzaRenne;
+	private int colpi;
+	private int tickUltimoColpo = -1000;
 
 	private List<Renna> squadraCache = List.of();
 	private long tickSquadra = Long.MIN_VALUE;
@@ -83,6 +88,7 @@ public class Slitta extends Entity {
 	protected void defineSynchedData(final SynchedEntityData.Builder builder) {
 		builder.define(DATA_REGALI, 0);
 		builder.define(DATA_ATTESA, false);
+		builder.define(DATA_SCOSSA, 0);
 	}
 
 	// ================================================================ regali
@@ -275,6 +281,9 @@ public class Slitta extends Entity {
 	}
 
 	private void tickServer(final ServerLevel level, final @Nullable LivingEntity guida) {
+		if (this.getScossa() > 0) {
+			this.entityData.set(DATA_SCOSSA, this.getScossa() - 1);
+		}
 		if (guida instanceof ServerPlayer giocatore) {
 			if (!this.haRenne()) {
 				if (this.tickSenzaRenne++ % 60 == 0) {
@@ -350,26 +359,12 @@ public class Slitta extends Entity {
 
 	@Override
 	public InteractionResult interact(final Player player, final InteractionHand hand, final Vec3 location) {
-		// sneak con le renne al guinzaglio: si attaccano alla slitta
+		// renne al guinzaglio: con un click qualsiasi (anche senza Shift) si attaccano alla slitta
+		if (attaccaRenne(this, player)) {
+			return InteractionResult.SUCCESS;
+		}
 		if (player.isSecondaryUseActive()) {
-			List<Leashable> alGuinzaglio = Leashable.leashableInArea(this, l -> l.getLeashHolder() == player);
-			boolean attaccate = false;
-			for (Leashable l : alGuinzaglio) {
-				if (l instanceof Renna r && r != null) {
-					if (!this.level().isClientSide()) {
-						r.setLeashedTo(this, true);
-					}
-					attaccate = true;
-				}
-			}
-			if (attaccate) {
-				if (!this.level().isClientSide()) {
-					this.playSound(SoundEvents.LEAD_TIED, 1.0F, 1.0F);
-					this.level().gameEvent(GameEvent.ENTITY_ACTION, this.blockPosition(), GameEvent.Context.of(player));
-				}
-				return InteractionResult.SUCCESS;
-			}
-			// sneak senza renne: si apre il cassone dei regali
+			// Shift senza renne: si apre il cassone dei regali
 			if (!this.level().isClientSide()) {
 				player.openMenu(new SimpleMenuProvider((id, inv, p) -> ChestMenu.threeRows(id, inv, this.regali),
 					Component.translatable("natale.slitta.regali")));
@@ -385,12 +380,77 @@ public class Slitta extends Entity {
 		return InteractionResult.SUCCESS;
 	}
 
+	/**
+	 * Le renne che {@code player} tiene al guinzaglio si legano a {@code capo} (la slitta o un'altra renna).
+	 * @return true se ce n'era almeno una
+	 */
+	public static boolean attaccaRenne(final Entity capo, final Player player) {
+		List<Leashable> alGuinzaglio = Leashable.leashableInArea(capo, l -> l != capo && l instanceof Renna && l.getLeashHolder() == player && !inCatena(capo, (Entity) l));
+		if (alGuinzaglio.isEmpty()) {
+			return false;
+		}
+		if (!capo.level().isClientSide()) {
+			for (Leashable l : alGuinzaglio) {
+				l.setLeashedTo(capo, true);
+			}
+			capo.playSound(SoundEvents.LEAD_TIED, 1.0F, 1.0F);
+			capo.level().gameEvent(GameEvent.ENTITY_ACTION, capo.blockPosition(), GameEvent.Context.of(player));
+		}
+		return true;
+	}
+
+	/** {@code renna} e' gia' davanti a {@code capo} nella catena dei guinzagli? (cosi' non si fanno cerchi) */
+	private static boolean inCatena(final Entity capo, final Entity renna) {
+		Entity e = capo;
+		for (int i = 0; i < 32 && e instanceof Leashable l; i++) {
+			e = l.getLeashHolder();
+			if (e == renna) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** Si clicca la slitta dappertutto: anche sulle sbarre, sui pattini e sui riccioli (che escono dalla scatola). */
+	@Override
+	public float getPickRadius() {
+		return 0.65F;
+	}
+
 	// ================================================================ rompere, salvare
+
+	/** Quanto traballa ancora dopo un colpo (10 = appena colpita, 0 = ferma). */
+	public int getScossa() {
+		return this.entityData.get(DATA_SCOSSA);
+	}
+
+	/** Clic sinistro con le renne al guinzaglio: si attaccano alla slitta invece di colpirla. */
+	@Override
+	public boolean skipAttackInteraction(final Entity source) {
+		if (source instanceof Player player && attaccaRenne(this, player)) {
+			return true;
+		}
+		return super.skipAttackInteraction(source);
+	}
 
 	@Override
 	public boolean hurtServer(final ServerLevel level, final DamageSource source, final float damage) {
 		if (this.isRemoved() || !(source.getEntity() instanceof Player player) || this.hasPassenger(player)) {
 			return false;
+		}
+		// ci vogliono 3 colpi di fila: ai primi la slitta traballa e dice quanti ne mancano
+		if (this.tickCount - this.tickUltimoColpo > 60) {
+			this.colpi = 0;
+		}
+		this.colpi++;
+		this.tickUltimoColpo = this.tickCount;
+		if (this.colpi < COLPI_PER_ROMPERE) {
+			this.entityData.set(DATA_SCOSSA, 10);
+			this.playSound(SoundEvents.WOOD_HIT, 1.0F, 1.0F);
+			if (player instanceof ServerPlayer sp) {
+				sp.sendOverlayMessage(Component.translatable("natale.slitta.rompi", COLPI_PER_ROMPERE - this.colpi));
+			}
+			return true;
 		}
 		if (!player.getAbilities().instabuild) {
 			this.spawnAtLocation(level, new ItemStack(ModNatale.SLITTA_ITEM));

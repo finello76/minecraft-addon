@@ -362,6 +362,7 @@
   "natale.elfo.giocattolo.2": "Un altro giocattolo nella slitta!",
   "natale.elfo.giocattolo.3": "Fatto! Tin tin!",
   "natale.slitta.regali": "Regali della slitta",
-  "natale.slitta.senza_renne": "Senza renne la slitta non vola: legale alla slitta col guinzaglio (Shift + click)",
+  "natale.slitta.rompi": "Per smontare la slitta colpiscila ancora (%s)",
+  "natale.slitta.senza_renne": "Senza renne la slitta non vola: tienile al guinzaglio e clicca sulla slitta",
   "natale.slitta.comandi": "W: vola dove guardi · S: indietro · Spazio: su · Shift: scendi"
 }

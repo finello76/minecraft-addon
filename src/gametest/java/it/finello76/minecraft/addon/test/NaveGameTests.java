@@ -150,6 +150,47 @@ public class NaveGameTests {
 		});
 	}
 
+	/**
+	 * Uno scafo vuoto con il fondo sotto il pelo dell'acqua: costruito in mare la stiva e' piena d'acqua, ma dopo
+	 * aver salpato e ormeggiato la stiva e' asciutta (e in mare non restano buchi).
+	 */
+	@GameTest(maxTicks = 40)
+	public void stivaAsciutta(final GameTestHelper h) {
+		vasca(h);
+		// fondo a y=1 (sott'acqua), fianchi a y=2 (al pelo dell'acqua) e un ponte di fianchi a y=3; dentro 2x3 vuoto
+		for (int x = 2; x <= 5; x++) {
+			for (int z = 1; z <= 5; z++) {
+				boolean fianco = x == 2 || x == 5 || z == 1 || z == 5;
+				h.setBlock(new BlockPos(x, 1, z), ModNave.CUBO_GALLEGGIANTE);
+				if (fianco) {
+					h.setBlock(new BlockPos(x, 2, z), ModNave.CUBO_GALLEGGIANTE);
+				}
+			}
+		}
+		BlockPos timone = new BlockPos(3, 3, 1);
+		h.setBlock(timone, ModNave.TIMONE.defaultBlockState().setValue(PezzoNaveBlock.FACING, Direction.NORTH));
+		h.assertBlockPresent(Blocks.WATER, new BlockPos(3, 2, 3)); // costruita in mare: la stiva e' allagata
+
+		Nave nave = Varo.vara(h.getLevel(), h.absolutePos(timone), null);
+		h.assertTrue(nave != null, "la nave non e' salpata");
+		h.assertTrue(Math.abs(nave.getY() - h.absolutePos(new BlockPos(0, 1, 0)).getY()) < 0.01, "la chiglia doveva stare a y=1");
+		h.assertBlockPresent(Blocks.WATER, new BlockPos(3, 2, 3)); // dove c'era la nave torna il mare
+		h.assertBlockPresent(Blocks.WATER, new BlockPos(2, 1, 1));
+		h.runAfterDelay(3, () -> {
+			h.assertTrue(nave.isRemoved(), "senza capitano la nave doveva ormeggiarsi");
+			for (int x = 3; x <= 4; x++) {
+				for (int z = 2; z <= 4; z++) {
+					h.assertBlockPresent(Blocks.AIR, new BlockPos(x, 2, z));
+				}
+			}
+			h.assertBlockPresent(ModNave.CUBO_GALLEGGIANTE, new BlockPos(2, 2, 3));
+			h.assertBlockPresent(ModNave.CUBO_GALLEGGIANTE, new BlockPos(3, 1, 3));
+			h.assertBlockPresent(ModNave.TIMONE, timone);
+			h.assertBlockPresent(Blocks.WATER, new BlockPos(6, 2, 3)); // fuori, il mare
+			h.succeed();
+		});
+	}
+
 	/** Una nave costruita all'asciutto non salpa (e non si porta via il pavimento). */
 	@GameTest
 	public void allAsciuttoNonSalpa(final GameTestHelper h) {

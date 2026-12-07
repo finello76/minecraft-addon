@@ -135,7 +135,7 @@ public class Elfo extends PersonaggioNatale {
 				return;
 			}
 			getLookControl().setLookAt(s);
-			if (distanceTo(s) > 2.2F) {
+			if (distanceTo(s) > 3.2F) {
 				if (this.lavoro % 10 == 0) {
 					getNavigation().moveTo(s, 1.0);
 				}

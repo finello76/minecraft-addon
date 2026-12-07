@@ -579,14 +579,26 @@ public class Automobile extends Entity {
 
 	@Override
 	protected boolean canAddPassenger(final Entity passenger) {
-		return this.getPassengers().size() < this.posti.size();
+		return this.getPassengers().stream().filter(this::haPosto).count() < this.posti.size();
+	}
+
+	/** Il passeggero occupa un posto a sedere? (sulla nave la scimmietta no: sta in cima all'albero) */
+	protected boolean haPosto(final Entity passenger) {
+		return true;
+	}
+
+	/** Dove si ritrova in piedi chi scende quando si parcheggia (di solito al posto del suo sedile). */
+	protected Posto postoDiArrivo(final Entity entity, final int posto) {
+		return this.posti.get(Mth.clamp(posto, 0, this.posti.size() - 1));
 	}
 
 	@Override
 	protected void addPassenger(final Entity passenger) {
 		super.addPassenger(passenger);
 		if (!this.level().isClientSide()) {
-			this.postoDi.put(passenger, this.scegliPosto(passenger));
+			if (this.haPosto(passenger)) {
+				this.postoDi.put(passenger, this.scegliPosto(passenger));
+			}
 			this.aggiornaPosti();
 		}
 	}
@@ -824,7 +836,7 @@ public class Automobile extends Entity {
 			// chi scende si ritrova in piedi al suo posto
 			boolean primoCheScende = true;
 			for (Map.Entry<Entity, Integer> scende : scendono.entrySet()) {
-				Posto posto = this.posti.get(Mth.clamp(scende.getValue(), 0, this.posti.size() - 1));
+				Posto posto = this.postoDiArrivo(scende.getKey(), scende.getValue());
 				Vec3 off = this.ruota(posto.x(), 0.0, posto.z(), yaw);
 				double x = baseX + prova[0] + off.x;
 				double y = baseY + prova[1] + posto.piedi();

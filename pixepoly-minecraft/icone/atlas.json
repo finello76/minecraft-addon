@@ -1,0 +1,978 @@
+﻿{
+    "superpistoni:pistone_tre_lati":  {
+                                          "name":  "Pistone appiccicoso a 3 lati",
+                                          "i":  0
+                                      },
+    "superpistoni:pistone_due_lati":  {
+                                          "name":  "Pistone appiccicoso sinistra-destra",
+                                          "i":  1
+                                      },
+    "superpistoni:pistone_angolo":  {
+                                        "name":  "Pistone appiccicoso ad angolo",
+                                        "i":  2
+                                    },
+    "superpistoni:super_colla":  {
+                                     "name":  "Super colla",
+                                     "i":  3
+                                 },
+    "superpistoni:pistone_delicato":  {
+                                          "name":  "Pistone appiccicoso delicato",
+                                          "i":  4
+                                      },
+    "superpistoni:cabina_ascensore":  {
+                                          "name":  "Cabina ascensore",
+                                          "i":  5
+                                      },
+    "superpistoni:piano_ascensore":  {
+                                         "name":  "Piano ascensore",
+                                         "i":  6
+                                     },
+    "superpistoni:pulsante_su":  {
+                                     "name":  "Pulsante Su",
+                                     "i":  7
+                                 },
+    "superpistoni:pulsante_giu":  {
+                                      "name":  "Pulsante Giù",
+                                      "i":  8
+                                  },
+    "superpistoni:uovo_rotellino":  {
+                                        "name":  "Uovo generatore di Gattodoro",
+                                        "i":  9
+                                    },
+    "superpistoni:uovo_coniglio_magichino":  {
+                                                 "name":  "Uovo generatore del Coniglio Magichino",
+                                                 "i":  10
+                                             },
+    "superpistoni:cappello_magico":  {
+                                         "name":  "Cappello magico",
+                                         "i":  11
+                                     },
+    "superpistoni:pompa_gonfiacubi":  {
+                                          "name":  "Pompa Gonfiacubi",
+                                          "i":  12
+                                      },
+    "superpistoni:portale_chissadove":  {
+                                            "name":  "Portale Chissàdove",
+                                            "i":  13
+                                        },
+    "superpistoni:cappello_elica":  {
+                                        "name":  "Cappello a elica",
+                                        "i":  14
+                                    },
+    "superpistoni:timbro_copiaincolla":  {
+                                             "name":  "Timbro Copiaincolla",
+                                             "i":  15
+                                         },
+    "superpistoni:pompa_sgonfiacubi":  {
+                                           "name":  "Pompa Sgonfiacubi",
+                                           "i":  16
+                                       },
+    "superpistoni:cubo_casa":  {
+                                   "name":  "Cubo Casa",
+                                   "i":  17
+                               },
+    "superpistoni:cubo_castello":  {
+                                       "name":  "Cubo Castello",
+                                       "i":  18
+                                   },
+    "superpistoni:mattone_segreto":  {
+                                         "name":  "Mattone segreto",
+                                         "i":  19
+                                     },
+    "superpistoni:ruota":  {
+                               "name":  "Ruota",
+                               "i":  20
+                           },
+    "superpistoni:volante":  {
+                                 "name":  "Volante",
+                                 "i":  21
+                             },
+    "superpistoni:sedile_nero":  {
+                                     "name":  "Sedile nero",
+                                     "i":  22
+                                 },
+    "superpistoni:sedile_crema":  {
+                                      "name":  "Sedile crema",
+                                      "i":  23
+                                  },
+    "superpistoni:sportello_rosso":  {
+                                         "name":  "Sportello rosso",
+                                         "i":  24
+                                     },
+    "superpistoni:sportello_blu":  {
+                                       "name":  "Sportello blu",
+                                       "i":  25
+                                   },
+    "superpistoni:sportello_giallo":  {
+                                          "name":  "Sportello giallo",
+                                          "i":  26
+                                      },
+    "superpistoni:portabagagli_rosso":  {
+                                            "name":  "Portabagagli rosso",
+                                            "i":  27
+                                        },
+    "superpistoni:portabagagli_blu":  {
+                                          "name":  "Portabagagli blu",
+                                          "i":  28
+                                      },
+    "superpistoni:portabagagli_giallo":  {
+                                             "name":  "Portabagagli giallo",
+                                             "i":  29
+                                         },
+    "superpistoni:vetro_auto":  {
+                                    "name":  "Vetro per auto",
+                                    "i":  30
+                                },
+    "superpistoni:cubo_galleggiante":  {
+                                           "name":  "Cubo galleggiante",
+                                           "i":  31
+                                       },
+    "superpistoni:lastra_galleggiante":  {
+                                             "name":  "Lastra galleggiante",
+                                             "i":  32
+                                         },
+    "superpistoni:scalini_galleggianti":  {
+                                              "name":  "Scalini galleggianti",
+                                              "i":  33
+                                          },
+    "superpistoni:cubo_galleggiante_rosso":  {
+                                                 "name":  "Cubo galleggiante rosso",
+                                                 "i":  34
+                                             },
+    "superpistoni:lastra_galleggiante_rossa":  {
+                                                   "name":  "Lastra galleggiante rossa",
+                                                   "i":  35
+                                               },
+    "superpistoni:scalini_galleggianti_rossi":  {
+                                                    "name":  "Scalini galleggianti rossi",
+                                                    "i":  36
+                                                },
+    "superpistoni:cubo_galleggiante_blu":  {
+                                               "name":  "Cubo galleggiante blu",
+                                               "i":  37
+                                           },
+    "superpistoni:lastra_galleggiante_blu":  {
+                                                 "name":  "Lastra galleggiante blu",
+                                                 "i":  38
+                                             },
+    "superpistoni:scalini_galleggianti_blu":  {
+                                                  "name":  "Scalini galleggianti blu",
+                                                  "i":  39
+                                              },
+    "superpistoni:cubo_galleggiante_bianco":  {
+                                                  "name":  "Cubo galleggiante bianco",
+                                                  "i":  40
+                                              },
+    "superpistoni:lastra_galleggiante_bianca":  {
+                                                    "name":  "Lastra galleggiante bianca",
+                                                    "i":  41
+                                                },
+    "superpistoni:scalini_galleggianti_bianchi":  {
+                                                      "name":  "Scalini galleggianti bianchi",
+                                                      "i":  42
+                                                  },
+    "superpistoni:cubo_galleggiante_nero":  {
+                                                "name":  "Cubo galleggiante nero",
+                                                "i":  43
+                                            },
+    "superpistoni:lastra_galleggiante_nera":  {
+                                                  "name":  "Lastra galleggiante nera",
+                                                  "i":  44
+                                              },
+    "superpistoni:scalini_galleggianti_neri":  {
+                                                   "name":  "Scalini galleggianti neri",
+                                                   "i":  45
+                                               },
+    "superpistoni:oblo":  {
+                              "name":  "Oblò",
+                              "i":  46
+                          },
+    "superpistoni:timone":  {
+                                "name":  "Timone",
+                                "i":  47
+                            },
+    "superpistoni:albero":  {
+                                "name":  "Albero della nave",
+                                "i":  48
+                            },
+    "superpistoni:parapetto":  {
+                                   "name":  "Parapetto",
+                                   "i":  49
+                               },
+    "superpistoni:vela_bianca":  {
+                                     "name":  "Vela bianca",
+                                     "i":  50
+                                 },
+    "superpistoni:vela_rossa":  {
+                                    "name":  "Vela rossa",
+                                    "i":  51
+                                },
+    "superpistoni:vela_a_strisce":  {
+                                        "name":  "Vela a strisce",
+                                        "i":  52
+                                    },
+    "superpistoni:vela_nera":  {
+                                   "name":  "Vela nera",
+                                   "i":  53
+                               },
+    "superpistoni:sartiame":  {
+                                  "name":  "Sartiame",
+                                  "i":  54
+                              },
+    "superpistoni:bandiera_pirata":  {
+                                         "name":  "Bandiera dei pirati",
+                                         "i":  55
+                                     },
+    "superpistoni:bandiera_italiana":  {
+                                           "name":  "Bandiera italiana",
+                                           "i":  56
+                                       },
+    "superpistoni:ancora":  {
+                                "name":  "Ancora",
+                                "i":  57
+                            },
+    "superpistoni:cannone":  {
+                                 "name":  "Cannone",
+                                 "i":  58
+                             },
+    "superpistoni:palla_di_cannone":  {
+                                          "name":  "Palla di cannone",
+                                          "i":  59
+                                      },
+    "superpistoni:uovo_scimmia":  {
+                                      "name":  "Uovo generatore della Scimmietta",
+                                      "i":  60
+                                  },
+    "superpistoni:uovo_persona":  {
+                                      "name":  "Uovo generatore della persona",
+                                      "i":  61
+                                  },
+    "superpistoni:uovo_bambino":  {
+                                      "name":  "Uovo generatore del bambino",
+                                      "i":  62
+                                  },
+    "superpistoni:uovo_babbo_natale":  {
+                                           "name":  "Uovo generatore di Babbo Natale",
+                                           "i":  63
+                                       },
+    "superpistoni:uovo_elfo":  {
+                                   "name":  "Uovo generatore dell\u0027elfo",
+                                   "i":  64
+                               },
+    "superpistoni:uovo_renna":  {
+                                    "name":  "Uovo generatore della renna",
+                                    "i":  65
+                                },
+    "superpistoni:slitta":  {
+                                "name":  "Slitta di Babbo Natale",
+                                "i":  66
+                            },
+    "arredamento:sedia_quercia":  {
+                                      "name":  "Sedia di quercia",
+                                      "i":  67
+                                  },
+    "arredamento:sedia_abete":  {
+                                    "name":  "Sedia di abete",
+                                    "i":  68
+                                },
+    "arredamento:sedia_betulla":  {
+                                      "name":  "Sedia di betulla",
+                                      "i":  69
+                                  },
+    "arredamento:sedia_quercia_scura":  {
+                                            "name":  "Sedia di quercia scura",
+                                            "i":  70
+                                        },
+    "arredamento:tavolo_quercia":  {
+                                       "name":  "Tavolo di quercia",
+                                       "i":  71
+                                   },
+    "arredamento:tavolo_abete":  {
+                                     "name":  "Tavolo di abete",
+                                     "i":  72
+                                 },
+    "arredamento:tavolo_betulla":  {
+                                       "name":  "Tavolo di betulla",
+                                       "i":  73
+                                   },
+    "arredamento:tavolo_quercia_scura":  {
+                                             "name":  "Tavolo di quercia scura",
+                                             "i":  74
+                                         },
+    "arredamento:abat_jour":  {
+                                  "name":  "Abat-jour",
+                                  "i":  75
+                              },
+    "arredamento:lampada_da_terra":  {
+                                         "name":  "Lampada da terra",
+                                         "i":  76
+                                     },
+    "arredamento:lampadario":  {
+                                   "name":  "Lampadario",
+                                   "i":  77
+                               },
+    "arredamento:interruttore":  {
+                                     "name":  "Interruttore della luce",
+                                     "i":  78
+                                 },
+    "arredamento:comodino":  {
+                                 "name":  "Comodino",
+                                 "i":  79
+                             },
+    "arredamento:cassettiera":  {
+                                    "name":  "Cassettiera",
+                                    "i":  80
+                                },
+    "arredamento:armadio":  {
+                                "name":  "Armadio",
+                                "i":  81
+                            },
+    "arredamento:frigorifero":  {
+                                    "name":  "Frigorifero",
+                                    "i":  82
+                                },
+    "arredamento:lavandino":  {
+                                  "name":  "Lavandino della cucina",
+                                  "i":  83
+                              },
+    "arredamento:lavandino_bagno":  {
+                                        "name":  "Lavandino del bagno",
+                                        "i":  84
+                                    },
+    "arredamento:fornello":  {
+                                 "name":  "Fornello",
+                                 "i":  85
+                             },
+    "arredamento:padella":  {
+                                "name":  "Padella",
+                                "i":  86
+                            },
+    "arredamento:specchio":  {
+                                 "name":  "Specchio",
+                                 "i":  87
+                             },
+    "arredamento:water":  {
+                              "name":  "Water",
+                              "i":  88
+                          },
+    "arredamento:televisore":  {
+                                   "name":  "Televisore",
+                                   "i":  89
+                               },
+    "arredamento:lavatrice":  {
+                                  "name":  "Lavatrice",
+                                  "i":  90
+                              },
+    "arredamento:maglietta_rossa":  {
+                                        "name":  "Maglietta rossa",
+                                        "i":  91
+                                    },
+    "arredamento:maglietta_blu":  {
+                                      "name":  "Maglietta blu",
+                                      "i":  92
+                                  },
+    "arredamento:maglietta_gialla":  {
+                                         "name":  "Maglietta gialla",
+                                         "i":  93
+                                     },
+    "arredamento:maglietta_verde":  {
+                                        "name":  "Maglietta verde",
+                                        "i":  94
+                                    },
+    "arredamento:pantaloni_blu":  {
+                                      "name":  "Pantaloni blu",
+                                      "i":  95
+                                  },
+    "arredamento:pantaloni_neri":  {
+                                       "name":  "Pantaloni neri",
+                                       "i":  96
+                                   },
+    "arredamento:pantaloni_verdi":  {
+                                        "name":  "Pantaloni verdi",
+                                        "i":  97
+                                    },
+    "arredamento:calzini_bianchi":  {
+                                        "name":  "Calzini bianchi",
+                                        "i":  98
+                                    },
+    "arredamento:calzini_rossi":  {
+                                      "name":  "Calzini rossi",
+                                      "i":  99
+                                  },
+    "arredamento:calzini_a_righe":  {
+                                        "name":  "Calzini a righe",
+                                        "i":  100
+                                    },
+    "arredamento:pacco_regalo":  {
+                                     "name":  "Pacco regalo",
+                                     "i":  101
+                                 },
+    "arredamento:mattoncino_rosso":  {
+                                         "name":  "Mattoncino Rosso",
+                                         "i":  102
+                                     },
+    "arredamento:mattoncino_blu":  {
+                                       "name":  "Mattoncino Blu",
+                                       "i":  103
+                                   },
+    "arredamento:mattoncino_giallo":  {
+                                          "name":  "Mattoncino Giallo",
+                                          "i":  104
+                                      },
+    "arredamento:mattoncino_verde":  {
+                                         "name":  "Mattoncino Verde",
+                                         "i":  105
+                                     },
+    "arredamento:orsacchiotto":  {
+                                     "name":  "Orsacchiotto",
+                                     "i":  106
+                                 },
+    "arredamento:bambola":  {
+                                "name":  "Bambola",
+                                "i":  107
+                            },
+    "arredamento:macchinina":  {
+                                   "name":  "Macchinina",
+                                   "i":  108
+                               },
+    "arredamento:pappagallo_di_peluche":  {
+                                              "name":  "Pappagallo di peluche",
+                                              "i":  109
+                                          },
+    "arredamento:matite_colorate":  {
+                                        "name":  "Matite colorate",
+                                        "i":  110
+                                    },
+    "arredamento:adesivo_stella":  {
+                                       "name":  "Adesivo a stella",
+                                       "i":  111
+                                   },
+    "arredamento:adesivo_cuore":  {
+                                      "name":  "Adesivo a cuore",
+                                      "i":  112
+                                  },
+    "arredamento:adesivo_arcobaleno":  {
+                                           "name":  "Adesivo arcobaleno",
+                                           "i":  113
+                                       },
+    "arredamento:adesivo_fiore":  {
+                                      "name":  "Adesivo a fiore",
+                                      "i":  114
+                                  },
+    "arredamento:adesivo_gattino":  {
+                                        "name":  "Adesivo gattino",
+                                        "i":  115
+                                    },
+    "arredamento:adesivo_faccina":  {
+                                        "name":  "Adesivo faccina",
+                                        "i":  116
+                                    },
+    "arredamento:pacco_di_natale":  {
+                                        "name":  "Pacco di Natale",
+                                        "i":  117
+                                    },
+    "arredamento:albero_di_natale":  {
+                                         "name":  "Albero di Natale",
+                                         "i":  118
+                                     },
+    "asfalto:asfalto":  {
+                            "name":  "Asfalto",
+                            "i":  119
+                        },
+    "asfalto:asfalto_riga_tratteggiata":  {
+                                              "name":  "Asfalto con riga tratteggiata",
+                                              "i":  120
+                                          },
+    "asfalto:asfalto_riga_continua":  {
+                                          "name":  "Asfalto con riga continua",
+                                          "i":  121
+                                      },
+    "asfalto:cartello_curva_pericolosa":  {
+                                              "name":  "Cartello curva pericolosa",
+                                              "i":  122
+                                          },
+    "asfalto:cartello_parcheggio":  {
+                                        "name":  "Cartello parcheggio",
+                                        "i":  123
+                                    },
+    "asfalto:cartello_divieto_di_accesso":  {
+                                                "name":  "Cartello divieto di accesso",
+                                                "i":  124
+                                            },
+    "asfalto:cartello_senso_unico":  {
+                                         "name":  "Cartello senso unico",
+                                         "i":  125
+                                     },
+    "asfalto:jersey":  {
+                           "name":  "Jersey di cemento",
+                           "i":  126
+                       },
+    "asfalto:jersey_rosso":  {
+                                 "name":  "Jersey rosso",
+                                 "i":  127
+                             },
+    "asfalto:jersey_bianco":  {
+                                  "name":  "Jersey bianco",
+                                  "i":  128
+                              },
+    "asfalto:lampione":  {
+                             "name":  "Lampione",
+                             "i":  129
+                         },
+    "cubodeltempo:cubo_del_tempo":  {
+                                        "name":  "Cubo del Tempo",
+                                        "i":  130
+                                    },
+    "cubodeltempo:cubo_del_giorno":  {
+                                         "name":  "Cubo del Giorno",
+                                         "i":  131
+                                     },
+    "lastreverticali:lastra_verticale_oak":  {
+                                                 "name":  "Lastra verticale di quercia",
+                                                 "i":  132
+                                             },
+    "lastreverticali:lastra_verticale_spruce":  {
+                                                    "name":  "Lastra verticale di abete",
+                                                    "i":  133
+                                                },
+    "lastreverticali:lastra_verticale_birch":  {
+                                                   "name":  "Lastra verticale di betulla",
+                                                   "i":  134
+                                               },
+    "lastreverticali:lastra_verticale_jungle":  {
+                                                    "name":  "Lastra verticale di mogano",
+                                                    "i":  135
+                                                },
+    "lastreverticali:lastra_verticale_acacia":  {
+                                                    "name":  "Lastra verticale di acacia",
+                                                    "i":  136
+                                                },
+    "lastreverticali:lastra_verticale_dark_oak":  {
+                                                      "name":  "Lastra verticale di quercia scura",
+                                                      "i":  137
+                                                  },
+    "lastreverticali:lastra_verticale_mangrove":  {
+                                                      "name":  "Lastra verticale di mangrovia",
+                                                      "i":  138
+                                                  },
+    "lastreverticali:lastra_verticale_cherry":  {
+                                                    "name":  "Lastra verticale di ciliegio",
+                                                    "i":  139
+                                                },
+    "lastreverticali:lastra_verticale_pale_oak":  {
+                                                      "name":  "Lastra verticale di quercia pallida",
+                                                      "i":  140
+                                                  },
+    "lastreverticali:lastra_verticale_bamboo":  {
+                                                    "name":  "Lastra verticale di bambù",
+                                                    "i":  141
+                                                },
+    "lastreverticali:lastra_verticale_crimson":  {
+                                                     "name":  "Lastra verticale cremisi",
+                                                     "i":  142
+                                                 },
+    "lastreverticali:lastra_verticale_warped":  {
+                                                    "name":  "Lastra verticale distorta",
+                                                    "i":  143
+                                                },
+    "lastreverticali:lastra_verticale_stone":  {
+                                                   "name":  "Lastra verticale di pietra",
+                                                   "i":  144
+                                               },
+    "lastreverticali:lastra_verticale_cobblestone":  {
+                                                         "name":  "Lastra verticale di pietrisco",
+                                                         "i":  145
+                                                     },
+    "lastreverticali:lastra_verticale_mossy_cobblestone":  {
+                                                               "name":  "Lastra verticale di pietrisco muschioso",
+                                                               "i":  146
+                                                           },
+    "lastreverticali:lastra_verticale_smooth_stone":  {
+                                                          "name":  "Lastra verticale di pietra liscia",
+                                                          "i":  147
+                                                      },
+    "lastreverticali:lastra_verticale_stone_bricks":  {
+                                                          "name":  "Lastra verticale di mattoni di pietra",
+                                                          "i":  148
+                                                      },
+    "lastreverticali:lastra_verticale_mossy_stone_bricks":  {
+                                                                "name":  "Lastra verticale di mattoni di pietra muschiosi",
+                                                                "i":  149
+                                                            },
+    "lastreverticali:lastra_verticale_granite":  {
+                                                     "name":  "Lastra verticale di granito",
+                                                     "i":  150
+                                                 },
+    "lastreverticali:lastra_verticale_polished_granite":  {
+                                                              "name":  "Lastra verticale di granito levigato",
+                                                              "i":  151
+                                                          },
+    "lastreverticali:lastra_verticale_diorite":  {
+                                                     "name":  "Lastra verticale di diorite",
+                                                     "i":  152
+                                                 },
+    "lastreverticali:lastra_verticale_polished_diorite":  {
+                                                              "name":  "Lastra verticale di diorite levigata",
+                                                              "i":  153
+                                                          },
+    "lastreverticali:lastra_verticale_andesite":  {
+                                                      "name":  "Lastra verticale di andesite",
+                                                      "i":  154
+                                                  },
+    "lastreverticali:lastra_verticale_polished_andesite":  {
+                                                               "name":  "Lastra verticale di andesite levigata",
+                                                               "i":  155
+                                                           },
+    "lastreverticali:lastra_verticale_cobbled_deepslate":  {
+                                                               "name":  "Lastra verticale di pietrisco di ardesia profonda",
+                                                               "i":  156
+                                                           },
+    "lastreverticali:lastra_verticale_polished_deepslate":  {
+                                                                "name":  "Lastra verticale di ardesia profonda levigata",
+                                                                "i":  157
+                                                            },
+    "lastreverticali:lastra_verticale_deepslate_bricks":  {
+                                                              "name":  "Lastra verticale di mattoni di ardesia profonda",
+                                                              "i":  158
+                                                          },
+    "lastreverticali:lastra_verticale_deepslate_tiles":  {
+                                                             "name":  "Lastra verticale di piastrelle di ardesia profonda",
+                                                             "i":  159
+                                                         },
+    "lastreverticali:lastra_verticale_tuff":  {
+                                                  "name":  "Lastra verticale di tufo",
+                                                  "i":  160
+                                              },
+    "lastreverticali:lastra_verticale_polished_tuff":  {
+                                                           "name":  "Lastra verticale di tufo levigato",
+                                                           "i":  161
+                                                       },
+    "lastreverticali:lastra_verticale_tuff_bricks":  {
+                                                         "name":  "Lastra verticale di mattoni di tufo",
+                                                         "i":  162
+                                                     },
+    "lastreverticali:lastra_verticale_bricks":  {
+                                                    "name":  "Lastra verticale di mattoni",
+                                                    "i":  163
+                                                },
+    "lastreverticali:lastra_verticale_mud_bricks":  {
+                                                        "name":  "Lastra verticale di mattoni di fango",
+                                                        "i":  164
+                                                    },
+    "lastreverticali:lastra_verticale_resin_bricks":  {
+                                                          "name":  "Lastra verticale di mattoni di resina",
+                                                          "i":  165
+                                                      },
+    "lastreverticali:lastra_verticale_sandstone":  {
+                                                       "name":  "Lastra verticale di arenaria",
+                                                       "i":  166
+                                                   },
+    "lastreverticali:lastra_verticale_cut_sandstone":  {
+                                                           "name":  "Lastra verticale di arenaria incisa",
+                                                           "i":  167
+                                                       },
+    "lastreverticali:lastra_verticale_smooth_sandstone":  {
+                                                              "name":  "Lastra verticale di arenaria liscia",
+                                                              "i":  168
+                                                          },
+    "lastreverticali:lastra_verticale_red_sandstone":  {
+                                                           "name":  "Lastra verticale di arenaria rossa",
+                                                           "i":  169
+                                                       },
+    "lastreverticali:lastra_verticale_cut_red_sandstone":  {
+                                                               "name":  "Lastra verticale di arenaria rossa incisa",
+                                                               "i":  170
+                                                           },
+    "lastreverticali:lastra_verticale_smooth_red_sandstone":  {
+                                                                  "name":  "Lastra verticale di arenaria rossa liscia",
+                                                                  "i":  171
+                                                              },
+    "lastreverticali:lastra_verticale_prismarine":  {
+                                                        "name":  "Lastra verticale di prismarino",
+                                                        "i":  172
+                                                    },
+    "lastreverticali:lastra_verticale_prismarine_bricks":  {
+                                                               "name":  "Lastra verticale di mattoni di prismarino",
+                                                               "i":  173
+                                                           },
+    "lastreverticali:lastra_verticale_dark_prismarine":  {
+                                                             "name":  "Lastra verticale di prismarino scuro",
+                                                             "i":  174
+                                                         },
+    "lastreverticali:lastra_verticale_nether_bricks":  {
+                                                           "name":  "Lastra verticale di mattoni del Nether",
+                                                           "i":  175
+                                                       },
+    "lastreverticali:lastra_verticale_red_nether_bricks":  {
+                                                               "name":  "Lastra verticale di mattoni del Nether rossi",
+                                                               "i":  176
+                                                           },
+    "lastreverticali:lastra_verticale_blackstone":  {
+                                                        "name":  "Lastra verticale di pietranera",
+                                                        "i":  177
+                                                    },
+    "lastreverticali:lastra_verticale_polished_blackstone":  {
+                                                                 "name":  "Lastra verticale di pietranera levigata",
+                                                                 "i":  178
+                                                             },
+    "lastreverticali:lastra_verticale_polished_blackstone_bricks":  {
+                                                                        "name":  "Lastra verticale di mattoni di pietranera levigata",
+                                                                        "i":  179
+                                                                    },
+    "lastreverticali:lastra_verticale_end_stone_bricks":  {
+                                                              "name":  "Lastra verticale di mattoni di pietra dell\u0027End",
+                                                              "i":  180
+                                                          },
+    "lastreverticali:lastra_verticale_purpur":  {
+                                                    "name":  "Lastra verticale di purpura",
+                                                    "i":  181
+                                                },
+    "lastreverticali:lastra_verticale_quartz":  {
+                                                    "name":  "Lastra verticale di quarzo",
+                                                    "i":  182
+                                                },
+    "lastreverticali:lastra_verticale_smooth_quartz":  {
+                                                           "name":  "Lastra verticale di quarzo liscio",
+                                                           "i":  183
+                                                       },
+    "lastreverticali:lastra_verticale_white_concrete":  {
+                                                            "name":  "Lastra verticale di calcestruzzo bianco",
+                                                            "i":  184
+                                                        },
+    "lastreverticali:lastra_verticale_light_gray_concrete":  {
+                                                                 "name":  "Lastra verticale di calcestruzzo grigio chiaro",
+                                                                 "i":  185
+                                                             },
+    "lastreverticali:lastra_verticale_gray_concrete":  {
+                                                           "name":  "Lastra verticale di calcestruzzo grigio",
+                                                           "i":  186
+                                                       },
+    "lastreverticali:lastra_verticale_black_concrete":  {
+                                                            "name":  "Lastra verticale di calcestruzzo nero",
+                                                            "i":  187
+                                                        },
+    "lastreverticali:lastra_verticale_brown_concrete":  {
+                                                            "name":  "Lastra verticale di calcestruzzo marrone",
+                                                            "i":  188
+                                                        },
+    "lastreverticali:lastra_verticale_red_concrete":  {
+                                                          "name":  "Lastra verticale di calcestruzzo rosso",
+                                                          "i":  189
+                                                      },
+    "lastreverticali:lastra_verticale_orange_concrete":  {
+                                                             "name":  "Lastra verticale di calcestruzzo arancione",
+                                                             "i":  190
+                                                         },
+    "lastreverticali:lastra_verticale_yellow_concrete":  {
+                                                             "name":  "Lastra verticale di calcestruzzo giallo",
+                                                             "i":  191
+                                                         },
+    "lastreverticali:lastra_verticale_lime_concrete":  {
+                                                           "name":  "Lastra verticale di calcestruzzo lime",
+                                                           "i":  192
+                                                       },
+    "lastreverticali:lastra_verticale_green_concrete":  {
+                                                            "name":  "Lastra verticale di calcestruzzo verde",
+                                                            "i":  193
+                                                        },
+    "lastreverticali:lastra_verticale_cyan_concrete":  {
+                                                           "name":  "Lastra verticale di calcestruzzo ciano",
+                                                           "i":  194
+                                                       },
+    "lastreverticali:lastra_verticale_light_blue_concrete":  {
+                                                                 "name":  "Lastra verticale di calcestruzzo azzurro",
+                                                                 "i":  195
+                                                             },
+    "lastreverticali:lastra_verticale_blue_concrete":  {
+                                                           "name":  "Lastra verticale di calcestruzzo blu",
+                                                           "i":  196
+                                                       },
+    "lastreverticali:lastra_verticale_purple_concrete":  {
+                                                             "name":  "Lastra verticale di calcestruzzo viola",
+                                                             "i":  197
+                                                         },
+    "lastreverticali:lastra_verticale_magenta_concrete":  {
+                                                              "name":  "Lastra verticale di calcestruzzo magenta",
+                                                              "i":  198
+                                                          },
+    "lastreverticali:lastra_verticale_pink_concrete":  {
+                                                           "name":  "Lastra verticale di calcestruzzo rosa",
+                                                           "i":  199
+                                                       },
+    "lastreverticali:lastra_verticale_white_wool":  {
+                                                        "name":  "Lastra verticale di lana bianca",
+                                                        "i":  200
+                                                    },
+    "lastreverticali:lastra_verticale_light_gray_wool":  {
+                                                             "name":  "Lastra verticale di lana grigio chiaro",
+                                                             "i":  201
+                                                         },
+    "lastreverticali:lastra_verticale_gray_wool":  {
+                                                       "name":  "Lastra verticale di lana grigia",
+                                                       "i":  202
+                                                   },
+    "lastreverticali:lastra_verticale_black_wool":  {
+                                                        "name":  "Lastra verticale di lana nera",
+                                                        "i":  203
+                                                    },
+    "lastreverticali:lastra_verticale_brown_wool":  {
+                                                        "name":  "Lastra verticale di lana marrone",
+                                                        "i":  204
+                                                    },
+    "lastreverticali:lastra_verticale_red_wool":  {
+                                                      "name":  "Lastra verticale di lana rossa",
+                                                      "i":  205
+                                                  },
+    "lastreverticali:lastra_verticale_orange_wool":  {
+                                                         "name":  "Lastra verticale di lana arancione",
+                                                         "i":  206
+                                                     },
+    "lastreverticali:lastra_verticale_yellow_wool":  {
+                                                         "name":  "Lastra verticale di lana gialla",
+                                                         "i":  207
+                                                     },
+    "lastreverticali:lastra_verticale_lime_wool":  {
+                                                       "name":  "Lastra verticale di lana lime",
+                                                       "i":  208
+                                                   },
+    "lastreverticali:lastra_verticale_green_wool":  {
+                                                        "name":  "Lastra verticale di lana verde",
+                                                        "i":  209
+                                                    },
+    "lastreverticali:lastra_verticale_cyan_wool":  {
+                                                       "name":  "Lastra verticale di lana ciano",
+                                                       "i":  210
+                                                   },
+    "lastreverticali:lastra_verticale_light_blue_wool":  {
+                                                             "name":  "Lastra verticale di lana azzurra",
+                                                             "i":  211
+                                                         },
+    "lastreverticali:lastra_verticale_blue_wool":  {
+                                                       "name":  "Lastra verticale di lana blu",
+                                                       "i":  212
+                                                   },
+    "lastreverticali:lastra_verticale_purple_wool":  {
+                                                         "name":  "Lastra verticale di lana viola",
+                                                         "i":  213
+                                                     },
+    "lastreverticali:lastra_verticale_magenta_wool":  {
+                                                          "name":  "Lastra verticale di lana magenta",
+                                                          "i":  214
+                                                      },
+    "lastreverticali:lastra_verticale_pink_wool":  {
+                                                       "name":  "Lastra verticale di lana rosa",
+                                                       "i":  215
+                                                   },
+    "lastreverticali:lastra_verticale_terracotta":  {
+                                                        "name":  "Lastra verticale di terracotta",
+                                                        "i":  216
+                                                    },
+    "lastreverticali:lastra_verticale_white_terracotta":  {
+                                                              "name":  "Lastra verticale di terracotta bianca",
+                                                              "i":  217
+                                                          },
+    "lastreverticali:lastra_verticale_light_gray_terracotta":  {
+                                                                   "name":  "Lastra verticale di terracotta grigio chiaro",
+                                                                   "i":  218
+                                                               },
+    "lastreverticali:lastra_verticale_gray_terracotta":  {
+                                                             "name":  "Lastra verticale di terracotta grigia",
+                                                             "i":  219
+                                                         },
+    "lastreverticali:lastra_verticale_black_terracotta":  {
+                                                              "name":  "Lastra verticale di terracotta nera",
+                                                              "i":  220
+                                                          },
+    "lastreverticali:lastra_verticale_brown_terracotta":  {
+                                                              "name":  "Lastra verticale di terracotta marrone",
+                                                              "i":  221
+                                                          },
+    "lastreverticali:lastra_verticale_red_terracotta":  {
+                                                            "name":  "Lastra verticale di terracotta rossa",
+                                                            "i":  222
+                                                        },
+    "lastreverticali:lastra_verticale_orange_terracotta":  {
+                                                               "name":  "Lastra verticale di terracotta arancione",
+                                                               "i":  223
+                                                           },
+    "lastreverticali:lastra_verticale_yellow_terracotta":  {
+                                                               "name":  "Lastra verticale di terracotta gialla",
+                                                               "i":  224
+                                                           },
+    "lastreverticali:lastra_verticale_lime_terracotta":  {
+                                                             "name":  "Lastra verticale di terracotta lime",
+                                                             "i":  225
+                                                         },
+    "lastreverticali:lastra_verticale_green_terracotta":  {
+                                                              "name":  "Lastra verticale di terracotta verde",
+                                                              "i":  226
+                                                          },
+    "lastreverticali:lastra_verticale_cyan_terracotta":  {
+                                                             "name":  "Lastra verticale di terracotta ciano",
+                                                             "i":  227
+                                                         },
+    "lastreverticali:lastra_verticale_light_blue_terracotta":  {
+                                                                   "name":  "Lastra verticale di terracotta azzurra",
+                                                                   "i":  228
+                                                               },
+    "lastreverticali:lastra_verticale_blue_terracotta":  {
+                                                             "name":  "Lastra verticale di terracotta blu",
+                                                             "i":  229
+                                                         },
+    "lastreverticali:lastra_verticale_purple_terracotta":  {
+                                                               "name":  "Lastra verticale di terracotta viola",
+                                                               "i":  230
+                                                           },
+    "lastreverticali:lastra_verticale_magenta_terracotta":  {
+                                                                "name":  "Lastra verticale di terracotta magenta",
+                                                                "i":  231
+                                                            },
+    "lastreverticali:lastra_verticale_pink_terracotta":  {
+                                                             "name":  "Lastra verticale di terracotta rosa",
+                                                             "i":  232
+                                                         },
+    "nuvole:nuvola":  {
+                          "name":  "Cubo delle nuvole",
+                          "i":  233
+                      },
+    "nuvole:lastra_di_nuvola":  {
+                                    "name":  "Lastra di nuvola",
+                                    "i":  234
+                                },
+    "nuvole:scalini_di_nuvola":  {
+                                     "name":  "Scalini di nuvola",
+                                     "i":  235
+                                 },
+    "nuvole:colonna_base":  {
+                                "name":  "Base di colonna",
+                                "i":  236
+                            },
+    "nuvole:colonna_fusto":  {
+                                 "name":  "Fusto di colonna",
+                                 "i":  237
+                             },
+    "nuvole:colonna_capitello":  {
+                                     "name":  "Capitello",
+                                     "i":  238
+                                 },
+    "nuvole:trabeazione":  {
+                               "name":  "Trabeazione",
+                               "i":  239
+                           },
+    "nuvole:blocco_di_marmo":  {
+                                   "name":  "Blocco di marmo",
+                                   "i":  240
+                               },
+    "persiane:persiana_verde":  {
+                                    "name":  "Persiana verde",
+                                    "i":  241
+                                },
+    "persiane:persiana_marrone":  {
+                                      "name":  "Persiana marrone",
+                                      "i":  242
+                                  },
+    "persiane:persiana_bianca":  {
+                                     "name":  "Persiana bianca",
+                                     "i":  243
+                                 }
+}

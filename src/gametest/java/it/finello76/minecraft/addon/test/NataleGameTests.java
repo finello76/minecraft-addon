@@ -55,17 +55,15 @@ public class NataleGameTests {
 		Renna b = renna(h, new BlockPos(5, 1, 6));
 		Renna c = renna(h, new BlockPos(7, 1, 6));
 
-		// A alla slitta: si tiene A al guinzaglio e si fa sneak + click sulla slitta
+		// A alla slitta: si tiene A al guinzaglio e si fa click sulla slitta (senza Shift)
 		a.setLeashedTo(p, true);
-		p.setShiftKeyDown(true);
 		slitta.interact(p, InteractionHand.MAIN_HAND, Vec3.ZERO);
 		h.assertTrue(a.getLeashHolder() == slitta, "La renna A non e' legata alla slitta");
-		// B e C ad A: sneak + click su A (come per i cavalli in vanilla)
+		// B e C ad A: click su A
 		b.setLeashedTo(p, true);
 		c.setLeashedTo(p, true);
 		a.interact(p, InteractionHand.MAIN_HAND, a.position());
 		h.assertTrue(b.getLeashHolder() == a && c.getLeashHolder() == a, "Le renne B e C non sono legate alla renna A");
-		p.setShiftKeyDown(false);
 
 		h.runAfterDelay(5, () -> {
 			List<Renna> squadra = slitta.squadra();
@@ -126,11 +124,33 @@ public class NataleGameTests {
 	}
 
 	/** Di giorno l'elfo va alla slitta, martella e mette un giocattolo nuovo nel cassone. */
-	@GameTest(maxTicks = 1600)
+	@GameTest(maxTicks = 1600, environment = "superpistoni-test:elfi")
 	public void lElfoFaUnGiocattolo(GameTestHelper h) {
 		Slitta slitta = slitta(h, new BlockPos(5, 1, 5));
-		h.spawn(ModNatale.ELFO, new BlockPos(1, 1, 1));
-		h.succeedWhen(() -> h.assertFalse(slitta.getRegali().isEmpty(), "L'elfo non ha messo giocattoli nella slitta"));
+		h.setTime(1000); // gli elfi lavorano di giorno
+		var elfo = h.spawn(ModNatale.ELFO, new BlockPos(1, 1, 1));
+		h.succeedWhen(() -> h.assertFalse(slitta.getRegali().isEmpty(), "L'elfo non ha messo giocattoli nella slitta: elfo a " + elfo.position().subtract(slitta.position()) + " slitta a terra=" + slitta.onGround() + " notte=" + it.finello76.minecraft.addon.natale.BabboNatale.notte(h.getLevel()) + " ora=" + h.getLevel().getOverworldClockTime() + " vivo=" + elfo.isAlive()));
+	}
+
+	/** La slitta non si rompe per sbaglio: ci vogliono 3 colpi; col clic sinistro e le renne al guinzaglio le si attacca. */
+	@GameTest(maxTicks = 40)
+	public void laSlittaNonSiRompePerSbaglio(GameTestHelper h) {
+		ServerPlayer p = h.makeMockServerPlayerInLevel();
+		Slitta slitta = slitta(h, new BlockPos(4, 1, 2));
+		Renna r = renna(h, new BlockPos(4, 1, 6));
+		r.setLeashedTo(p, true);
+		h.assertTrue(slitta.skipAttackInteraction(p), "Il clic sinistro con la renna al guinzaglio colpisce la slitta");
+		h.assertTrue(r.getLeashHolder() == slitta, "Col clic sinistro la renna non si e' attaccata");
+		h.assertFalse(slitta.skipAttackInteraction(p), "Senza renne al guinzaglio la slitta non si puo' colpire");
+
+		var colpo = h.getLevel().damageSources().playerAttack(p);
+		slitta.hurtServer(h.getLevel(), colpo, 1.0F);
+		slitta.hurtServer(h.getLevel(), colpo, 1.0F);
+		h.assertFalse(slitta.isRemoved(), "La slitta si e' rotta prima del terzo colpo");
+		h.assertTrue(slitta.getScossa() > 0, "La slitta colpita non traballa");
+		slitta.hurtServer(h.getLevel(), colpo, 1.0F);
+		h.assertTrue(slitta.isRemoved(), "Tre colpi e la slitta non si e' smontata");
+		h.succeed();
 	}
 
 	// ================================================================ aiuti

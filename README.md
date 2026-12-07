@@ -258,7 +258,7 @@ Nella scheda **Gattodoro** (dopo l'uovo del bambino): **Uovo generatore di Babbo
 renna** e la **Slitta di Babbo Natale** (click su un blocco per metterla giù, girata come guardi tu).
 
 - **Renne**: sono cavalli con le corna (si sellano, si cavalcano, si addomesticano). Col **guinzaglio**: tieni una renna
-  al guinzaglio e fai **Shift + click** su un'altra renna per legarla a lei, oppure **Shift + click sulla slitta** per
+  al guinzaglio e fai **click** su un'altra renna per legarla a lei, oppure **click sulla slitta** (anche sui pattini) per
   attaccarla alla slitta. Le renne attaccate (anche in catena, una dietro l'altra) si mettono a coppie davanti alla slitta.
 - **Slitta**: due posti, davanti chi guida e dietro un passeggero. **Shift + click** apre il cassone dei regali (27
   posti); i pacchi colorati nel cassone si vedono. Vola solo con le renne attaccate. Se la guidi tu: **W** vola dove

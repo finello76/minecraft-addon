@@ -119,18 +119,22 @@ public final class Varo {
 				ordinati.add(pos);
 			}
 		}
+		// la stiva: lo spazio chiuso dentro lo scafo sotto il pelo dell'acqua viaggia con la nave come aria,
+		// cosi' quando la nave ormeggia la stiva resta asciutta
+		Set<BlockPos> stiva = stiva(level, blocchi, galleggiamento, superficie);
+		ordinati.addAll(stiva);
 		List<Carrozzeria.Pezzo> pezzi = new ArrayList<>(ordinati.size());
 		List<CompoundTag> dati = new ArrayList<>(ordinati.size());
 		for (BlockPos pos : ordinati) {
 			Vec3 locale = new Vec3(pos.getX() + 0.5 - perX, 0.0, pos.getZ() + 0.5 - perZ).yRot((float) Math.toRadians(yaw));
 			float x = Math.round(locale.x * 2.0) / 2.0F;
 			float z = Math.round(locale.z * 2.0) / 2.0F;
-			BlockState stato = level.getBlockState(pos).rotate(versoSud);
+			BlockState stato = stiva.contains(pos) ? Blocks.AIR.defaultBlockState() : level.getBlockState(pos).rotate(versoSud);
 			if (stato.hasProperty(BlockStateProperties.WATERLOGGED)) {
 				stato = stato.setValue(BlockStateProperties.WATERLOGGED, false); // l'acqua resta in mare
 			}
 			pezzi.add(new Carrozzeria.Pezzo(x, pos.getY() - galleggiamento, z, stato));
-			BlockEntity be = level.getBlockEntity(pos);
+			BlockEntity be = stiva.contains(pos) ? null : level.getBlockEntity(pos);
 			dati.add(be == null ? new CompoundTag() : be.saveWithFullMetadata(level.registryAccess()));
 		}
 
@@ -158,6 +162,51 @@ public final class Varo {
 		riempiDAcqua(level, ordinati, superficie);
 		level.addFreshEntity(nave);
 		return nave;
+	}
+
+	/**
+	 * I posti vuoti (aria o acqua) chiusi dentro lo scafo, piano per piano, dalla linea di galleggiamento fino al pelo
+	 * dell'acqua: quelli che, camminando di lato, non portano fuori dalla nave senza passare attraverso un suo blocco.
+	 */
+	static Set<BlockPos> stiva(final BlockGetter level, final Set<BlockPos> blocchi, final int galleggiamento, final int superficie) {
+		Set<BlockPos> stiva = new LinkedHashSet<>();
+		int minX = Integer.MAX_VALUE;
+		int minZ = Integer.MAX_VALUE;
+		int maxX = Integer.MIN_VALUE;
+		int maxZ = Integer.MIN_VALUE;
+		for (BlockPos pos : blocchi) {
+			minX = Math.min(minX, pos.getX() - 1);
+			maxX = Math.max(maxX, pos.getX() + 1);
+			minZ = Math.min(minZ, pos.getZ() - 1);
+			maxZ = Math.max(maxZ, pos.getZ() + 1);
+		}
+		for (int y = galleggiamento; y <= superficie; y++) {
+			// dal bordo del rettangolo (sempre fuori dalla nave) si allaga tutto quello che si raggiunge
+			Set<BlockPos> fuori = new HashSet<>();
+			Deque<BlockPos> coda = new ArrayDeque<>();
+			BlockPos angolo = new BlockPos(minX, y, minZ);
+			fuori.add(angolo);
+			coda.add(angolo);
+			while (!coda.isEmpty()) {
+				BlockPos pos = coda.poll();
+				for (Direction d : Direction.Plane.HORIZONTAL) {
+					BlockPos v = pos.relative(d);
+					if (v.getX() >= minX && v.getX() <= maxX && v.getZ() >= minZ && v.getZ() <= maxZ && !blocchi.contains(v) && fuori.add(v)) {
+						coda.add(v);
+					}
+				}
+			}
+			for (int x = minX; x <= maxX; x++) {
+				for (int z = minZ; z <= maxZ; z++) {
+					BlockPos pos = new BlockPos(x, y, z);
+					BlockState stato = level.getBlockState(pos);
+					if (!fuori.contains(pos) && !blocchi.contains(pos) && (stato.isAir() || stato.getBlock() instanceof net.minecraft.world.level.block.LiquidBlock)) {
+						stiva.add(pos);
+					}
+				}
+			}
+		}
+		return stiva;
 	}
 
 	/**

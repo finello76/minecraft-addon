@@ -106,7 +106,6 @@ public final class NataleModelli {
 			pattini.texOffs(86, 0).addBox(x, 20.0F, -20.0F, 2.0F, 2.0F, 4.0F);
 			pattini.texOffs(76, 0).addBox(x, 5.0F, -22.0F, 2.0F, 17.0F, 2.0F);
 			pattini.texOffs(86, 0).addBox(x, 3.0F, -22.0F, 2.0F, 2.0F, 5.0F);
-			pattini.texOffs(86, 0).addBox(x, 5.0F, -18.0F, 2.0F, 2.0F, 1.0F);
 			pattini.texOffs(86, 0).addBox(x, 20.0F, 20.0F, 2.0F, 2.0F, 2.0F);
 			for (float z : new float[] { -12.0F, 0.0F, 14.0F }) {
 				pattini.texOffs(100, 0).addBox(x, 18.0F, z, 2.0F, 4.0F, 2.0F);
@@ -116,8 +115,8 @@ public final class NataleModelli {
 		root.addOrReplaceChild("cassa",
 			CubeListBuilder.create()
 				.texOffs(0, 38).addBox(-11.0F, 15.0F, -16.0F, 22.0F, 3.0F, 38.0F)
-				.texOffs(0, 79).addBox(-11.0F, 8.0F, -16.0F, 2.0F, 7.0F, 38.0F)
-				.texOffs(0, 79).mirror().addBox(9.0F, 8.0F, -16.0F, 2.0F, 7.0F, 38.0F)
+				.texOffs(0, 79).addBox(-11.0F, 8.0F, -16.0F, 2.0F, 7.0F, 36.0F)
+				.texOffs(0, 79).mirror().addBox(9.0F, 8.0F, -16.0F, 2.0F, 7.0F, 36.0F)
 				.texOffs(80, 79).addBox(-11.0F, 4.0F, -18.0F, 22.0F, 11.0F, 2.0F)
 				.texOffs(76, 13).addBox(-11.0F, 1.0F, -19.0F, 22.0F, 3.0F, 3.0F)
 				.texOffs(80, 92).addBox(-11.0F, 2.0F, 20.0F, 22.0F, 13.0F, 2.0F),

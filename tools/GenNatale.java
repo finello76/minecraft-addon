@@ -284,7 +284,7 @@ public class GenNatale {
 			if (x == 0 || x == w - 1) return ORO;
 			return vari(ROSSO, r, 0.04);
 		};
-		box(img, 0, 79, 2, 7, 38, parete);
+		box(img, 0, 79, 2, 7, 36, parete);
 		box(img, 80, 79, 22, 11, 2, parete);
 		box(img, 80, 92, 22, 13, 2, parete);
 		// panche di velluto verde

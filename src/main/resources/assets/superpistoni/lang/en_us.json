@@ -362,6 +362,7 @@
   "natale.elfo.giocattolo.2": "Another toy in the sleigh!",
   "natale.elfo.giocattolo.3": "Done! Tink tink!",
   "natale.slitta.regali": "Sleigh presents",
-  "natale.slitta.senza_renne": "Without reindeer the sleigh can't fly: tie them to it with a lead (Shift + click)",
+  "natale.slitta.rompi": "Hit the sleigh again to take it apart (%s)",
+  "natale.slitta.senza_renne": "Without reindeer the sleigh can't fly: hold them on a lead and click the sleigh",
   "natale.slitta.comandi": "W: fly where you look · S: back · Space: up · Shift: get off"
 }

@@ -79,6 +79,25 @@ public class Renna extends Horse {
 		return this.cercaSlitta() == null && super.isInWall();
 	}
 
+	/** Con un click (anche senza Shift) le renne che tieni al guinzaglio si legano a questa. */
+	@Override
+	public net.minecraft.world.InteractionResult interact(final net.minecraft.world.entity.player.Player player,
+		final net.minecraft.world.InteractionHand hand, final Vec3 location) {
+		if (!this.isBaby() && this.isAlive() && Slitta.attaccaRenne(this, player)) {
+			return net.minecraft.world.InteractionResult.SUCCESS;
+		}
+		return super.interact(player, hand, location);
+	}
+
+	/** Anche col clic sinistro: le renne al guinzaglio si legano a questa invece di colpirla. */
+	@Override
+	public boolean skipAttackInteraction(final Entity source) {
+		if (source instanceof net.minecraft.world.entity.player.Player player && !this.isBaby() && Slitta.attaccaRenne(this, player)) {
+			return true;
+		}
+		return super.skipAttackInteraction(source);
+	}
+
 	@Override
 	public double leashSnapDistance() {
 		return 24.0;

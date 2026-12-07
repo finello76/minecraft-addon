@@ -23,6 +23,7 @@ public class SlittaRenderer extends EntityRenderer<Slitta, SlittaRenderer.Stato>
 	public static class Stato extends EntityRenderState {
 		float yRot;
 		int regali;
+		float scossa;
 	}
 
 	static final class Modello extends EntityModel<Stato> {
@@ -62,12 +63,17 @@ public class SlittaRenderer extends EntityRenderer<Slitta, SlittaRenderer.Stato>
 		super.extractRenderState(entity, state, partialTicks);
 		state.yRot = entity.getYRot(partialTicks);
 		state.regali = entity.quantiRegali();
+		state.scossa = Math.max(0.0F, entity.getScossa() - partialTicks);
 	}
 
 	@Override
 	public void submit(final Stato state, final PoseStack poseStack, final SubmitNodeCollector collector, final CameraRenderState camera) {
 		poseStack.pushPose();
 		poseStack.rotateDegrees(Axis.YP, 180.0F - state.yRot);
+		if (state.scossa > 0.0F) {
+			// colpita: traballa di qua e di la
+			poseStack.rotateDegrees(Axis.ZP, net.minecraft.util.Mth.sin(state.scossa * 1.5F) * state.scossa * 0.8F);
+		}
 		poseStack.scale(-1.0F, -1.0F, 1.0F);
 		poseStack.translate(0.0F, -1.501F, 0.0F);
 		collector.submitModel(this.modello, state, poseStack, TEXTURE, state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
