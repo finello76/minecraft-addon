@@ -18,7 +18,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="it_IT">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.ico">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/fonts.css">
 
 <script>
 // statistiche anonime di pixepoly.com (stesso contatore del resto del sito, niente cookie)
@@ -34,11 +35,12 @@ if(!(n.sendBeacon&&n.sendBeacon(q)))fetch(q,{method:'POST',keepalive:true,creden
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:#101216;color:#E9ECF1;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+body{margin:0;background:#101216;color:#E9ECF1;font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 a{color:#8BE06A}a:hover{color:#B5F09C}
 h1,h2,h3{line-height:1.1;margin:0}
 .wrap{max-width:1240px;margin:0 auto;padding-left:24px;padding-right:24px}
-.pixel{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;letter-spacing:.06em;text-transform:uppercase}
+.pixel{font-family:"Press Start 2P",ui-monospace,Consolas,monospace;letter-spacing:.02em;text-transform:uppercase;line-height:1.4}
+.doc{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#8BE06A;font-weight:600;font-size:15px}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;font-weight:600;text-decoration:none;border:0;cursor:pointer;transition:transform .08s}
 .btn:hover{transform:translate(-2px,-2px)}
 .verde{background:#6FD34B;color:#0E1A09;box-shadow:4px 4px 0 #000}.verde:hover{color:#0E1A09}
@@ -78,8 +80,10 @@ dialog.visore::backdrop{background:rgba(5,6,8,.92)}
 <a href="../#oggetti">Oggetti</a>
 <a href="../galleria/">Galleria</a>
 <a href="../#installa">Installazione</a>
+<a href="../#istruzioni">Istruzioni</a>
 <a href="../#domande">Domande</a>
-<a class="btn giallo" href="https://pixepoly.com/dona/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M7 2v2M11 2v2M15 2v2"/></svg> Offrimi un caffè</a>
+<a href="https://github.com/finello76/minecraft-addon">GitHub</a>
+<a class="btn giallo" href="/dona/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M7 2v2M11 2v2M15 2v2"/></svg> Offrimi un caffè</a>
 </nav>
 </div></header><main class="wrap" style="padding-top:32px;padding-bottom:24px;display:flex;flex-direction:column;gap:36px">
 <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between">
@@ -212,7 +216,7 @@ dialog.visore::backdrop{background:rgba(5,6,8,.92)}
 
 <div style="background:#FFC24B;color:#1A1206;border:3px solid #000;box-shadow:8px 8px 0 #000;padding:24px 28px;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between">
 <b style="font-size:22px">Ti piacciono? Offrimi un caffè</b>
-<a class="btn" style="background:#1A1206;color:#FFC24B;box-shadow:4px 4px 0 #6B4A0E" href="https://pixepoly.com/dona/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M7 2v2M11 2v2M15 2v2"/></svg> Supportami su Ko-fi</a>
+<a class="btn" style="background:#1A1206;color:#FFC24B;box-shadow:4px 4px 0 #6B4A0E" href="/dona/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M7 2v2M11 2v2M15 2v2"/></svg> Supportami su Ko-fi</a>
 </div>
 </main>
 <footer><div class="wrap">

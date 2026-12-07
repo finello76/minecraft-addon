@@ -19,8 +19,22 @@ $oggetti = Get-Content "$here\icone\oggetti.json" -Raw -Encoding UTF8 | ConvertF
 $foto = Get-Content "$here\galleria.json" -Raw -Encoding UTF8 | ConvertFrom-Json
 function E($s) { return [System.Net.WebUtility]::HtmlEncode([string]$s) }
 
-$CAFFE = 'https://pixepoly.com/dona/'
+$CAFFE = '/dona/'
 $GITHUB = 'https://github.com/finello76/minecraft-addon'
+$README = "$GITHUB#readme"
+function Doc($cartella) { return "$GITHUB/blob/master/$cartella/README.md" }
+# istruzioni di ogni sezione: [testo, link] ai README su GitHub (le ancore sono i titoli del README principale)
+$istruzioni = @{
+  redstone    = @(@('Super pistoni', "$GITHUB#super-pistoni"), @('Ascensore a piani', "$GITHUB#ascensore-a-piani"))
+  mezzi       = @(@('Automobili', "$GITHUB#automobili"), @('Navi e galeoni', "$GITHUB#navi-e-galeoni"))
+  gadget      = @(@('Gadget dello zainetto', "$GITHUB#i-gadget-dello-zainetto"), @('Cubo Casa', "$GITHUB#cubo-casa-per-costruire-le-citt%C3%A0"), @('Cubo Castello', "$GITHUB#cubo-castello"), @('Cubo del Tempo', (Doc 'cubo-del-tempo')))
+  amici       = @(@('Gattodoro', "$GITHUB#gattodoro-il-gatto-amico"), @('Coniglio Magichino', "$GITHUB#coniglio-magichino"), @('Scimmietta', "$GITHUB#la-scimmietta-amica-dei-marinai"))
+  abitanti    = @(@('Persone e bambini', "$GITHUB#persone-e-bambini"), @('Babbo Natale', "$GITHUB#babbo-natale-gli-elfi-le-renne-e-la-slitta"))
+  costruzioni = @(@('Asfalto e cartelli', (Doc 'asfalto')), @('Nuvole e colonne', (Doc 'nuvole')), @('Lastre verticali', (Doc 'lastre-verticali')))
+  casa        = @(@('Arredamento', (Doc 'arredamento')), @('Persiane', (Doc 'persiane')))
+}
+$svgLibro = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>'
+$svgCodice = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>'
 $sezioni = @(
   @{ id='redstone'; nome='Redstone'; zip='pixepoly-minecraft-redstone.zip'; desc='Pistoni che spingono da più lati, super colla che muove 64 blocchi e un ascensore vero con i piani.' },
   @{ id='mezzi'; nome='Mezzi'; zip='pixepoly-minecraft-mezzi.zip'; desc='Costruisci l’’auto o il galeone blocco per blocco, poi sali al volante o al timone e parti.' },
@@ -44,11 +58,12 @@ $svgCaffe = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke=
 $css = @'
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:#101216;color:#E9ECF1;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+body{margin:0;background:#101216;color:#E9ECF1;font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 a{color:#8BE06A}a:hover{color:#B5F09C}
 h1,h2,h3{line-height:1.1;margin:0}
 .wrap{max-width:1240px;margin:0 auto;padding-left:24px;padding-right:24px}
-.pixel{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;letter-spacing:.06em;text-transform:uppercase}
+.pixel{font-family:"Press Start 2P",ui-monospace,Consolas,monospace;letter-spacing:.02em;text-transform:uppercase;line-height:1.4}
+.doc{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#8BE06A;font-weight:600;font-size:15px}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;font-weight:600;text-decoration:none;border:0;cursor:pointer;transition:transform .08s}
 .btn:hover{transform:translate(-2px,-2px)}
 .verde{background:#6FD34B;color:#0E1A09;box-shadow:4px 4px 0 #000}.verde:hover{color:#0E1A09}
@@ -105,7 +120,8 @@ function Testa($titolo, $descr, $url, $img, $prefissoImg, $extraHead) {
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="it_IT">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.ico">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/fonts.css">
 $extraHead
 <script>
 // statistiche anonime di pixepoly.com (stesso contatore del resto del sito, niente cookie)
@@ -133,7 +149,9 @@ function Menu($base) {
 <a href="$($base)#oggetti">Oggetti</a>
 <a href="$($base)galleria/">Galleria</a>
 <a href="$($base)#installa">Installazione</a>
+<a href="$($base)#istruzioni">Istruzioni</a>
 <a href="$($base)#domande">Domande</a>
+<a href="$GITHUB">GitHub</a>
 <a class="btn giallo" href="$CAFFE">$svgCaffe Offrimi un caffè</a>
 </nav>
 </div></header>
@@ -196,6 +214,9 @@ $h = New-Object System.Text.StringBuilder
 <p style="margin:0;font-size:17px;color:#B4BBC7">Per <b style="color:#E9ECF1">Minecraft Java 26.3 con Fabric</b>, su computer. Non funzionano su Bedrock, console o telefono. Scegli una sezione o scarica tutto.</p>
 <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
 <a class="btn verde" style="min-height:52px;padding:0 24px;font-size:17px" href="download/pixepoly-minecraft-tutto.zip" download>$svgGiu Scarica tutto · $(Peso 'pixepoly-minecraft-tutto.zip')</a>
+<a class="btn bordo" style="min-height:52px" href="$README">$svgCodice Istruzioni e codice su GitHub</a>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
 
 "@)
 foreach ($s in $sezioni) {
@@ -223,7 +244,8 @@ foreach ($s in $sezioni) {
 <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><h2 style="font-size:28px">$($s.nome)</h2><span class="pixel" style="font-size:13px;color:#8BE06A">$($s.n) oggetti</span></div>
 <p style="margin:0;font-size:15px;color:#B4BBC7">$(E $s.desc)</p>
 </div>
-<div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center">
+<div style="display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center">
+<a class="doc" href="$($istruzioni[$s.id][0][1])">$svgLibro Istruzioni</a>
 <a class="btn verde" href="download/$($s.zip)" download>$svgGiu Scarica $($s.nome) · $(Peso $s.zip)</a>
 </div>
 </div>
@@ -267,6 +289,27 @@ foreach ($n in $scelte) { $f = $foto | Where-Object { $_.file -eq $n } | Select-
 <li class="scatola" style="padding:22px;background:#1A1D24"><div class="pixel" style="font-size:30px;color:#6FD34B">2</div><b style="font-size:18px">Copia la cartella mods</b><p style="margin:6px 0 0;color:#B4BBC7;font-size:15px">Premi Win+R, scrivi %APPDATA%\.minecraft e incolla lì dentro la cartella mods dello zip.</p></li>
 <li class="scatola" style="padding:22px;background:#1A1D24"><div class="pixel" style="font-size:30px;color:#6FD34B">3</div><b style="font-size:18px">Gioca</b><p style="margin:6px 0 0;color:#B4BBC7;font-size:15px">Nel launcher scegli il profilo fabric-loader-26.3. Trovi tutto nelle nuove schede dell’inventario creativo.</p></li>
 </ol>
+</section>
+
+<section id="istruzioni" class="wrap" style="padding-top:48px;padding-bottom:16px">
+<div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:20px">
+<div style="flex:1 1 420px;min-width:0"><h2 style="font-size:36px">Istruzioni</h2><p style="margin:6px 0 0;color:#B4BBC7;font-size:15px">Come si usa ogni oggetto, le ricette e i trucchi: è tutto scritto nei README su GitHub, insieme al codice dei mod.</p></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<a class="btn verde" href="$README">$svgLibro Leggi le istruzioni</a>
+<a class="btn bordo" href="$GITHUB">$svgCodice Codice su GitHub</a>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px">
+
+"@)
+foreach ($s in $sezioni) {
+  [void]$h.Append("<div class=""scatola"" style=""padding:16px 18px;background:#1A1D24""><h3 style=""font-size:18px;margin-bottom:6px"">$($s.nome)</h3><ul style=""list-style:none;margin:0;padding:0"">")
+  foreach ($l in $istruzioni[$s.id]) { [void]$h.Append("<li><a class=""doc"" style=""min-height:36px"" href=""$($l[1])"">$(E $l[0]) &#8250;</a></li>") }
+  [void]$h.Append("</ul></div>`n")
+}
+[void]$h.Append("<div class=""scatola"" style=""padding:16px 18px;background:#1A1D24""><h3 style=""font-size:18px;margin-bottom:6px"">Installazione</h3><ul style=""list-style:none;margin:0;padding:0""><li><a class=""doc"" style=""min-height:36px"" href=""$GITHUB#installazione"">Installare Fabric e i mod &#8250;</a></li><li><a class=""doc"" style=""min-height:36px"" href=""$GITHUB#gli-altri-mod-di-questo-repository"">Le schede dell’inventario &#8250;</a></li></ul></div>`n")
+[void]$h.Append(@"
+</div>
 </section>
 
 <section id="domande" class="wrap" style="padding-top:48px;padding-bottom:16px;display:flex;flex-wrap:wrap;gap:24px">
