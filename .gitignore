@@ -47,3 +47,6 @@ da-installare/
 
 # zip generati per pixepoly.com/minecraft (si rifanno con pixepoly-minecraft/make-zip.ps1)
 pixepoly-minecraft/download/
+# generati da pixepoly-minecraft/make-galleria.ps1 e build-sito.ps1 (si rifanno quando servono)
+pixepoly-minecraft/sito/minecraft/download/
+pixepoly-minecraft/sito/minecraft/img/galleria/

@@ -1,4 +1,4 @@
-$here = $PSScriptRoot
+﻿$here = $PSScriptRoot
 $map = Get-Content "$here\atlas.json" -Raw -Encoding UTF8 | ConvertFrom-Json
 $all = @{}; foreach ($p in $map.PSObject.Properties) { $all[$p.Name] = $p.Value }
 function Short($n) {
@@ -48,3 +48,10 @@ foreach ($s in $sez.Keys) {
 }
 $sb.ToString() | Set-Content "$here\data.js" -Encoding UTF8
 foreach ($s in $sez.Keys) { $n = 0; foreach ($g in $sez[$s].Keys) { $n += $sez[$s][$g].Count }; "$s $n" }
+
+# elenco per il generatore delle pagine (build-sito.ps1)
+$json = [ordered]@{}
+foreach ($s in $sez.Keys) {
+  $json[$s] = @(foreach ($g in $sez[$s].Keys) { [ordered]@{ nome = $g; soloIcone = ($g -like '101*'); o = @($sez[$s][$g] | ForEach-Object { [ordered]@{ i = [int]$map.$_.i; nome = (Short $map.$_.name) } }) } })
+}
+$json | ConvertTo-Json -Depth 6 | Set-Content "$here\oggetti.json" -Encoding UTF8

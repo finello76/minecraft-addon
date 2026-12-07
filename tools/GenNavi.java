@@ -73,13 +73,20 @@ public class GenNavi {
 		modello("albero", Map.of("side", "minecraft:block/stripped_spruce_log", "end", "minecraft:block/stripped_spruce_log_top"), "side",
 			el(5, 0, 5, 11, 16, 11, "north:#side:5,0,11,16", "south:#side:5,0,11,16", "east:#side:5,0,11,16", "west:#side:5,0,11,16",
 				"up:#end:5,5,11,11:cull", "down:#end:5,5,11,11:cull"));
+		// il braccio verso un albero vicino (fatto per nord, all'altezza dei pennoni)
+		modello("albero_braccio", Map.of("side", "minecraft:block/stripped_spruce_log"), "side",
+			el(5, 5, 0, 11, 11, 5, "east:#side:0,5,5,11", "west:#side:11,5,16,11", "up:#side:5,0,11,5", "down:#side:5,11,11,16", "north:#side:5,5,11,11:cull"));
 		scrivi("assets/" + NS + "/blockstates/albero.json", """
 			{
-			  "variants": {
-			    "axis=x": { "model": "%1$s:block/albero", "x": 90, "y": 90 },
-			    "axis=y": { "model": "%1$s:block/albero" },
-			    "axis=z": { "model": "%1$s:block/albero", "x": 90 }
-			  }
+			  "multipart": [
+			    { "when": { "axis": "x" }, "apply": { "model": "%1$s:block/albero", "x": 90, "y": 90 } },
+			    { "when": { "axis": "y" }, "apply": { "model": "%1$s:block/albero" } },
+			    { "when": { "axis": "z" }, "apply": { "model": "%1$s:block/albero", "x": 90 } },
+			    { "when": { "north": "true" }, "apply": { "model": "%1$s:block/albero_braccio" } },
+			    { "when": { "east": "true" }, "apply": { "model": "%1$s:block/albero_braccio", "y": 90 } },
+			    { "when": { "south": "true" }, "apply": { "model": "%1$s:block/albero_braccio", "y": 180 } },
+			    { "when": { "west": "true" }, "apply": { "model": "%1$s:block/albero_braccio", "y": 270 } }
+			  ]
 			}
 			""".formatted(NS));
 		oggetto("albero", "albero", "Albero della nave", "Ship Mast");

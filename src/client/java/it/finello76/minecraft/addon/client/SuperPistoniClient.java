@@ -16,6 +16,7 @@ public class SuperPistoniClient implements ClientModInitializer {
 		ModelLayerRegistry.registerModelLayer(RotellinoModel.LAYER, RotellinoModel::createBodyLayer);
 		EntityRendererRegistry.register(ModAmico.ROTELLINO, RotellinoRenderer::new);
 		EntityRendererRegistry.register(ModAuto.AUTOMOBILE, AutomobileRenderer::new);
+		ModelLayerRegistry.registerModelLayer(AutomobileRenderer.MASCHERA, AutomobileRenderer::createMaschera);
 		EntityRendererRegistry.register(it.finello76.minecraft.addon.nave.ModNave.NAVE, AutomobileRenderer::new);
 		it.finello76.minecraft.addon.client.nave.ScimmiaRenderer.register();
 		EntityRendererRegistry.register(ModAuto.POSTO_SEDILE, net.minecraft.client.renderer.entity.NoopRenderer::new);

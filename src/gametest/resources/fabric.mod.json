@@ -27,7 +27,8 @@
 			"it.finello76.minecraft.addon.test.ConiglioClientTest",
 			"it.finello76.minecraft.addon.test.PersonaClientTest",
 			"it.finello76.minecraft.addon.test.NataleClientTest",
-			"it.finello76.minecraft.addon.test.NaveClientTest"
+			"it.finello76.minecraft.addon.test.NaveClientTest",
+			"it.finello76.minecraft.addon.test.AscensoreClientTest"
 		]
 	},
 	"depends": {

@@ -46,6 +46,9 @@ import org.jspecify.annotations.Nullable;
 public class Scimmia extends TamableAnimal {
 	private static final EntityDataAccessor<Boolean> DATA_ARRAMPICA = SynchedEntityData.defineId(Scimmia.class, EntityDataSerializers.BOOLEAN);
 
+	/** Tick in cui resta seduta dove si trova (per esempio in cima all'albero appena ormeggiati). Solo sul server. */
+	private int riposo;
+
 	public Scimmia(final EntityType<? extends Scimmia> type, final Level level) {
 		super(type, level);
 	}
@@ -53,7 +56,7 @@ public class Scimmia extends TamableAnimal {
 	public static AttributeSupplier.Builder createAttributes() {
 		return Animal.createAnimalAttributes()
 			.add(Attributes.MAX_HEALTH, 16.0)
-			.add(Attributes.MOVEMENT_SPEED, 0.32)
+			.add(Attributes.MOVEMENT_SPEED, 0.27)
 			.add(Attributes.FOLLOW_RANGE, 32.0);
 	}
 
@@ -61,10 +64,11 @@ public class Scimmia extends TamableAnimal {
 	protected void registerGoals() {
 		this.goalSelector.addGoal(1, new FloatGoal(this));
 		this.goalSelector.addGoal(2, new SitWhenOrderedToGoal(this));
+		this.goalSelector.addGoal(2, new Riposo());
 		this.goalSelector.addGoal(3, new TamableAnimal.TamableAnimalPanicGoal(1.4));
 		this.goalSelector.addGoal(4, new SegueAmico());
 		this.goalSelector.addGoal(5, new Arrampicata());
-		this.goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.9));
+		this.goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.8));
 		this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 8.0F));
 		this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
 	}
@@ -102,6 +106,22 @@ public class Scimmia extends TamableAnimal {
 	@Override
 	public boolean causeFallDamage(final double fallDistance, final float damageModifier, final DamageSource damageSource) {
 		return false;
+	}
+
+	/** Resta seduta dov'e' per un po'. */
+	public void riposa(final int tick) {
+		this.riposo = Math.max(this.riposo, tick);
+	}
+
+	/** Scendendo dalla nave che ormeggia resta un po' seduta sul suo trespolo in cima all'albero. */
+	@Override
+	public void removeVehicle() {
+		boolean daNave = this.getVehicle() instanceof Nave;
+		super.removeVehicle();
+		if (daNave && !this.level().isClientSide()) {
+			this.setDeltaMovement(Vec3.ZERO);
+			this.riposa(300);
+		}
 	}
 
 	// ================================================================ amicizia
@@ -222,6 +242,43 @@ public class Scimmia extends TamableAnimal {
 		}
 	}
 
+	/** Seduta e ferma finche' dura il riposo. */
+	private final class Riposo extends Goal {
+		Riposo() {
+			this.setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.JUMP));
+		}
+
+		@Override
+		public boolean canUse() {
+			return Scimmia.this.riposo > 0 && !Scimmia.this.isPassenger();
+		}
+
+		@Override
+		public boolean requiresUpdateEveryTick() {
+			return true;
+		}
+
+		@Override
+		public void tick() {
+			Scimmia.this.riposo--;
+			Scimmia.this.getNavigation().stop();
+			// ferma davvero: niente slancio (per esempio quello della nave appena ormeggiata) e niente passi
+			Scimmia.this.getMoveControl().setWantedPosition(Scimmia.this.getX(), Scimmia.this.getY(), Scimmia.this.getZ(), 0.0);
+			Scimmia.this.setZza(0.0F);
+			Scimmia.this.setXxa(0.0F);
+			Scimmia.this.setDeltaMovement(0.0, Math.min(0.0, Scimmia.this.getDeltaMovement().y), 0.0);
+			Scimmia.this.setInSittingPose(true);
+		}
+
+		@Override
+		public void stop() {
+			Scimmia.this.riposo = 0;
+			if (!Scimmia.this.isOrderedToSit()) {
+				Scimmia.this.setInSittingPose(false);
+			}
+		}
+	}
+
 	/**
 	 * Per gioco: sceglie il punto piu' alto li' vicino (meglio se e' un albero o un pennone della nave), ci si
 	 * arrampica e resta un po' lassu'.
@@ -230,6 +287,9 @@ public class Scimmia extends TamableAnimal {
 		private @Nullable BlockPos cima;
 		private int lassu;
 		private int tentativo;
+		/** Quanto resta lassu' (tick). */
+		private int quanto;
+		private int riprova;
 
 		Arrampicata() {
 			this.setFlags(EnumSet.of(Goal.Flag.MOVE));
@@ -237,7 +297,7 @@ public class Scimmia extends TamableAnimal {
 
 		@Override
 		public boolean canUse() {
-			if (Scimmia.this.isOrderedToSit() || Scimmia.this.getRandom().nextInt(80) != 0) {
+			if (Scimmia.this.isOrderedToSit() || Scimmia.this.isPassenger() || Scimmia.this.getRandom().nextInt(900) != 0) {
 				return false;
 			}
 			this.cima = this.cercaCima();
@@ -248,31 +308,46 @@ public class Scimmia extends TamableAnimal {
 		public void start() {
 			this.lassu = 0;
 			this.tentativo = 0;
+			this.riprova = 0;
+			this.quanto = 400 + Scimmia.this.getRandom().nextInt(400);
 			BlockPos c = this.cima;
-			Scimmia.this.getNavigation().moveTo(c.getX() + 0.5, c.getY() + 1.0, c.getZ() + 0.5, 1.1);
+			if (!Scimmia.this.getNavigation().moveTo(c.getX() + 0.5, c.getY() + 1.0, c.getZ() + 0.5, 0.9)) {
+				this.cima = null; // non sa come arrivarci: lascia perdere
+			}
 		}
 
 		@Override
 		public boolean canContinueToUse() {
-			return this.cima != null && !Scimmia.this.isOrderedToSit() && this.tentativo < 300 && this.lassu < 120;
+			return this.cima != null && !Scimmia.this.isOrderedToSit() && !Scimmia.this.isPassenger() && this.tentativo < 240 && this.lassu < this.quanto;
 		}
 
 		@Override
 		public void tick() {
+			if (this.cima == null) {
+				return;
+			}
 			BlockPos c = this.cima;
 			this.tentativo++;
 			Vec3 sopra = Vec3.atBottomCenterOf(c.above());
-			if (Scimmia.this.position().distanceToSqr(sopra) < 1.2) {
-				this.lassu++; // arrivata: si guarda intorno
+			if (this.lassu > 0 || Scimmia.this.position().distanceToSqr(sopra) < 1.2 && Scimmia.this.onGround()) {
+				// arrivata: si siede tranquilla lassu' e si guarda intorno
+				this.lassu++;
 				Scimmia.this.getNavigation().stop();
+				Scimmia.this.setInSittingPose(true);
 			} else if (Scimmia.this.getNavigation().isDone()) {
-				Scimmia.this.getNavigation().moveTo(sopra.x, sopra.y, sopra.z, 1.1);
+				// al massimo un paio di nuovi tentativi, poi lascia perdere (invece di girare in tondo)
+				if (++this.riprova > 2 || !Scimmia.this.getNavigation().moveTo(sopra.x, sopra.y, sopra.z, 0.9)) {
+					this.cima = null;
+				}
 			}
 		}
 
 		@Override
 		public void stop() {
 			this.cima = null;
+			if (!Scimmia.this.isOrderedToSit()) {
+				Scimmia.this.setInSittingPose(false);
+			}
 		}
 
 		/** Il blocco piu' alto con l'aria sopra, fino a 8 blocchi di distanza e 14 di altezza; alberi e pennoni valgono di piu'. */

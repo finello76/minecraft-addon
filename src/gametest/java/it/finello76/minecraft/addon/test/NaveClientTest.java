@@ -54,6 +54,7 @@ public class NaveClientTest implements FabricClientGameTest {
 				lago(server.overworld(), o);
 				galeone(server.overworld(), o);
 				barchetta(server.overworld(), o.offset(-14, 0, -6));
+				barcaConStiva(server.overworld(), o.offset(14, 0, -6));
 			});
 			context.waitTicks(20);
 			context.runOnClient(client -> client.options.setCameraType(CameraType.FIRST_PERSON));
@@ -100,7 +101,7 @@ public class NaveClientTest implements FabricClientGameTest {
 			}
 			shot(context, sp, c.add(3.0, altezza - c.y + 1.0, 1.5), c.add(0, altezza - c.y + 0.3, 4.5), "nave_j_scimmia_si_arrampica");
 			shot(context, sp, c.add(3.8, 15.4, -2.2), c.add(2, 14.3, 0), "nave_k_scimmia_sul_pennone");
-			sp.getServer().runOnServer(server -> server.overworld().getEntities(ModNave.SCIMMIA, s -> true).forEach(s -> s.discard()));
+			sp.getServer().runOnServer(server -> server.overworld().getEntities(ModNave.SCIMMIA, s -> s.isOrderedToSit()).forEach(s -> s.discard()));
 
 			// al timone (il timone e' a z=-4, il capitano dietro, a nord)
 			sp.getServer().runOnServer(server -> {
@@ -114,6 +115,10 @@ public class NaveClientTest implements FabricClientGameTest {
 			boolean aBordo = sp.getServer().computeOnServer(server -> server.getPlayerList().getPlayers().getFirst().getVehicle() instanceof Nave);
 			if (!aBordo) {
 				throw new AssertionError("Il giocatore doveva essere al timone della nave");
+			}
+			long scimmieABordo = sp.getServer().computeOnServer(server -> server.overworld().getEntities(ModNave.SCIMMIA, s -> s.getVehicle() instanceof Nave).stream().count());
+			if (scimmieABordo != 1) {
+				throw new AssertionError("La scimmietta doveva salire a bordo, scimmie a bordo: " + scimmieABordo);
 			}
 			context.runOnClient(client -> client.player.setXRot(15.0F));
 			context.waitTicks(5);
@@ -155,6 +160,53 @@ public class NaveClientTest implements FabricClientGameTest {
 				throw new AssertionError("Scendendo la nave doveva ormeggiarsi, navi in viaggio: " + navi);
 			}
 			shot(context, sp, dove.add(-18, 10, -16), dove.add(0, 5, 0), "nave_i_ormeggiata");
+			// la scimmietta e' rimasta sul suo trespolo in cima all'albero
+			Vec3 scimmia = sp.getServer().computeOnServer(server -> server.overworld().getEntities(ModNave.SCIMMIA, s -> true).getFirst().position());
+			SuperPistoni.LOGGER.info("[TEST NAVE] dopo l'ormeggio la scimmietta e' a {} blocchi sopra il mare", scimmia.y - c.y);
+			if (scimmia.y - c.y < 8.0) {
+				throw new AssertionError("Dopo l'ormeggio la scimmietta doveva essere in cima all'albero, invece e' a " + (scimmia.y - c.y));
+			}
+			shot(context, sp, scimmia.add(2.2, 1.3, 2.4), scimmia.add(0, 0.4, 0), "nave_l_scimmia_a_bordo");
+
+			// la barca con la stiva sotto il pelo dell'acqua: navigando l'acqua non si deve vedere dentro
+			BlockPos b = o.offset(14, 0, -6);
+			sp.getServer().runOnServer(server -> {
+				ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+				player.getAbilities().flying = false;
+				player.onUpdateAbilities();
+				player.snapTo(b.getX() + 0.5, b.getY() + 1.0, b.getZ() - 2.5, 0.0F, 10.0F);
+				Varo.salpa(server.overworld(), b.offset(0, 1, -2), player);
+			});
+			context.waitTicks(5);
+			context.getInput().holdKey(options -> options.keyUp);
+			context.waitTicks(30);
+			context.runOnClient(client -> {
+				client.player.setYRot(client.player.getVehicle().getYRot());
+				client.player.setXRot(55.0F);
+			});
+			context.waitTicks(3);
+			foto(context, "nave_m_stiva_asciutta");
+			context.getInput().releaseKey(options -> options.keyUp);
+			Vec3 barca = sp.getServer().computeOnServer(server -> server.getPlayerList().getPlayers().getFirst().getVehicle().position());
+			context.getInput().holdKeyFor(options -> options.keyShift, 5);
+			context.waitTicks(10);
+			// ormeggiata: la stiva (le 3 caselle davanti al timone, un piano sotto) e' asciutta
+			String stiva = sp.getServer().computeOnServer(server -> {
+				for (BlockPos pos : BlockPos.betweenClosed(BlockPos.containing(barca).offset(-3, -1, -6), BlockPos.containing(barca).offset(3, 2, 6))) {
+					if (server.overworld().getBlockState(pos).is(ModNave.TIMONE)) {
+						StringBuilder s = new StringBuilder();
+						for (int k = 1; k <= 3; k++) {
+							s.append(server.overworld().getBlockState(pos.below().south(k)).isAir() ? "aria " : "BAGNATO ");
+						}
+						return s.toString();
+					}
+				}
+				return "timone non trovato";
+			});
+			SuperPistoni.LOGGER.info("[TEST NAVE] barca con la stiva ormeggiata in {}: stiva {}", barca, stiva);
+			if (!stiva.equals("aria aria aria ")) {
+				throw new AssertionError("Ormeggiata, la stiva doveva essere asciutta: " + stiva);
+			}
 		}
 	}
 
@@ -296,6 +348,19 @@ public class NaveClientTest implements FabricClientGameTest {
 				metti(level, o.offset(x, y, z + 1), vela.defaultBlockState().setValue(PezzoNaveBlock.FACING, Direction.SOUTH));
 			}
 		}
+	}
+
+	/** Una barca 3x5 con il fondo sotto il pelo dell'acqua, i fianchi al pelo e la stiva aperta (3 caselle), che guarda a sud. */
+	private static void barcaConStiva(final ServerLevel level, final BlockPos o) {
+		for (int x = -1; x <= 1; x++) {
+			for (int z = -2; z <= 2; z++) {
+				metti(level, o.offset(x, -1, z), ModNave.SCAFO.get(3).defaultBlockState());
+				if (x != 0 || Math.abs(z) == 2) {
+					metti(level, o.offset(x, 0, z), ModNave.SCAFO.get(0).defaultBlockState());
+				}
+			}
+		}
+		metti(level, o.offset(0, 1, -2), ModNave.TIMONE.defaultBlockState().setValue(PezzoNaveBlock.FACING, Direction.NORTH));
 	}
 
 	/** Una barchetta 3x5 con il timone e una vela. */

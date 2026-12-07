@@ -191,6 +191,60 @@ public class NaveGameTests {
 		});
 	}
 
+	/**
+	 * Quando il capitano salpa, la scimmietta amica li' vicino sale a bordo in cima all'albero (quella seduta resta a
+	 * terra); quando il capitano scende e la nave ormeggia, la scimmietta si ritrova in cima all'albero.
+	 */
+	@GameTest(maxTicks = 40)
+	public void scimmiaSaleABordo(final GameTestHelper h) {
+		vasca(h);
+		barchetta(h, 2);
+		Player capitano = h.makeMockPlayer(GameType.SURVIVAL);
+		capitano.snapTo(h.absoluteVec(new Vec3(3.5, 3.0, 2.5)), 0.0F, 0.0F);
+		Scimmia amica = h.spawn(ModNave.SCIMMIA, new BlockPos(3, 3, 4));
+		amica.tame(capitano);
+		Scimmia seduta = h.spawn(ModNave.SCIMMIA, new BlockPos(3, 3, 5));
+		seduta.tame(capitano);
+		seduta.setOrderedToSit(true);
+
+		Varo.salpa(h.getLevel(), h.absolutePos(TIMONE), capitano);
+		h.assertTrue(capitano.getVehicle() instanceof Nave, "il capitano doveva essere al timone");
+		Nave nave = (Nave) capitano.getVehicle();
+		h.assertTrue(amica.getVehicle() == nave, "la scimmietta doveva salire a bordo");
+		h.assertTrue(seduta.getVehicle() == null, "la scimmietta seduta doveva restare ad aspettare");
+		h.assertTrue(nave.getControllingPassenger() == capitano, "a guidare dev'essere il capitano");
+		// il trespolo e' la cima dell'albero: x=4, z=4, sopra al pezzo d'albero a y=4
+		BlockPos cima = h.absolutePos(new BlockPos(4, 5, 4));
+		h.runAfterDelay(2, () -> {
+			h.assertTrue(amica.blockPosition().equals(cima), "a bordo la scimmietta doveva stare in cima all'albero, e' in "
+				+ amica.blockPosition() + " invece di " + cima);
+			capitano.stopRiding();
+			h.runAfterDelay(3, () -> {
+				h.assertTrue(nave.isRemoved(), "scendendo il capitano la nave doveva ormeggiare");
+				h.assertTrue(amica.getVehicle() == null, "la scimmietta doveva scendere dalla nave");
+				h.assertTrue(amica.blockPosition().equals(cima), "ormeggiata, la scimmietta doveva restare in cima all'albero: " + amica.blockPosition());
+				h.assertBlockPresent(ModNave.ALBERO, new BlockPos(4, 4, 4));
+				h.succeed();
+			});
+		});
+	}
+
+	/** Gli alberi si collegano in orizzontale: il pennone accanto all'albero maestro e i pennoni incrociati. */
+	@GameTest
+	public void alberiCollegati(final GameTestHelper h) {
+		BlockPos maestro = new BlockPos(2, 1, 2);
+		h.setBlock(maestro, ModNave.ALBERO.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y));
+		h.setBlock(maestro.east(), ModNave.ALBERO.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.X));
+		h.setBlock(maestro.east().south(), ModNave.ALBERO.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Z));
+		h.assertTrue(h.getBlockState(maestro).getValue(it.finello76.minecraft.addon.nave.AlberoBlock.EAST), "l'albero maestro doveva collegarsi al pennone a est");
+		h.assertTrue(!h.getBlockState(maestro).getValue(it.finello76.minecraft.addon.nave.AlberoBlock.WEST), "a ovest non c'e' niente");
+		h.assertTrue(h.getBlockState(maestro.east()).getValue(it.finello76.minecraft.addon.nave.AlberoBlock.SOUTH), "il pennone doveva collegarsi al pennone incrociato a sud");
+		// la forma del pennone arriva fino al bordo verso l'albero maestro
+		var forma = h.getBlockState(maestro).getShape(h.getLevel(), h.absolutePos(maestro));
+		h.assertTrue(forma.bounds().maxX == 1.0, "il braccio dell'albero maestro doveva arrivare al bordo: " + forma.bounds());
+		h.succeed();
+	}
+
 	/** Una nave costruita all'asciutto non salpa (e non si porta via il pavimento). */
 	@GameTest
 	public void allAsciuttoNonSalpa(final GameTestHelper h) {

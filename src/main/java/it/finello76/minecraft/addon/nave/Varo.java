@@ -61,6 +61,12 @@ public final class Varo {
 		Nave nave = vara(level, timone, player);
 		if (nave != null) {
 			player.startRiding(nave, true, true);
+			// le scimmiette amiche li' vicino salgono a bordo e vanno in cima agli alberi (quelle sedute aspettano a terra)
+			for (Scimmia scimmia : level.getEntitiesOfClass(Scimmia.class, player.getBoundingBox().inflate(24.0),
+				s -> s.isOwnedBy(player) && !s.isOrderedToSit() && !s.isPassenger() && s.isAlive())) {
+				scimmia.getNavigation().stop();
+				scimmia.startRiding(nave, true, true);
+			}
 			level.playSound(null, timone, SoundEvents.BELL_BLOCK, SoundSource.BLOCKS, 0.8F, 1.2F);
 		}
 	}

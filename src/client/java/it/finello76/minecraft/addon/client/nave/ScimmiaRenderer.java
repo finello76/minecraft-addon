@@ -31,7 +31,7 @@ public class ScimmiaRenderer extends MobRenderer<Scimmia, ScimmiaRenderState, Sc
 	@Override
 	public void extractRenderState(final Scimmia entity, final ScimmiaRenderState state, final float partialTicks) {
 		super.extractRenderState(entity, state, partialTicks);
-		state.seduto = entity.isInSittingPose();
+		state.seduto = entity.isInSittingPose() || entity.isPassenger();
 		state.arrampica = entity.staArrampicando();
 	}
 

@@ -1,0 +1,368 @@
+﻿[
+    {
+        "file":  "ascensore_h_secondo_piano",
+        "sez":  "redstone",
+        "lab":  "Ascensore",
+        "did":  "La cabina arrivata al secondo piano"
+    },
+    {
+        "file":  "ascensore_g_in_salita",
+        "sez":  "redstone",
+        "lab":  "Ascensore",
+        "did":  "La cabina sale"
+    },
+    {
+        "file":  "ascensore_d_cabina_completa",
+        "sez":  "redstone",
+        "lab":  "Ascensore",
+        "did":  "La cabina completa nel vano di vetro"
+    },
+    {
+        "file":  "ascensore_j_in_discesa_da_dentro",
+        "sez":  "redstone",
+        "lab":  "Ascensore",
+        "did":  "In discesa, visto da dentro la cabina"
+    },
+    {
+        "file":  "pistoni_vetrina_accesi",
+        "sez":  "redstone",
+        "lab":  "Super pistoni",
+        "did":  "Tutti i super pistoni accesi"
+    },
+    {
+        "file":  "auto_c_sportelli_aperti",
+        "sez":  "mezzi",
+        "lab":  "Automobili",
+        "did":  "Con gli sportelli aperti"
+    },
+    {
+        "file":  "auto_e_curva",
+        "sez":  "mezzi",
+        "lab":  "Automobili",
+        "did":  "In curva"
+    },
+    {
+        "file":  "auto_a_parcheggiata",
+        "sez":  "mezzi",
+        "lab":  "Automobili",
+        "did":  "Parcheggiata"
+    },
+    {
+        "file":  "auto_d_al_volante",
+        "sez":  "mezzi",
+        "lab":  "Automobili",
+        "did":  "Al volante"
+    },
+    {
+        "file":  "nave_a_galeone",
+        "sez":  "mezzi",
+        "lab":  "Navi",
+        "did":  "Il galeone"
+    },
+    {
+        "file":  "nave_b_fianco",
+        "sez":  "mezzi",
+        "lab":  "Navi",
+        "did":  "Il galeone di fianco"
+    },
+    {
+        "file":  "nave_k_scimmia_sul_pennone",
+        "sez":  "mezzi",
+        "lab":  "Navi",
+        "did":  "La Scimmietta sul pennone"
+    },
+    {
+        "file":  "nave_c_poppa",
+        "sez":  "mezzi",
+        "lab":  "Navi",
+        "did":  "La poppa"
+    },
+    {
+        "file":  "cubocasa_b_via_sinistra",
+        "sez":  "gadget",
+        "lab":  "Cubo Casa",
+        "did":  "La via, lato sinistro"
+    },
+    {
+        "file":  "cubocasa_d_villetta",
+        "sez":  "gadget",
+        "lab":  "Cubo Casa",
+        "did":  "La villetta"
+    },
+    {
+        "file":  "cubocasa_e_dentro_villetta",
+        "sez":  "gadget",
+        "lab":  "Cubo Casa",
+        "did":  "Dentro la villetta"
+    },
+    {
+        "file":  "cubocasa_f_sopra_moderna",
+        "sez":  "gadget",
+        "lab":  "Cubo Casa",
+        "did":  "La casa moderna dall\u0027alto"
+    },
+    {
+        "file":  "cubocastello_b_carcassonne",
+        "sez":  "gadget",
+        "lab":  "Cubo Castello",
+        "did":  "Carcassonne, seconda vista"
+    },
+    {
+        "file":  "cubocastello_b_bodiam",
+        "sez":  "gadget",
+        "lab":  "Cubo Castello",
+        "did":  "Bodiam, seconda vista"
+    },
+    {
+        "file":  "cubocastello_c_fenis",
+        "sez":  "gadget",
+        "lab":  "Cubo Castello",
+        "did":  "Fénis, terza vista"
+    },
+    {
+        "file":  "cubocastello_d_bodiam_scala",
+        "sez":  "gadget",
+        "lab":  "Cubo Castello",
+        "did":  "Bodiam, la scala a gradini"
+    },
+    {
+        "file":  "cubodelgiorno_a_prima_tramonto",
+        "sez":  "gadget",
+        "lab":  "Cubo del Giorno",
+        "did":  "Prima del tramonto"
+    },
+    {
+        "file":  "cubodelgiorno_b_giorno",
+        "sez":  "gadget",
+        "lab":  "Cubo del Giorno",
+        "did":  "Il sole resta a mezzogiorno"
+    },
+    {
+        "file":  "cubodelgiorno_c_notte",
+        "sez":  "gadget",
+        "lab":  "Cubo del Giorno",
+        "did":  "Sempre mezzanotte"
+    },
+    {
+        "file":  "cubodelgiorno_e_dopo_tramonto",
+        "sez":  "gadget",
+        "lab":  "Cubo del Giorno",
+        "did":  "Dopo il tramonto"
+    },
+    {
+        "file":  "rotellino_f_portali",
+        "sez":  "gadget",
+        "lab":  "Gattodoro",
+        "did":  "I portali Chissàdove"
+    },
+    {
+        "file":  "rotellino_g_cappello",
+        "sez":  "gadget",
+        "lab":  "Gattodoro",
+        "did":  "Il cappello a elica"
+    },
+    {
+        "file":  "coniglio_b_primo_piano",
+        "sez":  "amici",
+        "lab":  "Coniglio Magichino",
+        "did":  "Primo piano"
+    },
+    {
+        "file":  "coniglio_f_cappello",
+        "sez":  "amici",
+        "lab":  "Coniglio Magichino",
+        "did":  "Il cappello magico"
+    },
+    {
+        "file":  "coniglio_e_sorpresa",
+        "sez":  "amici",
+        "lab":  "Coniglio Magichino",
+        "did":  "Sorpresa dal cappello"
+    },
+    {
+        "file":  "coniglio_d_magia",
+        "sez":  "amici",
+        "lab":  "Coniglio Magichino",
+        "did":  "Una magia"
+    },
+    {
+        "file":  "rotellino_b_primo_piano",
+        "sez":  "amici",
+        "lab":  "Gattodoro",
+        "did":  "Primo piano"
+    },
+    {
+        "file":  "rotellino_a_gruppo",
+        "sez":  "amici",
+        "lab":  "Gattodoro",
+        "did":  "Gattodoro saluta gli amici"
+    },
+    {
+        "file":  "natale_b_babbo_ed_elfo",
+        "sez":  "abitanti",
+        "lab":  "Natale",
+        "did":  "Babbo Natale e un elfo"
+    },
+    {
+        "file":  "natale_c_renne",
+        "sez":  "abitanti",
+        "lab":  "Natale",
+        "did":  "Le renne"
+    },
+    {
+        "file":  "natale_d_regali",
+        "sez":  "abitanti",
+        "lab":  "Natale",
+        "did":  "I regali"
+    },
+    {
+        "file":  "natale_f_in_volo_di_fianco",
+        "sez":  "abitanti",
+        "lab":  "Natale",
+        "did":  "In volo, di fianco"
+    },
+    {
+        "file":  "persona_e_bambini",
+        "sez":  "abitanti",
+        "lab":  "Persone",
+        "did":  "I bambini"
+    },
+    {
+        "file":  "persona_b_vicino",
+        "sez":  "abitanti",
+        "lab":  "Persone",
+        "did":  "Da vicino"
+    },
+    {
+        "file":  "persona_c_vicino",
+        "sez":  "abitanti",
+        "lab":  "Persone",
+        "did":  "Ancora da vicino"
+    },
+    {
+        "file":  "persona_a_fila",
+        "sez":  "abitanti",
+        "lab":  "Persone",
+        "did":  "Tutte diverse"
+    },
+    {
+        "file":  "lastreverticali_a_muro",
+        "sez":  "costruzioni",
+        "lab":  "Lastre verticali",
+        "did":  "Un muro di lastre"
+    },
+    {
+        "file":  "lastreverticali_b_muro_di_lato",
+        "sez":  "costruzioni",
+        "lab":  "Lastre verticali",
+        "did":  "Il muro di lato"
+    },
+    {
+        "file":  "lastreverticali_c_stanzetta",
+        "sez":  "costruzioni",
+        "lab":  "Lastre verticali",
+        "did":  "Una stanzetta"
+    },
+    {
+        "file":  "lastreverticali_d_stanzetta_retro",
+        "sez":  "costruzioni",
+        "lab":  "Lastre verticali",
+        "did":  "La stanzetta da dietro"
+    },
+    {
+        "file":  "nuvole_d_tempio",
+        "sez":  "costruzioni",
+        "lab":  "Nuvole",
+        "did":  "Il tempio greco"
+    },
+    {
+        "file":  "nuvole_e_colonne",
+        "sez":  "costruzioni",
+        "lab":  "Nuvole",
+        "did":  "Le colonne"
+    },
+    {
+        "file":  "nuvole_f_castello",
+        "sez":  "costruzioni",
+        "lab":  "Nuvole",
+        "did":  "Un castello tra le nuvole"
+    },
+    {
+        "file":  "nuvole_c_isola",
+        "sez":  "costruzioni",
+        "lab":  "Nuvole",
+        "did":  "Un\u0027isola nel cielo"
+    },
+    {
+        "file":  "asfalto_d_cartelli",
+        "sez":  "costruzioni",
+        "lab":  "Strade",
+        "did":  "I cartelli"
+    },
+    {
+        "file":  "asfalto_b_al_volante",
+        "sez":  "costruzioni",
+        "lab":  "Strade",
+        "did":  "In macchina sulla strada"
+    },
+    {
+        "file":  "asfalto_a_incrocio",
+        "sez":  "costruzioni",
+        "lab":  "Strade",
+        "did":  "Un incrocio"
+    },
+    {
+        "file":  "asfalto_f_notte",
+        "sez":  "costruzioni",
+        "lab":  "Strade",
+        "did":  "Lampioni accesi di notte"
+    },
+    {
+        "file":  "arredamento_a_cucina",
+        "sez":  "casa",
+        "lab":  "Arredamento",
+        "did":  "La cucina"
+    },
+    {
+        "file":  "arredamento_q_lavatrice_da_vicino",
+        "sez":  "casa",
+        "lab":  "Arredamento",
+        "did":  "La lavatrice da vicino"
+    },
+    {
+        "file":  "arredamento_u_giocattoli",
+        "sez":  "casa",
+        "lab":  "Arredamento",
+        "did":  "I giocattoli"
+    },
+    {
+        "file":  "arredamento_m_fornello",
+        "sez":  "casa",
+        "lab":  "Arredamento",
+        "did":  "Il fornello"
+    },
+    {
+        "file":  "persiane_c_vicino_chiuse",
+        "sez":  "casa",
+        "lab":  "Persiane",
+        "did":  "Chiuse, da vicino"
+    },
+    {
+        "file":  "persiane_d_vicino_aperte",
+        "sez":  "casa",
+        "lab":  "Persiane",
+        "did":  "Aperte, da vicino"
+    },
+    {
+        "file":  "persiane_e_da_dentro",
+        "sez":  "casa",
+        "lab":  "Persiane",
+        "did":  "Da dentro casa"
+    },
+    {
+        "file":  "persiane_a_facciata",
+        "sez":  "casa",
+        "lab":  "Persiane",
+        "did":  "Una facciata"
+    }
+]

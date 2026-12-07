@@ -5,6 +5,12 @@ pagine di pixepoly.com (stessi tag che usa già la home).
 
 La pagina **non va nel menu** del sito, ma **deve essere indicizzata**: quindi niente `noindex`, e va nella sitemap.
 
+> **Le pagine sono già pronte** con tutti questi tag dentro: `build-sito.ps1` crea `sito/minecraft/index.html`
+> e `sito/minecraft/galleria/index.html`. Prima si lanciano `make-zip.ps1` e `make-galleria.ps1`, poi
+> `build-sito.ps1`, e il contenuto di `sito/` va copiato nella radice di pixepoly.com.
+> Per provarle in locale: `node anteprima-server.js` e apri <http://localhost:8137/minecraft/>.
+> Le sezioni qui sotto restano come riferimento.
+
 ---
 
 ## 1. Il `<head>` della pagina
@@ -81,6 +87,9 @@ Non contengono voti o recensioni: Google le vieta se non sono vere, e i mod non 
   ```xml
   <url>
     <loc>https://pixepoly.com/minecraft/</loc>
+  </url>
+  <url>
+    <loc>https://pixepoly.com/minecraft/galleria/</loc>
   </url>
   ```
 

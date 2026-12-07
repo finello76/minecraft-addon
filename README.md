@@ -410,6 +410,12 @@ Altre regole:
 - La nave è tutto quello che è attaccato al timone, dalla linea di galleggiamento in su (al massimo 4000 blocchi). Il
   fondale, le alghe e i pali del molo non vengono presi; se la nave tocca il molo o una casa, staccala di un blocco.
 - Deve toccare l'acqua per salpare. Dove c'era la nave torna il mare.
+- **La stiva resta asciutta**: se la chiglia va sotto il pelo dell'acqua, lo spazio chiuso dentro lo scafo viaggia con la
+  nave; mentre navighi il mare non si vede dentro e quando ormeggi la stiva e' asciutta (una nave costruita gia'
+  allagata si asciuga la prima volta che salpi e ormeggi). Se c'e' un buco nei fianchi sotto il pelo dell'acqua, entra
+  l'acqua.
+- **Alberi e pennoni si collegano** in orizzontale, come le staccionate: il pennone si attacca all'albero maestro e i
+  pennoni incrociati si uniscono.
 - Naviga solo dove sotto lo scafo c'è acqua: non si arena sulla spiaggia e si ferma contro i blocchi. Mentre naviga
   dondola piano sulle onde e fa gli spruzzi.
 - Come in macchina, gli amici seduti sui **sedili** possono viaggiare come passeggeri.
@@ -419,9 +425,11 @@ Altre regole:
 Un'amica come Gattodoro: l'**Uovo generatore della Scimmietta** (nella scheda di Gattodoro e in quella delle navi) la
 fa nascere gia' tua amica.
 
-- Ti segue dappertutto (ma non mentre navighi: ti aspetta a terra). **Clic destro**: si siede e aspetta, un altro clic e
-  riparte.
-- **Si arrampica su qualsiasi blocco**, come i ragni: muri, alberi della nave, sartiame. Ogni tanto, per gioco, va in
+- Ti segue dappertutto. **Clic destro**: si siede e aspetta, un altro clic e riparte.
+- **Naviga con te**: quando salpi, le tue scimmiette li' vicino salgono a bordo e stanno sedute in cima agli alberi o sui
+  pennoni (quelle a cui hai detto di sedersi restano ad aspettarti a terra). Quando ormeggi restano un po' lassu', poi
+  scendono arrampicandosi.
+- **Si arrampica su qualsiasi blocco**, come i ragni: muri, alberi della nave, sartiame. Ogni tanto (non troppo spesso), per gioco, va in
   cima all'albero o sul pennone piu' alto li' vicino e resta un po' lassu' a guardare il mare.
 - Non si fa mai male cadendo. Mangia **mele, bacche e fette di anguria** (le curano; con due scimmiette piene nasce un
   cucciolo).

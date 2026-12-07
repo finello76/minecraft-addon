@@ -43,6 +43,12 @@ public class AutomobileRenderer extends EntityRenderer<Automobile, AutomobileRen
 	private static final float CENTRO_RUOTA = 10.0F / 16.0F;
 	private static final Vector3f CENTRO_VOLANTE = new Vector3f(8.0F / 16.0F, 18.0F / 16.0F, 3.0F / 16.0F);
 
+	/** Per le navi: un cubo invisibile che nasconde il mare dentro lo scafo (come la "toppa" delle barche di Minecraft). */
+	public static final net.minecraft.client.model.geom.ModelLayerLocation MASCHERA = new net.minecraft.client.model.geom.ModelLayerLocation(
+		it.finello76.minecraft.addon.SuperPistoni.id("nave_maschera_acqua"), "main");
+	private static final net.minecraft.resources.Identifier TEXTURE_MASCHERA = it.finello76.minecraft.addon.SuperPistoni.id("textures/block/nave_scafo_legno.png");
+	private final net.minecraft.client.model.Model.Simple maschera;
+
 	private final BlockModelResolver risolutore;
 	/** Un modello pronto per ogni stato di blocco (le macchine usano quasi sempre gli stessi blocchi). */
 	private final Map<BlockState, BlockModelRenderState> modelli = new HashMap<>();
@@ -50,6 +56,7 @@ public class AutomobileRenderer extends EntityRenderer<Automobile, AutomobileRen
 	public AutomobileRenderer(final EntityRendererProvider.Context context) {
 		super(context);
 		this.risolutore = context.getBlockModelResolver();
+		this.maschera = new net.minecraft.client.model.Model.Simple(context.bakeLayer(MASCHERA), t -> net.minecraft.client.renderer.rendertype.RenderTypes.waterMask());
 		this.shadowRadius = 0.0F;
 	}
 
@@ -62,10 +69,21 @@ public class AutomobileRenderer extends EntityRenderer<Automobile, AutomobileRen
 		public float rollio;
 		public float beccheggio;
 		public float onda;
+		/** Le caselle della nave dove nascondere il mare {x, y, z}. */
+		public java.util.List<float[]> maschera = java.util.List.of();
 	}
 
 	/** Un blocco da disegnare: {@code gira} 0 = fermo, 1 = ruota che rotola, 2 = volante che sterza. */
 	public record Pezzo(BlockModelRenderState modello, float x, int y, float z, int luce, int gira) {
+	}
+
+	/** Il cubo della maschera: un blocco intero, un pelo piu' alto (l'acqua non spunta quando la nave dondola). */
+	public static net.minecraft.client.model.geom.builders.LayerDefinition createMaschera() {
+		net.minecraft.client.model.geom.builders.MeshDefinition mesh = new net.minecraft.client.model.geom.builders.MeshDefinition();
+		mesh.getRoot().addOrReplaceChild("maschera",
+			net.minecraft.client.model.geom.builders.CubeListBuilder.create().addBox(0.0F, 0.0F, 0.0F, 16.0F, 17.0F, 16.0F),
+			net.minecraft.client.model.geom.PartPose.ZERO);
+		return net.minecraft.client.model.geom.builders.LayerDefinition.create(mesh, 0, 0);
 	}
 
 	@Override
@@ -83,10 +101,12 @@ public class AutomobileRenderer extends EntityRenderer<Automobile, AutomobileRen
 			stato.rollio = nave.rollio(partialTicks);
 			stato.beccheggio = nave.beccheggio(partialTicks);
 			stato.onda = nave.onda(partialTicks);
+			stato.maschera = nave.maschera();
 		} else {
 			stato.rollio = 0.0F;
 			stato.beccheggio = 0.0F;
 			stato.onda = 0.0F;
+			stato.maschera = java.util.List.of();
 		}
 		stato.pezzi.clear();
 
@@ -143,6 +163,12 @@ public class AutomobileRenderer extends EntityRenderer<Automobile, AutomobileRen
 				poseStack.translate(-CENTRO_VOLANTE.x, -CENTRO_VOLANTE.y, -CENTRO_VOLANTE.z);
 			}
 			pezzo.modello().submit(poseStack, collector, pezzo.luce(), OverlayTexture.NO_OVERLAY, stato.outlineColor);
+			poseStack.popPose();
+		}
+		for (float[] casella : stato.maschera) {
+			poseStack.pushPose();
+			poseStack.translate(casella[0] - 0.5F, casella[1], casella[2] - 0.5F);
+			collector.submitModel(this.maschera, net.minecraft.util.Unit.INSTANCE, poseStack, TEXTURE_MASCHERA, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);
 			poseStack.popPose();
 		}
 		poseStack.popPose();
