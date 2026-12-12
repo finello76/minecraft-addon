@@ -2,6 +2,11 @@
   "replace": false,
   "values": [
     "superpistoni:cubo_galleggiante",
+    "superpistoni:cubo_volante",
+    "superpistoni:cubo_volante_rosso",
+    "superpistoni:cubo_volante_blu",
+    "superpistoni:cubo_volante_bianco",
+    "superpistoni:cubo_volante_nero",
     "superpistoni:cubo_galleggiante_rosso",
     "superpistoni:cubo_galleggiante_blu",
     "superpistoni:cubo_galleggiante_bianco",

@@ -85,7 +85,7 @@ public class NaveGameTests {
 	/** Tutti i pezzi hanno l'oggetto e la ricetta; lo scafo si piazza sull'acqua; il legno si rompe con l'ascia. */
 	@GameTest
 	public void registrati(final GameTestHelper h) {
-		h.assertTrue(ModNave.PEZZI.size() == 28, "pezzi: " + ModNave.PEZZI.size());
+		h.assertTrue(ModNave.PEZZI.size() == 33, "pezzi: " + ModNave.PEZZI.size());
 		for (Block b : ModNave.PEZZI) {
 			h.assertTrue(b.asItem() != Items.AIR, "manca l'oggetto di " + b);
 			String nome = BuiltInRegistries.BLOCK.getKey(b).getPath();
@@ -94,6 +94,10 @@ public class NaveGameTests {
 		}
 		for (Block b : ModNave.SCAFO) {
 			h.assertTrue(b.asItem() instanceof GalleggianteItem, "lo scafo deve piazzarsi sull'acqua: " + b);
+			h.assertTrue(b.defaultBlockState().is(BlockTags.MINEABLE_WITH_AXE), "non si rompe con l'ascia: " + b);
+		}
+		for (Block b : ModNave.VOLANTI) {
+			h.assertTrue(b.asItem() instanceof it.finello76.minecraft.addon.nave.VolanteItem, "il cubo volante deve piazzarsi nel vuoto: " + b);
 			h.assertTrue(b.defaultBlockState().is(BlockTags.MINEABLE_WITH_AXE), "non si rompe con l'ascia: " + b);
 		}
 		h.assertTrue(ModNave.SARTIAME.defaultBlockState().is(BlockTags.CLIMBABLE), "sul sartiame ci si deve arrampicare");
@@ -113,6 +117,68 @@ public class NaveGameTests {
 		h.assertBlockPresent(ModNave.CUBO_GALLEGGIANTE, new BlockPos(2, 2, 2));
 		h.assertBlockPresent(Blocks.WATER, new BlockPos(2, 1, 2));
 		h.succeed();
+	}
+
+	/** Clic destro nel vuoto: il cubo volante compare in aria davanti al giocatore, 3 blocchi dagli occhi. */
+	@GameTest
+	public void cuboVolanteSiPiazzaInAria(final GameTestHelper h) {
+		Player p = h.makeMockPlayer(GameType.SURVIVAL);
+		p.snapTo(h.absoluteVec(new Vec3(2.5, 2.0, 2.5)), 0.0F, 0.0F); // guarda a sud, dritto davanti a se'
+		p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModNave.CUBO_VOLANTE, 64));
+		InteractionResult r = p.getItemInHand(InteractionHand.MAIN_HAND).use(h.getLevel(), p, InteractionHand.MAIN_HAND);
+		h.assertTrue(r.consumesAction(), "il clic nel vuoto non ha fatto niente: " + r);
+		h.assertBlockPresent(ModNave.CUBO_VOLANTE, new BlockPos(2, 3, 5));
+		h.succeed();
+	}
+
+	/**
+	 * Il galeone volante: una barchetta di cubi volanti costruita in aria (niente acqua) salpa lo stesso, resta sospesa
+	 * senza cadere, puo' salire ma non entrare nel pavimento; senza capitano si riormeggia in aria, dov'e' arrivata.
+	 */
+	@GameTest(maxTicks = 60)
+	public void galeoneVolante(final GameTestHelper h) {
+		for (int x = 0; x < 8; x++) {
+			for (int z = 0; z < 8; z++) {
+				h.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
+			}
+		}
+		for (int x = 3; x <= 4; x++) {
+			for (int z = 2; z <= 5; z++) {
+				h.setBlock(new BlockPos(x, 3, z), z == 2 ? ModNave.CUBO_GALLEGGIANTE : ModNave.CUBO_VOLANTE);
+			}
+		}
+		h.setBlock(TIMONE.atY(4), ModNave.TIMONE.defaultBlockState().setValue(PezzoNaveBlock.FACING, Direction.NORTH));
+		h.setBlock(new BlockPos(4, 4, 4), ModNave.ALBERO.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y));
+		h.setBlock(new BlockPos(4, 5, 3), ModNave.VELE.getFirst().defaultBlockState().setValue(PezzoNaveBlock.FACING, Direction.SOUTH));
+		h.setBlock(new BlockPos(4, 5, 4), ModNave.ALBERO.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y));
+		h.setBlock(new BlockPos(4, 4, 5), ModNave.CANNONE.defaultBlockState().setValue(PezzoNaveBlock.FACING, Direction.EAST));
+
+		Nave nave = Varo.vara(h.getLevel(), h.absolutePos(TIMONE.atY(4)), null);
+		h.assertTrue(nave != null, "il galeone volante non e' salpato");
+		h.assertTrue(nave.volante(), "doveva essere volante");
+		h.assertTrue(nave.getCarrozzeria().pezzi().size() == 13, "pezzi: " + nave.getCarrozzeria().pezzi().size());
+		h.assertTrue(Math.abs(nave.getY() - h.absolutePos(new BlockPos(0, 3, 0)).getY()) < 0.01, "y=" + nave.getY());
+		h.assertBlockPresent(Blocks.AIR, new BlockPos(3, 3, 3)); // niente acqua al suo posto
+		h.assertTrue(nave.puoAndare(new Vec3(0.0, 2.0, 0.0)), "in cielo doveva poter salire"); // (a y=8 c'e' il soffitto della prova)
+		h.assertTrue(nave.puoAndare(new Vec3(0.0, -2.0, 1.0)), "doveva poter scendere fin sopra il pavimento");
+		h.assertTrue(!nave.puoAndare(new Vec3(0.0, -3.0, 0.0)), "non doveva entrare nel pavimento");
+
+		nave.setPos(nave.position().add(0.0, 2.0, 1.0));
+		double y = nave.getY();
+		h.runAfterDelay(1, () -> h.assertTrue(nave.isRemoved() || Math.abs(nave.getY() - y) < 1.0E-6, "il galeone doveva restare sospeso"));
+		h.runAfterDelay(3, () -> {
+			h.assertTrue(nave.isRemoved(), "senza capitano il galeone doveva ormeggiarsi");
+			for (int x = 3; x <= 4; x++) {
+				for (int z = 4; z <= 6; z++) {
+					h.assertBlockPresent(ModNave.CUBO_VOLANTE, new BlockPos(x, 5, z));
+				}
+			}
+			h.assertBlockPresent(ModNave.CUBO_GALLEGGIANTE, new BlockPos(3, 5, 3));
+			h.assertBlockPresent(ModNave.TIMONE, new BlockPos(3, 6, 4));
+			h.assertBlockPresent(ModNave.CANNONE, new BlockPos(4, 6, 6));
+			h.assertEntityNotPresent(EntityTypes.ITEM);
+			h.succeed();
+		});
 	}
 
 	/**

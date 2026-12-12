@@ -101,7 +101,9 @@ public final class Varo {
 			return errore(level, timone, player, "nave.troppo_grande");
 		}
 		int superficie = superficie(level, blocchi);
-		if (superficie == Integer.MIN_VALUE) {
+		// con un cubo volante la nave vola: puo' salpare anche dal cielo o da terra
+		boolean volante = blocchi.stream().anyMatch(pos -> ModNave.eVolante(level.getBlockState(pos)));
+		if (superficie == Integer.MIN_VALUE && !volante) {
 			return errore(level, timone, player, "nave.non_in_acqua");
 		}
 
@@ -132,7 +134,7 @@ public final class Varo {
 		}
 		// la stiva: lo spazio chiuso dentro lo scafo sotto il pelo dell'acqua viaggia con la nave come aria,
 		// cosi' quando la nave ormeggia la stiva resta asciutta
-		Set<BlockPos> stiva = stiva(level, blocchi, galleggiamento, superficie);
+		Set<BlockPos> stiva = superficie == Integer.MIN_VALUE ? Set.of() : stiva(level, blocchi, galleggiamento, superficie);
 		ordinati.addAll(stiva);
 		List<Carrozzeria.Pezzo> pezzi = new ArrayList<>(ordinati.size());
 		List<CompoundTag> dati = new ArrayList<>(ordinati.size());

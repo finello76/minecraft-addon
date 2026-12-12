@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": { "C": "superpistoni:cubo_galleggiante", "P": "minecraft:feather" },
+  "pattern": [
+    "CCC",
+    "CPC",
+    "CCC"
+  ],
+  "result": {
+    "count": 8,
+    "id": "superpistoni:cubo_volante"
+  }
+}

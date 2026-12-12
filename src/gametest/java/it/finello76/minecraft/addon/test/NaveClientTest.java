@@ -336,7 +336,7 @@ public class NaveClientTest implements FabricClientGameTest {
 	}
 
 	/** Un galeone lungo 21 (z da -10 a 10) e largo 7, che guarda a sud. */
-	private static void galeone(final ServerLevel level, final BlockPos o) {
+	static void galeone(final ServerLevel level, final BlockPos o) {
 		Block legno = ModNave.SCAFO.get(0);
 		Block rosso = ModNave.SCAFO.get(3);
 		Block blu = ModNave.SCAFO.get(6);
@@ -484,7 +484,7 @@ public class NaveClientTest implements FabricClientGameTest {
 		level.setBlock(pos, stato, FLAGS);
 	}
 
-	private static void shot(final ClientGameTestContext context, final TestSingleplayerContext sp, final Vec3 eye, final Vec3 target, final String name) {
+	static void shot(final ClientGameTestContext context, final TestSingleplayerContext sp, final Vec3 eye, final Vec3 target, final String name) {
 		double dx = target.x - eye.x;
 		double dy = target.y - eye.y;
 		double dz = target.z - eye.z;
@@ -502,7 +502,7 @@ public class NaveClientTest implements FabricClientGameTest {
 	}
 
 	/** Scatta e copia subito la foto in anteprime/ (la cartella degli screenshot si svuota a ogni giro di test). */
-	private static void foto(final ClientGameTestContext context, final String name) {
+	static void foto(final ClientGameTestContext context, final String name) {
 		java.nio.file.Path foto = context.takeScreenshot(name);
 		try {
 			java.nio.file.Path anteprime = java.nio.file.Path.of("").toAbsolutePath().resolve("../../../anteprime").normalize();

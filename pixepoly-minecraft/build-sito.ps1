@@ -1,124 +1,275 @@
-﻿# Genera le pagine HTML di pixepoly.com/minecraft/ nella cartella pixepoly-minecraft\sito\:
-#   sito/minecraft/index.html            la pagina principale (tutti gli oggetti, galleria, installazione, domande)
-#   sito/minecraft/galleria/index.html   tutte le foto, divise per sezione, con visore a schermo intero
-#   sito/minecraft/img/                  icone e foto (le foto le prepara make-galleria.ps1)
-#   sito/minecraft/download/             gli zip (li prepara make-zip.ps1)
-#   sito/img/og/minecraft.png            immagine per i social
-# Basta copiare il contenuto di sito\ nella radice di pixepoly.com.
+﻿# Genera le pagine HTML di pixepoly.com/minecraft/ in italiano e in inglese, nella cartella pixepoly-minecraft\sito\:
+#   sito/minecraft/index.html               pagina principale (IT)    sito/en/minecraft/index.html             (EN)
+#   sito/minecraft/galleria/index.html      galleria (IT)             sito/en/minecraft/galleria/index.html    (EN)
+#   sito/minecraft/img/                     icone e foto (le foto le prepara make-galleria.ps1)
+#   sito/minecraft/download/                gli zip (li prepara make-zip.ps1)
+#   sito/img/og/minecraft.png               immagine per i social
+# Stile "Banco modulare": fondo grigio chiaro, pannelli bianchi arrotondati, un solo accento arancio,
+# ogni sezione e' un modulo con la sua linguetta (MOD 01/07). Caratteri: Inter ospitato su pixepoly.com (/fonts/fonts.css).
+# Le pagine usano indirizzi assoluti (/minecraft/img/...), quindi funzionano dalla radice del sito.
 # Uso:  powershell -ExecutionPolicy Bypass -File pixepoly-minecraft\build-sito.ps1
 $ErrorActionPreference = 'Stop'
 $here = $PSScriptRoot
+$root = Split-Path -Parent $here
 $sito = Join-Path $here 'sito'
 $mc = Join-Path $sito 'minecraft'
-foreach ($d in "$mc\img", "$mc\galleria", "$mc\download", "$sito\img\og") { New-Item -ItemType Directory -Force $d | Out-Null }
+foreach ($d in "$mc\img", "$mc\galleria", "$mc\download", "$sito\en\minecraft\galleria", "$sito\img\og") { New-Item -ItemType Directory -Force $d | Out-Null }
 Copy-Item "$here\icone\atlas.png" "$mc\img\icone.png" -Force
 Copy-Item "$here\minecraft-og.png" "$sito\img\og\minecraft.png" -Force
 if (Test-Path "$here\download") { Copy-Item "$here\download\*.zip" "$mc\download\" -Force }
 
 $oggetti = Get-Content "$here\icone\oggetti.json" -Raw -Encoding UTF8 | ConvertFrom-Json
 $foto = Get-Content "$here\galleria.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+$atlante = Get-Content "$here\icone\atlas.json" -Raw -Encoding UTF8 | ConvertFrom-Json
 function E($s) { return [System.Net.WebUtility]::HtmlEncode([string]$s) }
 
-$CAFFE = '/dona/'
+# nomi inglesi degli oggetti, dai file en_us.json dei mod
+$res = @{ superpistoni = 'src'; arredamento = 'arredamento\src'; asfalto = 'asfalto\src'; cubodeltempo = 'cubo-del-tempo\src'; lastreverticali = 'lastre-verticali\src'; nuvole = 'nuvole\src'; persiane = 'persiane\src' }
+$en = @{}
+foreach ($ns in $res.Keys) {
+  $j = Get-Content "$root\$($res[$ns])\main\resources\assets\$ns\lang\en_us.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+  foreach ($p in $j.PSObject.Properties) { $en[$p.Name] = $p.Value }
+}
+$nomeEn = @{}
+foreach ($p in $atlante.PSObject.Properties) {
+  $ns, $id = $p.Name.Split(':')
+  $n = $en["item.$ns.$id"]; if (-not $n) { $n = $en["block.$ns.$id"] }
+  if (-not $n) { $n = $p.Value.name }
+  $n = $n -replace ' Spawn Egg$', ' egg' -replace ' Vertical Slab$', ''
+  $nomeEn[[int]$p.Value.i] = $n
+}
+
 $GITHUB = 'https://github.com/finello76/minecraft-addon'
 $README = "$GITHUB#readme"
 function Doc($cartella) { return "$GITHUB/blob/master/$cartella/README.md" }
-# istruzioni di ogni sezione: [testo, link] ai README su GitHub (le ancore sono i titoli del README principale)
-$istruzioni = @{
-  redstone    = @(@('Super pistoni', "$GITHUB#super-pistoni"), @('Ascensore a piani', "$GITHUB#ascensore-a-piani"))
-  mezzi       = @(@('Automobili', "$GITHUB#automobili"), @('Navi e galeoni', "$GITHUB#navi-e-galeoni"))
-  gadget      = @(@('Gadget dello zainetto', "$GITHUB#i-gadget-dello-zainetto"), @('Cubo Casa', "$GITHUB#cubo-casa-per-costruire-le-citt%C3%A0"), @('Cubo Castello', "$GITHUB#cubo-castello"), @('Cubo del Tempo', (Doc 'cubo-del-tempo')))
-  amici       = @(@('Gattodoro', "$GITHUB#gattodoro-il-gatto-amico"), @('Coniglio Magichino', "$GITHUB#coniglio-magichino"), @('Scimmietta', "$GITHUB#la-scimmietta-amica-dei-marinai"))
-  abitanti    = @(@('Persone e bambini', "$GITHUB#persone-e-bambini"), @('Babbo Natale', "$GITHUB#babbo-natale-gli-elfi-le-renne-e-la-slitta"))
-  costruzioni = @(@('Asfalto e cartelli', (Doc 'asfalto')), @('Nuvole e colonne', (Doc 'nuvole')), @('Lastre verticali', (Doc 'lastre-verticali')))
-  casa        = @(@('Arredamento', (Doc 'arredamento')), @('Persiane', (Doc 'persiane')))
-}
-$svgLibro = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>'
-$svgCodice = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>'
+$A = '/minecraft/'   # radice delle immagini e degli zip (comune alle due lingue)
+
+# testo nella lingua della pagina: T 'italiano' 'english'
+$script:L = 'it'
+function T($it, $en) { if ($script:L -eq 'en') { return $en } else { return $it } }
+
 $sezioni = @(
-  @{ id='redstone'; nome='Redstone'; zip='pixepoly-minecraft-redstone.zip'; desc='Pistoni che spingono da più lati, super colla che muove 64 blocchi e un ascensore vero con i piani.' },
-  @{ id='mezzi'; nome='Mezzi'; zip='pixepoly-minecraft-mezzi.zip'; desc='Costruisci l’’auto o il galeone blocco per blocco, poi sali al volante o al timone e parti.' },
-  @{ id='gadget'; nome='Gadget'; zip='pixepoly-minecraft-gadget.zip'; desc='Lo zainetto di Gattodoro, i cubi che costruiscono case e castelli, e il tempo che cambia con un clic.' },
-  @{ id='amici'; nome='Amici'; zip='pixepoly-minecraft-amici.zip'; desc='Gattodoro, il Coniglio Magichino e la Scimmietta: ti seguono, parlano e si colorano.' },
-  @{ id='abitanti'; nome='Abitanti'; zip='pixepoly-minecraft-abitanti.zip'; desc='Persone e bambini tutti diversi. E a Natale arrivano Babbo Natale, gli elfi, le renne e la slitta.' },
-  @{ id='costruzioni'; nome='Costruzioni'; zip='pixepoly-minecraft-costruzioni.zip'; desc='Strade con le righe, cartelli e lampioni, nuvole sospese, colonne greche e 101 lastre in piedi.' },
-  @{ id='casa'; nome='Casa'; zip='pixepoly-minecraft-casa.zip'; desc='Mobili che funzionano, luci con l’’interruttore, lavatrice e vestiti, giocattoli, regali e persiane.' }
+  @{ id='redstone'; it='Redstone'; en='Redstone'; zip='pixepoly-minecraft-redstone.zip'; foto='pistoni_vetrina_accesi'
+     dit='Pistoni che spingono da più lati, super colla che muove 64 blocchi e un ascensore vero con i piani.'
+     den='Pistons that push from several sides, a super glue that moves 64 blocks and a real elevator with floors.' },
+  @{ id='mezzi'; it='Mezzi'; en='Vehicles'; zip='pixepoly-minecraft-mezzi.zip'; foto='auto_c_sportelli_aperti'
+     dit='Costruisci l’’auto o il galeone blocco per blocco, poi sali al volante o al timone e parti.'
+     den='Build your car or your galleon block by block, then take the wheel or the helm and go.' },
+  @{ id='gadget'; it='Gadget'; en='Gadgets'; zip='pixepoly-minecraft-gadget.zip'; foto='cubocasa_e_dentro_villetta'
+     dit='Lo zainetto di Gattodoro, i cubi che costruiscono case e castelli, e il tempo che cambia con un clic.'
+     den='Gattodoro’’s backpack, cubes that build houses and castles, and weather that changes with a click.' },
+  @{ id='amici'; it='Amici'; en='Friends'; zip='pixepoly-minecraft-amici.zip'; foto='rotellino_b_primo_piano'; mezzo=$true
+     dit='Gattodoro, il Coniglio Magichino e la Scimmietta: ti seguono, parlano e si colorano.'
+     den='Gattodoro, the Magic Bunny and the Little Monkey: they follow you, talk and can be dyed.' },
+  @{ id='abitanti'; it='Abitanti'; en='People'; zip='pixepoly-minecraft-abitanti.zip'; foto='natale_c_renne'; mezzo=$true
+     dit='Persone e bambini tutti diversi. E a Natale arrivano Babbo Natale, gli elfi, le renne e la slitta.'
+     den='People and children, all different. And at Christmas come Santa Claus, the elves, the reindeer and the sleigh.' },
+  @{ id='costruzioni'; it='Costruzioni'; en='Building'; zip='pixepoly-minecraft-costruzioni.zip'; foto='asfalto_d_cartelli'
+     dit='Strade con le righe, cartelli e lampioni, nuvole sospese, colonne greche e 101 lastre in piedi.'
+     den='Roads with lines, signs and street lamps, floating clouds, Greek columns and 101 standing slabs.' },
+  @{ id='casa'; it='Casa'; en='Home'; zip='pixepoly-minecraft-casa.zip'; foto='arredamento_q_lavatrice_da_vicino'
+     dit='Mobili che funzionano, luci con l’’interruttore, lavatrice e vestiti, giocattoli, regali e persiane.'
+     den='Furniture that works, lights with a switch, a washing machine and clothes, toys, gifts and shutters.' }
 )
+$gruppiEn = @{
+  'Pistoni' = 'Pistons'; 'Ascensore a piani' = 'Elevator with floors'; 'Automobili' = 'Cars'; 'Navi e galeoni' = 'Ships and galleons'
+  'Dallo zainetto di Gattodoro' = 'From Gattodoro’’s backpack'; 'Cubi costruttori' = 'Builder cubes'; 'Tempo' = 'Weather and time'
+  'Amici' = 'Friends'; 'Persone' = 'People'; 'Natale' = 'Christmas'; 'Strade' = 'Roads'; 'Nuvole e colonne greche' = 'Clouds and Greek columns'
+  '101 lastre verticali' = '101 vertical slabs'; 'Mobili' = 'Furniture'; 'Luci' = 'Lights'; 'Cucina e bagno' = 'Kitchen and bathroom'
+  'Vestiti da indossare' = 'Clothes to wear'; 'Regali e giocattoli' = 'Gifts and toys'; 'Persiane' = 'Shutters'
+}
+# istruzioni di ogni sezione: [italiano, inglese, link al README su GitHub]
+$istruzioni = @{
+  redstone    = @(@('Super pistoni','Super pistons',"$GITHUB#super-pistoni"), @('Ascensore a piani','Elevator with floors',"$GITHUB#ascensore-a-piani"))
+  mezzi       = @(@('Automobili','Cars',"$GITHUB#automobili"), @('Navi e galeoni','Ships and galleons',"$GITHUB#navi-e-galeoni"))
+  gadget      = @(@('Gadget dello zainetto','Backpack gadgets',"$GITHUB#i-gadget-dello-zainetto"), @('Cubo Casa','House Cube',"$GITHUB#cubo-casa-per-costruire-le-citt%C3%A0"), @('Cubo Castello','Castle Cube',"$GITHUB#cubo-castello"), @('Cubo del Tempo','Weather Cube',(Doc 'cubo-del-tempo')))
+  amici       = @(@('Gattodoro','Gattodoro',"$GITHUB#gattodoro-il-gatto-amico"), @('Coniglio Magichino','Magic Bunny',"$GITHUB#coniglio-magichino"), @('Scimmietta','Little Monkey',"$GITHUB#la-scimmietta-amica-dei-marinai"))
+  abitanti    = @(@('Persone e bambini','People and children',"$GITHUB#persone-e-bambini"), @('Babbo Natale','Santa Claus',"$GITHUB#babbo-natale-gli-elfi-le-renne-e-la-slitta"))
+  costruzioni = @(@('Asfalto e cartelli','Asphalt and signs',(Doc 'asfalto')), @('Nuvole e colonne','Clouds and columns',(Doc 'nuvole')), @('Lastre verticali','Vertical slabs',(Doc 'lastre-verticali')))
+  casa        = @(@('Arredamento','Furniture',(Doc 'arredamento')), @('Persiane','Shutters',(Doc 'persiane')))
+}
+# didascalie inglesi della galleria
+$labEn = @{ 'Ascensore'='Elevator'; 'Super pistoni'='Super pistons'; 'Automobili'='Cars'; 'Navi'='Ships'; 'Cubo Casa'='House Cube'; 'Cubo Castello'='Castle Cube'; 'Cubo del Giorno'='Day Cube'; 'Gattodoro'='Gattodoro'; 'Coniglio Magichino'='Magic Bunny'; 'Natale'='Christmas'; 'Persone'='People'; 'Lastre verticali'='Vertical slabs'; 'Nuvole'='Clouds'; 'Strade'='Roads'; 'Arredamento'='Furniture'; 'Persiane'='Shutters' }
+$didEn = @{
+  ascensore_h_secondo_piano = 'The cabin has reached the second floor'; ascensore_g_in_salita = 'The cabin going up'; ascensore_d_cabina_completa = 'The complete cabin in the glass shaft'; ascensore_j_in_discesa_da_dentro = 'Going down, seen from inside the cabin'
+  pistoni_vetrina_accesi = 'All the super pistons powered'
+  auto_c_sportelli_aperti = 'With the doors open'; auto_e_curva = 'Taking a bend'; auto_a_parcheggiata = 'Parked'; auto_d_al_volante = 'At the wheel'
+  nave_a_galeone = 'The galleon'; nave_b_fianco = 'The galleon from the side'; nave_k_scimmia_sul_pennone = 'The Little Monkey up on the yard'; nave_c_poppa = 'The stern'
+  cubocasa_b_via_sinistra = 'The street, left side'; cubocasa_d_villetta = 'The cottage'; cubocasa_e_dentro_villetta = 'Inside the cottage'; cubocasa_f_sopra_moderna = 'The modern house from above'
+  cubocastello_b_carcassonne = 'Carcassonne, second view'; cubocastello_b_bodiam = 'Bodiam, second view'; cubocastello_c_fenis = 'Fénis, third view'; cubocastello_d_bodiam_scala = 'Bodiam, the staircase'
+  cubodelgiorno_a_prima_tramonto = 'Before sunset'; cubodelgiorno_b_giorno = 'The sun stays at noon'; cubodelgiorno_c_notte = 'Always midnight'; cubodelgiorno_e_dopo_tramonto = 'After sunset'
+  rotellino_f_portali = 'The Who-Knows-Where portals'; rotellino_g_cappello = 'The propeller cap'; rotellino_b_primo_piano = 'Close-up'; rotellino_a_gruppo = 'Gattodoro waves to the friends'
+  coniglio_b_primo_piano = 'Close-up'; coniglio_f_cappello = 'The magic hat'; coniglio_e_sorpresa = 'A surprise from the hat'; coniglio_d_magia = 'A magic trick'
+  natale_b_babbo_ed_elfo = 'Santa Claus and an elf'; natale_c_renne = 'The reindeer'; natale_d_regali = 'The presents'; natale_f_in_volo_di_fianco = 'Flying, from the side'
+  persona_e_bambini = 'The children'; persona_b_vicino = 'Up close'; persona_c_vicino = 'Up close again'; persona_a_fila = 'All different'
+  lastreverticali_a_muro = 'A wall of slabs'; lastreverticali_b_muro_di_lato = 'The wall from the side'; lastreverticali_c_stanzetta = 'A small room'; lastreverticali_d_stanzetta_retro = 'The small room from behind'
+  nuvole_d_tempio = 'The Greek temple'; nuvole_e_colonne = 'The columns'; nuvole_f_castello = 'A castle in the clouds'; nuvole_c_isola = 'An island in the sky'
+  asfalto_d_cartelli = 'The signs'; asfalto_b_al_volante = 'Driving on the road'; asfalto_a_incrocio = 'A crossroads'; asfalto_f_notte = 'Street lamps on at night'
+  arredamento_a_cucina = 'The kitchen'; arredamento_q_lavatrice_da_vicino = 'The washing machine up close'; arredamento_u_giocattoli = 'The toys'; arredamento_m_fornello = 'The stove'
+  persiane_c_vicino_chiuse = 'Closed, up close'; persiane_d_vicino_aperte = 'Open, up close'; persiane_e_da_dentro = 'From inside the house'; persiane_a_facciata = 'A façade'
+}
+function Lab($f) { if ($script:L -eq 'en' -and $labEn[$f.lab]) { return $labEn[$f.lab] } else { return $f.lab } }
+function Did($f) { if ($script:L -eq 'en' -and $didEn[$f.file]) { return $didEn[$f.file] } else { return $f.did } }
+
 function Peso($zip) {
   $p = Join-Path "$here\download" $zip
-  if (Test-Path $p) { return ('{0:N1} MB' -f ((Get-Item $p).Length / 1MB)).Replace('.', ',') } else { return '' }
+  if (-not (Test-Path $p)) { return '' }
+  $s = '{0:N1} MB' -f ((Get-Item $p).Length / 1MB)
+  if ($script:L -eq 'en') { return $s.Replace(',', '.') } else { return $s.Replace('.', ',') }
 }
-$totale = 0; foreach ($s in $sezioni) { foreach ($g in $oggetti.($s.id)) { $totale += @($g.o).Count } }
+$totale = 0; foreach ($s in $sezioni) { $n = 0; foreach ($g in $oggetti.($s.id)) { $n += @($g.o).Count }; $s.n = $n; $totale += $n }
 $nFoto = @($foto).Count
 
-$svgGiu = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>'
-$svgCaffe = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M7 2v2M11 2v2M15 2v2"/></svg>'
+$svgGiu = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>'
+$svgCaffe = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M17 9h2a3 3 0 0 1 0 6h-2"/><path d="M3 9h14v7a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M7 2v3M11 2v3M15 2v3"/></svg>'
+$svgDoc = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 13h7M9 17h7"/></svg>'
+$svgCodice = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>'
+$svgFreccia = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></svg>'
 
-# --- stile comune ---------------------------------------------------------------------------
+# --- stile comune: PC prima, poi tablet (<= 960 px) e telefono (<= 600 px) -----------------------
 $css = @'
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:#101216;color:#E9ECF1;font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-a{color:#8BE06A}a:hover{color:#B5F09C}
-h1,h2,h3{line-height:1.1;margin:0}
-.wrap{max-width:1240px;margin:0 auto;padding-left:24px;padding-right:24px}
-.pixel{font-family:"Press Start 2P",ui-monospace,Consolas,monospace;letter-spacing:.02em;text-transform:uppercase;line-height:1.4}
-.doc{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#8BE06A;font-weight:600;font-size:15px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;font-weight:600;text-decoration:none;border:0;cursor:pointer;transition:transform .08s}
-.btn:hover{transform:translate(-2px,-2px)}
-.verde{background:#6FD34B;color:#0E1A09;box-shadow:4px 4px 0 #000}.verde:hover{color:#0E1A09}
-.giallo{background:#FFC24B;color:#1A1206;box-shadow:4px 4px 0 #000}.giallo:hover{color:#1A1206}
-.bordo{color:#E9ECF1;border:2px solid #3A404C}.bordo:hover{color:#fff}
-header.top{position:sticky;top:0;z-index:10;background:rgba(16,18,22,.95);border-bottom:1px solid #23272F}
-header.top .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#E9ECF1;font-weight:700;font-size:20px}.logo:hover{color:#fff}
-.logo i{display:grid;grid-template-columns:repeat(3,7px);gap:2px}.logo i b{height:7px;background:#8B5A2B}.logo i b:nth-child(-n+3){background:#6FD34B}
-.logo span{color:#8A93A3}
-nav.menu{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;font-size:15px}
-nav.menu a:not(.btn){color:#C4CAD4;text-decoration:none;padding:10px 0}nav.menu a:not(.btn):hover{color:#fff}
-.scatola{background:#15181E;border:2px solid #000;box-shadow:6px 6px 0 #000}
-.ico{flex:none;width:48px;height:48px;background:url(IMG/icone.png) no-repeat;background-size:768px 768px;image-rendering:pixelated}
-footer{border-top:1px solid #23272F;margin-top:24px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;padding-top:24px;padding-bottom:24px;font-size:14px;color:#8A93A3}
-.foto{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;list-style:none;margin:0;padding:0}
-.foto a{display:block;background:#1A1D24;border:2px solid #000;box-shadow:4px 4px 0 #000;text-decoration:none;transition:transform .1s}
-.foto a:hover{transform:translateY(-3px)}
-.foto img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-bottom:2px solid #000;background:#1A1D24}
-.foto span{display:block;padding:8px 12px 10px;font-size:14px;color:#E2E6EC}
-.foto small{display:block;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#8BE06A}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:#E3E6EA;color:#17191D;font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+h1,h2,h3,p{margin:0}
+a{color:#B53C08}a:hover{color:#8F2F06}
+.wrap{max-width:1320px;margin:0 auto;padding:0 24px}
+.mono,.tab,.gl,.spec .k,.pg-code{font-family:ui-monospace,"SF Mono","Cascadia Mono",Consolas,"Liberation Mono",monospace}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 20px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;text-align:center}
+.btn-a{background:#FF6B1A;color:#17191D;box-shadow:inset 0 -2px 0 rgba(23,25,29,.18)}.btn-a:hover{background:#FF8A47;color:#17191D}
+.btn-b{background:#fff;border:1px solid #AEB4BC;color:#17191D}.btn-b:hover{border-color:#FF6B1A;color:#17191D}
+.lk{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:15px;color:#B53C08;text-decoration:none}.lk:hover{color:#8F2F06}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid #C3C8CF}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:0 28px;min-height:64px}
+.marchio{display:flex;align-items:center;gap:10px}
+.logo{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:#fff;color:#15172B;text-decoration:none;font-family:Bungee,"Arial Black",sans-serif;font-size:17px;line-height:1;border:1px solid #15172B;box-shadow:0 3px 0 #15172B}
+.logo:hover{color:#15172B;box-shadow:0 3px 0 #FF6B1A}.sezlogo{display:flex;align-items:center;min-height:44px;font-size:13px;color:#4A4F57;text-decoration:none}.sezlogo:hover{color:#B53C08}
+nav.menu{display:flex;gap:4px 22px;flex:1 1 auto;justify-content:flex-end;align-items:center;scrollbar-width:none}
+nav.menu a{color:#3A3E45;text-decoration:none;padding:12px 0;white-space:nowrap;font-size:14px}nav.menu a:hover{color:#B53C08}
+nav.menu .lingua{border:1px solid #AEB4BC;border-radius:8px;padding:5px 9px;font-weight:600;font-size:13px}
+.cof{min-height:44px;padding:0 16px;font-size:14px}.cof svg{color:#B53C08}.cof .s{display:none}
+.card{background:#fff;border:1px solid #C3C8CF;box-shadow:0 1px 0 rgba(23,25,29,.04),0 8px 20px -14px rgba(23,25,29,.35)}
+.intro{display:flex;flex-wrap:wrap;gap:24px 36px;align-items:center;padding:28px;border-radius:16px}
+.h1{font-weight:600;font-size:34px;line-height:1.1;letter-spacing:-.025em}
+.spec{list-style:none;margin:0;padding:0;flex:1 1 380px;max-width:520px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.spec li{display:flex;flex-direction:column;gap:2px;padding:12px 14px;background:#F1F3F5;border:1px solid #CBD0D6;border-radius:10px;font-size:15px;line-height:1.35}
+.spec .k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5A5F68}.spec .no{background:#fff;border:1px dashed #9AA0A8}
+.sec{padding-top:72px}
+.sh{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:28px}
+.h2{font-weight:600;font-size:40px;line-height:1.08;letter-spacing:-.025em}.sub{margin-top:8px;color:#4A4F57;max-width:62ch}
+.mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 24px;padding-top:30px;background:linear-gradient(#AEB4BC,#AEB4BC) 31px 0/2px 100% no-repeat}
+.mod{grid-column:span 2;position:relative;border-radius:0 16px 16px 16px;scroll-margin-top:150px}.mod.half{grid-column:span 1}
+.tab{position:absolute;left:-1px;bottom:calc(100% - 1px);display:flex;gap:8px;align-items:center;height:31px;padding:0 14px;background:#fff;border:1px solid #C3C8CF;border-bottom:0;border-radius:10px 10px 0 0;font-size:12px;font-weight:500;letter-spacing:.08em;color:#5A5F68}
+.mh{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;padding:24px;border-bottom:1px solid #D5D9DE}
+.ph{display:block;width:208px;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:10px;background:#E3E6EA}
+.inf{flex:1 1 320px;min-width:0}.mt{font-weight:600;font-size:32px;line-height:1.08;letter-spacing:-.02em}
+.act{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.mb{padding:20px 24px 24px;display:flex;flex-direction:column;gap:18px;background:#EEF0F3;border-radius:0 0 15px 15px}
+.gl{display:flex;gap:10px;margin-bottom:8px;font-size:12px;font-weight:500;line-height:1.2;letter-spacing:.08em;text-transform:uppercase;color:#4A4F57}
+.its{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:6px}
+.it{display:flex;align-items:center;gap:10px;min-height:52px;padding:2px 10px 2px 2px;background:#fff;border:1px solid #C3C8CF;border-radius:8px;box-shadow:0 1px 2px rgba(23,25,29,.08);font-size:13.5px;line-height:1.25}
+.it:hover{border-color:#FF6B1A}
+.ico{flex:none;width:48px;height:48px;background:url(/minecraft/img/icone.png) no-repeat;background-size:768px 768px}
+.sl{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px}
+.sl li{width:52px;height:52px;display:grid;place-items:center;background:#fff;border:1px solid #C3C8CF;border-radius:8px;box-shadow:0 1px 2px rgba(23,25,29,.08)}.sl li:hover{border-color:#FF6B1A}
+.gal{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:168px;gap:8px}.gal .big{grid-column:span 2;grid-row:span 2}
+.gal a{position:relative;display:block;height:100%;overflow:hidden;border:1px solid #C3C8CF;border-radius:12px;background:#fff;text-decoration:none;color:#17191D}
+.gal img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s}.gal a:hover img{transform:scale(1.03)}
+.cap{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;padding:8px 12px;background:rgba(255,255,255,.94);font-size:13px;line-height:1.35}
+.cap .mono,.fotos small{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#B53C08}
+.gal .more{display:flex;flex-direction:column;justify-content:space-between;padding:16px;border:2px solid #FF6B1A}
+.fotos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.fotos a{display:block;overflow:hidden;background:#fff;border:1px solid #C3C8CF;border-radius:12px;text-decoration:none;color:#17191D;box-shadow:0 8px 20px -14px rgba(23,25,29,.35)}
+.fotos img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#E3E6EA}
+.fotos span{display:block;padding:8px 12px 10px;font-size:14px}.fotos small{display:block;font-family:ui-monospace,"SF Mono",Consolas,monospace}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.step{position:relative;padding:22px 24px 24px;border-radius:14px}
+.step+.step::before{content:"";position:absolute;left:-11px;top:30px;width:12px;height:12px;border-radius:3px;background:#FF6B1A}
+code{font-family:ui-monospace,"SF Mono",Consolas,monospace;font-size:13px;color:#17191D;background:#E6E9ED;border-radius:4px;padding:1px 5px}
+.docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:8px}
+.doc{padding:16px 18px 8px;border-radius:14px}.dh{display:flex;gap:10px;align-items:baseline;font-size:18px;font-weight:600;margin-bottom:6px}
+.doc a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;border-top:1px solid #E1E4E8;color:#17191D;text-decoration:none;font-size:15px}.doc a:hover{color:#B53C08}
+.endrow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+details{border-radius:12px}details+details{margin-top:6px}
+summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:12px 18px;font-weight:600;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";flex:none;font:500 20px/1 ui-monospace,Consolas,monospace;color:#B53C08}details[open] summary::after{content:"\2013"}
+.caffe{background:#FF6B1A;color:#17191D;border-radius:16px;box-shadow:0 8px 20px -14px rgba(23,25,29,.45);padding:32px 30px 30px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.caffe .btn{align-self:flex-start;background:#fff;color:#17191D;min-height:52px;padding:0 24px}.caffe .btn:hover{background:#FFF4EC}
+footer{border-top:1px solid #C3C8CF}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between;padding-top:24px;padding-bottom:28px}
 dialog.visore{border:0;padding:0;background:transparent;max-width:min(1280px,96vw);width:100%}
-dialog.visore::backdrop{background:rgba(5,6,8,.92)}
-.visore figure{margin:0;background:#101216;border:3px solid #000}
-.visore img{display:block;width:100%;height:auto;max-height:80vh;object-fit:contain;background:#000}
-.visore figcaption{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 14px;color:#E9ECF1}
+dialog.visore::backdrop{background:rgba(23,25,29,.88)}
+.visore figure{margin:0;background:#fff;border-radius:14px;overflow:hidden}
+.visore img{display:block;width:100%;height:auto;max-height:80vh;object-fit:contain;background:#17191D}
+.visore figcaption{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 14px}
 .visore .tasti{display:flex;gap:8px}
-.visore button{min-width:44px;min-height:44px;background:#1A1D24;color:#E9ECF1;border:2px solid #3A404C;font-size:20px;cursor:pointer}
-.visore button:hover{border-color:#6FD34B}
-@media (max-width:620px){.wrap{padding-left:16px;padding-right:16px}}
+.visore button{min-width:44px;min-height:44px;background:#fff;color:#17191D;border:1px solid #AEB4BC;border-radius:10px;font-size:20px;cursor:pointer}.visore button:hover{border-color:#FF6B1A}
+@media (min-width:961px){.half .ph{width:150px}.half .act{flex:1 1 100%;flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px}}
+@media (max-width:1100px){
+  .cof{order:2;margin-left:auto}
+  nav.menu{order:3;flex:1 1 100%;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;border-top:1px solid #E1E4E8}
+  nav.menu::-webkit-scrollbar{display:none}
+}
+@media (max-width:960px){
+  .mod.half{grid-column:span 2}
+  .ph{width:150px}
+  .act{flex:1 1 100%;flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px}
+  .endrow{grid-template-columns:minmax(0,1fr)}
+  .gal{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .step+.step::before{left:30px;top:-11px}
+  .spec{max-width:none}
+}
+@media (max-width:600px){
+  .wrap{padding-left:16px;padding-right:16px}
+  .top .wrap{gap:0 12px}
+  .logo{font-size:15px;padding:0 12px}.marchio{gap:6px}
+  .cof .l{display:none}.cof .s{display:inline}
+  .intro{padding:20px}.h1{font-size:28px}
+  .ib .btn{flex:1 1 100%}
+  .sec{padding-top:56px}.h2{font-size:30px}
+  .mods{gap:52px 0}
+  .mh{padding:16px}.mh>a{width:100%}.ph{width:100%;aspect-ratio:16/8}
+  .act .btn{flex:1 1 100%;white-space:normal}
+  .mb{padding:16px}.mt{font-size:28px}
+  .its{grid-template-columns:repeat(auto-fill,minmax(136px,1fr))}
+  .sl li{width:44px;height:44px}.sl .ico{transform:scale(.8)}
+  .gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:124px}
+  .fotos{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fotos span{padding:6px 8px 8px;font-size:13px}
+  .caffe{padding:24px 20px}
+}
+@media (max-width:380px){.sezlogo{display:none}}
 '@
 
-function Testa($titolo, $descr, $url, $img, $prefissoImg, $extraHead) {
-  $c = $css.Replace('IMG/', $prefissoImg)
+function Testa($titolo, $descr, $url, $altro, $extraHead) {
+  # $url = questa pagina, $altro = la stessa pagina nell'altra lingua
+  $it = if ($script:L -eq 'it') { $url } else { $altro }
+  $enU = if ($script:L -eq 'en') { $url } else { $altro }
   return @"
 <!doctype html>
-<html lang="it">
+<html lang="$($script:L)">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>$(E $titolo)</title>
 <meta name="description" content="$(E $descr)">
-<meta name="theme-color" content="#101216">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="$url">
+<link rel="alternate" hreflang="it" href="$it">
+<link rel="alternate" hreflang="en" href="$enU">
+<link rel="alternate" hreflang="x-default" href="$enU">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PIXEPOLY">
 <meta property="og:title" content="$(E $titolo)">
 <meta property="og:description" content="$(E $descr)">
 <meta property="og:url" content="$url">
-<meta property="og:image" content="$img">
+<meta property="og:image" content="https://pixepoly.com/img/og/minecraft.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:locale" content="it_IT">
+<meta property="og:image:alt" content="$(T 'Gattodoro e i suoi amici in Minecraft' 'Gattodoro and friends in Minecraft')">
+<meta property="og:locale" content="$(T 'it_IT' 'en_US')">
+<meta property="og:locale:alternate" content="$(T 'en_US' 'it_IT')">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/fonts/fonts.css">
@@ -130,49 +281,68 @@ var L=location,n=navigator;
 if(L.hostname!=='pixepoly.com'||n.webdriver||/bot|crawl|spider|slurp|lighthouse|headless|preview/i.test(n.userAgent||''))return;
 var p=L.pathname.replace(/index\.html$/,''),r='',f=document.referrer;
 if(f){var u=new URL(f);r=u.hostname===L.hostname?'interno':u.hostname.replace(/^www\./,'')}
-var q='/hit?p='+encodeURIComponent(p)+'&r='+encodeURIComponent(r)+'&l='+((n.language||'').slice(0,2).toLowerCase())+'&d='+(matchMedia('(pointer:coarse)').matches?'touch':'desk');
-if(!(n.sendBeacon&&n.sendBeacon(q)))fetch(q,{method:'POST',keepalive:true,credentials:'omit'});
+var go=function(p,r){var q='/hit?p='+encodeURIComponent(p)+'&r='+encodeURIComponent(r)+'&l='+((n.language||'').slice(0,2).toLowerCase())+'&d='+(matchMedia('(pointer:coarse)').matches?'touch':'desk');
+if(!(n.sendBeacon&&n.sendBeacon(q)))fetch(q,{method:'POST',keepalive:true,credentials:'omit'})};
+go(p,r);
+// download: un segnale per clic su "Scarica" con p=/scarica/minecraft/<pacchetto>/ (la pagina /stats/ li conta a parte)
+document.addEventListener('click',function(e){try{var a=e.target.closest&&e.target.closest('a[href]'),m=a&&a.pathname.match(/\/download\/(?:pixepoly-minecraft-)?([\w-]+)\.zip/);
+if(m)go('/scarica/minecraft/'+m[1]+'/',L.pathname.indexOf('/en/')===0?'en':'it')}catch(x){}},true);
 }catch(e){}})();
 </script>
 <style>
-$c
+$css
 </style>
 </head>
+<body>
 "@
 }
 
-function Menu($base) {
+function Menu($base, $altraLingua) {
+  $caffe = T '/dona/' '/en/donate/'
   return @"
 <header class="top"><div class="wrap">
-<a class="logo" href="$base"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>pixepoly<span>/minecraft</span></a>
-<nav class="menu" aria-label="Pagina">
-<a href="$($base)#oggetti">Oggetti</a>
-<a href="$($base)galleria/">Galleria</a>
-<a href="$($base)#installa">Installazione</a>
-<a href="$($base)#istruzioni">Istruzioni</a>
-<a href="$($base)#domande">Domande</a>
+<div class="marchio"><a class="logo" href="$(T '/' '/en/')" title="$(T 'Vai al sito pixepoly.com' 'Go to pixepoly.com')">PIXEPOLY</a><a class="sezlogo mono" href="$base">/minecraft</a></div>
+<nav class="menu" aria-label="$(T 'Pagina' 'Page')">
+<a href="$($base)#oggetti">$(T 'Oggetti' 'Items')</a>
+<a href="$($base)galleria/">$(T 'Galleria' 'Gallery')</a>
+<a href="$($base)#installa">$(T 'Installazione' 'Install')</a>
+<a href="$($base)#istruzioni">$(T 'Istruzioni' 'Instructions')</a>
+<a href="$($base)#domande">$(T 'Domande' 'FAQ')</a>
 <a href="$GITHUB">GitHub</a>
-<a class="btn giallo" href="$CAFFE">$svgCaffe Offrimi un caffè</a>
+<a class="lingua" href="$altraLingua" hreflang="$(T 'en' 'it')" lang="$(T 'en' 'it')" title="$(T 'English version' 'Versione italiana')">$(T 'EN' 'IT')</a>
 </nav>
+<a class="btn btn-b cof" href="$caffe">$svgCaffe<span class="l">$(T 'Offrimi un caffè' 'Buy me a coffee')</span><span class="s">$(T 'Caffè' 'Coffee')</span></a>
 </div></header>
 "@
 }
-$piede = @"
+function Piede() {
+  return @"
 <footer><div class="wrap">
-<span>© Pixepoly · NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</span>
-<span><a href="$GITHUB">Codice su GitHub</a></span>
+<p class="mono" style="font-size:12px;line-height:1.6;color:#4A4F57;max-width:820px">© Pixepoly · NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+<div style="display:flex;flex-wrap:wrap;gap:0 24px"><a class="lk" href="$(T '/' '/en/')">$(T 'Sito ufficiale: pixepoly.com' 'Official site: pixepoly.com')</a><a class="lk" href="$GITHUB">$svgCodice<span>$(T 'Codice su GitHub' 'Code on GitHub')</span></a></div>
 </div></footer>
 "@
-
+}
+function Caffe() {
+  $caffe = T '/dona/' '/en/donate/'
+  return @"
+<div class="caffe">
+<span style="display:flex">$($svgCaffe.Replace('width="18" height="18"', 'width="36" height="36"'))</span>
+<h2 style="font-weight:600;font-size:30px;line-height:1.1;letter-spacing:-.02em">$(T 'Ti piacciono? Offrimi un caffè' 'Do you like them? Buy me a coffee')</h2>
+<p style="color:#1E1408">$(T 'I mod restano gratis. Un caffè mi aiuta a trovare il tempo per il prossimo gadget di Gattodoro.' 'The mods stay free. A coffee helps me find the time for Gattodoro’’s next gadget.')</p>
+<a class="btn" href="$caffe">$svgCaffe<span>$(T 'Supportami su Ko-fi' 'Support me on Ko-fi')</span></a>
+</div>
+"@
+}
 function Visore() {
-  return @'
-<dialog class="visore" id="visore" aria-label="Foto a schermo intero">
-<figure><img id="v-img" src="" alt=""><figcaption><span id="v-did"></span><span class="tasti"><button type="button" id="v-prec" aria-label="Foto precedente">&#8249;</button><button type="button" id="v-succ" aria-label="Foto successiva">&#8250;</button><button type="button" id="v-chiudi" aria-label="Chiudi">&#215;</button></span></figcaption></figure>
+  return @"
+<dialog class="visore" id="visore" aria-label="$(T 'Foto a schermo intero' 'Full screen photo')">
+<figure><img id="v-img" alt=""><figcaption><span id="v-did"></span><span class="tasti"><button type="button" id="v-prec" aria-label="$(T 'Foto precedente' 'Previous photo')">&#8249;</button><button type="button" id="v-succ" aria-label="$(T 'Foto successiva' 'Next photo')">&#8250;</button><button type="button" id="v-chiudi" aria-label="$(T 'Chiudi' 'Close')">&#215;</button></span></figcaption></figure>
 </dialog>
 <script>
 (function(){
 var d=document.getElementById('visore');if(!d||!d.showModal)return;
-var l=[].slice.call(document.querySelectorAll('.foto a')),k=0,img=document.getElementById('v-img'),did=document.getElementById('v-did');
+var l=[].slice.call(document.querySelectorAll('a[data-did]')),k=0,img=document.getElementById('v-img'),did=document.getElementById('v-did');
 function vai(i){k=(i+l.length)%l.length;var a=l[k];img.src=a.href;img.alt=a.querySelector('img').alt;did.textContent=a.getAttribute('data-did');}
 l.forEach(function(a,i){a.addEventListener('click',function(e){e.preventDefault();vai(i);d.showModal();});});
 document.getElementById('v-prec').onclick=function(){vai(k-1)};
@@ -182,207 +352,233 @@ d.addEventListener('click',function(e){if(e.target===d)d.close();});
 d.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')vai(k-1);if(e.key==='ArrowRight')vai(k+1);});
 })();
 </script>
-'@
+"@
 }
-
-function Foto($f, $prefisso) {
-  return "<li><a href=""$($prefisso)$($f.file).jpg"" data-did=""$(E ($f.lab + ': ' + $f.did))""><img src=""$($prefisso)$($f.file)-m.jpg"" alt=""$(E ($f.lab + ': ' + $f.did))"" width=""480"" height=""300"" loading=""lazy"" decoding=""async""><span><small>$(E $f.lab)</small>$(E $f.did)</span></a></li>"
+function TestoFoto($f) { return (Lab $f) + ': ' + (Did $f) }
+# una foto della pagina galleria (didascalia sotto)
+function Foto($f) {
+  $t = TestoFoto $f
+  return "<li><a href=""$($A)img/galleria/$($f.file).jpg"" data-did=""$(E $t)""><img src=""$($A)img/galleria/$($f.file)-m.jpg"" alt=""$(E $t)"" width=""480"" height=""300"" loading=""lazy"" decoding=""async""><span><small>$(E (Lab $f))</small>$(E (Did $f))</span></a></li>"
 }
+function Pos($i) { return "background-position:-$(($i % 16) * 48)px -$([math]::Floor($i / 16) * 48)px" }
+function Nome($o) { if ($script:L -eq 'en') { return $nomeEn[[int]$o.i] } else { return $o.nome } }
+function Scrivi($file, $sb) { New-Item -ItemType Directory -Force (Split-Path $file) | Out-Null; [IO.File]::WriteAllText($file, $sb.ToString(), (New-Object Text.UTF8Encoding $false)) }
 
-# --- pagina principale -----------------------------------------------------------------------
-$ld = [ordered]@{
-  '@context' = 'https://schema.org'; '@type' = 'CollectionPage'; name = 'Mod per Minecraft gratis'; url = 'https://pixepoly.com/minecraft/'; inLanguage = 'it'
-  isPartOf = [ordered]@{ '@type' = 'WebSite'; name = 'PIXEPOLY'; url = 'https://pixepoly.com/' }
-  primaryImageOfPage = 'https://pixepoly.com/img/og/minecraft.png'
-  mainEntity = [ordered]@{ '@type' = 'ItemList'; itemListElement = @() }
-}
-$pos = 1
-foreach ($s in $sezioni) {
-  $ld.mainEntity.itemListElement += [ordered]@{ '@type' = 'ListItem'; position = $pos; item = [ordered]@{ '@type' = 'SoftwareApplication'; name = "Pixepoly $($s.nome) per Minecraft"; description = $s.desc; applicationCategory = 'GameApplication'; operatingSystem = 'Windows, macOS, Linux'; downloadUrl = "https://pixepoly.com/minecraft/download/$($s.zip)"; offers = [ordered]@{ '@type' = 'Offer'; price = '0'; priceCurrency = 'EUR' } } }
-  $pos++
-}
-$ldJson = ($ld | ConvertTo-Json -Depth 8 -Compress).Replace('</', '<\/')
-
-$h = New-Object System.Text.StringBuilder
-[void]$h.Append((Testa 'Mod per Minecraft gratis: Gattodoro, case e navi – PIXEPOLY' "Mod Fabric gratuiti per Minecraft Java 26.3: $totale oggetti nuovi. Gattodoro, case e castelli da un cubo, navi, auto, ascensori, mobili, Babbo Natale." 'https://pixepoly.com/minecraft/' 'https://pixepoly.com/img/og/minecraft.png' 'img/' "<script type=""application/ld+json"">$ldJson</script>"))
-[void]$h.Append("<body>`n")
-[void]$h.Append((Menu './'))
-[void]$h.Append(@"
-<section class="wrap" style="padding-top:32px;padding-bottom:8px;display:flex;flex-wrap:wrap;gap:24px 40px;align-items:stretch">
-<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:14px;justify-content:center">
-<h1 style="font-size:clamp(32px,4.4vw,52px);letter-spacing:-.02em">Mod Minecraft gratis: $totale oggetti nuovi</h1>
-<p style="margin:0;font-size:17px;color:#B4BBC7">Per <b style="color:#E9ECF1">Minecraft Java 26.3 con Fabric</b>, su computer. Non funzionano su Bedrock, console o telefono. Scegli una sezione o scarica tutto.</p>
-<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
-<a class="btn verde" style="min-height:52px;padding:0 24px;font-size:17px" href="download/pixepoly-minecraft-tutto.zip" download>$svgGiu Scarica tutto · $(Peso 'pixepoly-minecraft-tutto.zip')</a>
-<a class="btn bordo" style="min-height:52px" href="$README">$svgCodice Istruzioni e codice su GitHub</a>
-</div>
-<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-
-"@)
-foreach ($s in $sezioni) {
-  $n = 0; foreach ($g in $oggetti.($s.id)) { $n += @($g.o).Count }
-  $s.n = $n
-  [void]$h.Append("<a href=""#$($s.id)"" style=""display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;background:#1A1D24;border:1px solid #2C313C;color:#E9ECF1;text-decoration:none;font-size:14px;font-weight:600"">$($s.nome) <span style=""color:#8A93A3;font-weight:500"">$n</span></a>`n")
-}
-[void]$h.Append(@"
-</div>
-</div>
-<a href="#redstone" style="flex:1 1 300px;min-width:0;max-width:420px;position:relative;display:block;min-height:200px;border:3px solid #000;box-shadow:6px 6px 0 #6FD34B;text-decoration:none">
-<img src="img/galleria/ascensore_h_secondo_piano.jpg" alt="La cabina dell’ascensore arrivata al secondo piano" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
-<span style="position:absolute;left:0;right:0;bottom:0;padding:10px 14px;background:rgba(16,18,22,.88);display:flex;flex-direction:column"><span class="pixel" style="font-size:12px;color:#8BE06A">In evidenza</span><span style="font-weight:700;font-size:20px;color:#fff">Ascensore a piani</span></span>
-</a>
-</section>
-
-<main id="oggetti" class="wrap" style="padding-top:24px;padding-bottom:16px;display:flex;flex-direction:column;gap:28px">
-
-"@)
-foreach ($s in $sezioni) {
+# un modulo (una sezione con tutti i suoi oggetti)
+function Modulo($s, $k, $base) {
+  $fs = $foto | Where-Object { $_.file -eq $s.foto } | Select-Object -First 1
+  $num = '{0:D2}' -f ($k + 1)
+  $mezzo = if ($s.mezzo) { ' half' } else { '' }
+  $h = New-Object System.Text.StringBuilder
   [void]$h.Append(@"
-<section id="$($s.id)" class="scatola">
-<div style="padding:16px 20px;border-bottom:2px solid #000;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between">
-<div style="display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 380px">
-<div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><h2 style="font-size:28px">$($s.nome)</h2><span class="pixel" style="font-size:13px;color:#8BE06A">$($s.n) oggetti</span></div>
-<p style="margin:0;font-size:15px;color:#B4BBC7">$(E $s.desc)</p>
+<section id="$($s.id)" class="mod card$mezzo">
+<div class="tab"><span>MOD</span><span style="color:#B53C08">$num</span><span style="color:#6B707A">/ 07</span></div>
+<div class="mh">
+<a href="$($base)galleria/#$($s.id)" style="display:block;flex:none" title="$(T 'Foto' 'Photos'): $(T $s.it $s.en)"><img class="ph" src="$($A)img/galleria/$($s.foto)-m.jpg" alt="$(E (TestoFoto $fs))" width="480" height="300" loading="lazy"></a>
+<div class="inf">
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px"><h2 class="mt">$(T $s.it $s.en)</h2><span class="mono" style="font-size:13px;color:#B53C08;letter-spacing:.06em">$($s.n) $(T 'OGGETTI' 'ITEMS')</span></div>
+<p style="margin-top:6px;color:#4A4F57;font-size:15px;max-width:60ch">$(E (T $s.dit $s.den))</p>
 </div>
-<div style="display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center">
-<a class="doc" href="$($istruzioni[$s.id][0][1])">$svgLibro Istruzioni</a>
-<a class="btn verde" href="download/$($s.zip)" download>$svgGiu Scarica $($s.nome) · $(Peso $s.zip)</a>
+<div class="act">
+<a class="btn btn-a" href="$($A)download/$($s.zip)" download>$svgGiu<span>$(T 'Scarica' 'Download') $(T $s.it $s.en) · $(Peso $s.zip)</span></a>
+<a class="lk" href="$($istruzioni[$s.id][0][2])">$svgDoc<span>$(T 'Istruzioni' 'Instructions')</span></a>
 </div>
 </div>
-<div style="padding:14px 20px 20px;display:flex;flex-direction:column;gap:14px">
+<div class="mb">
 
 "@)
   foreach ($g in $oggetti.($s.id)) {
-    [void]$h.Append("<div style=""display:flex;flex-direction:column;gap:8px""><h3 style=""font-size:14px;font-weight:600;color:#8A93A3;text-transform:uppercase;letter-spacing:.05em"">$(E $g.nome)</h3>`n")
+    $gn = if ($script:L -eq 'en' -and $gruppiEn[$g.nome]) { $gruppiEn[$g.nome] } else { $g.nome }
+    [void]$h.Append("<div><h3 class=""gl""><span>$(E $gn)</span><span style=""color:#B53C08"">$('{0:D2}' -f @($g.o).Count)</span></h3>`n")
     if ($g.soloIcone) {
-      [void]$h.Append("<ul style=""list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px"">")
-      foreach ($o in $g.o) { [void]$h.Append("<li title=""$(E $o.nome)"" style=""width:52px;height:52px;display:grid;place-items:center;background:#1A1D24;border:1px solid #000""><span class=""ico"" role=""img"" aria-label=""$(E $o.nome)"" style=""background-position:-$(($o.i % 16) * 48)px -$([math]::Floor($o.i / 16) * 48)px""></span></li>") }
+      [void]$h.Append("<ul class=""sl"">")
+      foreach ($o in $g.o) { [void]$h.Append("<li title=""$(E (Nome $o))""><span class=""ico"" role=""img"" aria-label=""$(E (Nome $o))"" style=""$(Pos $o.i)""></span></li>") }
     } else {
-      [void]$h.Append("<ul style=""list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:6px"">")
-      foreach ($o in $g.o) { [void]$h.Append("<li style=""display:flex;align-items:center;gap:8px;padding:4px 10px 4px 4px;background:#1A1D24;border:1px solid #000;min-height:56px""><span class=""ico"" aria-hidden=""true"" style=""background-position:-$(($o.i % 16) * 48)px -$([math]::Floor($o.i / 16) * 48)px""></span><span style=""font-size:14px;line-height:1.25;color:#E2E6EC"">$(E $o.nome)</span></li>") }
+      [void]$h.Append("<ul class=""its"">")
+      foreach ($o in $g.o) { [void]$h.Append("<li class=""it""><span class=""ico"" aria-hidden=""true"" style=""$(Pos $o.i)""></span><span>$(E (Nome $o))</span></li>") }
     }
     [void]$h.Append("</ul></div>`n")
   }
   [void]$h.Append("</div>`n</section>`n`n")
+  return $h.ToString()
 }
-[void]$h.Append("</main>`n`n")
 
-# galleria: una foto per sezione più alcune scelte
-$scelte = @('ascensore_h_secondo_piano','ascensore_g_in_salita','ascensore_j_in_discesa_da_dentro','ascensore_d_cabina_completa','nave_a_galeone','auto_c_sportelli_aperti','cubocasa_e_dentro_villetta','cubocastello_b_carcassonne','rotellino_b_primo_piano','coniglio_f_cappello','natale_c_renne','natale_b_babbo_ed_elfo','asfalto_d_cartelli','nuvole_d_tempio','arredamento_q_lavatrice_da_vicino','persiane_d_vicino_aperte')
-[void]$h.Append(@"
-<section id="galleria" class="wrap" style="padding-top:48px;padding-bottom:16px">
-<div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:20px">
-<div><h2 style="font-size:36px">Galleria</h2><p style="margin:4px 0 0;color:#B4BBC7;font-size:15px">Foto vere dal gioco, scattate con i mod installati.</p></div>
-<a class="btn bordo" href="galleria/">Vedi tutte le $nFoto foto</a>
+# ------------------------------------------------------------------------------------- pagina principale
+function Principale() {
+  $base = T '/minecraft/' '/en/minecraft/'
+  $url = "https://pixepoly.com$base"
+  $altro = T 'https://pixepoly.com/en/minecraft/' 'https://pixepoly.com/minecraft/'
+  $ld = [ordered]@{
+    '@context' = 'https://schema.org'; '@type' = 'CollectionPage'; name = (T 'Mod per Minecraft gratis' 'Free Minecraft mods'); url = $url; inLanguage = $script:L
+    isPartOf = [ordered]@{ '@type' = 'WebSite'; name = 'PIXEPOLY'; url = 'https://pixepoly.com/' }
+    primaryImageOfPage = 'https://pixepoly.com/img/og/minecraft.png'
+    mainEntity = [ordered]@{ '@type' = 'ItemList'; itemListElement = @() }
+  }
+  $pos = 1
+  foreach ($s in $sezioni) {
+    $ld.mainEntity.itemListElement += [ordered]@{ '@type' = 'ListItem'; position = $pos; item = [ordered]@{ '@type' = 'SoftwareApplication'; name = "Pixepoly $(T $s.it $s.en) $(T 'per Minecraft' 'for Minecraft')"; description = (T $s.dit $s.den); applicationCategory = 'GameApplication'; operatingSystem = 'Windows, macOS, Linux'; downloadUrl = "https://pixepoly.com/minecraft/download/$($s.zip)"; offers = [ordered]@{ '@type' = 'Offer'; price = '0'; priceCurrency = 'EUR' } } }
+    $pos++
+  }
+  $ldJson = ($ld | ConvertTo-Json -Depth 8 -Compress).Replace('</', '<\/')
+
+  $h = New-Object System.Text.StringBuilder
+  [void]$h.Append((Testa (T 'Mod per Minecraft gratis: Gattodoro, case e navi – PIXEPOLY' 'Free Minecraft mods: Gattodoro, houses and ships – PIXEPOLY') (T "Mod Fabric gratuiti per Minecraft Java 26.3: $totale oggetti nuovi. Gattodoro, case e castelli da un cubo, navi, auto, ascensori, mobili, Babbo Natale." "Free Fabric mods for Minecraft Java 26.3: $totale new items. Gattodoro, houses and castles from a cube, ships, cars, elevators, furniture, Santa Claus.") $url $altro "<script type=""application/ld+json"">$ldJson</script>"))
+  [void]$h.Append((Menu $base $(T '/en/minecraft/' '/minecraft/')))
+  [void]$h.Append(@"
+
+<section id="inizio" class="wrap" style="padding-top:32px">
+<div class="intro card">
+<div style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:10px">
+<p class="mono" style="font-size:12px;letter-spacing:.12em;color:#B53C08;text-transform:uppercase">$(T 'Mod gratuiti · Fabric' 'Free mods · Fabric')</p>
+<h1 class="h1">$(T 'Mod per Minecraft Java con Fabric' 'Minecraft Java mods for Fabric')</h1>
+<p style="color:#4A4F57;max-width:64ch">$(T 'Fabric è il caricatore di mod gratuito per Minecraft Java: lo installi una volta con un doppio clic, poi metti i mod nella cartella <code>mods</code>. Questi sono fatti per Minecraft Java 26.3 e funzionano solo su computer.' 'Fabric is the free mod loader for Minecraft Java: you install it once with a double click, then put the mods in the <code>mods</code> folder. These are made for Minecraft Java 26.3 and only work on a computer.')</p>
+<div class="ib" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:4px">
+<a class="btn btn-a" href="$($A)download/pixepoly-minecraft-tutto.zip" download style="min-height:52px;padding:0 24px;font-size:16px">$svgGiu<span>$(T 'Scarica tutto' 'Download everything') · $(Peso 'pixepoly-minecraft-tutto.zip')</span></a>
+<a class="lk" href="#installa"><span>$(T 'Come si installa, in 3 passi' 'How to install, in 3 steps')</span>$svgFreccia</a>
 </div>
-<ul class="foto">
+</div>
+<ul class="spec" aria-label="$(T 'Requisiti' 'Requirements')">
+<li><span class="k">$(T 'Gioco' 'Game')</span><b>Minecraft Java 26.3</b></li>
+<li><span class="k">$(T 'Caricatore' 'Loader')</span><b>Fabric</b></li>
+<li><span class="k">$(T 'Computer' 'Computer')</span><b>Windows, Mac, Linux</b></li>
+<li class="no"><span class="k">$(T 'Non funziona su' 'Doesn’’t work on')</span><b>$(T 'Bedrock, console, telefono' 'Bedrock, consoles, phones')</b></li>
+</ul>
+</div>
+</section>
+
+<main id="oggetti" class="wrap sec">
+<div class="sh"><div><h2 class="h2">$(T "7 moduli, $totale oggetti" "7 modules, $totale items")</h2><p class="sub">$(T 'Ogni sezione è un pacchetto a sé: scarica solo quelle che ti interessano e mettile insieme, i file in comune sono identici. Oppure prendi tutto in un colpo.' 'Each section is a pack of its own: download only the ones you want and combine them, the shared files are identical. Or grab everything in one go.')</p></div></div>
+<div class="mods">
 
 "@)
-foreach ($n in $scelte) { $f = $foto | Where-Object { $_.file -eq $n } | Select-Object -First 1; if ($f) { [void]$h.Append((Foto $f 'img/galleria/') + "`n") } }
-[void]$h.Append("</ul>`n</section>`n`n")
+  $k = 0
+  foreach ($s in $sezioni) { [void]$h.Append((Modulo $s $k $base)); $k++ }
+  [void]$h.Append("</div>`n</main>`n`n")
 
-[void]$h.Append(@"
-<section id="installa" class="wrap" style="padding-top:48px;padding-bottom:16px">
-<h2 style="font-size:36px;margin-bottom:20px">Installazione in 3 passi</h2>
-<ol style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
-<li class="scatola" style="padding:22px;background:#1A1D24"><div class="pixel" style="font-size:30px;color:#6FD34B">1</div><b style="font-size:18px">Installa Fabric</b><p style="margin:6px 0 0;color:#B4BBC7;font-size:15px">Nello zip c’è fabric-installer: aprilo con un doppio clic, scegli Minecraft 26.3 e premi Installa.</p></li>
-<li class="scatola" style="padding:22px;background:#1A1D24"><div class="pixel" style="font-size:30px;color:#6FD34B">2</div><b style="font-size:18px">Copia la cartella mods</b><p style="margin:6px 0 0;color:#B4BBC7;font-size:15px">Premi Win+R, scrivi %APPDATA%\.minecraft e incolla lì dentro la cartella mods dello zip.</p></li>
-<li class="scatola" style="padding:22px;background:#1A1D24"><div class="pixel" style="font-size:30px;color:#6FD34B">3</div><b style="font-size:18px">Gioca</b><p style="margin:6px 0 0;color:#B4BBC7;font-size:15px">Nel launcher scegli il profilo fabric-loader-26.3. Trovi tutto nelle nuove schede dell’inventario creativo.</p></li>
+  # galleria: una foto grande e sette piccole (al massimo due per tipo), poi il link a tutte le foto
+  $scelte = @('nave_a_galeone','ascensore_j_in_discesa_da_dentro','cubocastello_b_carcassonne','rotellino_a_gruppo','coniglio_f_cappello','natale_b_babbo_ed_elfo','nuvole_d_tempio','arredamento_a_cucina')
+  [void]$h.Append(@"
+<section id="galleria" class="wrap sec">
+<div class="sh"><div><h2 class="h2">$(T 'Galleria' 'Gallery')</h2><p class="sub">$(T 'Foto vere dal gioco, scattate con i mod installati.' 'Real screenshots from the game, taken with the mods installed.')</p></div><a class="btn btn-b" href="galleria/"><span>$(T "Tutte le $nFoto foto" "All $nFoto photos")</span>$svgFreccia</a></div>
+<ul class="gal">
+
+"@)
+  $prima = $true
+  foreach ($n in $scelte) {
+    $f = $foto | Where-Object { $_.file -eq $n } | Select-Object -First 1
+    if (-not $f) { continue }
+    $t = TestoFoto $f
+    $cls = if ($prima) { ' class="big"' } else { '' }
+    $src = if ($prima) { "$($A)img/galleria/$($f.file).jpg" } else { "$($A)img/galleria/$($f.file)-m.jpg" }
+    [void]$h.Append("<li$cls><a href=""$($A)img/galleria/$($f.file).jpg"" data-did=""$(E $t)""><img src=""$src"" alt=""$(E $t)"" loading=""lazy"" decoding=""async""><span class=""cap""><span class=""mono"">$(E (Lab $f))</span><span>$(E (Did $f))</span></span></a></li>`n")
+    $prima = $false
+  }
+  [void]$h.Append(@"
+<li><a class="more" href="galleria/"><span class="mono" style="font-size:12px;letter-spacing:.1em;color:#4A4F57">$(T 'GALLERIA COMPLETA' 'FULL GALLERY')</span><span><span style="display:block;font-weight:600;font-size:48px;line-height:1;letter-spacing:-.03em;color:#B53C08">$nFoto</span><span style="display:flex;align-items:center;gap:8px;font-weight:600;margin-top:4px">$(T 'foto da vedere' 'photos to see') $svgFreccia</span></span></a></li>
+</ul>
+</section>
+
+<section id="installa" class="wrap sec">
+<div class="sh"><h2 class="h2">$(T 'Installazione in 3 passi' 'Install in 3 steps')</h2></div>
+<ol class="steps">
+<li class="step card"><p class="mono" style="font-size:12px;letter-spacing:.1em;color:#B53C08">$(T 'PASSO 01' 'STEP 01')</p><h3 style="font-size:20px;font-weight:600;margin:8px 0 6px">$(T 'Installa Fabric' 'Install Fabric')</h3><p style="color:#4A4F57;font-size:15px">$(T 'Nello zip c’’è <code>fabric-installer</code>: aprilo con un doppio clic, scegli Minecraft 26.3 e premi Installa.' 'Each zip contains <code>fabric-installer</code>: open it with a double click, choose Minecraft 26.3 and press Install.')</p></li>
+<li class="step card"><p class="mono" style="font-size:12px;letter-spacing:.1em;color:#B53C08">$(T 'PASSO 02' 'STEP 02')</p><h3 style="font-size:20px;font-weight:600;margin:8px 0 6px">$(T 'Copia la cartella mods' 'Copy the mods folder')</h3><p style="color:#4A4F57;font-size:15px">$(T 'Premi Win+R, scrivi <code>%APPDATA%\.minecraft</code> e incolla lì dentro la cartella <code>mods</code> dello zip.' 'Press Win+R, type <code>%APPDATA%\.minecraft</code> and paste the <code>mods</code> folder from the zip in there.')</p></li>
+<li class="step card"><p class="mono" style="font-size:12px;letter-spacing:.1em;color:#B53C08">$(T 'PASSO 03' 'STEP 03')</p><h3 style="font-size:20px;font-weight:600;margin:8px 0 6px">$(T 'Gioca' 'Play')</h3><p style="color:#4A4F57;font-size:15px">$(T 'Nel launcher scegli il profilo <code>fabric-loader-26.3</code>. Trovi tutto nelle nuove schede dell’’inventario creativo.' 'In the launcher pick the <code>fabric-loader-26.3</code> profile. You’’ll find everything in the new tabs of the creative inventory.')</p></li>
 </ol>
 </section>
 
-<section id="istruzioni" class="wrap" style="padding-top:48px;padding-bottom:16px">
-<div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:20px">
-<div style="flex:1 1 420px;min-width:0"><h2 style="font-size:36px">Istruzioni</h2><p style="margin:6px 0 0;color:#B4BBC7;font-size:15px">Come si usa ogni oggetto, le ricette e i trucchi: è tutto scritto nei README su GitHub, insieme al codice dei mod.</p></div>
-<div style="display:flex;flex-wrap:wrap;gap:10px">
-<a class="btn verde" href="$README">$svgLibro Leggi le istruzioni</a>
-<a class="btn bordo" href="$GITHUB">$svgCodice Codice su GitHub</a>
-</div>
-</div>
-<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px">
+<section id="istruzioni" class="wrap sec">
+<div class="sh"><div><h2 class="h2">$(T 'Istruzioni' 'Instructions')</h2><p class="sub">$(T 'Come si usa ogni oggetto, le ricette e i trucchi: è tutto scritto nei README su GitHub, insieme al codice dei mod.' 'How every item works, the recipes and the tricks are all written in the README files on GitHub, next to the code of the mods. For now they are in Italian.')</p></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn btn-a" href="$README">$svgDoc<span>$(T 'Leggi le istruzioni' 'Read the instructions')</span></a><a class="btn btn-b" href="$GITHUB">$svgCodice<span>$(T 'Codice su GitHub' 'Code on GitHub')</span></a></div></div>
+<div class="docs">
 
 "@)
-foreach ($s in $sezioni) {
-  [void]$h.Append("<div class=""scatola"" style=""padding:16px 18px;background:#1A1D24""><h3 style=""font-size:18px;margin-bottom:6px"">$($s.nome)</h3><ul style=""list-style:none;margin:0;padding:0"">")
-  foreach ($l in $istruzioni[$s.id]) { [void]$h.Append("<li><a class=""doc"" style=""min-height:36px"" href=""$($l[1])"">$(E $l[0]) &#8250;</a></li>") }
-  [void]$h.Append("</ul></div>`n")
+  $k = 1
+  foreach ($s in $sezioni) {
+    [void]$h.Append("<div class=""doc card""><h3 class=""dh""><span class=""mono"" style=""color:#B53C08;font-size:12px"">$('{0:D2}' -f $k)</span>$(T $s.it $s.en)</h3>")
+    foreach ($l in $istruzioni[$s.id]) { [void]$h.Append("<a href=""$($l[2])""><span>$(E (T $l[0] $l[1]))</span>$svgFreccia</a>") }
+    [void]$h.Append("</div>`n")
+    $k++
+  }
+  [void]$h.Append("<div class=""doc card""><h3 class=""dh""><span class=""mono"" style=""color:#B53C08;font-size:12px"">+</span>$(T 'Installazione' 'Install')</h3><a href=""$GITHUB#installazione""><span>$(T 'Installare Fabric e i mod' 'Installing Fabric and the mods')</span>$svgFreccia</a><a href=""$GITHUB#gli-altri-mod-di-questo-repository""><span>$(T 'Le schede dell’’inventario' 'The inventory tabs')</span>$svgFreccia</a></div>`n")
+  [void]$h.Append(@"
+</div>
+</section>
+
+<section id="domande" class="wrap sec" style="padding-bottom:72px">
+<div class="endrow">
+<div><h2 class="h2" style="margin-bottom:24px">$(T 'Domande frequenti' 'Frequently asked questions')</h2>
+
+"@)
+  $faq = @(
+    @((T 'Funziona su Bedrock, console o telefono?' 'Do they work on Bedrock, consoles or phones?'), (T 'No. Sono mod per Minecraft Java Edition 26.3 su computer (Windows, Mac o Linux), con Fabric.' 'No. These are mods for Minecraft Java Edition 26.3 on a computer (Windows, Mac or Linux), with Fabric.')),
+    @((T 'Costano qualcosa?' 'Do they cost anything?'), (T 'No, sono gratis e il codice è aperto su GitHub. Se ti piacciono puoi offrirmi un caffè, ma non è obbligatorio.' 'No, they are free and the code is open on GitHub. If you like them you can buy me a coffee, but you don’’t have to.')),
+    @((T 'Posso installare solo alcune sezioni?' 'Can I install only some sections?'), (T 'Sì. Scarica solo i pacchetti che ti interessano: i file con lo stesso nome sono identici e si possono sovrascrivere.' 'Yes. Download only the packs you want: files with the same name are identical and can be overwritten.')),
+    @((T 'Funzionano in multiplayer?' 'Do they work in multiplayer?'), (T 'Sì, ma i mod vanno installati sia sul server sia su ogni computer che si collega. Il Cappello a elica sul server richiede allow-flight=true.' 'Yes, but the mods must be installed on the server and on every computer that joins. On a server the Propeller Cap needs allow-flight=true.')),
+    @((T 'I mondi salvati si rovinano?' 'Will my saved worlds break?'), (T 'Se togli un mod, i suoi blocchi spariscono da quel mondo ma il resto rimane. Prima di provare qualcosa di nuovo, fai sempre una copia del mondo.' 'If you remove a mod, its blocks disappear from that world but everything else stays. Before trying something new, always make a copy of your world.'))
+  )
+  if ($script:L -eq 'en') { $faq += ,@('Are the mods in English?', 'Yes: in the game every item has its English name. The detailed instructions on GitHub and the LEGGIMI.txt file inside the zips are in Italian for now.') }
+  foreach ($q in $faq) { [void]$h.Append("<details class=""card""><summary>$(E $q[0])</summary><p style=""padding:0 18px 16px;color:#4A4F57;font-size:15px"">$(E $q[1])</p></details>`n") }
+  [void]$h.Append("</div>`n")
+  [void]$h.Append((Caffe))
+  [void]$h.Append("</div>`n</section>`n`n")
+  [void]$h.Append((Piede))
+  [void]$h.Append((Visore))
+  [void]$h.Append("</body>`n</html>`n")
+  return $h
 }
-[void]$h.Append("<div class=""scatola"" style=""padding:16px 18px;background:#1A1D24""><h3 style=""font-size:18px;margin-bottom:6px"">Installazione</h3><ul style=""list-style:none;margin:0;padding:0""><li><a class=""doc"" style=""min-height:36px"" href=""$GITHUB#installazione"">Installare Fabric e i mod &#8250;</a></li><li><a class=""doc"" style=""min-height:36px"" href=""$GITHUB#gli-altri-mod-di-questo-repository"">Le schede dell’inventario &#8250;</a></li></ul></div>`n")
-[void]$h.Append(@"
-</div>
-</section>
 
-<section id="domande" class="wrap" style="padding-top:48px;padding-bottom:16px;display:flex;flex-wrap:wrap;gap:24px">
-<h2 style="flex:1 1 260px;font-size:36px">Domande frequenti</h2>
-<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:8px">
-
-"@)
-$faq = @(
-  @('Funziona su Bedrock, console o telefono?', 'No. Sono mod per Minecraft Java Edition 26.3 su computer (Windows, Mac o Linux), con Fabric.'),
-  @('Costano qualcosa?', 'No, sono gratis e il codice è aperto su GitHub. Se ti piacciono puoi offrirmi un caffè, ma non è obbligatorio.'),
-  @('Posso installare solo alcune sezioni?', 'Sì. Scarica solo i pacchetti che ti interessano: i file con lo stesso nome sono identici e si possono sovrascrivere.'),
-  @('Funzionano in multiplayer?', 'Sì, ma i mod vanno installati sia sul server sia su ogni computer che si collega. Il Cappello a elica sul server richiede allow-flight=true.'),
-  @('I mondi salvati si rovinano?', 'Se togli un mod, i suoi blocchi spariscono da quel mondo ma il resto rimane. Prima di provare qualcosa di nuovo, fai sempre una copia del mondo.')
-)
-foreach ($q in $faq) { [void]$h.Append("<details style=""background:#1A1D24;border:2px solid #000""><summary style=""padding:14px 18px;font-weight:600;cursor:pointer;min-height:44px"">$(E $q[0])</summary><p style=""margin:0;padding:0 18px 16px;color:#B4BBC7"">$(E $q[1])</p></details>`n") }
-[void]$h.Append(@"
-</div>
-</section>
-
-<section class="wrap" style="padding-top:48px;padding-bottom:48px">
-<div style="background:#FFC24B;color:#1A1206;border:3px solid #000;box-shadow:8px 8px 0 #000;padding:32px 36px;display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;justify-content:space-between">
-<div style="flex:1 1 420px;min-width:0"><h2 style="font-size:38px">Ti piacciono? Offrimi un caffè</h2><p style="margin:8px 0 0;font-size:17px">I mod restano gratis. Un caffè mi aiuta a trovare il tempo per il prossimo gadget di Gattodoro.</p></div>
-<a class="btn" style="min-height:56px;padding:0 28px;background:#1A1206;color:#FFC24B;font-size:18px;box-shadow:5px 5px 0 #6B4A0E" href="$CAFFE">$svgCaffe Supportami su Ko-fi</a>
-</div>
-</section>
-
-"@)
-[void]$h.Append($piede)
-[void]$h.Append((Visore))
-[void]$h.Append("</body>`n</html>`n")
-[IO.File]::WriteAllText("$mc\index.html", $h.ToString(), (New-Object Text.UTF8Encoding $false))
-
-# --- pagina galleria -------------------------------------------------------------------------
-$g2 = New-Object System.Text.StringBuilder
-[void]$g2.Append((Testa "Galleria: $nFoto foto dei mod Minecraft – PIXEPOLY" "Le foto dei mod gratuiti per Minecraft Java: ascensore, navi, auto, Cubo Casa e Cubo Castello, Gattodoro, Babbo Natale, strade, nuvole e mobili." 'https://pixepoly.com/minecraft/galleria/' 'https://pixepoly.com/img/og/minecraft.png' '../img/' ''))
-[void]$g2.Append("<body>`n")
-[void]$g2.Append((Menu '../'))
-[void]$g2.Append(@"
-<main class="wrap" style="padding-top:32px;padding-bottom:24px;display:flex;flex-direction:column;gap:36px">
-<div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between">
-<div><h1 style="font-size:clamp(32px,4.4vw,48px)">Galleria: $nFoto foto</h1><p style="margin:8px 0 0;color:#B4BBC7">Clicca una foto per vederla grande. Con le frecce passi alla successiva.</p></div>
-<a class="btn verde" href="../download/pixepoly-minecraft-tutto.zip" download>$svgGiu Scarica tutti i mod · $(Peso 'pixepoly-minecraft-tutto.zip')</a>
-</div>
-
-"@)
-foreach ($s in $sezioni) {
-  $lista = @($foto | Where-Object { $_.sez -eq $s.id })
-  if (-not $lista.Count) { continue }
+# ------------------------------------------------------------------------------------- galleria
+function PaginaGalleria() {
+  $base = T '/minecraft/' '/en/minecraft/'
+  $url = "https://pixepoly.com$($base)galleria/"
+  $altro = T 'https://pixepoly.com/en/minecraft/galleria/' 'https://pixepoly.com/minecraft/galleria/'
+  $g2 = New-Object System.Text.StringBuilder
+  [void]$g2.Append((Testa (T "Galleria: $nFoto foto dei mod Minecraft – PIXEPOLY" "Gallery: $nFoto photos of the Minecraft mods – PIXEPOLY") (T 'Le foto dei mod gratuiti per Minecraft Java: ascensore, navi, auto, Cubo Casa e Cubo Castello, Gattodoro, Babbo Natale, strade, nuvole e mobili.' 'Photos of the free mods for Minecraft Java: elevator, ships, cars, House Cube and Castle Cube, Gattodoro, Santa Claus, roads, clouds and furniture.') $url $altro ''))
+  [void]$g2.Append((Menu $base $(T '/en/minecraft/galleria/' '/minecraft/galleria/')))
   [void]$g2.Append(@"
-<section id="$($s.id)">
+<main class="wrap" style="padding-top:32px;padding-bottom:72px;display:flex;flex-direction:column;gap:48px">
+<div class="intro card">
+<div style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:8px">
+<p class="mono" style="font-size:12px;letter-spacing:.12em;color:#B53C08;text-transform:uppercase">$(T 'Mod Fabric per Minecraft Java' 'Fabric mods for Minecraft Java')</p>
+<h1 class="h1">$(T "Galleria: $nFoto foto" "Gallery: $nFoto photos")</h1>
+<p style="color:#4A4F57">$(T 'Foto vere dal gioco. Clicca una foto per vederla grande, con le frecce passi alla successiva.' 'Real screenshots from the game. Click a photo to see it big, use the arrows to go to the next one.')</p>
+</div>
+<div class="ib" style="display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center"><a class="btn btn-a" href="$($A)download/pixepoly-minecraft-tutto.zip" download style="min-height:52px">$svgGiu<span>$(T 'Scarica tutti i mod' 'Download all the mods') · $(Peso 'pixepoly-minecraft-tutto.zip')</span></a><a class="lk" href="$base">$(T 'Tutti gli oggetti' 'All the items') $svgFreccia</a></div>
+</div>
+
+"@)
+  $k = 1
+  foreach ($s in $sezioni) {
+    $lista = @($foto | Where-Object { $_.sez -eq $s.id })
+    if (-not $lista.Count) { continue }
+    [void]$g2.Append(@"
+<section id="$($s.id)" style="scroll-margin-top:130px">
 <div style="display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between;margin-bottom:14px">
-<h2 style="font-size:28px">$($s.nome) <span class="pixel" style="font-size:13px;color:#8BE06A;vertical-align:middle">$($lista.Count) foto</span></h2>
-<a href="../download/$($s.zip)" download style="font-size:15px">Scarica $($s.nome) · $(Peso $s.zip)</a>
+<h2 style="display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-weight:600;font-size:30px;letter-spacing:-.02em"><span class="mono" style="font-size:13px;color:#B53C08;letter-spacing:.06em">$('{0:D2}' -f $k)</span>$(T $s.it $s.en)<span class="mono" style="font-size:13px;color:#4A4F57;letter-spacing:.06em">$($lista.Count) $(T 'FOTO' 'PHOTOS')</span></h2>
+<a class="lk" href="$($A)download/$($s.zip)" download>$svgGiu<span>$(T 'Scarica' 'Download') $(T $s.it $s.en) · $(Peso $s.zip)</span></a>
 </div>
-<ul class="foto">
+<ul class="fotos">
 
 "@)
-  foreach ($f in $lista) { [void]$g2.Append((Foto $f '../img/galleria/') + "`n") }
-  [void]$g2.Append("</ul>`n</section>`n`n")
+    foreach ($f in $lista) { [void]$g2.Append((Foto $f) + "`n") }
+    [void]$g2.Append("</ul>`n</section>`n`n")
+    $k++
+  }
+  [void]$g2.Append((Caffe))
+  [void]$g2.Append("</main>`n`n")
+  [void]$g2.Append((Piede))
+  [void]$g2.Append((Visore))
+  [void]$g2.Append("</body>`n</html>`n")
+  return $g2
 }
-[void]$g2.Append(@"
-<div style="background:#FFC24B;color:#1A1206;border:3px solid #000;box-shadow:8px 8px 0 #000;padding:24px 28px;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between">
-<b style="font-size:22px">Ti piacciono? Offrimi un caffè</b>
-<a class="btn" style="background:#1A1206;color:#FFC24B;box-shadow:4px 4px 0 #6B4A0E" href="$CAFFE">$svgCaffe Supportami su Ko-fi</a>
-</div>
-</main>
 
-"@)
-[void]$g2.Append($piede)
-[void]$g2.Append((Visore))
-[void]$g2.Append("</body>`n</html>`n")
-[IO.File]::WriteAllText("$mc\galleria\index.html", $g2.ToString(), (New-Object Text.UTF8Encoding $false))
-
+foreach ($lingua in 'it', 'en') {
+  $script:L = $lingua
+  $dir = if ($lingua -eq 'it') { $mc } else { "$sito\en\minecraft" }
+  Scrivi "$dir\index.html" (Principale)
+  Scrivi "$dir\galleria\index.html" (PaginaGalleria)
+}
 $peso = (Get-ChildItem $sito -Recurse -File | Measure-Object Length -Sum).Sum
-"Pagine create: minecraft/index.html ($totale oggetti), minecraft/galleria/index.html ($nFoto foto)"
+"Pagine create (IT + EN): minecraft/, minecraft/galleria/, en/minecraft/, en/minecraft/galleria/ - $totale oggetti, $nFoto foto"
 "Cartella sito: $([math]::Round($peso/1MB,1)) MB"

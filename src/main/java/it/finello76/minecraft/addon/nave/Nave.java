@@ -36,6 +36,8 @@ public class Nave extends Automobile {
 
 	private Carrozzeria calcolata;
 	private int vele;
+	/** Ha almeno un cubo volante: e' un galeone volante, va anche in aria e sale e scende. */
+	private boolean volante;
 	/** I pezzi sul fondo della nave {x, z}: sotto questi ci deve essere l'acqua. */
 	private List<float[]> fondo = List.of();
 	private int ultimoSparo = -100;
@@ -57,7 +59,7 @@ public class Nave extends Automobile {
 
 	@Override
 	protected String messaggio(final String nome) {
-		return "nave." + nome;
+		return "nave." + nome + (nome.equals("comandi") && this.volante() ? "_volante" : "");
 	}
 
 	@Override
@@ -76,6 +78,12 @@ public class Nave extends Automobile {
 		return this.vele;
 	}
 
+	/** E' un galeone volante (ha almeno un cubo volante)? */
+	public boolean volante() {
+		this.aggiorna();
+		return this.volante;
+	}
+
 	/** Conta vele e pezzi del fondo quando cambia la nave. */
 	private void aggiorna() {
 		Carrozzeria carrozzeria = this.getCarrozzeria();
@@ -83,16 +91,19 @@ public class Nave extends Automobile {
 			return;
 		}
 		int n = 0;
+		boolean vola = false;
 		List<float[]> sotto = new ArrayList<>();
 		for (Carrozzeria.Pezzo pezzo : carrozzeria.pezzi()) {
 			if (ModNave.VELE.contains(pezzo.stato().getBlock())) {
 				n++;
 			}
+			vola |= ModNave.eVolante(pezzo.stato());
 			if (pezzo.y() == 0) {
 				sotto.add(new float[] {pezzo.x(), pezzo.z()});
 			}
 		}
 		this.vele = n;
+		this.volante = vola;
 		this.fondo = sotto;
 		this.trespoli = trespoli(carrozzeria);
 		this.maschera = maschera(carrozzeria);
@@ -321,6 +332,10 @@ public class Nave extends Automobile {
 	/** Sempre alla stessa altezza; avanti finche' non tocca un blocco o la riva. */
 	@Override
 	protected void avanza() {
+		if (this.volante()) {
+			this.vola();
+			return;
+		}
 		Vec3 avanti = this.ruota(0.0, 0.0, 1.0, this.getYRot());
 		double dx = avanti.x * this.velocita();
 		double dz = avanti.z * this.velocita();
@@ -348,8 +363,49 @@ public class Nave extends Automobile {
 		if (!super.ciSta(posizione, yaw)) {
 			return false;
 		}
+		if (this.volante()) {
+			// in cielo si va dappertutto, ma non sotto il fondo o sopra il tetto del mondo
+			double alta = this.getBoundingBox().maxY - this.getY();
+			return posizione.y >= this.level().getMinY() && posizione.y + alta <= this.level().getMaxY();
+		}
 		return this.asciutti(posizione, yaw) <= this.asciutti(this.position(), this.getYRot());
 	}
+
+	/**
+	 * Il galeone volante va avanti verso dove guarda il capitano: se guarda in su sale, se guarda in giu' scende. Nessuno
+	 * lo tira giu': senza nessuno al timone resta fermo in aria. Contro un blocco scivola di lato, sopra o sotto.
+	 */
+	private void vola() {
+		float beccheggio = this.getControllingPassenger() instanceof net.minecraft.world.entity.player.Player capitano ? capitano.getXRot() : 0.0F;
+		Vec3 avanti = this.ruota(0.0, 0.0, 1.0, this.getYRot());
+		double v = this.velocita();
+		double dx = avanti.x * v;
+		double dz = avanti.z * v;
+		double dy = -Mth.sin(beccheggio * Mth.DEG_TO_RAD) * Math.abs(v) * SALITA;
+		this.setDeltaMovement(dx, dy, dz);
+		if (Math.abs(dx) + Math.abs(dy) + Math.abs(dz) < 1.0E-6) {
+			return;
+		}
+		Vec3 qui = this.position();
+		Vec3[] prove = {new Vec3(dx, dy, dz), new Vec3(dx, 0.0, dz), new Vec3(dx, dy, 0.0), new Vec3(0.0, dy, dz), new Vec3(dx, 0.0, 0.0),
+			new Vec3(0.0, 0.0, dz), new Vec3(0.0, dy, 0.0)};
+		for (int i = 0; i < prove.length; i++) {
+			Vec3 d = prove[i];
+			if (d.lengthSqr() < 1.0E-10 || !this.ciSta(qui.add(d), this.getYRot())) {
+				continue;
+			}
+			this.setPos(qui.add(d));
+			this.setDeltaMovement(d);
+			if (i >= 2 && i <= 5) {
+				this.fermati(); // strisciando di lato contro un muro rallenta
+			}
+			return; // (solo su o giu' contro un muro: continua a spingere, cosi' lo scavalca salendo)
+		}
+		this.fermati();
+	}
+
+	/** Quanto sale o scende il galeone volante rispetto alla velocita' (guardando dritto in su o in giu'). */
+	public static final double SALITA = 1.0;
 
 	/** La nave potrebbe spostarsi di {@code delta} (senza girarsi)? */
 	public boolean puoAndare(final Vec3 delta) {
@@ -408,7 +464,13 @@ public class Nave extends Automobile {
 				float[] p = this.fondo.get(this.random.nextInt(this.fondo.size()));
 				float fuori = p[0] >= 0 ? 0.6F : -0.6F;
 				Vec3 dove = this.position().add(this.ruota(p[0] + fuori, 0.9, p[1], this.getYRot()));
-				this.level().addParticle(ParticleTypes.SPLASH, dove.x, dove.y, dove.z, 0.0, 0.1, 0.0);
+				if (this.volante && !this.level().getFluidState(BlockPos.containing(dove.x, this.getY() + 0.5, dove.z)).is(FluidTags.WATER)) {
+					// il galeone volante lascia dietro di se' sbuffi di nuvola, sotto la chiglia
+					Vec3 sotto = this.position().add(this.ruota(p[0], -0.2, p[1], this.getYRot()));
+					this.level().addParticle(ParticleTypes.CLOUD, sotto.x, sotto.y, sotto.z, 0.0, -0.02, 0.0);
+				} else {
+					this.level().addParticle(ParticleTypes.SPLASH, dove.x, dove.y, dove.z, 0.0, 0.1, 0.0);
+				}
 			}
 		}
 	}

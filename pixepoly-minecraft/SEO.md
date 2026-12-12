@@ -1,146 +1,90 @@
 # SEO per pixepoly.com/minecraft
 
-Tutto quello che serve per far trovare la pagina dei mod su Google e Bing, nello stesso stile delle altre
-pagine di pixepoly.com (stessi tag che usa già la home).
+Come la pagina dei mod si fa trovare su Google e Bing, e cosa fare dopo ogni pubblicazione.
+La pagina **non è nel menu** del sito ma **deve essere indicizzata**: niente `noindex`, e sta nella sitemap.
 
-La pagina **non va nel menu** del sito, ma **deve essere indicizzata**: quindi niente `noindex`, e va nella sitemap.
+## Le pagine
 
-> **Le pagine sono già pronte** con tutti questi tag dentro: `build-sito.ps1` crea `sito/minecraft/index.html`
-> e `sito/minecraft/galleria/index.html`. Prima si lanciano `make-zip.ps1` e `make-galleria.ps1`, poi
-> `build-sito.ps1`, e il contenuto di `sito/` va copiato nella radice di pixepoly.com.
-> Per provarle in locale: `node anteprima-server.js` e apri <http://localhost:8137/minecraft/>.
-> Le sezioni qui sotto restano come riferimento.
+| Indirizzo | Lingua | Cosa |
+|---|---|---|
+| https://pixepoly.com/minecraft/ | italiano | pagina dei mod: 7 moduli, 244 oggetti, galleria scelta, installazione, istruzioni, domande |
+| https://pixepoly.com/minecraft/galleria/ | italiano | tutte le 61 foto |
+| https://pixepoly.com/en/minecraft/ | inglese | la stessa pagina in inglese |
+| https://pixepoly.com/en/minecraft/galleria/ | inglese | la galleria in inglese |
 
----
+Le genera `build-sito.ps1` (stile "Banco modulare": fondo grigio chiaro, pannelli bianchi, accento arancio,
+logo PIXEPOLY che porta alla home). `copia-nel-sito.ps1` le copia in `C:\Progetti\Pixepoly\sito\www` e
+aggiunge i 4 indirizzi alla sitemap; poi si pubblica il sito con `pubblica_sito.bat`.
 
-## 1. Il `<head>` della pagina
+## Cosa c'è già dentro ogni pagina (lo scrive `build-sito.ps1`)
 
-Da mettere in `sito/minecraft/index.html` (o dove il generatore crea le pagine).
+- **`<title>` e `description`** diversi per ogni pagina e lingua, con le parole che la gente cerca
+  ("mod Minecraft gratis", "Fabric", "Minecraft Java 26.3", Gattodoro, case, navi...).
+- **`canonical`** sull'indirizzo con la barra finale (`/minecraft/`).
+- **`hreflang`** it / en / x-default: Google mostra la versione giusta a chi cerca in italiano o in inglese.
+- **Open Graph e Twitter**: titolo, descrizione e immagine `/img/og/minecraft.png` (1200×630) per WhatsApp,
+  Facebook, Telegram, X.
+- **`robots`**: `index, follow, max-image-preview:large` (anteprime grandi delle foto nei risultati).
+- **Dati strutturati JSON-LD** (pagine principali): `CollectionPage` con le 7 sezioni come
+  `SoftwareApplication` gratuite (prezzo 0, Windows/macOS/Linux, link allo zip). Niente voti o recensioni:
+  Google le vieta se non sono vere.
+- **Un solo `<h1>`** per pagina ("Mod per Minecraft Java con Fabric" / "Minecraft Java mods for Fabric"),
+  sezioni in `<h2>`, gruppi in `<h3>`.
+- **Testo alternativo** su tutte le foto, miniature JPG leggere con `loading="lazy"`, icone tutte in un'unica
+  immagine.
+- **Avviso Mojang** nel piede, con la frase esatta richiesta dalle regole del marchio Minecraft.
+- **Link interni**: il logo PIXEPOLY e "Sito ufficiale: pixepoly.com" portano alla home, il pulsante EN/IT
+  passa all'altra lingua.
 
-```html
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mod per Minecraft gratis: Gattodoro, case e navi – PIXEPOLY</title>
-<meta name="description" content="Mod Fabric gratuiti per Minecraft Java 26.3: Gattodoro il gatto amico, case e castelli che nascono da un cubo, navi, auto, ascensori e super pistoni.">
-<meta name="theme-color" content="#121418">
-<meta name="robots" content="index, follow, max-image-preview:large">
-<link rel="canonical" href="https://pixepoly.com/minecraft/">
+`robots.txt` non va toccato: `/minecraft/` e `/en/minecraft/` sono già permessi.
 
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="PIXEPOLY">
-<meta property="og:title" content="Mod per Minecraft gratis: Gattodoro, case e navi">
-<meta property="og:description" content="Gattodoro, il Coniglio Magichino, case e castelli da un cubo, navi, auto e ascensori. Mod Fabric gratuiti per Minecraft Java.">
-<meta property="og:url" content="https://pixepoly.com/minecraft/">
-<meta property="og:image" content="https://pixepoly.com/img/og/minecraft.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Gattodoro e due amici gatti in Minecraft">
-<meta property="og:locale" content="it_IT">
-<meta name="twitter:card" content="summary_large_image">
-```
+## Dopo ogni pubblicazione
 
-- L'immagine social è pronta: [minecraft-og.png](minecraft-og.png) (1200×630) → caricala in `/img/og/minecraft.png`.
-- Usa sempre l'indirizzo **con la barra finale** (`/minecraft/`), come `/retro/` e `/edu/`. Se qualcuno apre
-  `/minecraft` senza barra, il server deve fare un redirect 301 a `/minecraft/`.
-- Non mettere i tag `hreflang`: per ora la pagina esiste solo in italiano. Se un giorno fai `/en/minecraft/`,
-  aggiungili come nelle altre pagine.
+### 1. Controllo veloce (2 minuti)
 
-### Attenzione allo script della lingua
+1. Apri https://pixepoly.com/minecraft/ e https://pixepoly.com/en/minecraft/ sul PC e sul telefono.
+2. Prova i dati strutturati: https://search.google.com/test/rich-results → incolla `https://pixepoly.com/minecraft/`.
+   Non deve dare errori (gli avvisi "facoltativo" vanno bene).
+3. Prova l'anteprima social incollando il link in una chat di WhatsApp o Telegram.
 
-Nella home c'è lo script che manda chi non ha il browser in italiano su `/en/...`. Su questa pagina **non deve
-redirigere** (non esiste `/en/minecraft/`): o non lo includi, o lo escludi per `/minecraft/`.
-Lo script delle statistiche (`/hit`) invece può restare.
+### 2. Google (Search Console)
 
-## 2. Dati strutturati (JSON-LD)
+1. Vai su https://search.google.com/search-console e scegli la proprietà **pixepoly.com**.
+2. **Sitemap** (menu a sinistra): nel campo *Aggiungi una nuova sitemap* scrivi **solo `sitemap.xml`**
+   (l'indirizzo completo è `https://pixepoly.com/sitemap.xml`) e premi *Invia*: Google rilegge i 4 indirizzi.
+   Gli indirizzi delle pagine (`/minecraft/`, `/en/minecraft/`) **non vanno qui**, vanno nel *Controllo URL*
+   (punto 3): se ne metti uno tra le sitemap, Search Console risponde "La Sitemap è in formato HTML".
+   Se nell'elenco *Sitemap inviate* c'è una voce del genere, aprila, premi i tre puntini in alto a destra →
+   *Rimuovi sitemap*.
+3. **Controllo URL** (barra in alto): incolla `https://pixepoly.com/minecraft/` → *Testa URL live* → se è verde,
+   **Richiedi indicizzazione**. Ripeti per `https://pixepoly.com/en/minecraft/`
+   (le gallerie le trova da sole dai link, ma puoi chiederle anche loro).
+4. Dopo 3–7 giorni cerca su Google `site:pixepoly.com/minecraft` e `site:pixepoly.com/en/minecraft`.
+   In *Rendimento* vedi con quali parole la trovano; in *Pagine* controlla che risultino "Indicizzate".
 
-Da mettere nel `<head>`, subito dopo i meta. Descrivono la pagina come raccolta di mod gratuiti.
-Non contengono voti o recensioni: Google le vieta se non sono vere, e i mod non ne hanno.
+### 3. Bing (e quindi DuckDuckGo, Yahoo, Ecosia, Copilot)
 
-```html
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "name": "Mod per Minecraft gratis",
-  "url": "https://pixepoly.com/minecraft/",
-  "inLanguage": "it",
-  "isPartOf": { "@type": "WebSite", "name": "PIXEPOLY", "url": "https://pixepoly.com/" },
-  "primaryImageOfPage": "https://pixepoly.com/img/og/minecraft.png",
-  "mainEntity": {
-    "@type": "ItemList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "item": { "@type": "SoftwareApplication", "name": "Ascensore a piani e Super Pistoni", "description": "Ascensore con piani e pulsanti, pistoni a 3 lati, ad angolo, delicati e super colla.", "applicationCategory": "GameApplication", "operatingSystem": "Windows, macOS, Linux", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }, "downloadUrl": "https://github.com/finello76/minecraft-addon" } },
-      { "@type": "ListItem", "position": 2, "item": { "@type": "SoftwareApplication", "name": "Navi, galeoni e automobili", "description": "Cubi galleggianti, vele e timone per costruire navi; ruote e volante per costruire auto.", "applicationCategory": "GameApplication", "operatingSystem": "Windows, macOS, Linux", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }, "downloadUrl": "https://github.com/finello76/minecraft-addon" } },
-      { "@type": "ListItem", "position": 3, "item": { "@type": "SoftwareApplication", "name": "Cubo Casa e Cubo Castello", "description": "Lanci un cubo e nasce una casa arredata o un castello medievale vero.", "applicationCategory": "GameApplication", "operatingSystem": "Windows, macOS, Linux", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }, "downloadUrl": "https://github.com/finello76/minecraft-addon" } },
-      { "@type": "ListItem", "position": 4, "item": { "@type": "SoftwareApplication", "name": "Gattodoro e Coniglio Magichino", "description": "Due amici che camminano in piedi, ti seguono, parlano e hanno gadget magici.", "applicationCategory": "GameApplication", "operatingSystem": "Windows, macOS, Linux", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }, "downloadUrl": "https://github.com/finello76/minecraft-addon" } },
-      { "@type": "ListItem", "position": 5, "item": { "@type": "SoftwareApplication", "name": "Persone e bambini", "description": "Abitanti con facce alla Steve e Alex, ognuno diverso, con cui commerciare.", "applicationCategory": "GameApplication", "operatingSystem": "Windows, macOS, Linux", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }, "downloadUrl": "https://github.com/finello76/minecraft-addon" } }
-    ]
-  }
-}
-</script>
-```
+Il sito è già verificato su Bing Webmaster Tools (`BingSiteAuth.xml`) e ha la chiave IndexNow in `www/`.
 
-## 3. Sitemap e robots.txt
+1. Dopo la pubblicazione, da Git Bash:
 
-- **Sitemap**: aggiungi questa voce in `sitemap.xml` (la genera `sito/tools/en.js`, quindi va aggiunta lì):
+   ```bash
+   cd /c/Progetti/Pixepoly/sito
+   node tools/indexnow.js /minecraft/ /minecraft/galleria/ /en/minecraft/ /en/minecraft/galleria/
+   ```
 
-  ```xml
-  <url>
-    <loc>https://pixepoly.com/minecraft/</loc>
-  </url>
-  <url>
-    <loc>https://pixepoly.com/minecraft/galleria/</loc>
-  </url>
-  ```
+   Deve rispondere `IndexNow: 200` o `202`. Bing passa di solito in poche ore.
+2. Su https://www.bing.com/webmasters → *Sitemaps* controlla che `https://pixepoly.com/sitemap.xml` sia "Riuscita";
+   con *Controllo URL* verifica che `/minecraft/` sia indicizzabile.
 
-- **robots.txt**: non serve cambiare niente, `/minecraft/` è già permessa.
+### 4. Link che aiutano
 
-## 4. Dentro la pagina
-
-Il design li ha già quasi tutti; da controllare quando diventa HTML vero:
-
-- **Un solo `<h1>`**: "Mod Minecraft fatti in casa, per giocare insieme". Le sezioni sono `<h2>`, i mod `<h3>`.
-- **Testo alternativo** su ogni immagine (già scritto nel design, es. "Gattodoro, gatto rosso tigrato in piedi").
-- **Immagini leggere**: converti le anteprime in WebP a 800 px di larghezza e metti `loading="lazy"` a tutte tranne
-  quella in alto. Ora sono PNG da 100–550 KB: la pagina pesa troppo sul telefono.
-- **Avviso Mojang**: le regole d'uso del marchio Minecraft chiedono questa frase esatta, in inglese, nel footer:
-  `NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.`
-- **Un link interno** aiuta Google a fidarsi di una pagina: anche se non va nel menu, puoi metterne uno piccolo
-  in fondo a `/chi-sono/` ("Faccio anche mod per Minecraft"). Facoltativo.
-- **Link dal README su GitHub** a `https://pixepoly.com/minecraft/`: è un link esterno vero, e porta visite.
-
----
-
-## 5. Google (Search Console)
-
-1. Vai su <https://search.google.com/search-console> e scegli la proprietà di **pixepoly.com**
-   (se non c'è: *Aggiungi proprietà → Dominio → pixepoly.com* e verifica con il record TXT nel DNS di OVH).
-2. **Sitemap** (menu a sinistra): se `sitemap.xml` c'è già, premi *Invia* di nuovo per fargli rileggere la nuova voce.
-3. **Controllo URL** (barra in alto): incolla `https://pixepoly.com/minecraft/` →
-   *Testa URL live* → se è tutto verde, **Richiedi indicizzazione**.
-4. Controlla i dati strutturati con <https://search.google.com/test/rich-results> (incolla l'indirizzo della pagina):
-   non deve dare errori.
-5. Controlla l'anteprima per i social e la velocità su telefono con <https://pagespeed.web.dev/>.
-6. Dopo 3–7 giorni cerca su Google `site:pixepoly.com/minecraft` per vedere se è entrata.
-   In Search Console, *Rendimento* mostra con che parole la trovano.
-
-## 6. Microsoft (Bing Webmaster Tools)
-
-Bing serve anche per DuckDuckGo, Yahoo, Ecosia e le risposte di Copilot.
-
-1. Vai su <https://www.bing.com/webmasters> e accedi con un account Microsoft.
-2. Se pixepoly.com non c'è ancora: **Importa da Google Search Console** (un clic, si porta dietro sito e sitemap).
-   Altrimenti *Aggiungi sito* e verifica con il record nel DNS.
-3. **Sitemaps** → *Invia sitemap* → `https://pixepoly.com/sitemap.xml`.
-4. **Invio URL** (URL Submission) → incolla `https://pixepoly.com/minecraft/` → *Invia*.
-5. **IndexNow** (facoltativo, ma fa arrivare Bing in poche ore a ogni pubblicazione):
-   - in Bing Webmaster Tools apri *IndexNow* e genera una chiave;
-   - salva il file `<chiave>.txt` (che contiene solo la chiave) nella radice del sito;
-   - dopo ogni pubblicazione apri, o fai chiamare da `pubblica_sito.bat`:
-     `https://api.indexnow.org/indexnow?url=https://pixepoly.com/minecraft/&key=<chiave>`
-6. *Strumento di controllo URL* → controlla che la pagina risulti indicizzabile.
+- Nel README su GitHub metti in alto un link a `https://pixepoly.com/minecraft/` (porta visite vere e Google
+  si fida di più della pagina).
+- Facoltativo: un link piccolo da `/chi-sono/` ("Faccio anche mod per Minecraft").
 
 ## Parole chiave a cui punta la pagina
 
-mod minecraft gratis · mod minecraft italiano · mod fabric minecraft · gatto amico minecraft ·
-case minecraft automatiche · castelli medievali minecraft · navi minecraft mod · ascensore minecraft mod
+mod minecraft gratis · mod minecraft italiano · mod fabric minecraft · minecraft java mod 26.3 ·
+gatto amico minecraft · case minecraft automatiche · castelli medievali minecraft · navi minecraft mod ·
+ascensore minecraft mod · free minecraft mods fabric (EN)

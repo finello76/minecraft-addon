@@ -64,6 +64,20 @@ public final class ModNave {
 		SCAFO.add(OBLO);
 	}
 
+	/**
+	 * I cubi volanti: uguali ai cubi galleggianti, ma una nave che ne ha anche solo uno vola (il galeone volante). Si
+	 * piazzano anche nel vuoto, e tutti gli altri pezzi della nave vanno bene anche sulla nave volante.
+	 */
+	public static final List<Block> VOLANTI = new ArrayList<>();
+
+	static {
+		for (Colore c : COLORI) {
+			VOLANTI.add(blocco("cubo_volante" + c.cubo(), Block::new, legno(c.mappa()), VolanteItem::new));
+		}
+	}
+
+	public static final Block CUBO_VOLANTE = VOLANTI.getFirst();
+
 	public static final Block TIMONE = blocco("timone", TimoneBlock::new, legno(MapColor.WOOD).noOcclusion(), BlockItem::new);
 	public static final Block ALBERO = blocco("albero", AlberoBlock::new, legno(MapColor.WOOD).noOcclusion(), BlockItem::new);
 	public static final Block PARAPETTO = blocco("parapetto", FenceBlock::new, legno(MapColor.WOOD).noOcclusion(), BlockItem::new);
@@ -142,7 +156,11 @@ public final class ModNave {
 	}
 
 	public static boolean eScafo(final BlockState state) {
-		return SCAFO.contains(state.getBlock());
+		return SCAFO.contains(state.getBlock()) || eVolante(state);
+	}
+
+	public static boolean eVolante(final BlockState state) {
+		return VOLANTI.contains(state.getBlock());
 	}
 
 	private static BlockBehaviour.Properties legno(final MapColor colore) {
