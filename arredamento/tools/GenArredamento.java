@@ -968,15 +968,22 @@ public class GenArredamento {
 		return r;
 	}
 
-	/** Coordinate fuori dal blocco: le sposto dentro 0..16 per la texture. */
+	/**
+	 * Coordinate fuori dal blocco: le sposto dentro 0..16 per la texture. Le uv non devono mai uscire da 0..16:
+	 * fuori si legge la texture vicina nell'atlante, che cambia con i pacchetti di texture (sedia col minerale di
+	 * smeraldo con JICKLUS).
+	 */
 	static double[] dentro(double a1, double a2) {
-		if (a1 < 0) {
-			double d = Math.ceil(-a1 / 16) * 16;
-			return new double[] { a1 + d, a2 + d };
+		if (a2 - a1 >= 16) {
+			return new double[] { 0, 16 };
 		}
+		double d = Math.floor(a1 / 16) * 16;
+		a1 -= d;
+		a2 -= d;
 		if (a2 > 16) {
-			double d = Math.ceil((a2 - 16) / 16) * 16;
-			return new double[] { a1 - d, a2 - d };
+			// il pezzo scavalca il bordo del blocco: lo appoggio al bordo
+			a1 -= a2 - 16;
+			a2 = 16;
 		}
 		return new double[] { a1, a2 };
 	}
