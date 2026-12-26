@@ -16,6 +16,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.piston.PistonBaseBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.PushReaction;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Copia del {@code PistonStructureResolver} vanilla (Minecraft 26.3) con in piu':
@@ -30,7 +31,8 @@ public class SuperStructureResolver {
 	private static final int MAX_ATTACHED = 64;
 
 	private final Level level;
-	private final BlockPos pistonPos;
+	/** Posizione del pistone; null se il blocco si sposta da solo ({@link #forStickyCube}). */
+	private final @Nullable BlockPos pistonPos;
 	private final boolean extending;
 	private final BlockPos startPos;
 	private final Direction pushDirection;
@@ -38,6 +40,9 @@ public class SuperStructureResolver {
 	private final boolean gentle;
 	/** Ascensore: la colla attacca solo cabina/colla/slime/miele, non le pareti o il pavimento. */
 	private final boolean platformOnly;
+	/** Cubo appiccicoso che si sposta da solo (null negli altri casi) e la sua faccia appiccicosa. */
+	private final @Nullable BlockPos cubePos;
+	private final @Nullable Direction cubeFront;
 	private final List<BlockPos> toPush = new ArrayList<>();
 	private final List<BlockPos> toDestroy = new ArrayList<>();
 	private final List<BlockPos> attached = new ArrayList<>();
@@ -50,6 +55,8 @@ public class SuperStructureResolver {
 	public SuperStructureResolver(
 		Level level, BlockPos pistonPos, Direction direction, boolean extending, boolean gentle, boolean platformOnly
 	) {
+		this.cubePos = null;
+		this.cubeFront = null;
 		this.platformOnly = platformOnly;
 		this.level = level;
 		this.pistonPos = pistonPos;
@@ -63,6 +70,27 @@ public class SuperStructureResolver {
 			this.pushDirection = direction.getOpposite();
 			this.startPos = pistonPos.relative(direction, 2);
 		}
+	}
+
+	/**
+	 * Cubo appiccicoso che si sposta da solo di un blocco in {@code direction}: non c'e' un pistone dietro di lui.
+	 * Si porta dietro il blocco davanti alla faccia {@code front} e la colla, lo slime o il miele che lo toccano.
+	 */
+	public static SuperStructureResolver forStickyCube(Level level, BlockPos cubePos, Direction front, Direction direction) {
+		return new SuperStructureResolver(level, cubePos, front, direction);
+	}
+
+	private SuperStructureResolver(Level level, BlockPos cubePos, Direction cubeFront, Direction direction) {
+		this.level = level;
+		this.pistonPos = null;
+		this.pistonDirection = direction;
+		this.pushDirection = direction;
+		this.extending = true;
+		this.startPos = cubePos;
+		this.gentle = true;
+		this.platformOnly = false;
+		this.cubePos = cubePos;
+		this.cubeFront = cubeFront;
 	}
 
 	public boolean resolve() {
@@ -111,7 +139,7 @@ public class SuperStructureResolver {
 
 		for (int i = 0; i < this.toPush.size(); i++) {
 			BlockPos pos = this.toPush.get(i);
-			if (Glue.isSticky(this.level.getBlockState(pos)) && !this.addBranchingBlocks(pos)) {
+			if (this.isSticky(pos) && !this.addBranchingBlocks(pos)) {
 				return false;
 			}
 		}
@@ -142,13 +170,14 @@ public class SuperStructureResolver {
 		// Ascensore che scende: la colonna di blocchi appoggiata sopra la piattaforma viene portata giu' tutta
 		// (in salita la spinge gia' la logica normale qui sotto). Pareti e pavimento non sono "sopra", quindi restano.
 		boolean carryLoad = this.carriesLoadOnTop();
-		while (carryLoad || Glue.isSticky(nextState)) {
+		while (carryLoad || this.isSticky(start.relative(this.pushDirection.getOpposite(), blockCount - 1))) {
+			BlockPos previousPos = start.relative(this.pushDirection.getOpposite(), blockCount - 1);
 			BlockPos pos = start.relative(this.pushDirection.getOpposite(), blockCount);
 			BlockState previousState = nextState;
 			nextState = this.level.getBlockState(pos);
 			if (nextState.isAir()
 				|| carryLoad && this.toPush.contains(pos)
-				|| !carryLoad && !this.canStick(previousState, nextState)
+				|| !carryLoad && !this.canStick(previousPos, previousState, pos, nextState)
 				|| !isPushable(nextState, this.level, pos, this.pushDirection, false, this.pushDirection.getOpposite())
 				|| pos.equals(this.pistonPos)) {
 				break;
@@ -173,7 +202,7 @@ public class SuperStructureResolver {
 				this.reorderListAtCollision(blocksAdded, collisionPos);
 				for (int j = 0; j <= collisionPos + blocksAdded; j++) {
 					BlockPos blockPos = this.toPush.get(j);
-					if (Glue.isSticky(this.level.getBlockState(blockPos)) && !this.addBranchingBlocks(blockPos)) {
+					if (this.isSticky(blockPos) && !this.addBranchingBlocks(blockPos)) {
 						return false;
 					}
 				}
@@ -217,7 +246,7 @@ public class SuperStructureResolver {
 			if (direction.getAxis() != this.pushDirection.getAxis()) {
 				BlockPos neighbourPos = fromPos.relative(direction);
 				BlockState neighbourState = this.level.getBlockState(neighbourPos);
-				boolean sticks = this.canStick(neighbourState, fromState)
+				boolean sticks = this.canStick(neighbourPos, neighbourState, fromPos, fromState)
 					|| this.platformOnly && Glue.isSticky(fromState) && Elevator.hasButtonOnTop(this.level, neighbourPos);
 				if (sticks && !this.addBlockLine(neighbourPos, direction)) {
 					return false;
@@ -232,8 +261,23 @@ public class SuperStructureResolver {
 		return this.platformOnly && this.pushDirection == Direction.DOWN;
 	}
 
-	private boolean canStick(BlockState a, BlockState b) {
+	private boolean isSticky(BlockPos pos) {
+		return pos.equals(this.cubePos) || Glue.isSticky(this.level.getBlockState(pos));
+	}
+
+	private boolean canStick(BlockPos posA, BlockState a, BlockPos posB, BlockState b) {
+		if (posA.equals(this.cubePos)) {
+			return this.sticksToCube(posB, b);
+		}
+		if (posB.equals(this.cubePos)) {
+			return this.sticksToCube(posA, a);
+		}
 		return this.platformOnly ? Glue.canStickOnPlatform(a, b) : Glue.canStickToEachOther(a, b);
+	}
+
+	/** Il cubo tira solo il blocco davanti alla faccia verde (non pareti e pavimento), piu' colla, slime e miele da ogni lato. */
+	private boolean sticksToCube(BlockPos pos, BlockState state) {
+		return pos.equals(this.cubePos.relative(this.cubeFront)) || Glue.isSticky(state) && !Glue.isCabin(state);
 	}
 
 	/** Come {@link PistonBaseBlock#isPushable}, che (tramite mixin) sa gia' che i super pistoni estesi non si muovono. */
