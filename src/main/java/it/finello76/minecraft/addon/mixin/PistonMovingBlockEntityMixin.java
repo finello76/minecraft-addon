@@ -1,6 +1,5 @@
 package it.finello76.minecraft.addon.mixin;
 
-import it.finello76.minecraft.addon.block.StickyCubeBlock;
 import it.finello76.minecraft.addon.piston.Elevator;
 import it.finello76.minecraft.addon.piston.ElevatorMovingBlock;
 import net.minecraft.core.BlockPos;
@@ -14,7 +13,6 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /** I blocchi spostati dall'ascensore, quando scendono, trascinano giu' anche chi ci sta sopra. */
 @Mixin(PistonMovingBlockEntity.class)
@@ -24,9 +22,6 @@ public abstract class PistonMovingBlockEntityMixin implements ElevatorMovingBloc
 
 	@Shadow
 	private float progressO;
-
-	@Shadow
-	private BlockState movedState;
 
 	@Unique
 	private boolean superpistoni$elevator;
@@ -49,14 +44,6 @@ public abstract class PistonMovingBlockEntityMixin implements ElevatorMovingBloc
 	@Override
 	public float superpistoni$progress() {
 		return this.progress;
-	}
-
-	/** Chi sta in piedi sul cubo appiccicoso viaggia con lui, come sul miele. */
-	@Inject(method = "isStickyForEntities", at = @At("HEAD"), cancellable = true)
-	private void superpistoni$stickyCubeCarriesRiders(CallbackInfoReturnable<Boolean> cir) {
-		if (this.movedState.getBlock() instanceof StickyCubeBlock) {
-			cir.setReturnValue(true);
-		}
 	}
 
 	@Inject(method = "tick", at = @At("TAIL"))

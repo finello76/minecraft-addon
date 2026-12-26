@@ -1,0 +1,22 @@
+{
+  "textures": {
+    "particle": "minecraft:block/piston_top_sticky",
+    "platform": "minecraft:block/piston_top_sticky",
+    "side": "minecraft:block/piston_side",
+    "unsticky": "minecraft:block/piston_top"
+  },
+  "elements": [
+{ "from": [6.0, 6.0, 0], "to": [10.0, 10.0, 16], "faces": {
+  "down": { "uv": [0, 0, 16, 4], "texture": "#side", "rotation": 90 },
+  "up": { "uv": [0, 0, 16, 4], "texture": "#side", "rotation": 270 },
+  "west": { "uv": [16, 4, 0, 0], "texture": "#side" },
+  "east": { "uv": [0, 0, 16, 4], "texture": "#side" }
+} },
+{ "from": [6.05, 6.05, 16], "to": [9.95, 9.95, 20], "faces": {
+  "down": { "uv": [0, 0, 4, 4], "texture": "#side", "rotation": 90 },
+  "up": { "uv": [0, 0, 4, 4], "texture": "#side", "rotation": 270 },
+  "west": { "uv": [4, 4, 0, 0], "texture": "#side" },
+  "east": { "uv": [0, 0, 4, 4], "texture": "#side" }
+} }
+  ]
+}

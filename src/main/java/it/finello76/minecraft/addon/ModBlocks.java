@@ -4,9 +4,10 @@ import it.finello76.minecraft.addon.block.ElevatorButtonBlock;
 import it.finello76.minecraft.addon.block.ElevatorCabinBlock;
 import it.finello76.minecraft.addon.block.ElevatorFloorBlock;
 import it.finello76.minecraft.addon.block.GentlePistonBlock;
+import it.finello76.minecraft.addon.block.LongPistonArmBlock;
+import it.finello76.minecraft.addon.block.LongPistonBlock;
 import it.finello76.minecraft.addon.block.MultiArmPistonBlock;
 import it.finello76.minecraft.addon.block.MultiArmPistonBlock.Arm;
-import it.finello76.minecraft.addon.block.StickyCubeBlock;
 import it.finello76.minecraft.addon.block.SuperGlueBlock;
 import it.finello76.minecraft.addon.block.SuperPistonBaseBlock;
 import it.finello76.minecraft.addon.block.SuperPistonHeadBlock;
@@ -59,12 +60,15 @@ public final class ModBlocks {
 	/** 5) Pistone appiccicoso delicato: sposta anche torce, redstone, leve, binari... senza romperli. */
 	public static final Block PISTONE_DELICATO = register("pistone_delicato", GentlePistonBlock::new, pistonProperties(), true);
 
-	/** 6) Cubo appiccicoso: premi 1, 2, 3 o 4 e va avanti di quei blocchi. */
-	public static final Block CUBO_APPICCICOSO = register(
-		"cubo_appiccicoso",
-		StickyCubeBlock::new,
-		BlockBehaviour.Properties.of().mapColor(MapColor.GRASS).strength(0.8F).sound(SoundType.SLIME_BLOCK).pushReaction(PushReaction.PUSH_PULL),
-		true
+	/** 6) Pistone appiccicoso che si allunga di 1, 2, 3 o 4 blocchi. */
+	public static final Block PISTONE_LUNGO = register("pistone_lungo", LongPistonBlock::new, pistonProperties(), true);
+
+	/** Braccio e testa del pistone lungo. Non ha un oggetto: compare solo quando il pistone e' acceso. */
+	public static final Block BRACCIO_PISTONE_LUNGO = register(
+		"braccio_pistone_lungo",
+		LongPistonArmBlock::new,
+		BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(1.5F).noLootTable().pushReaction(PushReaction.IMMOVEABLE),
+		false
 	);
 
 	// ---------------------------------------------------------------- ascensore a piani

@@ -1,5 +1,6 @@
 package it.finello76.minecraft.addon.mixin;
 
+import it.finello76.minecraft.addon.block.LongPistonBlock;
 import it.finello76.minecraft.addon.block.SuperPistonBaseBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -19,7 +20,7 @@ public abstract class PistonBaseBlockMixin {
 		BlockState state, Level level, BlockPos pos, Direction direction, boolean allowDestroyable, Direction connectionDirection,
 		CallbackInfoReturnable<Boolean> cir
 	) {
-		if (state.getBlock() instanceof SuperPistonBaseBlock && state.getValue(SuperPistonBaseBlock.EXTENDED)) {
+		if ((state.getBlock() instanceof SuperPistonBaseBlock || state.getBlock() instanceof LongPistonBlock) && state.getValue(SuperPistonBaseBlock.EXTENDED)) {
 			cir.setReturnValue(false);
 		}
 	}

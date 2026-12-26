@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "facing=north,pezzo=asta": { "model": "superpistoni:block/pistone_lungo_asta" },
+    "facing=south,pezzo=asta": { "model": "superpistoni:block/pistone_lungo_asta", "y": 180 },
+    "facing=west,pezzo=asta": { "model": "superpistoni:block/pistone_lungo_asta", "y": 270 },
+    "facing=east,pezzo=asta": { "model": "superpistoni:block/pistone_lungo_asta", "y": 90 },
+    "facing=up,pezzo=asta": { "model": "superpistoni:block/pistone_lungo_asta", "x": 270 },
+    "facing=down,pezzo=asta": { "model": "superpistoni:block/pistone_lungo_asta", "x": 90 },
+    "facing=north,pezzo=testa": { "model": "superpistoni:block/pistone_lungo_testa" },
+    "facing=south,pezzo=testa": { "model": "superpistoni:block/pistone_lungo_testa", "y": 180 },
+    "facing=west,pezzo=testa": { "model": "superpistoni:block/pistone_lungo_testa", "y": 270 },
+    "facing=east,pezzo=testa": { "model": "superpistoni:block/pistone_lungo_testa", "y": 90 },
+    "facing=up,pezzo=testa": { "model": "superpistoni:block/pistone_lungo_testa", "x": 270 },
+    "facing=down,pezzo=testa": { "model": "superpistoni:block/pistone_lungo_testa", "x": 90 },
+    "facing=north,pezzo=testa_esce": { "model": "superpistoni:block/pistone_lungo_testa_esce" },
+    "facing=south,pezzo=testa_esce": { "model": "superpistoni:block/pistone_lungo_testa_esce", "y": 180 },
+    "facing=west,pezzo=testa_esce": { "model": "superpistoni:block/pistone_lungo_testa_esce", "y": 270 },
+    "facing=east,pezzo=testa_esce": { "model": "superpistoni:block/pistone_lungo_testa_esce", "y": 90 },
+    "facing=up,pezzo=testa_esce": { "model": "superpistoni:block/pistone_lungo_testa_esce", "x": 270 },
+    "facing=down,pezzo=testa_esce": { "model": "superpistoni:block/pistone_lungo_testa_esce", "x": 90 },
+    "facing=north,pezzo=testa_rientra": { "model": "superpistoni:block/pistone_lungo_testa_rientra" },
+    "facing=south,pezzo=testa_rientra": { "model": "superpistoni:block/pistone_lungo_testa_rientra", "y": 180 },
+    "facing=west,pezzo=testa_rientra": { "model": "superpistoni:block/pistone_lungo_testa_rientra", "y": 270 },
+    "facing=east,pezzo=testa_rientra": { "model": "superpistoni:block/pistone_lungo_testa_rientra", "y": 90 },
+    "facing=up,pezzo=testa_rientra": { "model": "superpistoni:block/pistone_lungo_testa_rientra", "x": 270 },
+    "facing=down,pezzo=testa_rientra": { "model": "superpistoni:block/pistone_lungo_testa_rientra", "x": 90 }
+  }
+}

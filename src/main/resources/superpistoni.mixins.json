@@ -9,6 +9,9 @@
 		"PistonStructureResolverMixin",
 		"ServerGamePacketListenerImplMixin"
 	],
+	"client": [
+		"PistonHeadRendererMixin"
+	],
 	"injectors": {
 		"defaultRequire": 1
 	},

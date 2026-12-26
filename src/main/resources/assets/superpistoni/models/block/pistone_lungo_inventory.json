@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "minecraft:block/piston_side",
+    "up": "minecraft:block/piston_top_sticky",
+    "down": "minecraft:block/piston_bottom",
+    "north": "superpistoni:block/pistone_lungo_lato_4_su",
+    "south": "superpistoni:block/pistone_lungo_lato_4_su",
+    "west": "superpistoni:block/pistone_lungo_lato_4_su",
+    "east": "superpistoni:block/pistone_lungo_lato_4_su"
+  }
+}

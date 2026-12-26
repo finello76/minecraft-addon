@@ -7,7 +7,7 @@
 	"entrypoints": {
 		"fabric-gametest": [
 			"it.finello76.minecraft.addon.test.SuperPistoniGameTests",
-			"it.finello76.minecraft.addon.test.CuboAppiccicosoGameTests",
+			"it.finello76.minecraft.addon.test.PistoneLungoGameTests",
 			"it.finello76.minecraft.addon.test.ElevatorGameTests",
 			"it.finello76.minecraft.addon.test.RotellinoGameTests",
 			"it.finello76.minecraft.addon.test.GadgetGameTests",
@@ -21,7 +21,7 @@
 		],
 		"fabric-client-gametest": [
 			"it.finello76.minecraft.addon.test.SuperPistoniClientTest",
-			"it.finello76.minecraft.addon.test.CuboAppiccicosoClientTest",
+			"it.finello76.minecraft.addon.test.PistoneLungoClientTest",
 			"it.finello76.minecraft.addon.test.RotellinoClientTest",
 			"it.finello76.minecraft.addon.test.AutoClientTest",
 			"it.finello76.minecraft.addon.test.MattoneSegretoClientTest",

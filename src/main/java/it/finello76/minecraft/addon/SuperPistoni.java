@@ -37,7 +37,7 @@ public class SuperPistoni implements ModInitializer {
 				output.accept(ModBlocks.PISTONE_ANGOLO);
 				output.accept(ModBlocks.PISTONE_DELICATO);
 				output.accept(ModBlocks.SUPER_COLLA);
-				output.accept(ModBlocks.CUBO_APPICCICOSO);
+				output.accept(ModBlocks.PISTONE_LUNGO);
 				output.accept(ModBlocks.CABINA_ASCENSORE);
 				output.accept(ModBlocks.PIANO_ASCENSORE);
 				output.accept(ModBlocks.PULSANTE_SU);

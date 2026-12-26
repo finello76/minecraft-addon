@@ -21,27 +21,25 @@ Sei nuovi blocchi per i circuiti di redstone. Li trovi nell'inventario creativo,
 | 3 | **Pistone appiccicoso ad angolo** | Spinge e tira da avanti e sinistra | `_P` / `PR` |
 | 4 | **Super colla** | Come lo slime ma si attacca a tutto (anche al miele); con la colla un pistone muove fino a **64** blocchi invece di 12 | slime + bottiglia di miele → 4 |
 | 5 | **Pistone appiccicoso delicato** | Come quello normale, ma torce, redstone, ripetitori, leve, pulsanti, binari, fiori... non si rompono: quelli appoggiati sopra il pistone vengono sollevati dalla testa e riportati giù, quelli appoggiati ai blocchi spostati viaggiano con loro | pistone appiccicoso + piuma |
-| 6 | **Cubo appiccicoso 1-2-3-4** | Premi 1, 2, 3 o 4 e va avanti di quei blocchi, spingendo quello che ha davanti; accovacciato + clic = torna indietro | pistone appiccicoso + palla di slime + pulsante di pietra |
+| 6 | **Pistone appiccicoso 1-2-3-4** | Come quello normale, ma il braccio si allunga di 1, 2, 3 o 4 blocchi: la lunghezza si sceglie con un clic | pistone appiccicoso + lingotto di ferro |
 
 `P` = pistone appiccicoso, `R` = polvere di redstone, `_` = casella vuota.
 
 ![I pistoni accesi: a 3 lati, sinistra-destra, ad angolo, delicato e con la super colla](anteprime/pistoni_vetrina_accesi.png)
 
-### Cubo appiccicoso 1-2-3-4
+### Pistone appiccicoso 1-2-3-4
 
-| Prima | Dopo aver premuto 4 |
+| Leva spenta | Leva accesa |
 |---|---|
-| ![](anteprime/cubo_a_prima.png) | ![](anteprime/cubo_b_dopo.png) |
+| ![](anteprime/pistone_lungo_a_spenti.png) | ![](anteprime/pistone_lungo_b_accesi.png) |
 
-- **Avanti** è la faccia verde di gelatina: quando lo piazzi punta dove stai guardando.
-- **Clic destro su un numero**: il cubo va avanti di 1, 2, 3 o 4 blocchi. Il numero scelto resta giallo.
-- **Accovacciato + clic su un numero** (a mani vuote), oppure **clic sulla faccia verde**: torna indietro.
-- La faccia verde è appiccicosa: spinge il blocco che ha davanti e, tornando, se lo riporta dietro. Pavimento e pareti
-  restano fermi. Per portare altri blocchi, attacca al cubo super colla, slime o miele.
-- Chi sta sopra il cubo viaggia con lui, e anche pulsanti, leve e torce appoggiati.
-- **Redstone**: un segnale (pulsante, leva...) fa ripartire l'ultimo numero scelto; se arriva dalla faccia verde, per
-  esempio da un pulsante sul blocco che il cubo ha davanti, il cubo torna indietro.
-- Se la strada è bloccata (ossidiana, bauli, più di 12 blocchi da spingere) si ferma lì con un suono.
+- Si piazza e si accende come il pistone normale (leva, pulsante, redstone), in tutte e 6 le direzioni.
+- **Clic destro a mani vuote**: cambia la lunghezza, 1 → 2 → 3 → 4 → 1. Il numero scelto si legge sui lati.
+- **Acceso** il braccio esce un blocco alla volta e spinge quello che ha davanti; **spento** rientra e, siccome è
+  appiccicoso, si riporta indietro il blocco attaccato alla testa.
+- Le leve e i pulsanti attaccati ai lati del pistone non si staccano quando si apre.
+- Se trova un ostacolo (ossidiana, bauli, più di 12 blocchi) si ferma lì; quando la strada si libera finisce di allungarsi.
+- Con slime, miele o super colla sulla testa muove anche i blocchi attaccati a loro.
 
 ### Ascensore a piani
 
