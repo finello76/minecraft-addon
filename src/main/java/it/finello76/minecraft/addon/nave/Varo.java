@@ -76,8 +76,52 @@ public final class Varo {
 		}
 	}
 
+	/**
+	 * Una nave ormeggiata, ancora fatta di blocchi: i suoi blocchi, la stiva, il piano della chiglia, il pelo dell'acqua, il
+	 * centro e da che parte guarda (gli stessi che avra' la {@link Nave} quando salpa).
+	 */
+	public record Ferma(BlockPos timone, Set<BlockPos> blocchi, Set<BlockPos> stiva, int galleggiamento, int superficie, double centroX, double centroZ, float yaw) {
+	}
+
+	/** Guarda la nave attaccata a questo timone senza toccarla (null se non e' una nave che puo' andare per mare). */
+	public static @Nullable Ferma guarda(final ServerLevel level, final BlockPos timone) {
+		BlockState stato = level.getBlockState(timone);
+		Set<BlockPos> tutti = stato.getBlock() instanceof TimoneBlock ? collegati(level, timone, Integer.MIN_VALUE) : null;
+		if (tutti == null) {
+			return null;
+		}
+		int galleggiamento = Integer.MAX_VALUE;
+		for (BlockPos pos : tutti) {
+			if (ModNave.eScafo(level.getBlockState(pos))) {
+				galleggiamento = Math.min(galleggiamento, pos.getY());
+			}
+		}
+		Set<BlockPos> blocchi = galleggiamento == Integer.MAX_VALUE ? null : collegati(level, timone, galleggiamento);
+		int superficie = blocchi == null ? Integer.MIN_VALUE : superficie(level, blocchi);
+		if (superficie < galleggiamento) {
+			return null;
+		}
+		int minX = Integer.MAX_VALUE;
+		int minZ = Integer.MAX_VALUE;
+		int maxX = Integer.MIN_VALUE;
+		int maxZ = Integer.MIN_VALUE;
+		for (BlockPos pos : blocchi) {
+			minX = Math.min(minX, pos.getX());
+			maxX = Math.max(maxX, pos.getX());
+			minZ = Math.min(minZ, pos.getZ());
+			maxZ = Math.max(maxZ, pos.getZ());
+		}
+		return new Ferma(timone.immutable(), blocchi, stiva(level, blocchi, galleggiamento, superficie), galleggiamento, superficie,
+			(minX + maxX + 1) / 2.0, (minZ + maxZ + 1) / 2.0, stato.getValue(PezzoNaveBlock.FACING).getOpposite().toYRot());
+	}
+
 	/** Toglie i blocchi della nave dal mondo e crea la nave che naviga (null, e lo spiega, se non si puo'). */
 	public static @Nullable Nave vara(final ServerLevel level, final BlockPos timone, final @Nullable Player player) {
+		return vara(level, timone, player, false);
+	}
+
+	/** Come sopra; con {@code ospiti} partono anche i giocatori che sono sul ponte (salgono sulla nave dei pirati). */
+	public static @Nullable Nave vara(final ServerLevel level, final BlockPos timone, final @Nullable Player player, final boolean ospiti) {
 		if (!(level.getBlockState(timone).getBlock() instanceof TimoneBlock)) {
 			return errore(level, timone, player, "nave.manca_timone");
 		}
@@ -169,7 +213,7 @@ public final class Varo {
 		// le cornici e i quadri appesi alla nave viaggiano con lei (se no cadrebbero in acqua)
 		nave.setAppesi(Appeso.raccogli(level, blocchi, perX, perZ, galleggiamento, yaw, versoSud));
 		// chi sta sul ponte (persone, animali...) parte con la nave, invece di restare in mare
-		sulPonte(level, nave, blocchi, player, perX, perZ, galleggiamento, yaw);
+		sulPonte(level, nave, blocchi, player, ospiti);
 
 		for (BlockPos pos : ordinati) {
 			if (level.getBlockEntity(pos) instanceof Clearable svuotabile) {
@@ -186,11 +230,11 @@ public final class Varo {
 	}
 
 	/**
-	 * Chi ha i piedi su un blocco della nave (non i giocatori, e non le scimmiette amiche del capitano, che vanno in cima
-	 * agli alberi): si segna dove sta, nel sistema della nave.
+	 * Chi ha i piedi su un blocco della nave (non le scimmiette amiche del capitano, che vanno in cima agli alberi, e i
+	 * giocatori solo se sono {@code ospiti}): si segna dove sta, nel sistema della nave.
 	 */
 	private static void sulPonte(final ServerLevel level, final Nave nave, final Set<BlockPos> blocchi, final @Nullable Player capitano,
-		final double perX, final double perZ, final int galleggiamento, final float yaw) {
+		final boolean ospiti) {
 		int minX = Integer.MAX_VALUE;
 		int minY = Integer.MAX_VALUE;
 		int minZ = Integer.MAX_VALUE;
@@ -206,7 +250,7 @@ public final class Varo {
 			maxZ = Math.max(maxZ, pos.getZ());
 		}
 		AABB zona = new AABB(minX, minY, minZ, maxX + 1, maxY + 2, maxZ + 1);
-		for (LivingEntity chi : level.getEntitiesOfClass(LivingEntity.class, zona, e -> e.isAlive() && !(e instanceof Player)
+		for (LivingEntity chi : level.getEntitiesOfClass(LivingEntity.class, zona, e -> e.isAlive() && (!(e instanceof Player) || ospiti && !e.isSpectator())
 			&& !e.isPassenger() && !e.isVehicle())) {
 			if (chi instanceof Scimmia scimmia && capitano != null && scimmia.isOwnedBy(capitano) && !scimmia.isOrderedToSit()) {
 				continue;
@@ -215,8 +259,7 @@ public final class Varo {
 			if (!blocchi.contains(sotto) && !blocchi.contains(chi.blockPosition())) {
 				continue;
 			}
-			Vec3 locale = new Vec3(chi.getX() - perX, 0.0, chi.getZ() - perZ).yRot((float) Math.toRadians(yaw));
-			nave.sulPonte(chi, (float) locale.x, (float) (chi.getY() - galleggiamento), (float) locale.z);
+			nave.sulPonte(chi);
 		}
 	}
 

@@ -10,5 +10,6 @@
 	"block.asfalto.jersey": "Concrete Jersey Barrier",
 	"block.asfalto.jersey_rosso": "Red Jersey Barrier",
 	"block.asfalto.jersey_bianco": "White Jersey Barrier",
-	"block.asfalto.lampione": "Street Lamp"
+	"block.asfalto.lampione": "Street Lamp",
+	"block.asfalto.luce_diffusa": "Street Lamp Light"
 }

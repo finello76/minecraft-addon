@@ -1,0 +1,82 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "superpistoni:block/baule_del_tesoro_monete",
+    "monete": "superpistoni:block/baule_del_tesoro_monete",
+    "lato": "superpistoni:block/monete_lato"
+  },
+  "elements": [
+    {
+      "from": [1, 0, 1],
+      "to": [15, 5, 15],
+      "faces": {
+        "north": {"uv": [1, 11, 15, 16], "texture": "#lato"},
+        "south": {"uv": [1, 11, 15, 16], "texture": "#lato"},
+        "east": {"uv": [1, 11, 15, 16], "texture": "#lato"},
+        "west": {"uv": [1, 11, 15, 16], "texture": "#lato"},
+        "up": {"uv": [1, 1, 15, 15], "texture": "#monete"},
+        "down": {"uv": [1, 1, 15, 15], "texture": "#monete"}
+      }
+    },
+    {
+      "from": [2.2, 5, 2.4],
+      "to": [13.2, 9, 13.4],
+      "faces": {
+        "north": {"uv": [2.2, 7, 13.2, 11], "texture": "#lato"},
+        "south": {"uv": [2.2, 7, 13.2, 11], "texture": "#lato"},
+        "east": {"uv": [2.4, 7, 13.4, 11], "texture": "#lato"},
+        "west": {"uv": [2.4, 7, 13.4, 11], "texture": "#lato"},
+        "up": {"uv": [2.2, 2.4, 13.2, 13.4], "texture": "#monete"},
+        "down": {"uv": [2.2, 2.4, 13.2, 13.4], "texture": "#monete"}
+      }
+    },
+    {
+      "from": [4, 9, 4],
+      "to": [8, 13, 8],
+      "faces": {
+        "north": {"uv": [4, 3, 8, 7], "texture": "#lato"},
+        "south": {"uv": [4, 3, 8, 7], "texture": "#lato"},
+        "east": {"uv": [4, 3, 8, 7], "texture": "#lato"},
+        "west": {"uv": [4, 3, 8, 7], "texture": "#lato"},
+        "up": {"uv": [4, 4, 8, 8], "texture": "#monete"},
+        "down": {"uv": [4, 4, 8, 8], "texture": "#monete"}
+      }
+    },
+    {
+      "from": [8.4, 9, 6],
+      "to": [12.4, 12, 10],
+      "faces": {
+        "north": {"uv": [8.4, 4, 12.4, 7], "texture": "#lato"},
+        "south": {"uv": [8.4, 4, 12.4, 7], "texture": "#lato"},
+        "east": {"uv": [6, 4, 10, 7], "texture": "#lato"},
+        "west": {"uv": [6, 4, 10, 7], "texture": "#lato"},
+        "up": {"uv": [8.4, 6, 12.4, 10], "texture": "#monete"},
+        "down": {"uv": [8.4, 6, 12.4, 10], "texture": "#monete"}
+      }
+    },
+    {
+      "from": [5, 9, 8.6],
+      "to": [8.6, 11, 12.2],
+      "faces": {
+        "north": {"uv": [5, 5, 8.6, 7], "texture": "#lato"},
+        "south": {"uv": [5, 5, 8.6, 7], "texture": "#lato"},
+        "east": {"uv": [8.6, 5, 12.2, 7], "texture": "#lato"},
+        "west": {"uv": [8.6, 5, 12.2, 7], "texture": "#lato"},
+        "up": {"uv": [5, 8.6, 8.6, 12.2], "texture": "#monete"},
+        "down": {"uv": [5, 8.6, 8.6, 12.2], "texture": "#monete"}
+      }
+    },
+    {
+      "from": [12.6, 5, 11],
+      "to": [14.8, 7, 13.2],
+      "faces": {
+        "north": {"uv": [12.6, 9, 14.8, 11], "texture": "#lato"},
+        "south": {"uv": [12.6, 9, 14.8, 11], "texture": "#lato"},
+        "east": {"uv": [11, 9, 13.2, 11], "texture": "#lato"},
+        "west": {"uv": [11, 9, 13.2, 11], "texture": "#lato"},
+        "up": {"uv": [12.6, 11, 14.8, 13.2], "texture": "#monete"},
+        "down": {"uv": [12.6, 11, 14.8, 13.2], "texture": "#monete"}
+      }
+    }
+  ]
+}

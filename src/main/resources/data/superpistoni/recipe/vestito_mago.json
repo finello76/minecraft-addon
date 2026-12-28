@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "G": "minecraft:gray_wool",
+    "N": "minecraft:black_wool"
+  },
+  "pattern": [
+    "G G",
+    "GNG",
+    "GNG"
+  ],
+  "result": {
+    "count": 1,
+    "id": "superpistoni:vestito_mago"
+  }
+}

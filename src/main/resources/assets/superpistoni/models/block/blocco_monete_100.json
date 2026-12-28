@@ -1,0 +1,22 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "superpistoni:block/baule_del_tesoro_monete",
+    "monete": "superpistoni:block/baule_del_tesoro_monete",
+    "lato": "superpistoni:block/monete_lato"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to": [16, 16, 16],
+      "faces": {
+        "north": {"uv": [0, 0, 16, 16], "texture": "#lato", "cullface": "north"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#lato", "cullface": "south"},
+        "east": {"uv": [0, 0, 16, 16], "texture": "#lato", "cullface": "east"},
+        "west": {"uv": [0, 0, 16, 16], "texture": "#lato", "cullface": "west"},
+        "up": {"uv": [0, 0, 16, 16], "texture": "#monete", "cullface": "up"},
+        "down": {"uv": [0, 0, 16, 16], "texture": "#monete", "cullface": "down"}
+      }
+    }
+  ]
+}

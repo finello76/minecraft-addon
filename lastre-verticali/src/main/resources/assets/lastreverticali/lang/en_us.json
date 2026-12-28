@@ -100,5 +100,14 @@
   "block.lastreverticali.lastra_verticale_blue_terracotta": "Vertical Blue Terracotta Slab",
   "block.lastreverticali.lastra_verticale_purple_terracotta": "Vertical Purple Terracotta Slab",
   "block.lastreverticali.lastra_verticale_magenta_terracotta": "Vertical Magenta Terracotta Slab",
-  "block.lastreverticali.lastra_verticale_pink_terracotta": "Vertical Pink Terracotta Slab"
+  "block.lastreverticali.lastra_verticale_pink_terracotta": "Vertical Pink Terracotta Slab",
+  "lastreverticali.porta.servono_due": "The door needs two open cubes, one on top of the other, facing the same way",
+  "block.lastreverticali.tronco_cavo_quercia": "Hollow Oak Log",
+  "block.lastreverticali.tronco_cavo_quercia_aperto": "Hollow Oak Log (Open Side)",
+  "block.lastreverticali.cubo_cavo_mattoni": "Hollow Bricks",
+  "block.lastreverticali.cubo_cavo_mattoni_aperto": "Hollow Bricks (Open Side)",
+  "block.lastreverticali.cubo_cavo_lana_bianca": "Hollow White Wool",
+  "block.lastreverticali.cubo_cavo_lana_bianca_aperto": "Hollow White Wool (Open Side)",
+  "block.lastreverticali.cubo_cavo_lana_rossa": "Hollow Red Wool",
+  "block.lastreverticali.cubo_cavo_lana_rossa_aperto": "Hollow Red Wool (Open Side)"
 }

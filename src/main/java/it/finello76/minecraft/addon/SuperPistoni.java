@@ -26,6 +26,10 @@ public class SuperPistoni implements ModInitializer {
 		it.finello76.minecraft.addon.natale.ModNatale.init();
 		ModAuto.init();
 		it.finello76.minecraft.addon.nave.ModNave.init();
+		it.finello76.minecraft.addon.pirata.ModPirati.init();
+		it.finello76.minecraft.addon.mare.ModMare.init();
+		it.finello76.minecraft.addon.mago.ModMago.init();
+		it.finello76.minecraft.addon.girevole.ModGirevole.init();
 
 		// Scheda "Pistoni, ascensore, auto e navi" dell'inventario creativo: tutto quello che si muove, in una scheda sola.
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, id("pistoni"), FabricCreativeModeTab.builder()
@@ -38,6 +42,7 @@ public class SuperPistoni implements ModInitializer {
 				output.accept(ModBlocks.PISTONE_DELICATO);
 				output.accept(ModBlocks.SUPER_COLLA);
 				output.accept(ModBlocks.PISTONE_LUNGO);
+				output.accept(it.finello76.minecraft.addon.girevole.ModGirevole.PISTONE_GIREVOLE);
 				output.accept(ModBlocks.CABINA_ASCENSORE);
 				output.accept(ModBlocks.PIANO_ASCENSORE);
 				output.accept(ModBlocks.PULSANTE_SU);
@@ -47,6 +52,12 @@ public class SuperPistoni implements ModInitializer {
 				output.accept(it.finello76.minecraft.addon.nave.ModNave.PALLA_DI_CANNONE);
 				output.accept(it.finello76.minecraft.addon.nave.ModNave.CAPPELLO_PIRATA);
 				output.accept(it.finello76.minecraft.addon.nave.ModNave.UOVO_SCIMMIA);
+				output.accept(it.finello76.minecraft.addon.pirata.ModPirati.UOVO_PIRATA);
+				output.accept(it.finello76.minecraft.addon.pirata.ModPirati.BAULE_DEL_TESORO);
+				output.accept(it.finello76.minecraft.addon.pirata.ModPirati.MONETA_D_ORO);
+				output.accept(it.finello76.minecraft.addon.pirata.ModPirati.MONETA_DI_BRONZO);
+				output.accept(it.finello76.minecraft.addon.pirata.ModPirati.MONETA_DI_RAME);
+				it.finello76.minecraft.addon.pirata.ModPirati.BLOCCHI_DI_MONETE.forEach(output::accept);
 			})
 			.build());
 

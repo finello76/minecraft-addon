@@ -10,5 +10,6 @@
 	"block.asfalto.jersey": "Jersey di cemento",
 	"block.asfalto.jersey_rosso": "Jersey rosso",
 	"block.asfalto.jersey_bianco": "Jersey bianco",
-	"block.asfalto.lampione": "Lampione"
+	"block.asfalto.lampione": "Lampione",
+	"block.asfalto.luce_diffusa": "Luce del lampione"
 }

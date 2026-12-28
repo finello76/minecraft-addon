@@ -5,14 +5,14 @@
 > e un LEGGIMI con le istruzioni. Ti piacciono? [Offrimi un caffè](https://pixepoly.com/dona/).
 
 Questo repository contiene più mod. Il più grande è **Super Pistoni** (questa pagina), con dentro i pistoni, l'ascensore,
-le automobili, le navi, Gattodoro e i suoi gadget, il Coniglio Magichino, la Scimmietta, le persone e Babbo Natale.
+le automobili, le navi, Gattodoro e i suoi gadget, il Coniglio Magichino, la Scimmietta, le persone, Babbo Natale e la spiaggia.
 Gli altri sono in cartelle a parte: [Cubo del Tempo](cubo-del-tempo/README.md), [Persiane](persiane/README.md),
 [Lastre verticali](lastre-verticali/README.md), [Asfalto](asfalto/README.md), [Nuvole](nuvole/README.md),
 [Arredamento](arredamento/README.md).
 
 ## Super pistoni
 
-Sei nuovi blocchi per i circuiti di redstone. Li trovi nell'inventario creativo, nella scheda **Pistoni, ascensore, auto e navi**, insieme ai blocchi dell'ascensore e ai pezzi della macchina.
+Sette nuovi blocchi per i circuiti di redstone. Li trovi nell'inventario creativo, nella scheda **Pistoni, ascensore, auto e navi**, insieme ai blocchi dell'ascensore e ai pezzi della macchina.
 
 | # | Blocco | Cosa fa | Ricetta |
 |---|--------|---------|---------|
@@ -22,6 +22,7 @@ Sei nuovi blocchi per i circuiti di redstone. Li trovi nell'inventario creativo,
 | 4 | **Super colla** | Come lo slime ma si attacca a tutto (anche al miele); con la colla un pistone muove fino a **64** blocchi invece di 12 | slime + bottiglia di miele → 4 |
 | 5 | **Pistone appiccicoso delicato** | Come quello normale, ma torce, redstone, ripetitori, leve, pulsanti, binari, fiori... non si rompono: quelli appoggiati sopra il pistone vengono sollevati dalla testa e riportati giù, quelli appoggiati ai blocchi spostati viaggiano con loro | pistone appiccicoso + piuma |
 | 6 | **Pistone appiccicoso 1-2-3-4** | Come quello normale, ma il braccio si allunga di 1, 2, 3 o 4 blocchi: la lunghezza si sceglie con un clic | pistone appiccicoso + lingotto di ferro |
+| 7 | **Pistone appiccicoso girevole** | Invece di uscire gira, a 4 velocità, e fa girare tutto quello che ha attaccato davanti: mulini a vento, ruote panoramiche, giostre | pistone appiccicoso + lingotto di rame |
 
 `P` = pistone appiccicoso, `R` = polvere di redstone, `_` = casella vuota.
 
@@ -40,6 +41,30 @@ Sei nuovi blocchi per i circuiti di redstone. Li trovi nell'inventario creativo,
 - Le leve e i pulsanti attaccati ai lati del pistone non si staccano quando si apre.
 - Se trova un ostacolo (ossidiana, bauli, più di 12 blocchi) si ferma lì; quando la strada si libera finisce di allungarsi.
 - Con slime, miele o super colla sulla testa muove anche i blocchi attaccati a loro.
+
+### Pistone appiccicoso girevole
+
+| Leva spenta | Leva accesa |
+|---|---|
+| ![](anteprime/pistone_girevole_a_fermi.png) | ![](anteprime/pistone_girevole_b_girano.png) |
+| **I pistoni accesi, da vicino** | **In cabina** |
+| ![](anteprime/pistone_girevole_c_pistoni.png) | ![](anteprime/pistone_girevole_d_cabina.png) |
+
+- Si piazza e si accende come il pistone normale, in tutte e 6 le direzioni: verso di te per un mulino o una ruota panoramica,
+  verso l'alto per una giostra.
+- **Clic destro a mani vuote**: cambia la velocità, 1 → 2 → 3 → 4 → 1 (un giro in 32, 16, 8 o 4 secondi). Il numero si legge sui lati.
+- **Accovacciato + clic destro a mani vuote**: cambia il verso.
+- **Acceso** fa girare tutti i blocchi attaccati davanti alla testa, anche quelli che si toccano solo per uno spigolo (le pale in
+  diagonale), fino a 1500. Quello che sta di fianco o dietro al pistone, come la torre del mulino, resta fermo. Non serve la colla.
+- **Spento** finisce il giro e si ferma dritto: ogni blocco torna esattamente dov'era. Con un pulsante fa un giro solo.
+- **Cabine**: quello che pende da una **catena verticale** resta sempre dritto. Lascia un blocco di spazio intorno a ogni cabina.
+  Anche i sedili, le sedie e i divani restano dritti, senza bisogno della catena.
+- Chi è seduto o in piedi sulla ruota quando parte gira con lei. Sui sedili liberi si può salire con un clic anche mentre gira.
+  Per scendere ci si accovaccia; dall'alto si cade piano.
+- **Ruota con due sostegni**: metti un pistone girevole anche sul secondo sostegno, rivolto verso il primo, così il sostegno resta
+  fermo. Basta accenderne uno.
+- Mentre gira passa attraverso gli altri blocchi: lascia un po' di spazio sotto. Terra, erba e sabbia non vengono mai prese.
+  Quadri e cornici appesi alla ruota cadono.
 
 ### Ascensore a piani
 
@@ -206,6 +231,27 @@ castelli medievali veri, rifatti in piccolo partendo dalle loro piante. Esce anc
 
 Dentro: salone con tavolata e trono, cucina, camere da letto, bauli, lanterne; si sale con le scale a gradini (a Bodiam e a
 Sirmione fino al cammino di ronda sulle mura) e nel mastio di Sirmione con la scala a chiocciola fino in cima. Il castello nasce davanti a te: il gradino d'ingresso è dove cade il cubo.
+
+## Il mago: bastone magico, cappello con la barba e vestito
+
+Tre oggetti nella scheda **Gattodoro** (in fondo): **Bastone magico**, **Cappello da mago con la barba**, **Vestito da mago**.
+
+- **Bastone magico**: basta tenerlo in mano (destra o sinistra) e camminare. I cubi del terreno intorno a te si alzano e
+  formano una **cupola** che ti segue; sotto i piedi il terreno resta. Anche muri, alberi e colline si aprono al tuo
+  passaggio e si richiudono dietro di te. Appena ti allontani, o metti via il bastone, ogni cubo torna **al suo posto**.
+- Arriva a 4 blocchi e mezzo da te. Per salire su una collina invece di attraversarla, **salta**: sui cubi alzati si sta in piedi.
+- **Non si muovono**: bauli, fornaci, letti, porte, torce, redstone, banchi da lavoro, campi coltivati, acqua, lava, bedrock,
+  i pezzi di questo mod (ascensori, auto, navi) e i cubi a cui queste cose sono attaccate.
+- Se qualcuno è fermo dove deve tornare un cubo, il cubo aspetta che si sposti. Se chiudi il gioco con i cubi in aria,
+  alla riapertura tornano giù da soli.
+- Funziona anche a cavallo, non mentre guidi auto, navi o slitta.
+- **Cappello**: cappello a punta, capelli, baffi e barba lunga tutto insieme. **Vestito**: tunica, maniche larghe e mantello.
+
+| Oggetto | Ricetta |
+|---|---|
+| Bastone magico | `_A_` / `LBL` / `_B_`: A = scheggia di ametista, L = lapislazzuli, B = bastone |
+| Cappello da mago con la barba | `_G_` / `GGG` / `BBB`: G = lana grigia, B = lana bianca |
+| Vestito da mago | `G_G` / `GNG` / `GNG`: G = lana grigia, N = lana nera |
 
 ## Coniglio Magichino
 
@@ -462,6 +508,141 @@ fa nascere gia' tua amica.
 |---|---|
 | ![](anteprime/nave_j_scimmia_si_arrampica.png) | ![](anteprime/nave_k_scimmia_sul_pennone.png) |
 
+### I pirati
+
+L'**Uovo generatore del pirata** (nella scheda di Gattodoro, dopo il bambino, e in quella delle navi) fa nascere un pirata,
+ogni volta diverso: maglia a righe, bandana o cappello col teschio, benda sull'occhio, barba, quasi sempre la sciabola.
+
+- **La sua isola la scegli tu**: casa sua è il punto dove lo fai nascere, e gira lì intorno (24 blocchi). Per traslocarlo
+  portalo al **guinzaglio** su un'altra isola e staccalo: da quel momento abita lì.
+- Con te è amico. **Scaccia i mostri** (non i creeper).
+- **Di notte** dorme in un letto libero dell'isola; se non ce n'è si siede intorno a un **falò** acceso.
+- **Di giorno va per mare**: ogni tanto la ciurma sale su una nave, esce, fa un giro, spara a salve (solo fumo, non rompe
+  niente) e torna. La nave si riormeggia **esattamente dov'era**. Se i pirati sono almeno quattro, uno resta di guardia.
+- **Clic destro su un pirata**: "Ciurma, si salpa!". Hai 8 secondi per salire sul ponte: chi è sul ponte parte con loro.
+  Shift per scendere (la nave va avanti senza di te).
+- **Se cadono in mare** nuotano verso riva; se non ce la fanno (la fiancata di una nave, uno scoglio) dopo 8 secondi saltano
+  sul posto asciutto più vicino. Chi aspetta di salpare in acqua accanto alla nave salta sul ponte.
+
+Quali navi usano: **solo quelle con la bandiera dei pirati**, in acqua, a meno di 48 blocchi da casa loro. Senza quella
+bandiera una nave non la toccano mai. Se non salpano, cliccane uno e te lo spiega:
+
+| Cosa dice | Cosa fare |
+|---|---|
+| Ci serve una nave... | serve una nave in acqua con timone e bandiera dei pirati, vicino all'isola |
+| La nave è attaccata al molo o a una casa | staccala di un blocco |
+| Qui la nave non riesce a girare | serve più mare libero intorno: la nave deve poter girare su se stessa |
+
+Da soli non salpano se c'è un giocatore sulla nave (magari la stai costruendo). Se ti allontani tanto mentre sono in mare,
+la nave ti aspetta ferma e riparte quando torni vicino.
+
+| La ciurma | L'isola | In mare | Intorno al falò |
+|---|---|---|---|
+| ![](anteprime/pirati_a_ciurma.png) | ![](anteprime/pirati_b_isola.png) | ![](anteprime/pirati_e_ponte.png) | ![](anteprime/pirati_f_falo.png) |
+
+### Il tesoro dei pirati
+
+Nella scheda delle navi, dopo l'uovo del pirata: il **Baule del tesoro** e la **Moneta d'oro**.
+
+1. Metti il baule **all'aperto** dove vuoi, anche su un'altra isola, e riempilo di monete.
+2. I pirati lo trovano: **dal mare**, se la nave gli passa entro 40 blocchi (navigano fino a 240 blocchi dall'ormeggio e, se c'è un tesoro, fanno rotta da
+   quella parte), oppure **a piedi**: lo vedono da 120 blocchi e ci vanno camminando. Se non ci arrivano, lo cercheranno con la nave.
+3. Se lì **non c'è posto per costruire** (un isolotto piccolo), la nave si ferma, i pirati saltano giù, prendono le monete e le
+   portano nel baule di casa; se non ne hanno uno, ne mettono uno loro vicino a dove abitano.
+4. Se invece c'è posto, traslocano lì e si costruiscono la casa accanto al baule. Il timoniere prima riporta la nave al suo ormeggio, poi li
+   raggiunge. **Ogni moneta vale 10 cubi**, mobili compresi, e sparisce man mano che costruiscono.
+
+| Monete | Che cosa costruiscono |
+|---|---|
+| 1-3 | una tenda a strisce |
+| 4-9 | una tettoia con le cuccette |
+| 10 o più | una **taverna**, sempre più grande e con più piani; con circa 20 può essere una **torre di vedetta**, con circa 50 una **casa a forma di nave** |
+
+Quando le monete bastano per più tipi, scelgono a caso. Dentro ci sono cuccette, botti, tavolini, teschi, oblò, lanterne e
+la **mappa del tesoro** con la forma vera dell'isola e la X rossa. Con i cubi che avanzano fanno falò, bandiera e recinto.
+
+- Lavorano di giorno, un po' distanti tra loro; salgono ai piani alti per la scala a pioli e alla fine scendono tutti.
+- Se togli le monete i lavori si fermano, se le rimetti ripartono. Clic destro su un pirata: ti dice quanti cubi mancano.
+- Costruiscono solo su terreno naturale, libero e quasi piatto: **quello che hai costruito tu non lo toccano**.
+- Finita la casa puoi **aggiungere altre monete**, anche poche: chiuso il baule, costruiscono qualcos'altro lì vicino.
+- **Blocchi di monete** da 10, 20 e 50, d'oro, di bronzo e di rame: si piazzano per bellezza, oppure si mettono nel baule
+  (100, 200 e 500 cubi); i pirati li cambiano e lasciano il resto in monete.
+- Un baule sepolto o sotto un tetto non si trova.
+
+Ricette: baule = 4 lingotti di ferro agli angoli, 4 assi e un lingotto d'oro in mezzo; 4 pepite d'oro → 4 monete; un lingotto + una pepita d'oro →
+blocco d'oro da 10 (di rame: lo stesso col rame; di bronzo: un lingotto di rame + 2 pepite d'oro); 2 blocchi da 10 → 20;
+5 da 10 → 50. Ogni blocco rimesso da solo nel banco torna in monete.
+
+| Il baule | I lavori | La taverna | La torre | La casa-nave |
+|---|---|---|---|---|
+| ![](anteprime/tesoro_d_aperto.png) | ![](anteprime/tesoro_e_lavori_b.png) | ![](anteprime/tesoro_f_taverna.png) | ![](anteprime/tesoro_k_torre.png) | ![](anteprime/tesoro_l_nave.png) |
+
+### Monete di bronzo e di rame: grotte e navi
+
+Nello stesso Baule del tesoro si possono mettere tre tipi di monete; ognuna vale 10 cubi.
+
+| Moneta | Che cosa costruiscono | Ricetta |
+|---|---|---|
+| **Oro** | le case (vedi sopra) | 4 pepite d'oro → 4 |
+| **Bronzo** | le **grotte** | 3 pepite di rame + 1 d'oro → 4 |
+| **Rame** | le **navi** | 4 pepite di rame → 4 |
+
+- **Grotta:** se vicino al baule c'è già una **collina**, la scavano lì dentro e usano la terra e la roccia che ci sono
+  (scavare è gratis: ne bastano 30-40). Se il terreno è piatto le costruiscono intorno un **monte** con terra, erba, fiori e
+  alberi: da 10 monete una piccola caverna, da circa 60 una **grotta sul mare** col canale e il molo per una barchetta, da
+  circa 150 per un veliero, da circa 300 per un galeone. Con più monete i fianchi sono più dolci. Se sull'isola non c'è
+  posto la fanno in mare, lì accanto.
+- **Nascondiglio segreto:** in fondo alla grotta (non nelle caverne più piccole), al centro della parete, due pietre sono
+  finte: ci passi attraverso. Dietro ci sono due bauli con dentro qualcosa.
+- **Nave:** da 3 monete una barchetta, con circa 15 un veliero, con 35 un galeone, con 60 uno a due alberi. Se c'è la grotta
+  la costruiscono lì dentro. Anche le navi con la bandiera dei pirati ormeggiate fuori, **al ritorno da un giro vanno nella
+  grotta**, se è libera e ci stanno.
+- **Passaggio segreto:** se hanno una casa col pavimento di legno e una grotta, le collegano sotto terra (servono 5-15 monete
+  di bronzo o d'oro). In casa cerca nel pavimento l'asse che ogni tanto luccica: ci sali sopra, premi **Shift** e poi lo
+  lasci, e scendi per la scala a pioli. Il cunicolo sbuca nel molo in fondo alla grotta. Per risalire basta arrampicarsi.
+
+| In una collina | Col monte fatto dai pirati | Dentro | Il nascondiglio | Il cunicolo |
+|---|---|---|---|---|
+| ![](anteprime/grotta_g_collina.png) | ![](anteprime/grotta_a_dal_mare.png) | ![](anteprime/grotta_b_dentro.png) | ![](anteprime/grotta_d_nascondiglio.png) | ![](anteprime/grotta_f_cunicolo.png) |
+
+## La spiaggia: animali di mare e palma
+
+Quattro animaletti (le uova sono nella scheda **Gattodoro**, dopo quella della Scimmietta). Non attaccano e non spariscono;
+cliccali **a mano vuota** e fanno il loro gesto:
+
+| Animale | Cosa fa | Se lo tocchi |
+|---|---|---|
+| **Granchio** | cammina di lato, muove gli occhi e ogni tanto pizzica con le chele | alza le chele e le fa schioccare |
+| **Aragosta** | cammina, muove le antenne e la coda | sbatte la coda a ventaglio |
+| **Paguro** | si porta dietro la conchiglia a chiocciola | si chiude nella conchiglia per 3 secondi (anche se lo colpisci: chiuso, si fa molto meno male) |
+| **Cavalluccio marino** | nuota dritto con la pinna che vibra; nasce giallo, arancione, rosa o azzurro | fa una giravolta |
+
+Granchio, aragosta e paguro vanno bene sulla sabbia e anche sul fondo del mare. Il cavalluccio va messo in acqua (fuori
+saltella come un pesce, ma non muore).
+
+### La palma a pezzi
+
+I pezzi sono nella scheda **Costruzioni** (senza il mod Lastre verticali: in quella dei pistoni e delle navi).
+
+1. Impila i **Tronchi di palma**, alti quanto vuoi.
+2. In punta metti la **Cima di palma**, che ha già 3 noci di cocco appese.
+3. Attacca le **Foglie di palma** ai 4 fianchi della cima.
+
+**Tocca la palma 3 volte** (clic destro, o un pugno, su un pezzo qualunque): al terzo tocco cade una **noce di cocco**.
+Raccoglila e mangiala tenendo premuto il clic destro lontano dalla palma: vale come una mela, e si mangia anche a pancia
+piena. Con un blocco in mano il clic costruisce e non scuote la palma.
+
+**Ogni palma ha solo 3 noci.** Quando sono cadute tutte, al tocco dopo **cade la palma**: si rovescia dalla parte opposta a te e
+lascia a terra tutti i suoi pezzi. Raccoglili e rimontala: la cima ha di nuovo 3 noci. Cade solo la palma toccata, non quelle
+vicine; i tronchi coricati restano al loro posto.
+
+Ricette: 2 tronchi della giungla in colonna = 4 tronchi di palma; 3 foglie della giungla e sotto un bastone = 4 foglie di
+palma; 3 foglie di palma, 3 fave di cacao e sotto un tronco di palma = la cima.
+
+| Gli animali | I cavallucci | La palma | Al terzo tocco | Senza noci cade |
+|---|---|---|---|---|
+| ![](anteprime/mare_a_in_fila.png) | ![](anteprime/mare_g_cavallucci.png) | ![](anteprime/mare_i_palma.png) | ![](anteprime/mare_l_noce_che_cade.png) | ![](anteprime/mare_n_palma_che_cade.png) |
+
 ## Installazione
 
 Serve **Fabric** per Minecraft 26.3:
@@ -483,9 +664,9 @@ Per non riempire l'inventario creativo di pagine, con tutti i mod installati le 
 
 | Scheda | Cosa c'è |
 |---|---|
-| **Gattodoro** | uovo, gadget dello zainetto, Cubo Casa e Cubo Castello, Cubo del Tempo e Cubo del Giorno |
+| **Gattodoro** | uovo, gli altri amici, animali di mare, gadget dello zainetto, Cubo Casa e Cubo Castello, Cubo del Tempo e Cubo del Giorno |
 | **Pistoni, ascensore e auto** | pistoni, super colla, ascensore e pezzi della macchina |
-| **Costruzioni** | nuvole e colonne greche, asfalto, cartelli, jersey e lampioni, e le 101 lastre verticali |
+| **Costruzioni** | palma a pezzi e noce di cocco, nuvole e colonne greche, asfalto, cartelli, jersey e lampioni, e le 101 lastre verticali |
 | **Casa** | mobili, regali e persiane |
 
 Se un mod è installato senza quello che possiede la scheda, i suoi oggetti tornano nella loro scheda di prima.
@@ -521,7 +702,7 @@ Richiede JDK 25.
 
 ```bash
 ./gradlew build             # crea build/libs/superpistoni-1.0.0.jar
-./gradlew runGameTest       # 47 test automatici in un server Minecraft
+./gradlew runGameTest       # 96 test automatici in un server Minecraft
 ./gradlew runClientGameTest # test visivo: apre il gioco e salva degli screenshot
 ./gradlew runClient         # avvia il gioco con il mod per provarlo
 ```

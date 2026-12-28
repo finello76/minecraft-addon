@@ -1,0 +1,8 @@
+{
+  "multipart": [
+    { "apply": { "model": "superpistoni:block/cima_di_palma" } },
+    { "when": { "cocchi": "1|2|3" }, "apply": { "model": "superpistoni:block/cima_di_palma_cocco1" } },
+    { "when": { "cocchi": "2|3" }, "apply": { "model": "superpistoni:block/cima_di_palma_cocco2" } },
+    { "when": { "cocchi": "3" }, "apply": { "model": "superpistoni:block/cima_di_palma_cocco3" } }
+  ]
+}

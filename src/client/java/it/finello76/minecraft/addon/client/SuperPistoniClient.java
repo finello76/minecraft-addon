@@ -19,11 +19,16 @@ public class SuperPistoniClient implements ClientModInitializer {
 		ModelLayerRegistry.registerModelLayer(AutomobileRenderer.MASCHERA, AutomobileRenderer::createMaschera);
 		EntityRendererRegistry.register(it.finello76.minecraft.addon.nave.ModNave.NAVE, AutomobileRenderer::new);
 		it.finello76.minecraft.addon.client.nave.ScimmiaRenderer.register();
+		it.finello76.minecraft.addon.client.mare.MareClient.register();
 		EntityRendererRegistry.register(ModAuto.POSTO_SEDILE, net.minecraft.client.renderer.entity.NoopRenderer::new);
 		VoloElica.register();
 		it.finello76.minecraft.addon.client.casa.CasaClient.register();
 		it.finello76.minecraft.addon.client.coniglio.ConiglioClient.register();
 		it.finello76.minecraft.addon.client.persona.PersonaClient.register();
+		EntityRendererRegistry.register(it.finello76.minecraft.addon.pirata.ModPirati.PIRATA, it.finello76.minecraft.addon.client.pirata.PirataRenderer::new);
+		it.finello76.minecraft.addon.client.pirata.BauleDelTesoroRenderer.register();
 		it.finello76.minecraft.addon.client.natale.NataleClient.register();
+		it.finello76.minecraft.addon.client.mago.MagoClient.register();
+		it.finello76.minecraft.addon.client.girevole.PistoneGirevoleRenderer.register();
 	}
 }

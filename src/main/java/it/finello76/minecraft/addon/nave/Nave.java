@@ -28,9 +28,9 @@ import net.minecraft.world.phys.Vec3;
  */
 public class Nave extends Automobile {
 	/** Velocita' senza vele (blocchi per tick) e quanto aggiunge ogni vela, fino al massimo. */
-	public static final float VELOCITA_A_REMI = 0.12F;
-	public static final float PER_VELA = 0.01F;
-	public static final float MAX_NAVE = 0.5F;
+	public static final float VELOCITA_A_REMI = 0.15F;
+	public static final float PER_VELA = 0.0125F;
+	public static final float MAX_NAVE = 0.65F;
 	/** Al massimo tanti cannoni sparano insieme. */
 	private static final int MAX_CANNONI = 24;
 
@@ -204,6 +204,9 @@ public class Nave extends Automobile {
 		net.minecraft.network.syncher.EntityDataSerializer.forValueType(AlBordo.STREAM_CODEC.apply(net.minecraft.network.codec.ByteBufCodecs.list()));
 	private static final net.minecraft.network.syncher.EntityDataAccessor<List<AlBordo>> DATA_AL_BORDO =
 		net.minecraft.network.syncher.SynchedEntityData.defineId(Nave.class, SERIALIZER_AL_BORDO);
+	/** Naviga da sola, guidata dai pirati (lo devono sapere anche i client: nessun giocatore a bordo la comanda). */
+	private static final net.minecraft.network.syncher.EntityDataAccessor<Boolean> DATA_IN_ROTTA =
+		net.minecraft.network.syncher.SynchedEntityData.defineId(Nave.class, net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
 	/** Sul server: chi e' sul ponte e aspetta di salire, appena il capitano e' al timone (il capitano sale per primo). */
 	private final List<net.minecraft.world.entity.Entity> daImbarcare = new ArrayList<>();
 
@@ -211,18 +214,24 @@ public class Nave extends Automobile {
 	protected void defineSynchedData(final net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
 		super.defineSynchedData(builder);
 		builder.define(DATA_AL_BORDO, List.of());
+		builder.define(DATA_IN_ROTTA, false);
 	}
 
 	@Override
 	protected void addAdditionalSaveData(final net.minecraft.world.level.storage.ValueOutput output) {
 		super.addAdditionalSaveData(output);
 		output.store("al_bordo", AlBordo.CODEC.listOf(), this.entityData.get(DATA_AL_BORDO));
+		output.storeNullable("rotta", Rotta.CODEC, this.rotta);
+		output.store("bottino", net.minecraft.world.item.ItemStack.CODEC.listOf(), List.copyOf(this.bottino));
 	}
 
 	@Override
 	protected void readAdditionalSaveData(final net.minecraft.world.level.storage.ValueInput input) {
 		super.readAdditionalSaveData(input);
 		this.entityData.set(DATA_AL_BORDO, input.read("al_bordo", AlBordo.CODEC.listOf()).orElse(List.of()));
+		this.setRotta(input.read("rotta", Rotta.CODEC).orElse(null));
+		this.bottino.clear();
+		this.bottino.addAll(input.read("bottino", net.minecraft.world.item.ItemStack.CODEC.listOf()).orElse(List.of()));
 	}
 
 	/** {@code entity} e' sul ponte, con i piedi in (x, y, z) del sistema della nave: salira' con {@link #imbarca()}. */
@@ -231,6 +240,12 @@ public class Nave extends Automobile {
 		elenco.add(new AlBordo(entity.getUUID(), x, y, z));
 		this.entityData.set(DATA_AL_BORDO, List.copyOf(elenco));
 		this.daImbarcare.add(entity);
+	}
+
+	/** {@code entity} e' sul ponte, con i piedi dove sono adesso nel mondo. */
+	public void sulPonte(final net.minecraft.world.entity.Entity entity) {
+		Vec3 locale = entity.position().subtract(this.position()).yRot((float) Math.toRadians(this.getYRot()));
+		this.sulPonte(entity, (float) locale.x, (float) locale.y, (float) locale.z);
 	}
 
 	/** Fa salire chi era sul ponte (dopo il capitano, che deve essere il primo a bordo per guidare). */
@@ -426,11 +441,254 @@ public class Nave extends Automobile {
 		return n;
 	}
 
+	// ================================================================ da sola (la nave dei pirati)
+
+	/** Velocita' con cui esce dall'ormeggio e ci rientra. */
+	private static final double VELOCITA_MANOVRA = 0.1;
+	/** I pirati non corrono: al massimo cosi', anche con tante vele. */
+	private static final float MAX_IN_ROTTA = 0.32F;
+	/** Dopo tanti tick che qualcosa la blocca, la nave torna direttamente all'ormeggio. */
+	private static final int TROPPO_FERMA = 200;
+
+	private @org.jspecify.annotations.Nullable Rotta rotta;
+	private double andatura;
+	private int ferma;
+	private boolean strada = true;
+	/** Tick che mancano alla fine della sosta (0: non e' in sosta). */
+	private int sosta;
+	/** Il baule che ha in vista, e quanto era lontano l'ultima volta che si e' guardato: si scende nel punto piu' vicino. */
+	private @org.jspecify.annotations.Nullable BlockPos tesoroInVista;
+	private double tesoroLontano;
+	/** Le monete prese in viaggio, da portare a casa. */
+	private final List<net.minecraft.world.item.ItemStack> bottino = new ArrayList<>();
+
+	public void sosta(final int tick) {
+		this.sosta = tick;
+	}
+
+	public List<net.minecraft.world.item.ItemStack> bottino() {
+		return this.bottino;
+	}
+
+	/** Il baule e' in vista: la nave ci si sta ancora avvicinando? (false: piu' vicino di cosi' non ci passa) */
+	public boolean siAvvicina(final BlockPos tesoro) {
+		double lontano = Math.sqrt(Mth.square(tesoro.getX() + 0.5 - this.getX()) + Mth.square(tesoro.getZ() + 0.5 - this.getZ()));
+		boolean prima = !tesoro.equals(this.tesoroInVista);
+		boolean siAvvicina = lontano > 9.0 && (prima || lontano < this.tesoroLontano - 0.2);
+		this.tesoroInVista = tesoro;
+		this.tesoroLontano = lontano;
+		return siAvvicina;
+	}
+
+	/** Dove sono nel mondo i piedi di chi sta sul ponte (null: non ha un posto sul ponte). */
+	public @org.jspecify.annotations.Nullable Vec3 postoSulPonte(final net.minecraft.world.entity.Entity entity) {
+		AlBordo a = this.alBordo(entity);
+		return a == null ? null : this.position().add(this.ruota(a.x(), a.y(), a.z(), this.getYRot()));
+	}
+
+	/** Salpa seguendo questa rotta (null: la rotta e' finita). */
+	public void setRotta(final @org.jspecify.annotations.Nullable Rotta rotta) {
+		this.rotta = rotta;
+		this.entityData.set(DATA_IN_ROTTA, rotta != null);
+	}
+
+	public @org.jspecify.annotations.Nullable Rotta getRotta() {
+		return this.rotta;
+	}
+
+	/** Naviga da sola con i pirati al timone? (vale anche sul client) */
+	public boolean inRotta() {
+		return this.entityData.get(DATA_IN_ROTTA);
+	}
+
+	@Override
+	protected boolean vaDaSola() {
+		return this.rotta != null;
+	}
+
+	/** Mentre guidano i pirati nessun giocatore a bordo comanda la nave: e' solo un ospite. */
+	@Override
+	public net.minecraft.world.entity.@org.jspecify.annotations.Nullable LivingEntity getControllingPassenger() {
+		return this.inRotta() ? null : super.getControllingPassenger();
+	}
+
+	@Override
+	public net.minecraft.world.InteractionResult interact(final net.minecraft.world.entity.player.Player player, final net.minecraft.world.InteractionHand hand, final Vec3 location) {
+		if (this.inRotta() && this.alBordo(player) == null) {
+			if (!this.level().isClientSide()) {
+				player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("pirata.timone_nostro"));
+			}
+			return net.minecraft.world.InteractionResult.SUCCESS;
+		}
+		return super.interact(player, hand, location);
+	}
+
+	@Override
+	protected void pilota(final ServerLevel level) {
+		Rotta r = this.rotta;
+		this.girati(0.0F);
+		List<it.finello76.minecraft.addon.pirata.Pirata> ciurma = new ArrayList<>();
+		for (net.minecraft.world.entity.Entity p : this.getPassengers()) {
+			if (p instanceof it.finello76.minecraft.addon.pirata.Pirata pirata) {
+				ciurma.add(pirata);
+			}
+		}
+		if (this.sosta > 0) {
+			// ferma davanti all'isolotto: aspetta chi e' sceso a prendere il tesoro
+			this.andatura = 0.0;
+			it.finello76.minecraft.addon.pirata.Tesoro.sosta(level, this, --this.sosta);
+			return;
+		}
+		if (ciurma.isEmpty()) {
+			this.senzaPirati(level);
+			return;
+		}
+		if (this.tickCount % 20 == 0 && r.fase == Rotta.NAVIGA) {
+			it.finello76.minecraft.addon.pirata.Tesoro.avvista(level, this, ciurma);
+		}
+		switch (r.fase) {
+			case Rotta.ESCE -> {
+				if (this.manovra(level, r.manovra.get(r.indice)) && ++r.indice >= r.manovra.size()) {
+					this.passaA(Rotta.NAVIGA);
+				}
+			}
+			case Rotta.NAVIGA -> {
+				if (this.naviga(level, r.punti.get(r.indice))) {
+					if (r.indice == r.saluto) {
+						this.fuoco(level, true);
+					}
+					if (++r.indice >= r.punti.size()) {
+						this.passaA(Rotta.RADDRIZZA);
+					}
+				}
+			}
+			case Rotta.RADDRIZZA -> {
+				// si rimette proprio nel punto da cui era partita e si gira come all'ormeggio (qui intorno e' tutto libero)
+				boolean dritta = this.gira(r.yawArrivo());
+				if (this.manovra(level, r.rientro(0)) && dritta) {
+					this.setYRot(r.yawArrivo());
+					this.passaA(Rotta.RIENTRA);
+				}
+			}
+			default -> {
+				if (this.manovra(level, r.rientro(r.indice)) && ++r.indice >= r.passiDiRientro()) {
+					this.attracca(r.rientro(r.passiDiRientro() - 1), r.yawArrivo());
+				}
+			}
+		}
+		if (this.ferma > TROPPO_FERMA && level.isPositionEntityTicking(BlockPos.containing(r.ormeggio()))) {
+			this.attracca(this.rotta.ormeggio(), this.rotta.yaw);
+		}
+	}
+
+	private void passaA(final int fase) {
+		this.rotta.fase = fase;
+		this.rotta.indice = 0;
+		this.ferma = 0;
+		this.strada = true;
+	}
+
+	/** Un passo dritto verso {@code meta}, senza girarsi; true quando ci arriva. */
+	private boolean manovra(final ServerLevel level, final Vec3 meta) {
+		this.andatura = 0.0;
+		Vec3 manca = meta.subtract(this.position());
+		double distanza = manca.length();
+		if (distanza < 1.0E-6) {
+			return true;
+		}
+		// all'ormeggio puo' toccare il fondo come prima di salpare: conta solo che non ci siano blocchi in mezzo
+		if (!this.libera(level, meta, this.getYRot())) {
+			return false;
+		}
+		boolean arrivata = distanza <= VELOCITA_MANOVRA;
+		this.setPos(arrivata ? meta : this.position().add(manca.scale(VELOCITA_MANOVRA / distanza)));
+		return arrivata;
+	}
+
+	/** Un tick di navigazione verso {@code meta}: gira la prua e va avanti, piano nelle curve; true quando ci arriva. */
+	private boolean naviga(final ServerLevel level, final Vec3 meta) {
+		double dx = meta.x - this.getX();
+		double dz = meta.z - this.getZ();
+		double distanza = Math.sqrt(dx * dx + dz * dz);
+		if (distanza < 1.5) {
+			return true;
+		}
+		float verso = (float) (Mth.atan2(dz, dx) * Mth.RAD_TO_DEG) - 90.0F;
+		this.gira(verso);
+		float storta = Math.abs(Mth.wrapDegrees(verso - this.getYRot()));
+		double voluta = storta > 25.0F ? 0.0 : Math.min(MAX_IN_ROTTA, this.maxAvanti()) * (1.0 - storta / 30.0);
+		boolean ultima = this.rotta.indice == this.rotta.punti.size() - 1;
+		if (ultima) {
+			voluta = Math.min(voluta, 0.05 + distanza * 0.03); // arrivando rallenta
+		}
+		this.andatura += Mth.clamp(voluta - this.andatura, -0.02, 0.006);
+		Vec3 avanti = this.ruota(0.0, 0.0, 1.0, this.getYRot());
+		if (!this.libera(level, this.position().add(avanti.scale(this.andatura * 5.0 + 0.1)), this.getYRot())) {
+			this.andatura = 0.0;
+			return false;
+		}
+		this.setPos(this.position().add(avanti.scale(this.andatura)));
+		return false;
+	}
+
+	/** Gira piano la prua verso {@code yaw}; true quando ci guarda. */
+	private boolean gira(final float yaw) {
+		float manca = Mth.wrapDegrees(yaw - this.getYRot());
+		this.girati(Mth.clamp(manca, -1.2F, 1.2F));
+		return Math.abs(manca) <= 1.2F;
+	}
+
+	/**
+	 * Si puo' andare li'? Una nave ha migliaia di blocchi, quindi si controlla ogni 5 tick (guardando 5 tick avanti). Dove
+	 * il mondo e' fermo, lontano dai giocatori, la nave aspetta.
+	 */
+	private boolean libera(final ServerLevel level, final Vec3 dove, final float yaw) {
+		if (!level.isPositionEntityTicking(BlockPos.containing(dove))) {
+			return false;
+		}
+		if (this.tickCount % 5 == 0) {
+			this.strada = super.ciSta(dove, yaw);
+		}
+		this.ferma = this.strada ? 0 : this.ferma + 1;
+		return this.strada;
+	}
+
+	/** Non c'e' piu' nessun pirata a bordo: se c'e' un giocatore la nave e' sua, se no torna da sola all'ormeggio. */
+	private void senzaPirati(final ServerLevel level) {
+		if (this.getFirstPassenger() instanceof net.minecraft.world.entity.player.Player giocatore) {
+			this.bottino.forEach(pila -> giocatore.getInventory().placeItemBackInInventory(pila, net.minecraft.util.Prediction.SERVER_ONLY)); // la nave e' sua, e anche il bottino
+			this.bottino.clear();
+			this.setRotta(null);
+		} else if (level.isPositionEntityTicking(BlockPos.containing(this.rotta.ormeggio()))) {
+			this.attracca(this.rotta.ormeggio(), this.rotta.yaw);
+		}
+	}
+
+	/** Finito il giro: la nave e' di nuovo esattamente dov'era, torna fatta di blocchi e scendono tutti. */
+	private void attracca(final Vec3 dove, final float yaw) {
+		this.setRotta(null);
+		this.setPos(dove);
+		this.setYRot(yaw);
+		if (!this.bottino.isEmpty() && this.level() instanceof ServerLevel level) {
+			it.finello76.minecraft.addon.pirata.Tesoro.portaACasa(level, this);
+		}
+		net.minecraft.world.entity.Entity primo = this.getFirstPassenger();
+		if (primo != null) {
+			primo.stopRiding(); // scende chi e' al comando: scendono tutti e la nave ormeggia
+		} else {
+			this.parcheggia(null);
+		}
+	}
+
 	// ================================================================ cannoni
 
 	/** Spazio: BUM! sparano tutti i cannoni della nave, ognuno dalla sua parte. Senza cannoni suona la campana. */
 	@Override
 	protected void clacson(final ServerLevel level) {
+		this.fuoco(level, false);
+	}
+
+	private void fuoco(final ServerLevel level, final boolean aSalve) {
 		if (this.tickCount - this.ultimoSparo < 12) {
 			return;
 		}
@@ -444,7 +702,11 @@ public class Nave extends Automobile {
 			Vec3 direzione = this.ruota(verso.getStepX(), 0.0, verso.getStepZ(), this.getYRot());
 			Vec3 bocca = this.position().add(this.ruota(pezzo.x() + verso.getStepX() * 0.6, pezzo.y() + CannoneBlock.ALTEZZA_BOCCA,
 				pezzo.z() + verso.getStepZ() * 0.6, this.getYRot()));
-			CannoneBlock.spara(level, bocca, direzione, this.getControllingPassenger());
+			if (aSalve) {
+				CannoneBlock.salva(level, bocca);
+			} else {
+				CannoneBlock.spara(level, bocca, direzione, this.getControllingPassenger());
+			}
 			sparati++;
 		}
 		if (sparati == 0) {
@@ -459,7 +721,8 @@ public class Nave extends Automobile {
 		super.tick();
 		// spruzzi d'acqua lungo i fianchi quando la nave va
 		this.aggiorna();
-		if (this.level().isClientSide() && !this.fondo.isEmpty() && this.getDeltaMovement().horizontalDistanceSqr() > 0.005) {
+		if (this.level().isClientSide() && !this.fondo.isEmpty()
+			&& Math.max(this.getDeltaMovement().horizontalDistanceSqr(), Mth.square(this.getX() - this.xo) + Mth.square(this.getZ() - this.zo)) > 0.005) {
 			for (int i = 0; i < 3; i++) {
 				float[] p = this.fondo.get(this.random.nextInt(this.fondo.size()));
 				float fuori = p[0] >= 0 ? 0.6F : -0.6F;

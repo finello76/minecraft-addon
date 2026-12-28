@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": { "f0": "superpistoni:block/foglia_di_palma_0", "f1": "superpistoni:block/foglia_di_palma_1", "f2": "superpistoni:block/foglia_di_palma_2", "cuore": "superpistoni:block/cima_di_palma", "cocco": "superpistoni:block/noce_di_cocco", "particle": "superpistoni:block/foglia_di_palma_1" },
+  "display": { "gui": { "rotation": [30, 225, 0], "translation": [0, 0, 0], "scale": [0.45, 0.45, 0.45] } },
+  "elements": [
+    { "from": [0.000, 10.000, 6.700], "to": [16.000, 10.000, 20.000], "rotation": { "origin": [8.000, 10.000, 20.000], "x": 18.0, "y": 0.0, "z": 0 }, "shade": false, "faces": { "up": { "uv": [0, 0, 16, 16], "texture": "#f0" }, "down": { "uv": [0, 16, 16, 0], "texture": "#f0" } } },
+    { "from": [0.000, 14.017, -4.664], "to": [16.000, 14.017, 7.636], "rotation": { "origin": [8.000, 14.017, 7.636], "x": -12.0, "y": 0.0, "z": 0 }, "shade": false, "faces": { "up": { "uv": [0, 0, 16, 16], "texture": "#f1" }, "down": { "uv": [0, 16, 16, 0], "texture": "#f1" } } },
+    { "from": [0.000, 11.522, -15.402], "to": [16.000, 11.522, -4.102], "rotation": { "origin": [8.000, 11.522, -4.102], "x": -48.0, "y": 0.0, "z": 0 }, "shade": false, "faces": { "up": { "uv": [0, 0, 16, 16], "texture": "#f2" }, "down": { "uv": [0, 16, 16, 0], "texture": "#f2" } } }
+  ]
+}

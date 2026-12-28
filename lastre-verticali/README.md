@@ -31,6 +31,38 @@ Ogni lastra prende da un blocco di Minecraft la texture, la durezza, il suono e 
   stessa lastra in mano e diventano un blocco intero.
 - Una lastra singola si può mettere nell'acqua e trattiene l'acqua, come le lastre normali.
 
+## Cubi cavi per l'albero nascosto
+
+Un cubo da un blocco solo, **vuoto dentro** e aperto sopra e sotto, con pareti di 2 pixel: ci stai dentro. Impilandoli viene
+un tronco (o un camino) cavo, senza il trucco delle botole e delle porte. Visti dall'alto:
+
+```
+  chiuso        con entrata
+   XXX             XXX
+   X X             X
+   XXX             XXX
+```
+
+- **Tronco cavo di quercia**, **Cubo cavo di mattoni**, **di lana bianca** e **di lana rossa**: chiusi sui quattro lati.
+- **... con entrata**: manca un lato, quello verso di te quando lo piazzi. Per entrare in piedi mettine **due**, uno sull'altro.
+- **La porta**: con due cubi con entrata uno sull'altro, clicca il buco con una **porta di legno** qualsiasi (tutte e 13):
+  si attacca proprio lì, chiude il tronco e si apre e si chiude con un clic, da fuori e da dentro. Se rompi uno dei due
+  cubi la porta cade a terra.
+- Dentro non c'è scala: si cade giù. Si può però riempire d'acqua col secchio.
+- Da fuori si impilano cliccando sopra, come un blocco normale; chi è dentro può scavare il blocco sotto i piedi.
+- Le foglie vicino al tronco cavo non cadono.
+- La lana brucia come la lana normale: attenti al fuoco.
+- Ricette: 4 tronchi di quercia (o 4 blocchi di mattoni, o 4 lane bianche o rosse) a rombo fanno 4 cubi chiusi; un cubo chiuso da solo nel banco
+  diventa con entrata, e viceversa.
+
+![](anteprime/0004_lastreverticali_e_albero_nascosto.png)
+
+![](anteprime/0007_lastreverticali_cubi_cavi_lana.png)
+
+| Porta chiusa | Porta aperta |
+|---|---|
+| ![](anteprime/0005_lastreverticali_porta_chiusa.png) | ![](anteprime/0006_lastreverticali_porta_aperta.png) |
+
 ## Ricette
 
 Lo stesso schema per tutti i 101 materiali:

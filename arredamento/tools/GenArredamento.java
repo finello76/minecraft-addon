@@ -126,6 +126,8 @@ public class GenArredamento {
 		oggetto("abat_jour", "abat_jour", "Abat-jour", "Table Lamp");
 		oggetto("lampada_da_terra", "lampada_da_terra_oggetto", "Lampada da terra", "Floor Lamp");
 		oggetto("lampadario", "lampadario", "Lampadario", "Ceiling Lamp");
+		// la lucina invisibile delle lampade accese (stato e blocco scritti a mano in LuceDiffusa): qui solo il nome
+		NOMI.put("block." + NS + ".luce_diffusa", new String[] { "Luce della lampada", "Lamp Light" });
 		oggetto("interruttore", "interruttore", "Interruttore della luce", "Light Switch");
 		bottino("abat_jour");
 		bottinoDoppio("lampada_da_terra");
@@ -237,6 +239,9 @@ public class GenArredamento {
 
 		// ---------------------------------------------------------------- regali (tools/GenRegali.java)
 		GenRegali.genera();
+
+		// ---------------------------------------------------------------- divani, trono e corona (tools/GenSalotto.java)
+		GenSalotto.genera();
 
 		// ---------------------------------------------------------------- tag e traduzioni
 		tag("axe", ASCIA);

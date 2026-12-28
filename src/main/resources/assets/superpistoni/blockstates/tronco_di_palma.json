@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "axis=y": { "model": "superpistoni:block/tronco_di_palma" },
+    "axis=z": { "model": "superpistoni:block/tronco_di_palma", "x": 90 },
+    "axis=x": { "model": "superpistoni:block/tronco_di_palma", "x": 90, "y": 90 }
+  }
+}

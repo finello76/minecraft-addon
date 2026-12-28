@@ -123,6 +123,16 @@ public class NataleGameTests {
 		});
 	}
 
+	/** Ferma a terra, la slitta risulta a terra a ogni tick (prima lo era un tick si' e uno no, e meta' degli elfi non lavorava). */
+	@GameTest(maxTicks = 80)
+	public void laSlittaFermaRestaATerra(GameTestHelper h) {
+		Slitta slitta = slitta(h, new BlockPos(4, 1, 4));
+		for (int t = 20; t < 40; t++) {
+			h.runAfterDelay(t, () -> h.assertTrue(slitta.onGround(), "La slitta ferma risulta sollevata"));
+		}
+		h.runAfterDelay(45, h::succeed);
+	}
+
 	/** Di giorno l'elfo va alla slitta, martella e mette un giocattolo nuovo nel cassone. */
 	@GameTest(maxTicks = 1600, environment = "superpistoni-test:elfi")
 	public void lElfoFaUnGiocattolo(GameTestHelper h) {

@@ -173,6 +173,31 @@ public class AsfaltoGameTests {
 		});
 	}
 
+	/** Lampione acceso: lucine invisibili intorno e piu' in basso; rompendo la base (la testa sparisce dopo) vanno via. */
+	@GameTest
+	public void lampioneFaPiuLuce(GameTestHelper h) {
+		BlockPos s = new BlockPos(4, 0, 4);
+		piazza(h, Asfalto.LAMPIONE, 0, s);
+		BlockPos testa = s.above(4);
+		h.setBlock(testa, h.getBlockState(testa).setValue(LampioneBlock.ACCESO, true));
+		int accese = lucine(h, testa);
+		h.assertTrue(accese >= 6, "Lucine intorno al lampione: " + accese);
+		h.getLevel().destroyBlock(h.absolutePos(s.above()), true);
+		h.assertTrue(lucine(h, testa) == 0, "Lucine rimaste col lampione rotto");
+		h.succeed();
+	}
+
+	private static int lucine(GameTestHelper h, BlockPos centro) {
+		BlockPos c = h.absolutePos(centro);
+		int n = 0;
+		for (BlockPos p : BlockPos.betweenClosed(c.offset(-10, -10, -10), c.offset(10, 10, 10))) {
+			if (h.getLevel().getBlockState(p).is(Asfalto.LUCE_DIFFUSA)) {
+				n++;
+			}
+		}
+		return n;
+	}
+
 	/** La testa del lampione e' accesa quando fuori e' buio e spenta quando e' chiaro (controllo ogni 2 secondi). */
 	@GameTest(maxTicks = 200)
 	public void lampioneSiAccendeColBuio(GameTestHelper h) {

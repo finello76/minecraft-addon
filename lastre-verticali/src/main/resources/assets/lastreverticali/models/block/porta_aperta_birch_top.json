@@ -1,0 +1,6 @@
+{
+  "parent": "lastreverticali:block/porta_aperta",
+  "textures": {
+    "porta": "minecraft:block/birch_door_top"
+  }
+}

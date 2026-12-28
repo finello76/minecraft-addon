@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": ["minecraft:copper_ingot", "minecraft:copper_nugget"],
+  "result": {
+    "count": 1,
+    "id": "superpistoni:blocco_monete_rame_10"
+  }
+}

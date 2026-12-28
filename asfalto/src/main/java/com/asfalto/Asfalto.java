@@ -48,6 +48,8 @@ public class Asfalto implements ModInitializer {
 	public static Block JERSEY_BIANCO;
 
 	public static Block LAMPIONE;
+	/** Lucina invisibile che i lampioni accesi mettono intorno per fare piu' luce (vedi LuceDiffusa). Non ha oggetto. */
+	public static Block LUCE_DIFFUSA;
 
 	@Override
 	public void onInitialize() {
@@ -65,6 +67,10 @@ public class Asfalto implements ModInitializer {
 		JERSEY_ROSSO = registra("jersey_rosso", JerseyBlock::new, plastica(MapColor.COLOR_RED));
 		JERSEY_BIANCO = registra("jersey_bianco", JerseyBlock::new, plastica(MapColor.SNOW));
 
+		ResourceKey<Block> lucina = ResourceKey.create(Registries.BLOCK, id("luce_diffusa"));
+		LUCE_DIFFUSA = Registry.register(BuiltInRegistries.BLOCK, lucina, new LuceDiffusa.LucinaBlock(BlockBehaviour.Properties.of()
+			.setId(lucina).replaceable().instabreak().mapColor(MapColor.NONE).noLootTable().noOcclusion().noCollision()
+			.lightLevel(s -> 15).randomTicks().pushReaction(PushReaction.POPPED)));
 		LAMPIONE = registra("lampione", LampioneBlock::new, metallo().lightLevel(LampioneBlock::luce));
 
 		if (FabricLoader.getInstance().isModLoaded("lastreverticali")) {

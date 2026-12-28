@@ -444,7 +444,7 @@ public final class Cantiere {
 	}
 
 	/** Gira le coordinate di casa (x, z) come fa {@link BlockState#rotate} con le direzioni. */
-	static BlockPos ruota(final int x, final int y, final int z, final Rotation rot) {
+	public static BlockPos ruota(final int x, final int y, final int z, final Rotation rot) {
 		return switch (rot) {
 			case NONE -> new BlockPos(x, y, z);
 			case CLOCKWISE_90 -> new BlockPos(-z, y, x);

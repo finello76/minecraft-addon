@@ -175,6 +175,198 @@ public final class Aspetto {
 		return px;
 	}
 
+	// ---------------------------------------------------------------- i pirati
+
+	private static final int[] RIGHE_PIRATA = { rgb(190, 40, 40), rgb(35, 55, 120), rgb(40, 40, 48), rgb(35, 105, 70) };
+	private static final int[] STOFFE_PIRATA = { rgb(95, 65, 40), rgb(45, 45, 55), rgb(40, 50, 85), rgb(110, 35, 35), rgb(110, 105, 85) };
+	private static final int[] BANDANE = { rgb(200, 35, 40), rgb(35, 35, 40), rgb(35, 80, 170), rgb(130, 45, 130) };
+
+	/**
+	 * La stessa persona vestita da pirata: maglia a righe, fascia con la fibbia d'oro, pantaloni strappati e stivali; qualcuno
+	 * ha il gilet, i maschi quasi sempre la barba. Senza cappello ha la bandana e a volte la benda sull'occhio (il cappello da
+	 * pirata ha la sua).
+	 */
+	public int[] dipingiPirata(boolean cappello) {
+		java.util.Arrays.fill(px, 0);
+		int pel = PELLI[pelle];
+		for (Scatola s : new Scatola[] { TESTA, BUSTO, braccioD(), braccioS(), GAMBA_D, GAMBA_S }) {
+			tutta(s, pel);
+		}
+		faccia(pel);
+		vestitiPirata(pel);
+		capelli();
+		if (!femmina) {
+			barba();
+		}
+		if (!cappello) {
+			bandana();
+			if (occhiali != 0 || occhi % 2 == 0) {
+				benda();
+			}
+		}
+		// orecchino d'oro
+		latoSinistro(CAPPELLO, 3, 5, rgb(240, 200, 70));
+		return px;
+	}
+
+	private void vestitiPirata(int pel) {
+		int riga = RIGHE_PIRATA[coloreSopra % RIGHE_PIRATA.length];
+		int panna = rgb(236, 228, 208);
+		for (int y = 0; y < 12; y++) {
+			giro(BUSTO, y, y, y / 2 % 2 == 0 ? panna : riga);
+		}
+		sopra(BUSTO, panna);
+		davanti(BUSTO, 3, 0, pel);
+		davanti(BUSTO, 4, 0, pel);
+		davanti(BUSTO, 3, 1, mix(pel, 0xFF000000, 0.1));
+		int manica = sopra == 0 ? 5 : 8; // qualcuno ha le maniche rimboccate
+		for (Scatola b : new Scatola[] { braccioD(), braccioS() }) {
+			for (int y = 0; y <= manica; y++) {
+				giro(b, y, y, y / 2 % 2 == 0 ? panna : riga);
+			}
+			sopra(b, panna);
+			for (int x = 0; x < 4; x += 2) {
+				davanti(b, x, manica + 1, riga); // orlo sfrangiato
+				dietro(b, x, manica + 1, riga);
+			}
+		}
+		int oro = rgb(240, 200, 70);
+		if (sopra >= 2) {
+			// gilet aperto davanti, coi bottoni d'oro
+			int gilet = STOFFE_PIRATA[(coloreSopra + 1) % STOFFE_PIRATA.length];
+			int orlo = mix(gilet, 0xFF000000, 0.3);
+			for (int y = 0; y < 9; y++) {
+				int c = y == 8 ? orlo : gilet;
+				for (int x : new int[] { 0, 1, 6, 7 }) {
+					davanti(GIACCA, x, y, x == 1 || x == 6 ? orlo : c);
+				}
+				for (int x = 0; x < 8; x++) {
+					dietro(GIACCA, x, y, c);
+				}
+				for (int x = 0; x < 4; x++) {
+					latoDestro(GIACCA, x, y, c);
+					latoSinistro(GIACCA, x, y, c);
+				}
+			}
+			davanti(GIACCA, 1, 3, oro);
+			davanti(GIACCA, 1, 6, oro);
+			davanti(GIACCA, 6, 3, oro);
+			davanti(GIACCA, 6, 6, oro);
+		}
+		// fascia in vita con la fibbia
+		int fascia = righe ? rgb(225, 175, 50) : BANDANE[(coloreSotto + 1) % BANDANE.length];
+		giro(GIACCA, 9, 9, fascia);
+		giro(GIACCA, 10, 10, mix(fascia, 0xFF000000, 0.25));
+		for (int y = 9; y <= 10; y++) {
+			davanti(GIACCA, 3, y, oro);
+			davanti(GIACCA, 4, y, oro);
+		}
+		// pantaloni e stivali col risvolto
+		int g = STOFFE_PIRATA[coloreSotto % STOFFE_PIRATA.length];
+		int gs = mix(g, 0xFF000000, 0.25);
+		giro(BUSTO, 11, 11, g);
+		int cuoio = rgb(60, 38, 24);
+		Scatola[] sopraGambe = { PANT_D, PANT_S };
+		int n = 0;
+		for (Scatola s : new Scatola[] { GAMBA_D, GAMBA_S }) {
+			giro(s, 0, 7, g);
+			sopra(s, g);
+			for (int y = 1; y < 7; y += 2) {
+				latoDestro(s, 2, y, gs);
+				latoSinistro(s, 1, y, gs);
+			}
+			davanti(s, 1 + n, 4, gs); // una toppa
+			giro(s, 8, 11, cuoio);
+			sotto(s, mix(cuoio, 0xFF000000, 0.4));
+			giro(sopraGambe[n], 7, 8, mix(cuoio, 0xFFFFFFFF, 0.15));
+			n++;
+		}
+	}
+
+	private void barba() {
+		int c = CAPELLI[coloreCapelli];
+		int sc = mix(c, 0xFF000000, 0.2);
+		int tipo = sotto + (righe ? 1 : 0); // 0 barba piena, 1 baffi e pizzetto, 2 barba e baffi lunghi, 3 solo un velo
+		if (tipo == 3) {
+			int velo = mix(c, PELLI[pelle], 0.55);
+			for (int x = 0; x < 8; x++) {
+				davanti(TESTA, x, 7, velo);
+			}
+			davanti(TESTA, 1, 6, velo);
+			davanti(TESTA, 6, 6, velo);
+			return;
+		}
+		for (int x = 2; x <= 5; x++) {
+			davanti(TESTA, x, 5, c); // baffi
+		}
+		davanti(TESTA, 2, 6, sc);
+		davanti(TESTA, 5, 6, sc);
+		for (int x = tipo == 1 ? 3 : 0; x <= (tipo == 1 ? 4 : 7); x++) {
+			davanti(TESTA, x, 7, x % 2 == 0 ? c : sc);
+			davanti(CAPPELLO, x, 7, x % 2 == 0 ? c : sc);
+		}
+		if (tipo == 1) {
+			return;
+		}
+		for (int y = 5; y <= 7; y++) {
+			davanti(TESTA, 0, y, c);
+			davanti(TESTA, 7, y, c);
+			if (y > 5) {
+				davanti(TESTA, 1, y, c);
+				davanti(TESTA, 6, y, c);
+			}
+			for (int x = 0; x < 3; x++) {
+				latoDestro(TESTA, 7 - x, y, c);
+				latoSinistro(TESTA, x, y, c);
+			}
+		}
+	}
+
+	/** La bandana: copre la fronte e la testa, annodata dietro. */
+	private void bandana() {
+		int c = BANDANE[scarpe % BANDANE.length];
+		int sc = mix(c, 0xFF000000, 0.25);
+		int puntino = mix(c, 0xFFFFFFFF, 0.75);
+		for (Scatola s : new Scatola[] { TESTA, CAPPELLO }) {
+			sopra(s, c);
+			giro(s, 0, 1, c);
+			giro(s, 2, 2, sc);
+		}
+		for (int x = 1; x < 32; x += 4) {
+			p(CAPPELLO.u + x, CAPPELLO.v + CAPPELLO.d + (x / 4) % 2, puntino);
+		}
+		for (int z = 1; z < 8; z += 3) {
+			for (int x = z % 2 + 1; x < 8; x += 3) {
+				p(CAPPELLO.u + CAPPELLO.d + x, CAPPELLO.v + z, puntino);
+			}
+		}
+		// il nodo e le due code sulla nuca
+		dietro(CAPPELLO, 3, 3, sc);
+		dietro(CAPPELLO, 4, 3, sc);
+		dietro(CAPPELLO, 2, 4, c);
+		dietro(CAPPELLO, 5, 4, c);
+		dietro(CAPPELLO, 2, 5, c);
+		dietro(CAPPELLO, 5, 5, sc);
+	}
+
+	/** La benda nera su un occhio. */
+	private void benda() {
+		int nero = rgb(22, 20, 24);
+		for (int x = 5; x <= 6; x++) {
+			for (int y = 3; y <= 5; y++) {
+				davanti(CAPPELLO, x, y, y == 5 && x == 6 ? 0 : nero);
+			}
+		}
+		for (int x = 0; x < 5; x++) {
+			davanti(CAPPELLO, x, 3, nero);
+		}
+		davanti(CAPPELLO, 7, 3, nero);
+		for (int x = 0; x < 8; x++) {
+			latoDestro(CAPPELLO, x, 3, nero);
+			latoSinistro(CAPPELLO, x, 3, nero);
+		}
+	}
+
 	private void faccia(int pel) {
 		int ombra = mix(pel, 0xFF000000, 0.12);
 		// occhi: bianco fuori, colore dentro (niente nasone: solo un'ombra leggerissima)

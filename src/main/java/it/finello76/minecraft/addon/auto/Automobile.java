@@ -452,15 +452,19 @@ public class Automobile extends Entity {
 		}
 
 		if (this.isLocalInstanceAuthoritative()) {
-			if (this.level().isClientSide() && this.getControllingPassenger() instanceof Player autista) {
-				this.guida(autista);
+			if (!this.level().isClientSide() && this.vaDaSola()) {
+				this.pilota((ServerLevel) this.level());
 			} else {
-				// nessuno guida: si ferma piano piano
-				this.velocita *= 0.8F;
-				this.sterzo = 0.0F;
-				this.deltaRotazione = 0.0F;
+				if (this.level().isClientSide() && this.getControllingPassenger() instanceof Player autista) {
+					this.guida(autista);
+				} else {
+					// nessuno guida: si ferma piano piano
+					this.velocita *= 0.8F;
+					this.sterzo = 0.0F;
+					this.deltaRotazione = 0.0F;
+				}
+				this.avanza();
 			}
-			this.avanza();
 		} else {
 			this.setDeltaMovement(Vec3.ZERO);
 			this.deltaRotazione = 0.0F;
@@ -485,6 +489,23 @@ public class Automobile extends Entity {
 		this.move(MoverType.SELF, this.getDeltaMovement());
 		if (this.horizontalCollision) {
 			this.velocita = 0.0F;
+		}
+	}
+
+	/** Va da sola, senza un giocatore che guida (la nave dei pirati): la muove {@link #pilota}. */
+	protected boolean vaDaSola() {
+		return false;
+	}
+
+	/** Un tick di viaggio di chi va da sola (sul server). */
+	protected void pilota(final ServerLevel level) {
+	}
+
+	/** Si gira e chi e' a bordo gira con lei. */
+	protected void girati(final float gradi) {
+		this.deltaRotazione = gradi;
+		if (gradi != 0.0F) {
+			this.setYRot(this.getYRot() + gradi);
 		}
 	}
 
@@ -559,7 +580,7 @@ public class Automobile extends Entity {
 			this.spingiAnimali(level);
 		} else {
 			this.tickAlVolante = 0;
-			if (!this.isVehicle() && --this.prossimoTentativo <= 0) {
+			if (!this.isVehicle() && !this.vaDaSola() && --this.prossimoTentativo <= 0) {
 				this.prossimoTentativo = 40;
 				this.parcheggia(null);
 			}
@@ -747,7 +768,7 @@ public class Automobile extends Entity {
 			return;
 		}
 		this.aggiornaPosti();
-		if (!autista && this.isVehicle()) {
+		if (this.vaDaSola() || !autista && this.isVehicle()) {
 			return; // e' sceso solo un passeggero: la macchina resta in viaggio
 		}
 

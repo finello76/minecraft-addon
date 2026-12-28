@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "lastreverticali:tronco_cavo_quercia"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "lastreverticali:blocks/tronco_cavo_quercia"
+}

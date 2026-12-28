@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": { "type": "minecraft:survives_explosion" },
+      "entries": [ { "type": "minecraft:item", "name": "superpistoni:cima_di_palma" } ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "superpistoni:blocks/cima_di_palma"
+}

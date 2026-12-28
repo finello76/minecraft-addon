@@ -119,6 +119,8 @@ public class LampioneBlock extends Block {
 		if (state.getValue(PEZZO) == Pezzo.TESTA && !level.getBlockTicks().hasScheduledTick(pos, this)) {
 			level.scheduleTick(pos, this, CONTROLLO);
 		}
+		// acceso: lucine intorno per una luce piu' forte sulla strada (vedi LuceDiffusa)
+		LuceDiffusa.cambiata(level, pos, oldState, state);
 	}
 
 	@Override
@@ -131,6 +133,25 @@ public class LampioneBlock extends Block {
 			level.setBlock(pos, state.setValue(ACCESO, buio), Block.UPDATE_ALL);
 		}
 		level.scheduleTick(pos, this, CONTROLLO);
+	}
+
+	/** Tolto un pezzo: se la testa era accesa via le lucine (gli altri pezzi spariscono senza passare di qui). */
+	@Override
+	protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
+		super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
+		for (int i = 0; i < ALTEZZA; i++) {
+			BlockPos p = pos.above(i);
+			BlockState s = i == 0 ? state : level.getBlockState(p);
+			if (!s.is(this)) {
+				break;
+			}
+			if (s.getValue(PEZZO) == Pezzo.TESTA) {
+				if (s.getValue(ACCESO)) {
+					LuceDiffusa.tolta(level, p);
+				}
+				break;
+			}
+		}
 	}
 
 	// ---------------------------------------------------------------- i pezzi stanno insieme

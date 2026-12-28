@@ -8,6 +8,7 @@
 		"fabric-gametest": [
 			"it.finello76.minecraft.addon.test.SuperPistoniGameTests",
 			"it.finello76.minecraft.addon.test.PistoneLungoGameTests",
+			"it.finello76.minecraft.addon.test.PistoneGirevoleGameTests",
 			"it.finello76.minecraft.addon.test.ElevatorGameTests",
 			"it.finello76.minecraft.addon.test.RotellinoGameTests",
 			"it.finello76.minecraft.addon.test.GadgetGameTests",
@@ -17,11 +18,15 @@
 			"it.finello76.minecraft.addon.test.ConiglioGameTests",
 			"it.finello76.minecraft.addon.test.PersonaGameTests",
 			"it.finello76.minecraft.addon.test.NataleGameTests",
-			"it.finello76.minecraft.addon.test.NaveGameTests"
+			"it.finello76.minecraft.addon.test.NaveGameTests",
+			"it.finello76.minecraft.addon.test.MareGameTests",
+			"it.finello76.minecraft.addon.test.MagoGameTests",
+			"it.finello76.minecraft.addon.test.PiratiGameTests"
 		],
 		"fabric-client-gametest": [
 			"it.finello76.minecraft.addon.test.SuperPistoniClientTest",
 			"it.finello76.minecraft.addon.test.PistoneLungoClientTest",
+			"it.finello76.minecraft.addon.test.PistoneGirevoleClientTest",
 			"it.finello76.minecraft.addon.test.RotellinoClientTest",
 			"it.finello76.minecraft.addon.test.AutoClientTest",
 			"it.finello76.minecraft.addon.test.MattoneSegretoClientTest",
@@ -32,7 +37,12 @@
 			"it.finello76.minecraft.addon.test.NaveClientTest",
 			"it.finello76.minecraft.addon.test.AscensoreClientTest",
 			"it.finello76.minecraft.addon.test.PirataClientTest",
-			"it.finello76.minecraft.addon.test.GaleoneVolanteClientTest"
+			"it.finello76.minecraft.addon.test.GaleoneVolanteClientTest",
+			"it.finello76.minecraft.addon.test.MareClientTest",
+			"it.finello76.minecraft.addon.test.MagoClientTest",
+			"it.finello76.minecraft.addon.test.PiratiClientTest",
+			"it.finello76.minecraft.addon.test.TesoroClientTest",
+			"it.finello76.minecraft.addon.test.GrottaClientTest"
 		]
 	},
 	"depends": {

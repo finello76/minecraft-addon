@@ -14,6 +14,7 @@ import it.finello76.minecraft.addon.arredamento.Seduta;
 import it.finello76.minecraft.addon.arredamento.SediaBlock;
 import it.finello76.minecraft.addon.arredamento.TavoloBlock;
 import it.finello76.minecraft.addon.arredamento.TelevisoreBlock;
+import it.finello76.minecraft.addon.arredamento.TronoBlock;
 import java.util.List;
 import java.util.Locale;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
@@ -86,6 +87,39 @@ public class ArredamentoClientTest implements FabricClientGameTest {
 			context.waitTicks(5);
 			shot(context, sp, o.add(33, 3.2, -2), o.add(33, 1.5, 4), "x_alberi_di_notte");
 			sp.getServer().runCommand("time set noon");
+
+			// il salotto del re: divani in fila che si uniscono e il trono; poi il re con la corona seduto sul trono
+			BlockPos sala = b.offset(40, 0, 0);
+			sp.getServer().runOnServer(server -> salotto(server.overworld(), sala));
+			context.waitTicks(5);
+			Vec3 os = Vec3.atBottomCenterOf(sala);
+			shot(context, sp, os.add(4.5, 3.2, -3.5), os.add(4.5, 0.5, 4), "y_salotto");
+			shot(context, sp, os.add(7, 2.2, 0.5), os.add(9, 1.2, 4.5), "y_trono");
+			sp.getServer().runCommand(String.format(Locale.ROOT, "tp @p %.2f %.2f %.2f 180 10", os.x + 9, os.y + 1, os.z + 3.5));
+			context.waitTicks(5);
+			sp.getServer().runOnServer(server -> {
+				ServerPlayer p = server.getPlayerList().getPlayers().getFirst();
+				p.getAbilities().flying = false;
+				p.onUpdateAbilities();
+				p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new ItemStack(Arredamento.CORONA));
+				BlockPos trono = sala.offset(9, 0, 4);
+				Seduta.siedi(server.overworld(), trono, p, ((TronoBlock) Arredamento.TRONO).altezzaSeduta(), Direction.NORTH);
+				TronoBlock.fanfara(server.overworld(), trono);
+			});
+			context.waitTicks(10);
+			context.runOnClient(client -> client.options.setCameraType(CameraType.THIRD_PERSON_FRONT));
+			context.waitTicks(4);
+			context.takeScreenshot("arredamento_y_re_sul_trono");
+			context.runOnClient(client -> client.options.setCameraType(CameraType.FIRST_PERSON));
+			boolean sulTrono = sp.getServer().computeOnServer(server -> server.getPlayerList().getPlayers().getFirst().getVehicle() instanceof Seduta);
+			if (!sulTrono) {
+				throw new AssertionError("Il re non e' seduto sul trono");
+			}
+			sp.getServer().runOnServer(server -> {
+				ServerPlayer p = server.getPlayerList().getPlayers().getFirst();
+				p.stopRiding();
+				p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, ItemStack.EMPTY);
+			});
 
 			// di notte con tutte le luci accese dall'interruttore
 			sp.getServer().runCommand("time set midnight");
@@ -167,6 +201,43 @@ public class ArredamentoClientTest implements FabricClientGameTest {
 	private static void doppio(ServerLevel level, BlockPos p, BlockState s) {
 		level.setBlockAndUpdate(p, s);
 		level.setBlockAndUpdate(p.above(), s.setValue(DoppioBlock.HALF, DoubleBlockHalf.UPPER));
+	}
+
+	/**
+	 * Il salotto del re: pavimento 12x7 col muro dietro (a sud); in fondo un divano rosso lungo 3, uno blu da solo, uno
+	 * verde da 2 e il trono su un tappeto rosso; davanti un divano marrone da 2 girato di spalle.
+	 */
+	private static void salotto(ServerLevel level, BlockPos b) {
+		for (int x = -1; x <= 11; x++) {
+			for (int z = -1; z <= 6; z++) {
+				level.setBlockAndUpdate(b.offset(x, -1, z), Blocks.POLISHED_DEEPSLATE.defaultBlockState());
+			}
+			for (int y = 0; y < 5; y++) {
+				level.setBlockAndUpdate(b.offset(x, y, 6), Blocks.QUARTZ_BRICKS.defaultBlockState());
+			}
+		}
+		for (int z = 0; z <= 5; z++) {
+			level.setBlockAndUpdate(b.offset(9, -1, z), Blocks.WOOL.pick(net.minecraft.world.item.DyeColor.RED).defaultBlockState());
+		}
+		Direction n = Direction.NORTH;
+		for (int x = 0; x <= 2; x++) {
+			divano(level, b.offset(x, 0, 4), "rosso", n);
+		}
+		divano(level, b.offset(4, 0, 4), "blu", n);
+		divano(level, b.offset(6, 0, 4), "verde", n);
+		divano(level, b.offset(7, 0, 4), "verde", n);
+		divano(level, b.offset(1, 0, 1), "marrone", Direction.SOUTH);
+		divano(level, b.offset(2, 0, 1), "marrone", Direction.SOUTH);
+		divano(level, b.offset(5, 0, 1), "grigio", Direction.EAST);
+		doppio(level, b.offset(9, 0, 4), Arredamento.TRONO.defaultBlockState().setValue(DoppioBlock.FACING, n));
+		level.setBlockAndUpdate(b.offset(8, 0, 5), Blocks.GOLD_BLOCK.defaultBlockState());
+		level.setBlockAndUpdate(b.offset(10, 0, 5), Blocks.GOLD_BLOCK.defaultBlockState());
+	}
+
+	/** Mette un divano e lo unisce ai vicini come quando lo piazza un giocatore. */
+	private static void divano(ServerLevel level, BlockPos p, String colore, Direction d) {
+		level.setBlockAndUpdate(p, girato(Arredamento.DIVANI.get(colore), d));
+		level.setBlockAndUpdate(p, Block.updateFromNeighbourShapes(level.getBlockState(p), level, p));
 	}
 
 	/** Angolo dei regali: pavimento 10x7 col muro dietro (a sud), adesivi su muro e pavimento, albero e pacco di Natale. */

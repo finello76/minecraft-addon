@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": "minecraft:amethyst_shard",
+    "B": "minecraft:lapis_lazuli",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    " A ",
+    "BSB",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "superpistoni:bastone_magico"
+  }
+}

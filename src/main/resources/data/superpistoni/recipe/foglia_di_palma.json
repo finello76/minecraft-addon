@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": { "F": "minecraft:jungle_leaves", "B": "minecraft:stick" },
+  "pattern": [ "FFF", " B " ],
+  "result": { "count": 4, "id": "superpistoni:foglia_di_palma" }
+}

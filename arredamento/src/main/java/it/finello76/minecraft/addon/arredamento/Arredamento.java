@@ -39,7 +39,7 @@ import org.slf4j.LoggerFactory;
 
 /**
  * I mobili di casa: sedie e tavoli di 4 legni, lampade con l'interruttore, comodino e cassettiera, armadio, frigorifero,
- * lavandini, fornello, water, televisore e lavatrice, piu' i vestiti da indossare (magliette, pantaloni, calzini). Tutti nella scheda "Casa" dell'inventario creativo.
+ * lavandini, fornello, water, televisore e lavatrice, divani e il trono del re con la corona, piu' i vestiti da indossare (magliette, pantaloni, calzini). Tutti nella scheda "Casa" dell'inventario creativo.
  */
 public class Arredamento implements ModInitializer {
 	public static final String MOD_ID = "arredamento";
@@ -62,9 +62,17 @@ public class Arredamento implements ModInitializer {
 
 	public static final Map<String, Block> SEDIE = new LinkedHashMap<>();
 	public static final Map<String, Block> TAVOLI = new LinkedHashMap<>();
+	/** I divani: colore -> divano. Gli stessi colori di tools/GenSalotto.java. */
+	public static final Map<String, Block> DIVANI = new LinkedHashMap<>();
+	public static final String[] COLORI_DIVANO = { "rosso", "blu", "verde", "grigio", "marrone" };
+	/** Il trono del re (alto 2) e la corona da mettere in testa. */
+	public static Block TRONO;
+	public static Item CORONA;
 	public static Block ABAT_JOUR;
 	public static Block LAMPADA_DA_TERRA;
 	public static Block LAMPADARIO;
+	/** Lucina invisibile che le lampade accese mettono intorno per fare piu' luce (vedi LuceDiffusa). Non ha oggetto. */
+	public static Block LUCE_DIFFUSA;
 	public static Block INTERRUTTORE;
 	public static Block COMODINO;
 	public static Block CASSETTIERA;
@@ -115,7 +123,20 @@ public class Arredamento implements ModInitializer {
 		for (String legno : LEGNI.keySet()) {
 			TAVOLI.put(legno, registra("tavolo_" + legno, TavoloBlock::new, legno()));
 		}
+		for (String colore : COLORI_DIVANO) {
+			DIVANI.put(colore, registra("divano_" + colore, DivanoBlock::new, BlockBehaviour.Properties.of()
+				.mapColor(MapColor.WOOL).strength(0.8F).sound(SoundType.WOOL).noOcclusion().ignitedByLava()
+				// ci si salta sopra come sul letto
+				.bounceRestitution(0.66F).fallDistanceReduction(0.5F)));
+		}
+		TRONO = registra("trono", TronoBlock::new, BlockBehaviour.Properties.of()
+			.mapColor(MapColor.GOLD).strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion().pushReaction(PushReaction.IMMOVEABLE));
+		CORONA = indossabile("corona", EquipmentSlot.HEAD, SoundEvents.ARMOR_EQUIP_GOLD);
 
+		ResourceKey<Block> lucina = ResourceKey.create(Registries.BLOCK, id("luce_diffusa"));
+		LUCE_DIFFUSA = Registry.register(BuiltInRegistries.BLOCK, lucina, new LuceDiffusa.LucinaBlock(BlockBehaviour.Properties.of()
+			.setId(lucina).replaceable().instabreak().mapColor(MapColor.NONE).noLootTable().noOcclusion().noCollision()
+			.lightLevel(s -> 15).randomTicks().pushReaction(PushReaction.POPPED)));
 		ABAT_JOUR = registra("abat_jour", p -> new LampadaBlock(p, Block.box(4, 0, 4, 12, 14, 12)), lampada().lightLevel(Lampada::luce));
 		LAMPADA_DA_TERRA = registra("lampada_da_terra", LampadaDaTerraBlock::new, lampada().lightLevel(LampadaDaTerraBlock::luce));
 		LAMPADARIO = registra("lampadario", p -> new LampadaBlock(p, Block.box(3, 4, 3, 13, 16, 13)), lampada().lightLevel(Lampada::luce));
@@ -166,7 +187,7 @@ public class Arredamento implements ModInitializer {
 		}
 		PACCO_DI_NATALE = registra("pacco_di_natale", PaccoNataleBlock::new, carta().mapColor(MapColor.COLOR_BROWN).strength(0.6F).pushReaction(PushReaction.IMMOVEABLE));
 		ALBERO_DI_NATALE = registra("albero_di_natale", AlberoDiNataleBlock::new, BlockBehaviour.Properties.of()
-			.mapColor(MapColor.PLANT).strength(0.6F).sound(SoundType.AZALEA_LEAVES).noOcclusion().lightLevel(s -> 11).pushReaction(PushReaction.IMMOVEABLE));
+			.mapColor(MapColor.PLANT).strength(0.6F).sound(SoundType.AZALEA_LEAVES).noOcclusion().lightLevel(s -> 15).pushReaction(PushReaction.IMMOVEABLE));
 
 		CONTENITORE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id("mobile_contenitore"),
 			new BlockEntityType<>(MobileContenitoreBlockEntity::new, new HashSet<>(CONTENITORI)));
@@ -267,16 +288,22 @@ public class Arredamento implements ModInitializer {
 		return block;
 	}
 
-	/** Un vestito da indossare: il disegno addosso e' in assets/arredamento/equipment/<nome>.json. */
+	/** Un vestito da indossare (e da lavare in lavatrice). */
 	private static Item vestito(String nome, EquipmentSlot slot) {
+		Item item = indossabile(nome, slot, SoundEvents.ARMOR_EQUIP_LEATHER);
+		VESTITI.put(nome, item);
+		return item;
+	}
+
+	/** Qualcosa da mettersi addosso: il disegno addosso e' in assets/arredamento/equipment/<nome>.json. */
+	private static Item indossabile(String nome, EquipmentSlot slot, net.minecraft.core.Holder<net.minecraft.sounds.SoundEvent> suono) {
 		ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, id(nome));
 		Equippable indossabile = Equippable.builder(slot)
-			.setEquipSound(SoundEvents.ARMOR_EQUIP_LEATHER)
+			.setEquipSound(suono)
 			.setAsset(ResourceKey.create(EquipmentAssets.ROOT_ID, id(nome)))
 			.build();
 		Item item = Registry.register(BuiltInRegistries.ITEM, itemKey,
 			new Item(new Item.Properties().setId(itemKey).stacksTo(1).component(DataComponents.EQUIPPABLE, indossabile)));
-		VESTITI.put(nome, item);
 		MENU.add(item);
 		return item;
 	}

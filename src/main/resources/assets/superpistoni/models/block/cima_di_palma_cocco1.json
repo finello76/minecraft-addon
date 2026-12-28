@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": { "f0": "superpistoni:block/foglia_di_palma_0", "f1": "superpistoni:block/foglia_di_palma_1", "f2": "superpistoni:block/foglia_di_palma_2", "cuore": "superpistoni:block/cima_di_palma", "cocco": "superpistoni:block/noce_di_cocco", "particle": "superpistoni:block/foglia_di_palma_1" },
+  "elements": [
+    { "from": [11.00, 0.50, 9.00], "to": [16.00, 5.50, 14.00], "faces": { "north": { "uv": [11.00, 10.50, 16.00, 15.50], "texture": "#cocco" }, "south": { "uv": [11.00, 10.50, 16.00, 15.50], "texture": "#cocco" }, "east": { "uv": [9.00, 10.50, 14.00, 15.50], "texture": "#cocco" }, "west": { "uv": [9.00, 10.50, 14.00, 15.50], "texture": "#cocco" }, "up": { "uv": [11.00, 9.00, 16.00, 14.00], "texture": "#cocco" }, "down": { "uv": [11.00, 9.00, 16.00, 14.00], "texture": "#cocco" } } },
+    { "from": [11.60, 0.00, 9.60], "to": [15.40, 6.00, 13.40], "faces": { "north": { "uv": [11.60, 10.00, 15.40, 16.00], "texture": "#cocco" }, "south": { "uv": [11.60, 10.00, 15.40, 16.00], "texture": "#cocco" }, "east": { "uv": [9.60, 10.00, 13.40, 16.00], "texture": "#cocco" }, "west": { "uv": [9.60, 10.00, 13.40, 16.00], "texture": "#cocco" }, "up": { "uv": [11.60, 9.60, 15.40, 13.40], "texture": "#cocco" }, "down": { "uv": [11.60, 9.60, 15.40, 13.40], "texture": "#cocco" } } }
+  ]
+}

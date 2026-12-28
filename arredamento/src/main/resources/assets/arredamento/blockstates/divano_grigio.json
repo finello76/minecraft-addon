@@ -1,0 +1,24 @@
+{
+  "multipart": [
+    { "when": { "facing": "north" }, "apply": { "model": "arredamento:block/divano_grigio_base" } },
+    { "when": { "facing": "north", "unito_sx": "false" }, "apply": { "model": "arredamento:block/divano_grigio_bracciolo_sx" } },
+    { "when": { "facing": "north", "unito_sx": "true" }, "apply": { "model": "arredamento:block/divano_grigio_cuscino_sx" } },
+    { "when": { "facing": "north", "unito_dx": "false" }, "apply": { "model": "arredamento:block/divano_grigio_bracciolo_dx" } },
+    { "when": { "facing": "north", "unito_dx": "true" }, "apply": { "model": "arredamento:block/divano_grigio_cuscino_dx" } },
+    { "when": { "facing": "east" }, "apply": { "model": "arredamento:block/divano_grigio_base", "y": 90 } },
+    { "when": { "facing": "east", "unito_sx": "false" }, "apply": { "model": "arredamento:block/divano_grigio_bracciolo_sx", "y": 90 } },
+    { "when": { "facing": "east", "unito_sx": "true" }, "apply": { "model": "arredamento:block/divano_grigio_cuscino_sx", "y": 90 } },
+    { "when": { "facing": "east", "unito_dx": "false" }, "apply": { "model": "arredamento:block/divano_grigio_bracciolo_dx", "y": 90 } },
+    { "when": { "facing": "east", "unito_dx": "true" }, "apply": { "model": "arredamento:block/divano_grigio_cuscino_dx", "y": 90 } },
+    { "when": { "facing": "south" }, "apply": { "model": "arredamento:block/divano_grigio_base", "y": 180 } },
+    { "when": { "facing": "south", "unito_sx": "false" }, "apply": { "model": "arredamento:block/divano_grigio_bracciolo_sx", "y": 180 } },
+    { "when": { "facing": "south", "unito_sx": "true" }, "apply": { "model": "arredamento:block/divano_grigio_cuscino_sx", "y": 180 } },
+    { "when": { "facing": "south", "unito_dx": "false" }, "apply": { "model": "arredamento:block/divano_grigio_bracciolo_dx", "y": 180 } },
+    { "when": { "facing": "south", "unito_dx": "true" }, "apply": { "model": "arredamento:block/divano_grigio_cuscino_dx", "y": 180 } },
+    { "when": { "facing": "west" }, "apply": { "model": "arredamento:block/divano_grigio_base", "y": 270 } },
+    { "when": { "facing": "west", "unito_sx": "false" }, "apply": { "model": "arredamento:block/divano_grigio_bracciolo_sx", "y": 270 } },
+    { "when": { "facing": "west", "unito_sx": "true" }, "apply": { "model": "arredamento:block/divano_grigio_cuscino_sx", "y": 270 } },
+    { "when": { "facing": "west", "unito_dx": "false" }, "apply": { "model": "arredamento:block/divano_grigio_bracciolo_dx", "y": 270 } },
+    { "when": { "facing": "west", "unito_dx": "true" }, "apply": { "model": "arredamento:block/divano_grigio_cuscino_dx", "y": 270 } }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "minecraft:block/piston_side",
+    "north": "minecraft:block/piston_inner",
+    "south": "superpistoni:block/pistone_girevole_dietro_1",
+    "west": "superpistoni:block/pistone_girevole_lato_1_sinistra",
+    "east": "superpistoni:block/pistone_girevole_lato_1_destra",
+    "up": "superpistoni:block/pistone_girevole_lato_1_su",
+    "down": "superpistoni:block/pistone_girevole_lato_1_su"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 4],
+      "to": [16, 16, 16],
+      "faces": {
+        "north": { "uv": [0, 0, 16, 16], "texture": "#north" },
+        "south": { "uv": [0, 0, 16, 16], "texture": "#south", "cullface": "south" },
+        "west": { "uv": [4, 0, 16, 16], "texture": "#west", "cullface": "west" },
+        "east": { "uv": [0, 0, 12, 16], "texture": "#east", "cullface": "east" },
+        "up": { "uv": [0, 4, 16, 16], "texture": "#up", "cullface": "up" },
+        "down": { "uv": [0, 4, 16, 16], "texture": "#down", "cullface": "down", "rotation": 180 }
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": { "I": "minecraft:iron_ingot", "P": "#minecraft:planks", "G": "minecraft:gold_ingot" },
+  "pattern": [
+    "IPI",
+    "PGP",
+    "IPI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "superpistoni:baule_del_tesoro"
+  }
+}

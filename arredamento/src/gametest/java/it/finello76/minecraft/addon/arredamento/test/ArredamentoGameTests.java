@@ -2,6 +2,7 @@ package it.finello76.minecraft.addon.arredamento.test;
 
 import it.finello76.minecraft.addon.arredamento.Arredamento;
 import it.finello76.minecraft.addon.arredamento.Contenitore;
+import it.finello76.minecraft.addon.arredamento.DivanoBlock;
 import it.finello76.minecraft.addon.arredamento.DoppioBlock;
 import it.finello76.minecraft.addon.arredamento.FornelloBlock;
 import it.finello76.minecraft.addon.arredamento.FornelloBlockEntity;
@@ -13,6 +14,7 @@ import it.finello76.minecraft.addon.arredamento.MobileContenitoreBlockEntity;
 import it.finello76.minecraft.addon.arredamento.Seduta;
 import it.finello76.minecraft.addon.arredamento.TavoloBlock;
 import it.finello76.minecraft.addon.arredamento.TelevisoreBlock;
+import it.finello76.minecraft.addon.arredamento.TronoBlock;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -28,10 +30,10 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
 /** Test automatici dei mobili in un server Minecraft vero (./gradlew runGameTest). */
 public class ArredamentoGameTests {
-	/** I 41 mobili esistono, hanno l'oggetto e i contenitori hanno l'inventario della grandezza giusta. */
+	/** I 47 mobili esistono, hanno l'oggetto e i contenitori hanno l'inventario della grandezza giusta. */
 	@GameTest
 	public void registrati(GameTestHelper h) {
-		h.assertTrue(Arredamento.tutti().size() == 41, "Mobili registrati: " + Arredamento.tutti().size());
+		h.assertTrue(Arredamento.tutti().size() == 47, "Mobili registrati: " + Arredamento.tutti().size());
 		for (Block b : Arredamento.tutti()) {
 			h.assertTrue(b.asItem() != Items.AIR, "Manca l'oggetto di " + b);
 		}
@@ -142,7 +144,54 @@ public class ArredamentoGameTests {
 		// e col clic sulla lampada stessa
 		h.useBlock(terra.above());
 		h.assertBlockProperty(terra, Lampada.ACCESA, true);
+		h.assertTrue(lucine(h, terra.above()) > 0, "La lampada da terra accesa non mette le lucine");
+		// rompendo il palo sparisce anche il paralume acceso: via le lucine
+		h.destroyBlock(terra);
+		h.assertTrue(lucine(h, terra.above()) == 0, "Lucine rimaste dopo aver rotto la lampada da terra");
 		h.succeed();
+	}
+
+	/** Lampadario acceso: mette intorno le lucine invisibili per piu' luce; spento o rotto le toglie; non passano i muri. */
+	@GameTest
+	public void luceDiffusa(GameTestHelper h) {
+		BlockPos lampadario = new BlockPos(4, 5, 4);
+		h.setBlock(lampadario, Arredamento.LAMPADARIO);
+		h.useBlock(lampadario);
+		int accese = lucine(h, lampadario);
+		h.assertTrue(accese >= 6, "Lucine intorno al lampadario: " + accese);
+		h.useBlock(lampadario);
+		h.assertTrue(lucine(h, lampadario) == 0, "Lucine rimaste col lampadario spento");
+		// un muro a 2 blocchi verso est: dietro non ci va nessuna lucina
+		muro(h, Blocks.STONE.defaultBlockState());
+		h.useBlock(lampadario);
+		for (BlockPos p : BlockPos.betweenClosed(h.absolutePos(new BlockPos(7, -5, -6)), h.absolutePos(new BlockPos(14, 14, 14)))) {
+			h.assertFalse(h.getLevel().getBlockState(p).is(Arredamento.LUCE_DIFFUSA), "Lucina dietro al muro");
+		}
+		h.assertTrue(lucine(h, lampadario) > 0, "Nessuna lucina col muro");
+		h.destroyBlock(lampadario);
+		h.assertTrue(lucine(h, lampadario) == 0, "Lucine rimaste col lampadario rotto");
+		muro(h, Blocks.AIR.defaultBlockState());
+		h.succeed();
+	}
+
+	/** Il muro del test sopra (esce dalla zona del test, quindi va anche tolto). */
+	private static void muro(GameTestHelper h, BlockState s) {
+		for (int y = 0; y <= 11; y++) {
+			for (int z = -7; z <= 15; z++) {
+				h.getLevel().setBlockAndUpdate(h.absolutePos(new BlockPos(6, y, z)), s);
+			}
+		}
+	}
+
+	private static int lucine(GameTestHelper h, BlockPos centro) {
+		BlockPos c = h.absolutePos(centro);
+		int n = 0;
+		for (BlockPos p : BlockPos.betweenClosed(c.offset(-10, -10, -10), c.offset(10, 10, 10))) {
+			if (h.getLevel().getBlockState(p).is(Arredamento.LUCE_DIFFUSA)) {
+				n++;
+			}
+		}
+		return n;
 	}
 
 	/** Frigorifero: rompendo la meta' alta sparisce tutto, cade un frigorifero e cade quello che c'era dentro. */
@@ -495,6 +544,84 @@ public class ArredamentoGameTests {
 		l.setBlockAndUpdate(a, Arredamento.MACCHININA.defaultBlockState().setValue(it.finello76.minecraft.addon.arredamento.MobileBlock.FACING, Direction.EAST));
 		h.useBlock(new BlockPos(2, 1, 2), h.makeMockServerPlayerInLevel());
 		h.assertTrue(l.getBlockState(a).isAir() && l.getBlockState(a.east()).is(Arredamento.MACCHININA), "Col clic la macchinina non si e' mossa");
+		h.succeed();
+	}
+	/** Piazza un mobile come lo piazzerebbe un giocatore (senza giocatore: guarda a sud). */
+	private static void piazza(GameTestHelper h, BlockPos rel, Block b) {
+		BlockPos p = h.absolutePos(rel);
+		BlockState s = b.getStateForPlacement(new net.minecraft.world.item.context.BlockPlaceContext(h.getLevel(), null,
+			InteractionHand.MAIN_HAND, new ItemStack(b), new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(p), Direction.UP, p, false)));
+		h.getLevel().setBlockAndUpdate(p, s);
+	}
+
+	/** Tre divani in fila (anche di colori diversi) fanno un divano lungo; uno girato dall'altra parte non si unisce. */
+	@GameTest
+	public void divaniUniti(GameTestHelper h) {
+		BlockPos a = new BlockPos(0, 1, 1);
+		for (int i = 0; i < 4; i++) {
+			h.setBlock(a.east(i), Blocks.AIR);
+		}
+		piazza(h, a, Arredamento.DIVANI.get("rosso"));
+		piazza(h, a.east(1), Arredamento.DIVANI.get("blu"));
+		piazza(h, a.east(2), Arredamento.DIVANI.get("rosso"));
+		BlockState mezzo = h.getBlockState(a.east(1));
+		h.assertTrue(mezzo.getValue(DivanoBlock.FACING) == Direction.SOUTH, "Il divano guarda a " + mezzo.getValue(DivanoBlock.FACING));
+		h.assertTrue(mezzo.getValue(DivanoBlock.UNITO_SX) && mezzo.getValue(DivanoBlock.UNITO_DX), "Il divano in mezzo non e' unito ai due lati: " + mezzo);
+		// guarda a sud: la sinistra di chi e' seduto e' a est
+		BlockState ovest = h.getBlockState(a), est = h.getBlockState(a.east(2));
+		h.assertTrue(ovest.getValue(DivanoBlock.UNITO_SX) && !ovest.getValue(DivanoBlock.UNITO_DX), "Punta a ovest sbagliata: " + ovest);
+		h.assertTrue(!est.getValue(DivanoBlock.UNITO_SX) && est.getValue(DivanoBlock.UNITO_DX), "Punta a est sbagliata: " + est);
+		// un quarto divano girato a nord accanto: nessuno dei due si unisce
+		h.setBlock(a.east(3), Arredamento.DIVANI.get("verde").defaultBlockState().setValue(DivanoBlock.FACING, Direction.NORTH));
+		h.assertFalse(h.getBlockState(a.east(2)).getValue(DivanoBlock.UNITO_SX), "Si e' unito a un divano girato al contrario");
+		// tolto quello in mezzo, i due rimasti tornano col bracciolo
+		h.setBlock(a.east(1), Blocks.AIR);
+		h.assertFalse(h.getBlockState(a).getValue(DivanoBlock.UNITO_SX) || h.getBlockState(a.east(2)).getValue(DivanoBlock.UNITO_DX), "Il bracciolo non e' tornato");
+		h.succeed();
+	}
+
+	/** Sul divano ci si siede e ci si rimbalza come sul letto. */
+	@GameTest
+	public void divanoSedersi(GameTestHelper h) {
+		BlockPos d = new BlockPos(1, 1, 1);
+		h.setBlock(d, Arredamento.DIVANI.get("grigio"));
+		ServerPlayer p = h.makeMockServerPlayerInLevel();
+		h.useBlock(d, p);
+		h.assertTrue(Seduta.sedutoSu(p, h.absolutePos(d)), "Non seduto sul divano");
+		h.assertTrue(Arredamento.DIVANI.get("grigio").getBounceRestitution() > 0.5F, "Il divano non rimbalza");
+		h.succeed();
+	}
+
+	/** Trono: cliccando la meta' alta ti siedi su quella bassa e suona la fanfara, che poi torna in silenzio. */
+	@GameTest(maxTicks = 100)
+	public void trono(GameTestHelper h) {
+		BlockPos basso = new BlockPos(1, 1, 1);
+		BlockState s = Arredamento.TRONO.defaultBlockState().setValue(DoppioBlock.FACING, Direction.NORTH);
+		h.setBlock(basso, s);
+		h.setBlock(basso.above(), s.setValue(DoppioBlock.HALF, DoubleBlockHalf.UPPER));
+		ServerPlayer re = h.makeMockServerPlayerInLevel();
+		h.useBlock(basso.above(), re);
+		h.assertTrue(Seduta.sedutoSu(re, h.absolutePos(basso)), "Il re non si e' seduto sul trono");
+		h.assertTrue(h.getBlockState(basso).getValue(TronoBlock.SQUILLO) > 0, "Le trombe non suonano");
+		h.assertTrue(h.getBlockState(basso.above()).getValue(TronoBlock.SQUILLO) > 0, "La meta' alta non segue la bassa");
+		h.runAfterDelay(30, () -> {
+			h.assertTrue(h.getBlockState(basso).getValue(TronoBlock.SQUILLO) == 0, "La fanfara non finisce mai");
+			h.assertTrue(Seduta.sedutoSu(re, h.absolutePos(basso)), "La fanfara ha fatto alzare il re");
+			// rompendo la meta' alta sparisce tutto il trono e il re si alza
+			h.setBlock(basso.above(), Blocks.AIR);
+			h.assertTrue(h.getBlockState(basso).isAir(), "La meta' bassa del trono e' rimasta");
+			h.runAfterDelay(3, () -> {
+				h.assertFalse(re.isPassenger(), "Rotto il trono, il re e' ancora seduto");
+				h.succeed();
+			});
+		});
+	}
+
+	/** La corona si mette in testa. */
+	@GameTest
+	public void corona(GameTestHelper h) {
+		net.minecraft.world.item.equipment.Equippable e = new ItemStack(Arredamento.CORONA).get(net.minecraft.core.component.DataComponents.EQUIPPABLE);
+		h.assertTrue(e != null && e.slot() == net.minecraft.world.entity.EquipmentSlot.HEAD, "La corona non va in testa");
 		h.succeed();
 	}
 }

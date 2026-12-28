@@ -61,6 +61,11 @@ public class Slitta extends Entity {
 	public static final double Z_PASSEGGERO = -0.5;
 
 	private static final double VELOCITA_GIOCATORE = 0.55;
+	/**
+	 * Da ferma a terra spinge appena in giu': con velocita' 0 il gioco la crede sollevata un tick si' e uno no, e meta' degli
+	 * elfi (quelli che guardano nel tick sbagliato) non le portava mai i giocattoli.
+	 */
+	private static final double A_TERRA = -0.04;
 
 	private final SimpleContainer regali = new SimpleContainer(POSTI_REGALI) {
 		@Override
@@ -248,7 +253,7 @@ public class Slitta extends Entity {
 		Vec3 v = this.getDeltaMovement();
 		if (!renne) {
 			// senza renne non si muove: cade e resta li'
-			this.setDeltaMovement(v.x * 0.5, this.onGround() ? 0.0 : Math.max(-1.0, v.y - 0.06), v.z * 0.5);
+			this.setDeltaMovement(v.x * 0.5, this.onGround() ? A_TERRA : Math.max(-1.0, v.y - 0.06), v.z * 0.5);
 			return;
 		}
 		// la slitta si gira piano piano verso dove guarda il giocatore
@@ -271,7 +276,7 @@ public class Slitta extends Entity {
 	private void senzaGuida() {
 		Vec3 v = this.getDeltaMovement();
 		if (this.onGround()) {
-			this.setDeltaMovement(v.x * 0.5, 0.0, v.z * 0.5);
+			this.setDeltaMovement(v.x * 0.5, A_TERRA, v.z * 0.5);
 		} else if (this.haRenne()) {
 			// le renne la portano giu' piano piano
 			this.setDeltaMovement(v.x * 0.9, Math.max(-0.15, v.y - 0.02), v.z * 0.9);

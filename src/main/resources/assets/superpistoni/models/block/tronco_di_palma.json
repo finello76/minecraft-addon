@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": { "lato": "superpistoni:block/tronco_di_palma", "sopra": "superpistoni:block/tronco_di_palma_sopra", "particle": "superpistoni:block/tronco_di_palma" },
+  "elements": [
+    { "from": [4.00, 0.00, 4.00], "to": [12.00, 5.00, 12.00], "faces": { "north": { "uv": [4.00, 11.00, 12.00, 16.00], "texture": "#lato" }, "south": { "uv": [4.00, 11.00, 12.00, 16.00], "texture": "#lato" }, "east": { "uv": [4.00, 11.00, 12.00, 16.00], "texture": "#lato" }, "west": { "uv": [4.00, 11.00, 12.00, 16.00], "texture": "#lato" }, "up": { "uv": [4.00, 4.00, 12.00, 12.00], "texture": "#sopra" }, "down": { "uv": [4.00, 4.00, 12.00, 12.00], "texture": "#sopra" } } },
+    { "from": [3.00, 5.00, 3.00], "to": [13.00, 8.00, 13.00], "faces": { "north": { "uv": [3.00, 8.00, 13.00, 11.00], "texture": "#lato" }, "south": { "uv": [3.00, 8.00, 13.00, 11.00], "texture": "#lato" }, "east": { "uv": [3.00, 8.00, 13.00, 11.00], "texture": "#lato" }, "west": { "uv": [3.00, 8.00, 13.00, 11.00], "texture": "#lato" }, "up": { "uv": [3.00, 3.00, 13.00, 13.00], "texture": "#sopra" }, "down": { "uv": [3.00, 3.00, 13.00, 13.00], "texture": "#sopra" } } },
+    { "from": [4.00, 8.00, 4.00], "to": [12.00, 13.00, 12.00], "faces": { "north": { "uv": [4.00, 3.00, 12.00, 8.00], "texture": "#lato" }, "south": { "uv": [4.00, 3.00, 12.00, 8.00], "texture": "#lato" }, "east": { "uv": [4.00, 3.00, 12.00, 8.00], "texture": "#lato" }, "west": { "uv": [4.00, 3.00, 12.00, 8.00], "texture": "#lato" }, "up": { "uv": [4.00, 4.00, 12.00, 12.00], "texture": "#sopra" }, "down": { "uv": [4.00, 4.00, 12.00, 12.00], "texture": "#sopra" } } },
+    { "from": [3.00, 13.00, 3.00], "to": [13.00, 16.00, 13.00], "faces": { "north": { "uv": [3.00, 0.00, 13.00, 3.00], "texture": "#lato" }, "south": { "uv": [3.00, 0.00, 13.00, 3.00], "texture": "#lato" }, "east": { "uv": [3.00, 0.00, 13.00, 3.00], "texture": "#lato" }, "west": { "uv": [3.00, 0.00, 13.00, 3.00], "texture": "#lato" }, "up": { "uv": [3.00, 3.00, 13.00, 13.00], "texture": "#sopra" }, "down": { "uv": [3.00, 3.00, 13.00, 13.00], "texture": "#sopra" } } }
+  ]
+}

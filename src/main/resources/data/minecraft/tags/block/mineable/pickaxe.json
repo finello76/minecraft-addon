@@ -2,6 +2,17 @@
   "values": [
     "superpistoni:ancora",
     "superpistoni:cannone",
-    "superpistoni:mattone_segreto"
+    "superpistoni:mattone_segreto",
+    "superpistoni:pietra_segreta",
+    "superpistoni:blocco_monete_10",
+    "superpistoni:blocco_monete_20",
+    "superpistoni:blocco_monete_50",
+    "superpistoni:blocco_monete_100",
+    "superpistoni:blocco_monete_bronzo_10",
+    "superpistoni:blocco_monete_bronzo_20",
+    "superpistoni:blocco_monete_bronzo_50",
+    "superpistoni:blocco_monete_rame_10",
+    "superpistoni:blocco_monete_rame_20",
+    "superpistoni:blocco_monete_rame_50"
   ]
 }

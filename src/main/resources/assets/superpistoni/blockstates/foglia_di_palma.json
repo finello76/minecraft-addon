@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "superpistoni:block/foglia_di_palma" },
+    "facing=east": { "model": "superpistoni:block/foglia_di_palma", "y": 90 },
+    "facing=south": { "model": "superpistoni:block/foglia_di_palma", "y": 180 },
+    "facing=west": { "model": "superpistoni:block/foglia_di_palma", "y": 270 }
+  }
+}

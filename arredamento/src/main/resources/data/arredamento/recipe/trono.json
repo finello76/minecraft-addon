@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": { "G": "minecraft:gold_ingot", "D": "minecraft:diamond", "R": "minecraft:red_wool" },
+  "pattern": [
+    "GDG",
+    "GRG",
+    "G G"
+  ],
+  "result": {
+    "count": 1,
+    "id": "arredamento:trono"
+  }
+}

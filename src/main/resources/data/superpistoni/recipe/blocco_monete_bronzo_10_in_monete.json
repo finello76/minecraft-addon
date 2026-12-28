@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": ["superpistoni:blocco_monete_bronzo_10"],
+  "result": {
+    "count": 10,
+    "id": "superpistoni:moneta_di_bronzo"
+  }
+}

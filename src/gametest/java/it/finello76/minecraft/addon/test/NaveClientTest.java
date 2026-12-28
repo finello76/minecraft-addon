@@ -124,9 +124,9 @@ public class NaveClientTest implements FabricClientGameTest {
 			context.waitTicks(5);
 			foto(context, "nave_f_al_timone");
 
-			// si naviga: W per 60 tick, poi W + A
+			// si naviga: W per 45 tick, poi W + A (la nave non deve arrivare fino alla riva)
 			context.getInput().holdKey(options -> options.keyUp);
-			context.waitTicks(60);
+			context.waitTicks(45);
 			context.getInput().holdKey(options -> options.keyLeft);
 			context.waitTicks(25);
 			context.runOnClient(client -> {

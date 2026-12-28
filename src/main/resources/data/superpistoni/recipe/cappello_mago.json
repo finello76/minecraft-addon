@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "G": "minecraft:gray_wool",
+    "B": "minecraft:white_wool"
+  },
+  "pattern": [
+    " G ",
+    "GGG",
+    "BBB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "superpistoni:cappello_mago"
+  }
+}

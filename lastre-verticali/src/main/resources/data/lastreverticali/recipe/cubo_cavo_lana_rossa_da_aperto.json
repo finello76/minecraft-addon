@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "lastreverticali:cubo_cavo_lana_rossa_aperto"
+  ],
+  "result": {
+    "id": "lastreverticali:cubo_cavo_lana_rossa"
+  }
+}

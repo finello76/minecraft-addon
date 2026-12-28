@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "superpistoni:sartiame"
+    "superpistoni:sartiame",
+    "superpistoni:pietra_segreta",
+    "superpistoni:asse_segreta_quercia",
+    "superpistoni:asse_segreta_abete"
   ]
 }

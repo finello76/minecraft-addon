@@ -100,5 +100,14 @@
   "block.lastreverticali.lastra_verticale_blue_terracotta": "Lastra verticale di terracotta blu",
   "block.lastreverticali.lastra_verticale_purple_terracotta": "Lastra verticale di terracotta viola",
   "block.lastreverticali.lastra_verticale_magenta_terracotta": "Lastra verticale di terracotta magenta",
-  "block.lastreverticali.lastra_verticale_pink_terracotta": "Lastra verticale di terracotta rosa"
+  "block.lastreverticali.lastra_verticale_pink_terracotta": "Lastra verticale di terracotta rosa",
+  "lastreverticali.porta.servono_due": "Per la porta servono due cubi con entrata, uno sopra l'altro e girati uguali",
+  "block.lastreverticali.tronco_cavo_quercia": "Tronco cavo di quercia",
+  "block.lastreverticali.tronco_cavo_quercia_aperto": "Tronco cavo di quercia con entrata",
+  "block.lastreverticali.cubo_cavo_mattoni": "Cubo cavo di mattoni",
+  "block.lastreverticali.cubo_cavo_mattoni_aperto": "Cubo cavo di mattoni con entrata",
+  "block.lastreverticali.cubo_cavo_lana_bianca": "Cubo cavo di lana bianca",
+  "block.lastreverticali.cubo_cavo_lana_bianca_aperto": "Cubo cavo di lana bianca con entrata",
+  "block.lastreverticali.cubo_cavo_lana_rossa": "Cubo cavo di lana rossa",
+  "block.lastreverticali.cubo_cavo_lana_rossa_aperto": "Cubo cavo di lana rossa con entrata"
 }

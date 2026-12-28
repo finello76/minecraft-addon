@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": { "W": "minecraft:green_wool", "P": "#minecraft:planks" },
+  "pattern": [
+    "W W",
+    "WWW",
+    "PPP"
+  ],
+  "result": {
+    "count": 2,
+    "id": "arredamento:divano_verde"
+  }
+}

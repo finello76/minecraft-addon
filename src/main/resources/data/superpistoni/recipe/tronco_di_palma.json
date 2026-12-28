@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": { "T": "minecraft:jungle_log" },
+  "pattern": [ "T", "T" ],
+  "result": { "count": 4, "id": "superpistoni:tronco_di_palma" }
+}

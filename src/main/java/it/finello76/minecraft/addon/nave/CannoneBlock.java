@@ -51,16 +51,21 @@ public class CannoneBlock extends PezzoNaveBlock {
 
 	/** BUM: fumo, fiammata e una palla di cannone che vola in quella direzione. */
 	public static void spara(final ServerLevel level, final Vec3 bocca, final Vec3 direzione, final @Nullable Entity chi) {
-		level.playSound(null, bocca.x, bocca.y, bocca.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.BLOCKS, 1.0F, 1.4F);
-		level.sendParticles(ParticleTypes.LARGE_SMOKE, bocca.x, bocca.y, bocca.z, 12, 0.15, 0.15, 0.15, 0.03);
-		level.sendParticles(ParticleTypes.FLAME, bocca.x, bocca.y, bocca.z, 6, 0.05, 0.05, 0.05, 0.05);
-		level.sendParticles(ParticleTypes.POOF, bocca.x, bocca.y, bocca.z, 4, 0.1, 0.1, 0.1, 0.02);
+		salva(level, bocca);
 		Palla palla = new Palla(level, bocca);
 		if (chi != null) {
 			palla.setOwner(chi);
 		}
 		palla.shoot(direzione.x, 0.12, direzione.z, 1.8F, 1.0F);
 		level.addFreshEntity(palla);
+	}
+
+	/** BUM a salve: botto, fumo e fiammata ma niente palla (i pirati salutano cosi', senza rompere niente). */
+	public static void salva(final ServerLevel level, final Vec3 bocca) {
+		level.playSound(null, bocca.x, bocca.y, bocca.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.BLOCKS, 1.0F, 1.4F);
+		level.sendParticles(ParticleTypes.LARGE_SMOKE, bocca.x, bocca.y, bocca.z, 12, 0.15, 0.15, 0.15, 0.03);
+		level.sendParticles(ParticleTypes.FLAME, bocca.x, bocca.y, bocca.z, 6, 0.05, 0.05, 0.05, 0.05);
+		level.sendParticles(ParticleTypes.POOF, bocca.x, bocca.y, bocca.z, 4, 0.1, 0.1, 0.1, 0.02);
 	}
 
 	/**

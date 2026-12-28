@@ -3,7 +3,7 @@
 I mobili di casa, tutti in una scheda **Casa** dell'inventario creativo: sedie su cui ci si siede e tavoli che si
 uniscono, lampade con l'interruttore della stanza, cassetti e armadi che si aprono, lavandini con l'acqua che scorre,
 un fornello che cuoce davvero, uno specchio in cui ti vedi riflesso, il water con lo sciacquone, il televisore e la
-lavatrice. Poi i **vestiti** da indossare (magliette, pantaloni, calzini), i **pacchi regalo** con i giocattoli dentro
+lavatrice, i **divani** che si uniscono e il **trono del re** con la sua corona. Poi i **vestiti** da indossare (magliette, pantaloni, calzini), i **pacchi regalo** con i giocattoli dentro
 e il **pacco di Natale** che diventa un albero addobbato.
 
 La scheda **Casa** la porta questo mod; se installi anche [Persiane](../persiane/README.md), ci finiscono anche loro.
@@ -65,6 +65,18 @@ Quasi tutti i mobili guardano verso chi li mette.
     sportello resta bloccato, con il rumore dell'acqua e le bollicine di sapone;
   - dopo 15 secondi suona e si spegne da sola. Accovacciato a mani vuote, a sportello aperto, riprendi i panni.
 
+### Divani e trono del re
+
+- **Divano** in 5 colori: rosso, blu, verde, grigio e marrone. Un posto a sedere per blocco: tasto destro per
+  sederti, accovacciati per alzarti. Più divani in fila, girati dalla stessa parte, si **uniscono** in un divano
+  lungo: i braccioli restano solo alle due punte (si uniscono anche divani di colori diversi). Ci si può
+  **saltare sopra**: rimbalza come il letto e attutisce le cadute.
+- **Trono del re**: alto 2 blocchi, d'oro, col cuscino di velluto rosso, gli smeraldi sui braccioli, un diamante
+  sullo schienale e la cresta a forma di corona. Quando il re si siede (cliccando la parte bassa o quella alta)
+  suonano le **trombe** (ta-ta-ta-taaa) e volano scintille d'oro; da seduto, un altro clic fa suonare di nuovo
+  la fanfara. I pistoni non lo spostano.
+- **Corona del re**: si mette in testa al posto dell'elmo; d'oro, con le punte e le pietre preziose.
+
 ## I vestiti
 
 Magliette (rossa, blu, gialla, verde), pantaloni (blu, neri, verdi) e calzini (bianchi, rossi, a righe) si
@@ -115,6 +127,9 @@ posto degli stivali. Si lavano nella lavatrice.
 | **Specchio** (×2) | lastra di vetro sopra lingotto di ferro |
 | **Water** | calderone sopra lastra di quarzo |
 | **Televisore** | calcestruzzo nero, lastra di vetro, calcestruzzo nero; sotto calcestruzzo nero, redstone, calcestruzzo nero |
+| **Divano** (×2) | lana del colore: 1 a sinistra e 1 a destra in alto, 3 in mezzo; 3 assi (di qualunque legno) sotto |
+| **Trono del re** | lingotto d'oro, diamante, lingotto d'oro; lingotto d'oro, lana rossa, lingotto d'oro; 2 lingotti d'oro sotto ai lati |
+| **Corona del re** | lingotto d'oro, diamante, lingotto d'oro; sotto 3 lingotti d'oro |
 | **Lavatrice** | 7 lingotti di ferro intorno a lastra di vetro (al centro) e calderone (sotto) |
 | **Maglietta** | 7 lane del colore a forma di maglietta (buco in mezzo alla fila in alto); verde = lana lime |
 | **Pantaloni** | 7 lane del colore a forma di pantaloni (fila piena in alto, due gambe) |
@@ -149,7 +164,8 @@ Richiede JDK 25.
 
 Modelli 3D (a scatole), stati, oggetti, loot table, ricette, tag degli attrezzi, traduzioni e texture (l'acqua e i
 canali animati del televisore) sono generati da `tools/GenArredamento.java`; i regali, i giocattoli, gli adesivi, il
-pacco di Natale e l'albero li fa `tools/GenRegali.java`, che viene chiamato da lui:
+pacco di Natale e l'albero li fa `tools/GenRegali.java`, i divani, il trono e la corona `tools/GenSalotto.java`;
+entrambi vengono chiamati da lui:
 
 ```bash
 java tools/GenArredamento.java
@@ -167,5 +183,9 @@ Le anteprime sono in `anteprime/`:
 | Vestiti | Regali | Giocattoli e adesivi | Alberi di Natale di notte |
 |---|---|---|---|
 | ![](anteprime/0016_arredamento_r_vestiti.png) | ![](anteprime/0013_arredamento_t_regali.png) | ![](anteprime/0014_arredamento_u_giocattoli.png) | ![](anteprime/0017_arredamento_x_alberi_di_notte.png) |
+
+| Divani e trono | Il trono da vicino | Il re sul trono |
+|---|---|---|
+| ![](anteprime/0018_arredamento_y_salotto.png) | ![](anteprime/0019_arredamento_y_trono.png) | ![](anteprime/0020_arredamento_y_re_sul_trono.png) |
 
 Mod non ufficiale. NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.

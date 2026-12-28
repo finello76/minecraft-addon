@@ -111,8 +111,8 @@ public class GenLastre {
 
 		Map<String, String> langEn = new LinkedHashMap<>();
 		Map<String, String> langIt = new LinkedHashMap<>();
-		langEn.put("itemGroup." + NS, "Vertical Slabs");
-		langIt.put("itemGroup." + NS, "Lastre verticali");
+		langEn.put("itemGroup." + NS, "Building");
+		langIt.put("itemGroup." + NS, "Costruzioni");
 		List<String> piccone = new ArrayList<>();
 		List<String> ascia = new ArrayList<>();
 		List<String> materiali = new ArrayList<>();
@@ -250,6 +250,16 @@ public class GenLastre {
 			}
 		}
 
+		porteAperte(langEn, langIt);
+		cavo("tronco_cavo_quercia", "oak_log", "oak_log_top", "stripped_oak_log", "Hollow Oak Log", "Tronco cavo di quercia", langEn, langIt);
+		cavo("cubo_cavo_mattoni", "bricks", "bricks", "bricks", "Hollow Bricks", "Cubo cavo di mattoni", langEn, langIt);
+		cavo("cubo_cavo_lana_bianca", "white_wool", "white_wool", "white_wool", "Hollow White Wool", "Cubo cavo di lana bianca", langEn, langIt);
+		cavo("cubo_cavo_lana_rossa", "red_wool", "red_wool", "red_wool", "Hollow Red Wool", "Cubo cavo di lana rossa", langEn, langIt);
+		ascia.addAll(List.of(NS + ":tronco_cavo_quercia", NS + ":tronco_cavo_quercia_aperto"));
+		piccone.addAll(List.of(NS + ":cubo_cavo_mattoni", NS + ":cubo_cavo_mattoni_aperto"));
+		// le foglie attaccate al tronco cavo non cadono
+		scrivi("data/minecraft/tags/block/prevents_nearby_leaf_decay.json", tag(List.of(NS + ":tronco_cavo_quercia", NS + ":tronco_cavo_quercia_aperto")));
+
 		scrivi("data/minecraft/tags/block/mineable/pickaxe.json", tag(piccone));
 		scrivi("data/minecraft/tags/block/mineable/axe.json", tag(ascia));
 		scrivi("assets/" + NS + "/lang/en_us.json", lingua(langEn));
@@ -279,6 +289,111 @@ public class GenLastre {
 			""".formatted(String.join(",\n", materiali)), StandardCharsets.UTF_8);
 
 		System.out.println("Lastre verticali: " + TUTTI.size() + ", file scritti: " + (scritti + 1));
+	}
+
+	/** Le porte di legno che si attaccano ai cubi cavi con entrata (lo stesso elenco di TipoPorta). */
+	static final List<String> PORTE = List.of("oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "pale_oak", "crimson", "warped", "mangrove", "bamboo", "cherry", "poplar");
+
+	/** La porta aperta per un'entrata a nord: sporge fuori dal blocco, incernierata a destra dell'entrata. */
+	static void porteAperte(Map<String, String> langEn, Map<String, String> langIt) throws IOException {
+		scrivi("assets/" + NS + "/models/block/porta_aperta.json", """
+			{
+			  "ambientocclusion": false,
+			  "textures": {
+			    "particle": "#porta"
+			  },
+			  "elements": [
+			    {
+			      "from": [ 13, 0, -16 ],
+			      "to": [ 16, 16, 0 ],
+			      "faces": {
+			        "down":  { "uv": [ 0, 0, 3, 16 ], "texture": "#porta" },
+			        "up":    { "uv": [ 0, 0, 3, 16 ], "texture": "#porta" },
+			        "north": { "uv": [ 0, 0, 3, 16 ], "texture": "#porta" },
+			        "south": { "uv": [ 3, 0, 0, 16 ], "texture": "#porta" },
+			        "west":  { "uv": [ 16, 0, 0, 16 ], "texture": "#porta" },
+			        "east":  { "uv": [ 0, 0, 16, 16 ], "texture": "#porta" }
+			      }
+			    }
+			  ]
+			}
+			""");
+		for (String p : PORTE) {
+			for (String m : List.of("bottom", "top")) {
+				scrivi("assets/" + NS + "/models/block/porta_aperta_" + p + "_" + m + ".json",
+					"{\n  \"parent\": \"" + NS + ":block/porta_aperta\",\n  \"textures\": {\n    \"porta\": \"minecraft:block/" + p + "_door_" + m + "\"\n  }\n}\n");
+			}
+		}
+		langEn.put(NS + ".porta.servono_due", "The door needs two open cubes, one on top of the other, facing the same way");
+		langIt.put(NS + ".porta.servono_due", "Per la porta servono due cubi con entrata, uno sopra l'altro e girati uguali");
+	}
+
+	/** I cubi cavi (vedi CuboCavoBlock), chiuso e aperto. Il blocco di partenza ha lo stesso nome della texture dei lati. */
+	static void cavo(String nome, String base, String sopra, String dentro, String en, String it, Map<String, String> langEn, Map<String, String> langIt) throws IOException {
+		String aperto = nome + "_aperto";
+		langEn.put("block." + NS + "." + nome, en);
+		langIt.put("block." + NS + "." + nome, it);
+		langEn.put("block." + NS + "." + aperto, en + " (Open Side)");
+		langIt.put("block." + NS + "." + aperto, it + " con entrata");
+		String chiusoPareti = String.join(",\n", parete(0, 0, 16, 2, "south"), parete(0, 14, 16, 16, "north"), parete(0, 2, 2, 14, "east"), parete(14, 2, 16, 14, "west"));
+		String apertoPareti = String.join(",\n", parete(0, 14, 16, 16, "north"), parete(0, 0, 2, 14, "east"), parete(14, 0, 16, 14, "west"));
+		for (String n : List.of(nome, aperto)) {
+			String full = NS + ":" + n;
+			scrivi("assets/" + NS + "/models/block/" + n + ".json", ("{\n  \"parent\": \"minecraft:block/block\",\n  \"textures\": {\n    \"particle\": \"#side\",\n    \"side\": \"minecraft:block/%s\",\n"
+				+ "    \"end\": \"minecraft:block/%s\",\n    \"inside\": \"minecraft:block/%s\"\n  },\n  \"elements\": [\n%s\n  ]\n}\n").formatted(base, sopra, dentro, n.equals(nome) ? chiusoPareti : apertoPareti));
+			scrivi("assets/" + NS + "/items/" + n + ".json", "{\n  \"model\": {\n    \"type\": \"minecraft:model\",\n    \"model\": \"" + NS + ":block/" + n + "\"\n  }\n}\n");
+			scrivi("data/" + NS + "/loot_table/blocks/" + n + ".json", ("{\n  \"type\": \"minecraft:block\",\n  \"pools\": [\n    {\n      \"condition\": {\n        \"type\": \"minecraft:survives_explosion\"\n      },\n"
+				+ "      \"entries\": [\n        {\n          \"type\": \"minecraft:item\",\n          \"name\": \"%s\"\n        }\n      ],\n      \"rolls\": 1\n    }\n  ],\n  \"random_sequence\": \"%s:blocks/%s\"\n}\n").formatted(full, NS, n));
+		}
+		String modello = NS + ":block/";
+	// con la porta chiusa le pareti di lato finiscono contro la porta (spessa 3 pixel)
+	scrivi("assets/" + NS + "/models/block/" + aperto + "_corto.json", ("{\n  \"parent\": \"%s\",\n  \"elements\": [\n%s\n  ]\n}\n").formatted(modello + aperto,
+		String.join(",\n", parete(0, 14, 16, 16, "north"), parete(0, 3, 2, 14, "east"), parete(14, 3, 16, 14, "west"))));
+		scrivi("assets/" + NS + "/blockstates/" + nome + ".json", "{\n  \"variants\": {\n    \"\": { \"model\": \"" + modello + nome + "\" }\n  }\n}\n");
+		List<String> versi = new ArrayList<>();
+	String tutte = String.join("|", PORTE);
+		String[] lati = { "north", "east", "south", "west" };
+		for (int i = 0; i < 4; i++) {
+				String y = "\", \"y\": " + i * 90;
+			String f = "\"facing\": \"" + lati[i] + "\", ";
+			versi.add("    { \"when\": { " + f + "\"porta\": \"nessuna\" }, \"apply\": { \"model\": \"" + modello + aperto + y + ", \"uvlock\": true } }");
+			versi.add("    { \"when\": { " + f + "\"open\": \"true\", \"porta\": \"" + tutte + "\" }, \"apply\": { \"model\": \"" + modello + aperto + y + ", \"uvlock\": true } }");
+			versi.add("    { \"when\": { " + f + "\"open\": \"false\", \"porta\": \"" + tutte + "\" }, \"apply\": { \"model\": \"" + modello + aperto + "_corto" + y + ", \"uvlock\": true } }");
+			for (String p : PORTE) {
+				for (String[] m : new String[][] { { "lower", "bottom" }, { "upper", "top" } }) {
+					String quando = "    { \"when\": { " + f + "\"half\": \"" + m[0] + "\", \"porta\": \"" + p + "\", \"open\": ";
+					// chiusa: il modello di Minecraft (che sta sul lato ovest, quindi un quarto di giro in piu'); aperta: gira verso fuori
+					versi.add(quando + "\"false\" }, \"apply\": { \"model\": \"minecraft:block/" + p + "_door_" + m[1] + "_left\", \"y\": " + (i * 90 + 90) % 360 + " } }");
+					versi.add(quando + "\"true\" }, \"apply\": { \"model\": \"" + modello + "porta_aperta_" + p + "_" + m[1] + y + " } }");
+				}
+			}
+		}
+		scrivi("assets/" + NS + "/blockstates/" + aperto + ".json", "{\n  \"multipart\": [\n" + String.join(",\n", versi) + "\n  ]\n}\n");
+		// 4 blocchi a rombo = 4 cubi cavi; chiuso <-> con entrata, uno per uno
+		scrivi("data/" + NS + "/recipe/" + nome + ".json", ("{\n  \"type\": \"minecraft:crafting_shaped\",\n  \"category\": \"building\",\n  \"key\": {\n    \"#\": \"minecraft:%s\"\n  },\n"
+			+ "  \"pattern\": [\n    \" # \",\n    \"# #\",\n    \" # \"\n  ],\n  \"result\": {\n    \"count\": 4,\n    \"id\": \"%s:%s\"\n  }\n}\n").formatted(base, NS, nome));
+		scrivi("data/" + NS + "/recipe/" + aperto + ".json", shapeless(NS + ":" + nome, NS + ":" + aperto));
+		scrivi("data/" + NS + "/recipe/" + nome + "_da_aperto.json", shapeless(NS + ":" + aperto, NS + ":" + nome));
+	}
+
+	/** Una parete alta un blocco da (x1, z1) a (x2, z2); {@code interno} e' la faccia che guarda dentro il cubo. */
+	static String parete(int x1, int z1, int x2, int z2, String interno) {
+		List<String> facce = new ArrayList<>();
+		facce.add("        \"down\": { \"texture\": \"#end\", \"cullface\": \"down\" }");
+		facce.add("        \"up\": { \"texture\": \"#end\", \"cullface\": \"up\" }");
+		Map<String, Boolean> bordo = new LinkedHashMap<>();
+		bordo.put("north", z1 == 0);
+		bordo.put("south", z2 == 16);
+		bordo.put("west", x1 == 0);
+		bordo.put("east", x2 == 16);
+		bordo.forEach((lato, fuori) -> {
+			if (fuori) {
+				facce.add("        \"" + lato + "\": { \"texture\": \"#side\", \"cullface\": \"" + lato + "\" }");
+			} else if (lato.equals(interno)) {
+				facce.add("        \"" + lato + "\": { \"texture\": \"#inside\" }");
+			}
+		});
+		return "    {\n      \"from\": [ %d, 0, %d ],\n      \"to\": [ %d, 16, %d ],\n      \"faces\": {\n".formatted(x1, z1, x2, z2) + String.join(",\n", facce) + "\n      }\n    }";
 	}
 
 	/** Mezzo blocco sul lato nord, da z=0 a z=8; gli stati lo ruotano (con uvlock le texture restano dritte). */

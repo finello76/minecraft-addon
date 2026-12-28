@@ -1,0 +1,20 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "#porta"
+  },
+  "elements": [
+    {
+      "from": [ 13, 0, -16 ],
+      "to": [ 16, 16, 0 ],
+      "faces": {
+        "down":  { "uv": [ 0, 0, 3, 16 ], "texture": "#porta" },
+        "up":    { "uv": [ 0, 0, 3, 16 ], "texture": "#porta" },
+        "north": { "uv": [ 0, 0, 3, 16 ], "texture": "#porta" },
+        "south": { "uv": [ 3, 0, 0, 16 ], "texture": "#porta" },
+        "west":  { "uv": [ 16, 0, 0, 16 ], "texture": "#porta" },
+        "east":  { "uv": [ 0, 0, 16, 16 ], "texture": "#porta" }
+      }
+    }
+  ]
+}

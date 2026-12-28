@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": { "G": "minecraft:gold_ingot", "D": "minecraft:diamond" },
+  "pattern": [
+    "GDG",
+    "GGG"
+  ],
+  "result": {
+    "count": 1,
+    "id": "arredamento:corona"
+  }
+}

@@ -12,6 +12,7 @@
   "block.arredamento.abat_jour": "Abat-jour",
   "block.arredamento.lampada_da_terra": "Lampada da terra",
   "block.arredamento.lampadario": "Lampadario",
+  "block.arredamento.luce_diffusa": "Luce della lampada",
   "block.arredamento.interruttore": "Interruttore della luce",
   "block.arredamento.comodino": "Comodino",
   "block.arredamento.cassettiera": "Cassettiera",
@@ -64,5 +65,12 @@
   "block.arredamento.adesivo_gattino": "Adesivo gattino",
   "block.arredamento.adesivo_faccina": "Adesivo faccina",
   "block.arredamento.pacco_di_natale": "Pacco di Natale",
-  "block.arredamento.albero_di_natale": "Albero di Natale"
+  "block.arredamento.albero_di_natale": "Albero di Natale",
+  "block.arredamento.divano_rosso": "Divano rosso",
+  "block.arredamento.divano_blu": "Divano blu",
+  "block.arredamento.divano_verde": "Divano verde",
+  "block.arredamento.divano_grigio": "Divano grigio",
+  "block.arredamento.divano_marrone": "Divano marrone",
+  "block.arredamento.trono": "Trono del re",
+  "item.arredamento.corona": "Corona del re"
 }

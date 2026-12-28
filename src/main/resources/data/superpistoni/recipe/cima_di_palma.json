@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": { "F": "superpistoni:foglia_di_palma", "C": "minecraft:cocoa_beans", "T": "superpistoni:tronco_di_palma" },
+  "pattern": [ "FFF", "CCC", " T " ],
+  "result": { "count": 1, "id": "superpistoni:cima_di_palma" }
+}

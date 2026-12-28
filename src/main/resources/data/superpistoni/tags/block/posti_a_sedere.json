@@ -1,0 +1,42 @@
+{
+  "values": [
+    "superpistoni:sedile_crema",
+    "superpistoni:sedile_nero",
+    {
+      "id": "arredamento:divano_blu",
+      "required": false
+    },
+    {
+      "id": "arredamento:divano_grigio",
+      "required": false
+    },
+    {
+      "id": "arredamento:divano_marrone",
+      "required": false
+    },
+    {
+      "id": "arredamento:divano_rosso",
+      "required": false
+    },
+    {
+      "id": "arredamento:divano_verde",
+      "required": false
+    },
+    {
+      "id": "arredamento:sedia_abete",
+      "required": false
+    },
+    {
+      "id": "arredamento:sedia_betulla",
+      "required": false
+    },
+    {
+      "id": "arredamento:sedia_quercia",
+      "required": false
+    },
+    {
+      "id": "arredamento:sedia_quercia_scura",
+      "required": false
+    }
+  ]
+}
