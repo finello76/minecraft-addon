@@ -11,6 +11,10 @@ New-Item -ItemType Directory -Force $out | Out-Null
 
 # prefisso del file -> [sezione, etichetta]
 $pref = [ordered]@{
+  'pistone_lungo' = @('redstone','Pistone 1-2-3-4'); 'pistone_girevole' = @('redstone','Pistone girevole')
+  'galeone_volante' = @('mezzi','Galeone volante'); 'mago' = @('gadget','Mago'); 'mare' = @('amici','Spiaggia')
+  'pirati' = @('abitanti','Pirati'); 'tesoro' = @('abitanti','Tesoro dei pirati'); 'grotta' = @('abitanti','Grotta dei pirati')
+  'lastreverticali_e' = @('costruzioni','Albero nascosto'); 'lastreverticali_cubi' = @('costruzioni','Albero nascosto'); 'arredamento_y' = @('casa','Divani e trono')
   'pistoni' = @('redstone','Super pistoni'); 'ascensore' = @('redstone','Ascensore')
   'auto' = @('mezzi','Automobili'); 'nave' = @('mezzi','Navi')
   'cubocasa' = @('gadget','Cubo Casa'); 'cubocastello' = @('gadget','Cubo Castello'); 'cubodelgiorno' = @('gadget','Cubo del Giorno')
@@ -26,6 +30,16 @@ $did = @{
   ascensore_a_piano1 = 'La cabina al piano terra'; ascensore_b_chiamato = 'Chiamato dal piano di sopra'; ascensore_c_piano2 = 'Arrivato al secondo piano'
   ascensore_d_cabina_completa = 'La cabina completa nel vano di vetro'; ascensore_e_porta_aperta = 'La porta della cabina al piano terra'; ascensore_f_dentro_pulsante_su = 'Dentro la cabina: il pulsante Su'
   ascensore_g_in_salita = 'La cabina sale'; ascensore_h_secondo_piano = 'La cabina arrivata al secondo piano'; ascensore_i_dall_alto = 'Il tetto della cabina, visto dall''alto'; ascensore_j_in_discesa_da_dentro = 'In discesa, visto da dentro la cabina'
+  pistone_lungo_a_spenti = 'Spenti'; pistone_lungo_b_accesi = 'Il braccio si allunga di 1, 2, 3 o 4 blocchi'
+  pistone_girevole_a_fermi = 'Ruota panoramica e mulino, fermi'; pistone_girevole_b_girano = 'La ruota panoramica e il mulino girano'; pistone_girevole_c_pistoni = 'Le quattro velocità'; pistone_girevole_d_cabina = 'In una cabina della ruota'
+  galeone_volante_a_in_cielo = 'Il galeone in cielo'; galeone_volante_b_vola = 'In volo'; galeone_volante_c_cannoni_in_cielo = 'Cannoni in cielo'; galeone_volante_d_ormeggiato_in_cielo = 'Ormeggiato in cielo'
+  mago_f_cupola = 'I cubi si alzano intorno al mago'; mago_e_bastone = 'Il bastone magico'; mago_a_davanti = 'Cappello, barba e vestito'; mago_b_guarda_in_basso = 'Da vicino'
+  mare_a_in_fila = 'Paguro, aragosta e granchio'; mare_h_cavalluccio_vicino = 'I cavallucci marini'; mare_i_palma = 'La palma con le noci di cocco'; mare_d_paguro = 'Il paguro'
+  pirati_a_ciurma = 'La ciurma'; pirati_e_ponte = 'I pirati vanno per mare'; pirati_f_falo = 'Di notte intorno al falò'; pirati_b_isola = 'La loro isola'
+  tesoro_d_aperto = 'Il baule con le monete d''oro'; tesoro_f_taverna = 'La taverna costruita dai pirati'; tesoro_l_nave_dentro = 'Dentro la casa a forma di nave'; tesoro_k_torre = 'La torre'
+  grotta_a_dal_mare = 'La grotta vista dal mare'; grotta_b_dentro = 'La nave ormeggiata dentro'; grotta_d_nascondiglio = 'Il nascondiglio segreto'; grotta_g_collina = 'Scavata nella collina'
+  lastreverticali_e_albero_nascosto = 'La casa nell''albero cavo'; lastreverticali_cubi_cavi_lana = 'I cubi cavi di lana'
+  arredamento_y_trono = 'Il trono'; arredamento_y_salotto = 'I divani del salotto'; arredamento_y_re_sul_trono = 'Il re sul trono'
   pistoni_vetrina_accesi = 'Tutti i super pistoni accesi'
   auto_a_parcheggiata = 'Parcheggiata'; auto_b_dietro = 'Vista da dietro'; auto_c_sportelli_aperti = 'Con gli sportelli aperti'; auto_d_al_volante = 'Al volante'; auto_e_curva = 'In curva'; auto_f_parcheggiata_dopo = 'Parcheggiata dopo il giro'
   nave_a_galeone = 'Il galeone'; nave_b_fianco = 'Il galeone di fianco'; nave_c_poppa = 'La poppa'; nave_d_ponte = 'Sul ponte'; nave_e_barchetta = 'La barchetta'; nave_f_al_timone = 'Al timone'; nave_g_naviga = 'In navigazione'; nave_h_cannoni = 'Fuoco con i cannoni'; nave_i_ormeggiata = 'Ormeggiata'; nave_j_scimmia_si_arrampica = 'La Scimmietta si arrampica'; nave_k_scimmia_sul_pennone = 'La Scimmietta sul pennone'
@@ -79,6 +93,14 @@ foreach ($f in $files) {
 }
 # al massimo 4 foto per tipo: queste sono le scelte (in quest'ordine); un tipo senza scelte prende le prime 4
 $scelte = @(
+  'pistone_lungo_b_accesi','pistone_lungo_a_spenti','pistone_girevole_b_girano','pistone_girevole_c_pistoni','pistone_girevole_d_cabina','pistone_girevole_a_fermi',
+  'galeone_volante_a_in_cielo','galeone_volante_b_vola','galeone_volante_c_cannoni_in_cielo','galeone_volante_d_ormeggiato_in_cielo',
+  'mago_f_cupola','mago_e_bastone','mago_a_davanti','mago_b_guarda_in_basso',
+  'mare_a_in_fila','mare_h_cavalluccio_vicino','mare_i_palma','mare_d_paguro',
+  'pirati_a_ciurma','pirati_e_ponte','pirati_f_falo','pirati_b_isola',
+  'tesoro_d_aperto','tesoro_f_taverna','tesoro_l_nave_dentro','tesoro_k_torre',
+  'grotta_a_dal_mare','grotta_b_dentro','grotta_d_nascondiglio','grotta_g_collina',
+  'lastreverticali_e_albero_nascosto','lastreverticali_cubi_cavi_lana','arredamento_y_re_sul_trono','arredamento_y_salotto','arredamento_y_trono',
   'ascensore_h_secondo_piano','ascensore_g_in_salita','ascensore_d_cabina_completa','ascensore_j_in_discesa_da_dentro',
   'auto_c_sportelli_aperti','auto_e_curva','auto_a_parcheggiata','auto_d_al_volante',
   'nave_a_galeone','nave_b_fianco','nave_k_scimmia_sul_pennone','nave_c_poppa',

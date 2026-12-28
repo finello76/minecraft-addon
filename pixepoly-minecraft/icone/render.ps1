@@ -134,7 +134,7 @@ function Render-Icon($key, $fallbackTex) {
   return $out
 }
 
-$items = Import-Csv "$here\items.csv" | Where-Object { $_.key -notin @('superpistoni:testa_pistone','superpistoni:portale_ritorno') }
+$items = Import-Csv "$here\items.csv" | Where-Object { $_.key -notin @('superpistoni:testa_pistone','superpistoni:portale_ritorno','superpistoni:braccio_pistone_lungo','superpistoni:cubo_fluttuante','superpistoni:timone_di_casa','superpistoni:pietra_segreta','superpistoni:asse_segreta_quercia','superpistoni:asse_segreta_abete','superpistoni:blocco_monete_100','arredamento:luce_diffusa','asfalto:luce_diffusa') }
 $cols = 16; $rows = [math]::Ceiling($items.Count / $cols)
 $atlas = New-Object System.Drawing.Bitmap ($cols*$S), ($rows*$S)
 $ga = [System.Drawing.Graphics]::FromImage($atlas)

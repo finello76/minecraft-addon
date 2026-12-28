@@ -50,28 +50,30 @@ function T($it, $en) { if ($script:L -eq 'en') { return $en } else { return $it 
 
 $sezioni = @(
   @{ id='redstone'; it='Redstone'; en='Redstone'; zip='pixepoly-minecraft-redstone.zip'; foto='pistoni_vetrina_accesi'
-     dit='Pistoni che spingono da più lati, super colla che muove 64 blocchi e un ascensore vero con i piani.'
-     den='Pistons that push from several sides, a super glue that moves 64 blocks and a real elevator with floors.' },
+     dit='Pistoni che spingono da più lati, si allungano o girano come un mulino, super colla e un ascensore vero con i piani.'
+     den='Pistons that push from several sides, reach further or spin like a windmill, super glue and a real elevator with floors.' },
   @{ id='mezzi'; it='Mezzi'; en='Vehicles'; zip='pixepoly-minecraft-mezzi.zip'; foto='auto_c_sportelli_aperti'
-     dit='Costruisci l’’auto o il galeone blocco per blocco, poi sali al volante o al timone e parti.'
-     den='Build your car or your galleon block by block, then take the wheel or the helm and go.' },
+     dit='Costruisci l’’auto o il galeone blocco per blocco, poi sali al volante o al timone e parti. Il galeone può anche volare.'
+     den='Build your car or your galleon block by block, then take the wheel or the helm and go. The galleon can fly too.' },
   @{ id='gadget'; it='Gadget'; en='Gadgets'; zip='pixepoly-minecraft-gadget.zip'; foto='cubocasa_e_dentro_villetta'
-     dit='Lo zainetto di Gattodoro, i cubi che costruiscono case e castelli, e il tempo che cambia con un clic.'
-     den='Gattodoro’’s backpack, cubes that build houses and castles, and weather that changes with a click.' },
+     dit='Lo zainetto di Gattodoro, il bastone del mago che solleva i cubi, i cubi che costruiscono case e castelli, e il tempo che cambia con un clic.'
+     den='Gattodoro’’s backpack, the wizard’’s staff that lifts blocks, cubes that build houses and castles, and weather that changes with a click.' },
   @{ id='amici'; it='Amici'; en='Friends'; zip='pixepoly-minecraft-amici.zip'; foto='rotellino_b_primo_piano'; mezzo=$true
-     dit='Gattodoro, il Coniglio Magichino e la Scimmietta: ti seguono, parlano e si colorano.'
-     den='Gattodoro, the Magic Bunny and the Little Monkey: they follow you, talk and can be dyed.' },
-  @{ id='abitanti'; it='Abitanti'; en='People'; zip='pixepoly-minecraft-abitanti.zip'; foto='natale_c_renne'; mezzo=$true
-     dit='Persone e bambini tutti diversi. E a Natale arrivano Babbo Natale, gli elfi, le renne e la slitta.'
-     den='People and children, all different. And at Christmas come Santa Claus, the elves, the reindeer and the sleigh.' },
+     dit='Gattodoro, il Coniglio Magichino e la Scimmietta ti seguono e parlano. In spiaggia: granchi, aragoste, cavallucci e palme.'
+     den='Gattodoro, the Magic Bunny and the Little Monkey follow you and talk. On the beach: crabs, lobsters, seahorses and palm trees.' },
+  @{ id='abitanti'; it='Abitanti'; en='People'; zip='pixepoly-minecraft-abitanti.zip'; foto='pirati_a_ciurma'; mezzo=$true
+     dit='Persone tutte diverse, pirati che vanno per mare e col tesoro costruiscono case e grotte. E a Natale arriva Babbo Natale.'
+     den='People, all different, and pirates who sail the sea and build houses and caves with their treasure. And at Christmas comes Santa Claus.' },
   @{ id='costruzioni'; it='Costruzioni'; en='Building'; zip='pixepoly-minecraft-costruzioni.zip'; foto='asfalto_d_cartelli'
      dit='Strade con le righe, cartelli e lampioni, nuvole sospese, colonne greche e 101 lastre in piedi.'
      den='Roads with lines, signs and street lamps, floating clouds, Greek columns and 101 standing slabs.' },
   @{ id='casa'; it='Casa'; en='Home'; zip='pixepoly-minecraft-casa.zip'; foto='arredamento_q_lavatrice_da_vicino'
-     dit='Mobili che funzionano, luci con l’’interruttore, lavatrice e vestiti, giocattoli, regali e persiane.'
-     den='Furniture that works, lights with a switch, a washing machine and clothes, toys, gifts and shutters.' }
+     dit='Mobili che funzionano, divani e il trono del re, luci con l’’interruttore, lavatrice e vestiti, giocattoli, regali e persiane.'
+     den='Furniture that works, sofas and a king’’s throne, lights with a switch, a washing machine and clothes, toys, gifts and shutters.' }
 )
 $gruppiEn = @{
+  'Galeone volante' = 'Flying galleon'; 'Il mago' = 'The wizard'; 'Spiaggia' = 'Beach'; 'Pirati e tesoro' = 'Pirates and treasure'; 'Divani e trono del re' = 'Sofas and king’’s throne'
+  "Cubi cavi per l'albero nascosto" = 'Hollow cubes for the hidden tree'
   'Pistoni' = 'Pistons'; 'Ascensore a piani' = 'Elevator with floors'; 'Automobili' = 'Cars'; 'Navi e galeoni' = 'Ships and galleons'
   'Dallo zainetto di Gattodoro' = 'From Gattodoro’’s backpack'; 'Cubi costruttori' = 'Builder cubes'; 'Tempo' = 'Weather and time'
   'Amici' = 'Friends'; 'Persone' = 'People'; 'Natale' = 'Christmas'; 'Strade' = 'Roads'; 'Nuvole e colonne greche' = 'Clouds and Greek columns'
@@ -80,17 +82,27 @@ $gruppiEn = @{
 }
 # istruzioni di ogni sezione: [italiano, inglese, link al README su GitHub]
 $istruzioni = @{
-  redstone    = @(@('Super pistoni','Super pistons',"$GITHUB#super-pistoni"), @('Ascensore a piani','Elevator with floors',"$GITHUB#ascensore-a-piani"))
+  redstone    = @(@('Super pistoni','Super pistons',"$GITHUB#super-pistoni"), @('Pistone girevole','Rotating piston',"$GITHUB#pistone-appiccicoso-girevole"), @('Ascensore a piani','Elevator with floors',"$GITHUB#ascensore-a-piani"))
   mezzi       = @(@('Automobili','Cars',"$GITHUB#automobili"), @('Navi e galeoni','Ships and galleons',"$GITHUB#navi-e-galeoni"))
-  gadget      = @(@('Gadget dello zainetto','Backpack gadgets',"$GITHUB#i-gadget-dello-zainetto"), @('Cubo Casa','House Cube',"$GITHUB#cubo-casa-per-costruire-le-citt%C3%A0"), @('Cubo Castello','Castle Cube',"$GITHUB#cubo-castello"), @('Cubo del Tempo','Weather Cube',(Doc 'cubo-del-tempo')))
-  amici       = @(@('Gattodoro','Gattodoro',"$GITHUB#gattodoro-il-gatto-amico"), @('Coniglio Magichino','Magic Bunny',"$GITHUB#coniglio-magichino"), @('Scimmietta','Little Monkey',"$GITHUB#la-scimmietta-amica-dei-marinai"))
-  abitanti    = @(@('Persone e bambini','People and children',"$GITHUB#persone-e-bambini"), @('Babbo Natale','Santa Claus',"$GITHUB#babbo-natale-gli-elfi-le-renne-e-la-slitta"))
+  gadget      = @(@('Gadget dello zainetto','Backpack gadgets',"$GITHUB#i-gadget-dello-zainetto"), @('Il mago','The wizard',"$GITHUB#il-mago-bastone-magico-cappello-con-la-barba-e-vestito"), @('Cubo Casa','House Cube',"$GITHUB#cubo-casa-per-costruire-le-citt%C3%A0"), @('Cubo Castello','Castle Cube',"$GITHUB#cubo-castello"), @('Cubo del Tempo','Weather Cube',(Doc 'cubo-del-tempo')))
+  amici       = @(@('Gattodoro','Gattodoro',"$GITHUB#gattodoro-il-gatto-amico"), @('Coniglio Magichino','Magic Bunny',"$GITHUB#coniglio-magichino"), @('Scimmietta','Little Monkey',"$GITHUB#la-scimmietta-amica-dei-marinai"), @('La spiaggia','The beach',"$GITHUB#la-spiaggia-animali-di-mare-e-palma"))
+  abitanti    = @(@('Persone e bambini','People and children',"$GITHUB#persone-e-bambini"), @('I pirati','The pirates',"$GITHUB#i-pirati"), @('Il tesoro dei pirati','The pirates’’ treasure',"$GITHUB#il-tesoro-dei-pirati"), @('Babbo Natale','Santa Claus',"$GITHUB#babbo-natale-gli-elfi-le-renne-e-la-slitta"))
   costruzioni = @(@('Asfalto e cartelli','Asphalt and signs',(Doc 'asfalto')), @('Nuvole e colonne','Clouds and columns',(Doc 'nuvole')), @('Lastre verticali','Vertical slabs',(Doc 'lastre-verticali')))
   casa        = @(@('Arredamento','Furniture',(Doc 'arredamento')), @('Persiane','Shutters',(Doc 'persiane')))
 }
 # didascalie inglesi della galleria
-$labEn = @{ 'Ascensore'='Elevator'; 'Super pistoni'='Super pistons'; 'Automobili'='Cars'; 'Navi'='Ships'; 'Cubo Casa'='House Cube'; 'Cubo Castello'='Castle Cube'; 'Cubo del Giorno'='Day Cube'; 'Gattodoro'='Gattodoro'; 'Coniglio Magichino'='Magic Bunny'; 'Natale'='Christmas'; 'Persone'='People'; 'Lastre verticali'='Vertical slabs'; 'Nuvole'='Clouds'; 'Strade'='Roads'; 'Arredamento'='Furniture'; 'Persiane'='Shutters' }
+$labEn = @{ 'Pistone 1-2-3-4'='1-2-3-4 piston'; 'Pistone girevole'='Rotating piston'; 'Galeone volante'='Flying galleon'; 'Mago'='Wizard'; 'Spiaggia'='Beach'; 'Pirati'='Pirates'; 'Tesoro dei pirati'='Pirate treasure'; 'Grotta dei pirati'='Pirate cave'; 'Albero nascosto'='Hidden tree'; 'Divani e trono'='Sofas and throne'; 'Ascensore'='Elevator'; 'Super pistoni'='Super pistons'; 'Automobili'='Cars'; 'Navi'='Ships'; 'Cubo Casa'='House Cube'; 'Cubo Castello'='Castle Cube'; 'Cubo del Giorno'='Day Cube'; 'Gattodoro'='Gattodoro'; 'Coniglio Magichino'='Magic Bunny'; 'Natale'='Christmas'; 'Persone'='People'; 'Lastre verticali'='Vertical slabs'; 'Nuvole'='Clouds'; 'Strade'='Roads'; 'Arredamento'='Furniture'; 'Persiane'='Shutters' }
 $didEn = @{
+  pistone_lungo_a_spenti = 'Switched off'; pistone_lungo_b_accesi = 'The arm reaches 1, 2, 3 or 4 blocks'
+  pistone_girevole_a_fermi = 'Ferris wheel and windmill, at rest'; pistone_girevole_b_girano = 'The Ferris wheel and the windmill turning'; pistone_girevole_c_pistoni = 'The four speeds'; pistone_girevole_d_cabina = 'In a cabin of the wheel'
+  galeone_volante_a_in_cielo = 'The galleon in the sky'; galeone_volante_b_vola = 'Flying'; galeone_volante_c_cannoni_in_cielo = 'Cannons in the sky'; galeone_volante_d_ormeggiato_in_cielo = 'Moored in the sky'
+  mago_f_cupola = 'Blocks rise around the wizard'; mago_e_bastone = 'The magic staff'; mago_a_davanti = 'Hat, beard and robe'; mago_b_guarda_in_basso = 'Up close'
+  mare_a_in_fila = 'Hermit crab, lobster and crab'; mare_h_cavalluccio_vicino = 'The seahorses'; mare_i_palma = 'The palm tree with coconuts'; mare_d_paguro = 'The hermit crab'
+  pirati_a_ciurma = 'The crew'; pirati_e_ponte = 'The pirates out at sea'; pirati_f_falo = 'At night around the campfire'; pirati_b_isola = 'Their island'
+  tesoro_d_aperto = 'The chest full of gold coins'; tesoro_f_taverna = 'The tavern built by the pirates'; tesoro_l_nave_dentro = 'Inside the ship-shaped house'; tesoro_k_torre = 'The tower'
+  grotta_a_dal_mare = 'The cave seen from the sea'; grotta_b_dentro = 'The ship moored inside'; grotta_d_nascondiglio = 'The secret hideout'; grotta_g_collina = 'Dug into the hill'
+  lastreverticali_e_albero_nascosto = 'The house in the hollow tree'; lastreverticali_cubi_cavi_lana = 'The hollow wool cubes'
+  arredamento_y_trono = 'The throne'; arredamento_y_salotto = 'The sofas in the living room'; arredamento_y_re_sul_trono = 'The king on the throne'
   ascensore_h_secondo_piano = 'The cabin has reached the second floor'; ascensore_g_in_salita = 'The cabin going up'; ascensore_d_cabina_completa = 'The complete cabin in the glass shaft'; ascensore_j_in_discesa_da_dentro = 'Going down, seen from inside the cabin'
   pistoni_vetrina_accesi = 'All the super pistons powered'
   auto_c_sportelli_aperti = 'With the doors open'; auto_e_curva = 'Taking a bend'; auto_a_parcheggiata = 'Parked'; auto_d_al_volante = 'At the wheel'
@@ -158,7 +170,7 @@ nav.menu .lingua{border:1px solid #AEB4BC;border-radius:8px;padding:5px 9px;font
 .sh{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:28px}
 .h2{font-weight:600;font-size:40px;line-height:1.08;letter-spacing:-.025em}.sub{margin-top:8px;color:#4A4F57;max-width:62ch}
 .mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 24px;padding-top:30px;background:linear-gradient(#AEB4BC,#AEB4BC) 31px 0/2px 100% no-repeat}
-.mod{grid-column:span 2;position:relative;border-radius:0 16px 16px 16px;scroll-margin-top:150px}.mod.half{grid-column:span 1}
+.mod{grid-column:span 2;position:relative;border-radius:0 16px 16px 16px;scroll-margin-top:150px}.mod.half{grid-column:span 1;display:flex;flex-direction:column}.half .mb{flex:1}
 .tab{position:absolute;left:-1px;bottom:calc(100% - 1px);display:flex;gap:8px;align-items:center;height:31px;padding:0 14px;background:#fff;border:1px solid #C3C8CF;border-bottom:0;border-radius:10px 10px 0 0;font-size:12px;font-weight:500;letter-spacing:.08em;color:#5A5F68}
 .mh{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;padding:24px;border-bottom:1px solid #D5D9DE}
 .ph{display:block;width:208px;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:10px;background:#E3E6EA}
@@ -169,7 +181,7 @@ nav.menu .lingua{border:1px solid #AEB4BC;border-radius:8px;padding:5px 9px;font
 .its{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:6px}
 .it{display:flex;align-items:center;gap:10px;min-height:52px;padding:2px 10px 2px 2px;background:#fff;border:1px solid #C3C8CF;border-radius:8px;box-shadow:0 1px 2px rgba(23,25,29,.08);font-size:13.5px;line-height:1.25}
 .it:hover{border-color:#FF6B1A}
-.ico{flex:none;width:48px;height:48px;background:url(/minecraft/img/icone.png) no-repeat;background-size:768px 768px}
+.ico{flex:none;width:48px;height:48px;background:url(/minecraft/img/icone.png) no-repeat;background-size:768px auto}
 .sl{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px}
 .sl li{width:52px;height:52px;display:grid;place-items:center;background:#fff;border:1px solid #C3C8CF;border-radius:8px;box-shadow:0 1px 2px rgba(23,25,29,.08)}.sl li:hover{border-color:#FF6B1A}
 .gal{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:168px;gap:8px}.gal .big{grid-column:span 2;grid-row:span 2}

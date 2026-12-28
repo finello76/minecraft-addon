@@ -17,8 +17,16 @@
                                        "nome":  "Pistone appiccicoso ad angolo"
                                    },
                                    {
-                                       "i":  4,
+                                       "i":  6,
                                        "nome":  "Pistone appiccicoso delicato"
+                                   },
+                                   {
+                                       "i":  4,
+                                       "nome":  "Pistone appiccicoso 1-2-3-4"
+                                   },
+                                   {
+                                       "i":  5,
+                                       "nome":  "Pistone appiccicoso girevole"
                                    },
                                    {
                                        "i":  3,
@@ -31,19 +39,19 @@
                          "soloIcone":  false,
                          "o":  [
                                    {
-                                       "i":  5,
+                                       "i":  7,
                                        "nome":  "Cabina ascensore"
                                    },
                                    {
-                                       "i":  6,
+                                       "i":  8,
                                        "nome":  "Piano ascensore"
                                    },
                                    {
-                                       "i":  7,
+                                       "i":  9,
                                        "nome":  "Pulsante Su"
                                    },
                                    {
-                                       "i":  8,
+                                       "i":  10,
                                        "nome":  "Pulsante Giù"
                                    }
                                ]
@@ -55,47 +63,47 @@
                       "soloIcone":  false,
                       "o":  [
                                 {
-                                    "i":  20,
+                                    "i":  25,
                                     "nome":  "Ruota"
                                 },
                                 {
-                                    "i":  21,
+                                    "i":  26,
                                     "nome":  "Volante"
                                 },
                                 {
-                                    "i":  22,
+                                    "i":  27,
                                     "nome":  "Sedile nero"
                                 },
                                 {
-                                    "i":  23,
+                                    "i":  28,
                                     "nome":  "Sedile crema"
                                 },
                                 {
-                                    "i":  24,
+                                    "i":  29,
                                     "nome":  "Sportello rosso"
                                 },
                                 {
-                                    "i":  25,
+                                    "i":  30,
                                     "nome":  "Sportello blu"
                                 },
                                 {
-                                    "i":  26,
+                                    "i":  31,
                                     "nome":  "Sportello giallo"
                                 },
                                 {
-                                    "i":  27,
+                                    "i":  32,
                                     "nome":  "Portabagagli rosso"
                                 },
                                 {
-                                    "i":  28,
+                                    "i":  33,
                                     "nome":  "Portabagagli blu"
                                 },
                                 {
-                                    "i":  29,
+                                    "i":  34,
                                     "nome":  "Portabagagli giallo"
                                 },
                                 {
-                                    "i":  30,
+                                    "i":  35,
                                     "nome":  "Vetro per auto"
                                 }
                             ]
@@ -105,120 +113,150 @@
                       "soloIcone":  false,
                       "o":  [
                                 {
-                                    "i":  31,
+                                    "i":  36,
                                     "nome":  "Cubo galleggiante"
                                 },
                                 {
-                                    "i":  32,
+                                    "i":  37,
                                     "nome":  "Lastra galleggiante"
                                 },
                                 {
-                                    "i":  33,
+                                    "i":  38,
                                     "nome":  "Scalini galleggianti"
                                 },
                                 {
-                                    "i":  34,
+                                    "i":  39,
                                     "nome":  "Cubo galleggiante rosso"
                                 },
                                 {
-                                    "i":  35,
+                                    "i":  40,
                                     "nome":  "Lastra galleggiante rossa"
                                 },
                                 {
-                                    "i":  36,
+                                    "i":  41,
                                     "nome":  "Scalini galleggianti rossi"
                                 },
                                 {
-                                    "i":  37,
+                                    "i":  42,
                                     "nome":  "Cubo galleggiante blu"
                                 },
                                 {
-                                    "i":  38,
+                                    "i":  43,
                                     "nome":  "Lastra galleggiante blu"
                                 },
                                 {
-                                    "i":  39,
+                                    "i":  44,
                                     "nome":  "Scalini galleggianti blu"
                                 },
                                 {
-                                    "i":  40,
+                                    "i":  45,
                                     "nome":  "Cubo galleggiante bianco"
                                 },
                                 {
-                                    "i":  41,
+                                    "i":  46,
                                     "nome":  "Lastra galleggiante bianca"
                                 },
                                 {
-                                    "i":  42,
+                                    "i":  47,
                                     "nome":  "Scalini galleggianti bianchi"
                                 },
                                 {
-                                    "i":  43,
+                                    "i":  48,
                                     "nome":  "Cubo galleggiante nero"
                                 },
                                 {
-                                    "i":  44,
+                                    "i":  49,
                                     "nome":  "Lastra galleggiante nera"
                                 },
                                 {
-                                    "i":  45,
+                                    "i":  50,
                                     "nome":  "Scalini galleggianti neri"
                                 },
                                 {
-                                    "i":  46,
+                                    "i":  51,
                                     "nome":  "Oblò"
                                 },
                                 {
-                                    "i":  47,
+                                    "i":  57,
                                     "nome":  "Timone"
                                 },
                                 {
-                                    "i":  48,
+                                    "i":  58,
                                     "nome":  "Albero della nave"
                                 },
                                 {
-                                    "i":  49,
+                                    "i":  59,
                                     "nome":  "Parapetto"
                                 },
                                 {
-                                    "i":  50,
+                                    "i":  60,
                                     "nome":  "Vela bianca"
                                 },
                                 {
-                                    "i":  51,
+                                    "i":  61,
                                     "nome":  "Vela rossa"
                                 },
                                 {
-                                    "i":  52,
+                                    "i":  62,
                                     "nome":  "Vela a strisce"
                                 },
                                 {
-                                    "i":  53,
+                                    "i":  63,
                                     "nome":  "Vela nera"
                                 },
                                 {
-                                    "i":  54,
+                                    "i":  64,
                                     "nome":  "Sartiame"
                                 },
                                 {
-                                    "i":  55,
+                                    "i":  65,
                                     "nome":  "Bandiera dei pirati"
                                 },
                                 {
-                                    "i":  56,
+                                    "i":  66,
                                     "nome":  "Bandiera italiana"
                                 },
                                 {
-                                    "i":  57,
+                                    "i":  67,
                                     "nome":  "Ancora"
                                 },
                                 {
-                                    "i":  58,
+                                    "i":  68,
                                     "nome":  "Cannone"
                                 },
                                 {
-                                    "i":  59,
+                                    "i":  69,
                                     "nome":  "Palla di cannone"
+                                },
+                                {
+                                    "i":  70,
+                                    "nome":  "Cappello da pirata con la benda"
+                                }
+                            ]
+                  },
+                  {
+                      "nome":  "Galeone volante",
+                      "soloIcone":  false,
+                      "o":  [
+                                {
+                                    "i":  52,
+                                    "nome":  "Cubo volante"
+                                },
+                                {
+                                    "i":  53,
+                                    "nome":  "Cubo volante rosso"
+                                },
+                                {
+                                    "i":  54,
+                                    "nome":  "Cubo volante blu"
+                                },
+                                {
+                                    "i":  55,
+                                    "nome":  "Cubo volante bianco"
+                                },
+                                {
+                                    "i":  56,
+                                    "nome":  "Cubo volante nero"
                                 }
                             ]
                   }
@@ -229,28 +267,46 @@
                        "soloIcone":  false,
                        "o":  [
                                  {
-                                     "i":  12,
+                                     "i":  14,
                                      "nome":  "Pompa Gonfiacubi"
                                  },
                                  {
-                                     "i":  16,
+                                     "i":  21,
                                      "nome":  "Pompa Sgonfiacubi"
                                  },
                                  {
-                                     "i":  15,
+                                     "i":  20,
                                      "nome":  "Timbro Copiaincolla"
                                  },
                                  {
-                                     "i":  13,
+                                     "i":  15,
                                      "nome":  "Portale Chissàdove"
                                  },
                                  {
-                                     "i":  14,
+                                     "i":  16,
                                      "nome":  "Cappello a elica"
                                  },
                                  {
-                                     "i":  19,
+                                     "i":  24,
                                      "nome":  "Mattone segreto"
+                                 }
+                             ]
+                   },
+                   {
+                       "nome":  "Il mago",
+                       "soloIcone":  false,
+                       "o":  [
+                                 {
+                                     "i":  17,
+                                     "nome":  "Bastone magico"
+                                 },
+                                 {
+                                     "i":  18,
+                                     "nome":  "Cappello da mago con la barba"
+                                 },
+                                 {
+                                     "i":  19,
+                                     "nome":  "Vestito da mago"
                                  }
                              ]
                    },
@@ -259,11 +315,11 @@
                        "soloIcone":  false,
                        "o":  [
                                  {
-                                     "i":  17,
+                                     "i":  22,
                                      "nome":  "Cubo Casa"
                                  },
                                  {
-                                     "i":  18,
+                                     "i":  23,
                                      "nome":  "Cubo Castello"
                                  }
                              ]
@@ -273,11 +329,11 @@
                        "soloIcone":  false,
                        "o":  [
                                  {
-                                     "i":  130,
+                                     "i":  170,
                                      "nome":  "Cubo del Tempo"
                                  },
                                  {
-                                     "i":  131,
+                                     "i":  171,
                                      "nome":  "Cubo del Giorno"
                                  }
                              ]
@@ -289,20 +345,58 @@
                       "soloIcone":  false,
                       "o":  [
                                 {
-                                    "i":  9,
+                                    "i":  11,
                                     "nome":  "Uovo di Gattodoro"
                                 },
                                 {
-                                    "i":  10,
+                                    "i":  12,
                                     "nome":  "Uovo di Coniglio Magichino"
                                 },
                                 {
-                                    "i":  60,
+                                    "i":  71,
                                     "nome":  "Uovo di Scimmietta"
                                 },
                                 {
-                                    "i":  11,
+                                    "i":  13,
                                     "nome":  "Cappello magico"
+                                }
+                            ]
+                  },
+                  {
+                      "nome":  "Spiaggia",
+                      "soloIcone":  false,
+                      "o":  [
+                                {
+                                    "i":  73,
+                                    "nome":  "Uovo di Granchio"
+                                },
+                                {
+                                    "i":  74,
+                                    "nome":  "Uovo di Aragosta"
+                                },
+                                {
+                                    "i":  72,
+                                    "nome":  "Uovo di Paguro"
+                                },
+                                {
+                                    "i":  75,
+                                    "nome":  "Uovo di Cavalluccio marino"
+                                },
+                                {
+                                    "i":  76,
+                                    "nome":  "Tronco di palma"
+                                },
+                                {
+                                    "i":  77,
+                                    "nome":  "Cima di palma con le noci di cocco"
+                                },
+                                {
+                                    "i":  78,
+                                    "nome":  "Foglia di palma"
+                                },
+                                {
+                                    "i":  79,
+                                    "nome":  "Noce di cocco"
                                 }
                             ]
                   }
@@ -313,12 +407,74 @@
                          "soloIcone":  false,
                          "o":  [
                                    {
-                                       "i":  61,
+                                       "i":  80,
                                        "nome":  "Uovo di persona"
                                    },
                                    {
-                                       "i":  62,
+                                       "i":  81,
                                        "nome":  "Uovo di bambino"
+                                   }
+                               ]
+                     },
+                     {
+                         "nome":  "Pirati e tesoro",
+                         "soloIcone":  false,
+                         "o":  [
+                                   {
+                                       "i":  86,
+                                       "nome":  "Uovo di pirata"
+                                   },
+                                   {
+                                       "i":  87,
+                                       "nome":  "Baule del tesoro"
+                                   },
+                                   {
+                                       "i":  88,
+                                       "nome":  "Moneta d\u0027oro"
+                                   },
+                                   {
+                                       "i":  92,
+                                       "nome":  "Moneta di bronzo"
+                                   },
+                                   {
+                                       "i":  93,
+                                       "nome":  "Moneta di rame"
+                                   },
+                                   {
+                                       "i":  89,
+                                       "nome":  "Blocco di 10 monete d\u0027oro"
+                                   },
+                                   {
+                                       "i":  90,
+                                       "nome":  "Blocco di 20 monete d\u0027oro"
+                                   },
+                                   {
+                                       "i":  91,
+                                       "nome":  "Blocco di 50 monete d\u0027oro"
+                                   },
+                                   {
+                                       "i":  94,
+                                       "nome":  "Blocco di 10 monete di bronzo"
+                                   },
+                                   {
+                                       "i":  95,
+                                       "nome":  "Blocco di 20 monete di bronzo"
+                                   },
+                                   {
+                                       "i":  96,
+                                       "nome":  "Blocco di 50 monete di bronzo"
+                                   },
+                                   {
+                                       "i":  97,
+                                       "nome":  "Blocco di 10 monete di rame"
+                                   },
+                                   {
+                                       "i":  98,
+                                       "nome":  "Blocco di 20 monete di rame"
+                                   },
+                                   {
+                                       "i":  99,
+                                       "nome":  "Blocco di 50 monete di rame"
                                    }
                                ]
                      },
@@ -327,19 +483,19 @@
                          "soloIcone":  false,
                          "o":  [
                                    {
-                                       "i":  63,
+                                       "i":  82,
                                        "nome":  "Uovo di Babbo Natale"
                                    },
                                    {
-                                       "i":  64,
+                                       "i":  83,
                                        "nome":  "Uovo di elfo"
                                    },
                                    {
-                                       "i":  65,
+                                       "i":  84,
                                        "nome":  "Uovo di renna"
                                    },
                                    {
-                                       "i":  66,
+                                       "i":  85,
                                        "nome":  "Slitta di Babbo Natale"
                                    }
                                ]
@@ -351,47 +507,47 @@
                             "soloIcone":  false,
                             "o":  [
                                       {
-                                          "i":  119,
+                                          "i":  159,
                                           "nome":  "Asfalto"
                                       },
                                       {
-                                          "i":  120,
+                                          "i":  160,
                                           "nome":  "Asfalto con riga tratteggiata"
                                       },
                                       {
-                                          "i":  121,
+                                          "i":  161,
                                           "nome":  "Asfalto con riga continua"
                                       },
                                       {
-                                          "i":  122,
+                                          "i":  162,
                                           "nome":  "Cartello curva pericolosa"
                                       },
                                       {
-                                          "i":  123,
+                                          "i":  163,
                                           "nome":  "Cartello parcheggio"
                                       },
                                       {
-                                          "i":  124,
+                                          "i":  164,
                                           "nome":  "Cartello divieto di accesso"
                                       },
                                       {
-                                          "i":  125,
+                                          "i":  165,
                                           "nome":  "Cartello senso unico"
                                       },
                                       {
-                                          "i":  126,
+                                          "i":  166,
                                           "nome":  "Jersey di cemento"
                                       },
                                       {
-                                          "i":  127,
+                                          "i":  167,
                                           "nome":  "Jersey rosso"
                                       },
                                       {
-                                          "i":  128,
+                                          "i":  168,
                                           "nome":  "Jersey bianco"
                                       },
                                       {
-                                          "i":  129,
+                                          "i":  169,
                                           "nome":  "Lampione"
                                       }
                                   ]
@@ -401,35 +557,35 @@
                             "soloIcone":  false,
                             "o":  [
                                       {
-                                          "i":  233,
+                                          "i":  281,
                                           "nome":  "Cubo delle nuvole"
                                       },
                                       {
-                                          "i":  234,
+                                          "i":  282,
                                           "nome":  "Lastra di nuvola"
                                       },
                                       {
-                                          "i":  235,
+                                          "i":  283,
                                           "nome":  "Scalini di nuvola"
                                       },
                                       {
-                                          "i":  236,
+                                          "i":  284,
                                           "nome":  "Base di colonna"
                                       },
                                       {
-                                          "i":  237,
+                                          "i":  285,
                                           "nome":  "Fusto di colonna"
                                       },
                                       {
-                                          "i":  238,
+                                          "i":  286,
                                           "nome":  "Capitello"
                                       },
                                       {
-                                          "i":  239,
+                                          "i":  287,
                                           "nome":  "Trabeazione"
                                       },
                                       {
-                                          "i":  240,
+                                          "i":  288,
                                           "nome":  "Blocco di marmo"
                                       }
                                   ]
@@ -439,408 +595,446 @@
                             "soloIcone":  true,
                             "o":  [
                                       {
-                                          "i":  132,
+                                          "i":  172,
                                           "nome":  "quercia"
                                       },
                                       {
-                                          "i":  133,
+                                          "i":  173,
                                           "nome":  "abete"
                                       },
                                       {
-                                          "i":  134,
+                                          "i":  174,
                                           "nome":  "betulla"
                                       },
                                       {
-                                          "i":  135,
+                                          "i":  175,
                                           "nome":  "mogano"
                                       },
                                       {
-                                          "i":  136,
+                                          "i":  176,
                                           "nome":  "acacia"
                                       },
                                       {
-                                          "i":  137,
+                                          "i":  177,
                                           "nome":  "quercia scura"
                                       },
                                       {
-                                          "i":  138,
+                                          "i":  178,
                                           "nome":  "mangrovia"
                                       },
                                       {
-                                          "i":  139,
+                                          "i":  179,
                                           "nome":  "ciliegio"
                                       },
                                       {
-                                          "i":  140,
+                                          "i":  180,
                                           "nome":  "quercia pallida"
                                       },
                                       {
-                                          "i":  141,
+                                          "i":  181,
                                           "nome":  "bambù"
                                       },
                                       {
-                                          "i":  142,
+                                          "i":  182,
                                           "nome":  "cremisi"
                                       },
                                       {
-                                          "i":  143,
+                                          "i":  183,
                                           "nome":  "distorta"
                                       },
                                       {
-                                          "i":  144,
+                                          "i":  184,
                                           "nome":  "pietra"
                                       },
                                       {
-                                          "i":  145,
+                                          "i":  185,
                                           "nome":  "pietrisco"
                                       },
                                       {
-                                          "i":  146,
+                                          "i":  186,
                                           "nome":  "pietrisco muschioso"
                                       },
                                       {
-                                          "i":  147,
+                                          "i":  187,
                                           "nome":  "pietra liscia"
                                       },
                                       {
-                                          "i":  148,
+                                          "i":  188,
                                           "nome":  "mattoni di pietra"
                                       },
                                       {
-                                          "i":  149,
+                                          "i":  189,
                                           "nome":  "mattoni di pietra muschiosi"
                                       },
                                       {
-                                          "i":  150,
+                                          "i":  190,
                                           "nome":  "granito"
                                       },
                                       {
-                                          "i":  151,
+                                          "i":  191,
                                           "nome":  "granito levigato"
                                       },
                                       {
-                                          "i":  152,
+                                          "i":  192,
                                           "nome":  "diorite"
                                       },
                                       {
-                                          "i":  153,
+                                          "i":  193,
                                           "nome":  "diorite levigata"
                                       },
                                       {
-                                          "i":  154,
+                                          "i":  194,
                                           "nome":  "andesite"
                                       },
                                       {
-                                          "i":  155,
+                                          "i":  195,
                                           "nome":  "andesite levigata"
                                       },
                                       {
-                                          "i":  156,
+                                          "i":  196,
                                           "nome":  "pietrisco di ardesia profonda"
                                       },
                                       {
-                                          "i":  157,
+                                          "i":  197,
                                           "nome":  "ardesia profonda levigata"
                                       },
                                       {
-                                          "i":  158,
+                                          "i":  198,
                                           "nome":  "mattoni di ardesia profonda"
                                       },
                                       {
-                                          "i":  159,
+                                          "i":  199,
                                           "nome":  "piastrelle di ardesia profonda"
                                       },
                                       {
-                                          "i":  160,
+                                          "i":  200,
                                           "nome":  "tufo"
                                       },
                                       {
-                                          "i":  161,
+                                          "i":  201,
                                           "nome":  "tufo levigato"
                                       },
                                       {
-                                          "i":  162,
+                                          "i":  202,
                                           "nome":  "mattoni di tufo"
                                       },
                                       {
-                                          "i":  163,
+                                          "i":  203,
                                           "nome":  "mattoni"
                                       },
                                       {
-                                          "i":  164,
+                                          "i":  204,
                                           "nome":  "mattoni di fango"
                                       },
                                       {
-                                          "i":  165,
+                                          "i":  205,
                                           "nome":  "mattoni di resina"
                                       },
                                       {
-                                          "i":  166,
+                                          "i":  206,
                                           "nome":  "arenaria"
                                       },
                                       {
-                                          "i":  167,
+                                          "i":  207,
                                           "nome":  "arenaria incisa"
                                       },
                                       {
-                                          "i":  168,
+                                          "i":  208,
                                           "nome":  "arenaria liscia"
                                       },
                                       {
-                                          "i":  169,
+                                          "i":  209,
                                           "nome":  "arenaria rossa"
                                       },
                                       {
-                                          "i":  170,
+                                          "i":  210,
                                           "nome":  "arenaria rossa incisa"
                                       },
                                       {
-                                          "i":  171,
+                                          "i":  211,
                                           "nome":  "arenaria rossa liscia"
                                       },
                                       {
-                                          "i":  172,
+                                          "i":  212,
                                           "nome":  "prismarino"
                                       },
                                       {
-                                          "i":  173,
+                                          "i":  213,
                                           "nome":  "mattoni di prismarino"
                                       },
                                       {
-                                          "i":  174,
+                                          "i":  214,
                                           "nome":  "prismarino scuro"
                                       },
                                       {
-                                          "i":  175,
+                                          "i":  215,
                                           "nome":  "mattoni del Nether"
                                       },
                                       {
-                                          "i":  176,
+                                          "i":  216,
                                           "nome":  "mattoni del Nether rossi"
                                       },
                                       {
-                                          "i":  177,
+                                          "i":  217,
                                           "nome":  "pietranera"
                                       },
                                       {
-                                          "i":  178,
+                                          "i":  218,
                                           "nome":  "pietranera levigata"
                                       },
                                       {
-                                          "i":  179,
+                                          "i":  219,
                                           "nome":  "mattoni di pietranera levigata"
                                       },
                                       {
-                                          "i":  180,
+                                          "i":  220,
                                           "nome":  "mattoni di pietra dell\u0027End"
                                       },
                                       {
-                                          "i":  181,
+                                          "i":  221,
                                           "nome":  "purpura"
                                       },
                                       {
-                                          "i":  182,
+                                          "i":  222,
                                           "nome":  "quarzo"
                                       },
                                       {
-                                          "i":  183,
+                                          "i":  223,
                                           "nome":  "quarzo liscio"
                                       },
                                       {
-                                          "i":  184,
+                                          "i":  224,
                                           "nome":  "calcestruzzo bianco"
                                       },
                                       {
-                                          "i":  185,
+                                          "i":  225,
                                           "nome":  "calcestruzzo grigio chiaro"
                                       },
                                       {
-                                          "i":  186,
+                                          "i":  226,
                                           "nome":  "calcestruzzo grigio"
                                       },
                                       {
-                                          "i":  187,
+                                          "i":  227,
                                           "nome":  "calcestruzzo nero"
                                       },
                                       {
-                                          "i":  188,
+                                          "i":  228,
                                           "nome":  "calcestruzzo marrone"
                                       },
                                       {
-                                          "i":  189,
+                                          "i":  229,
                                           "nome":  "calcestruzzo rosso"
                                       },
                                       {
-                                          "i":  190,
+                                          "i":  230,
                                           "nome":  "calcestruzzo arancione"
                                       },
                                       {
-                                          "i":  191,
+                                          "i":  231,
                                           "nome":  "calcestruzzo giallo"
                                       },
                                       {
-                                          "i":  192,
+                                          "i":  232,
                                           "nome":  "calcestruzzo lime"
                                       },
                                       {
-                                          "i":  193,
+                                          "i":  233,
                                           "nome":  "calcestruzzo verde"
                                       },
                                       {
-                                          "i":  194,
+                                          "i":  234,
                                           "nome":  "calcestruzzo ciano"
                                       },
                                       {
-                                          "i":  195,
+                                          "i":  235,
                                           "nome":  "calcestruzzo azzurro"
                                       },
                                       {
-                                          "i":  196,
+                                          "i":  236,
                                           "nome":  "calcestruzzo blu"
                                       },
                                       {
-                                          "i":  197,
+                                          "i":  237,
                                           "nome":  "calcestruzzo viola"
                                       },
                                       {
-                                          "i":  198,
+                                          "i":  238,
                                           "nome":  "calcestruzzo magenta"
                                       },
                                       {
-                                          "i":  199,
+                                          "i":  239,
                                           "nome":  "calcestruzzo rosa"
                                       },
                                       {
-                                          "i":  200,
+                                          "i":  240,
                                           "nome":  "lana bianca"
                                       },
                                       {
-                                          "i":  201,
+                                          "i":  241,
                                           "nome":  "lana grigio chiaro"
                                       },
                                       {
-                                          "i":  202,
+                                          "i":  242,
                                           "nome":  "lana grigia"
                                       },
                                       {
-                                          "i":  203,
+                                          "i":  243,
                                           "nome":  "lana nera"
                                       },
                                       {
-                                          "i":  204,
+                                          "i":  244,
                                           "nome":  "lana marrone"
                                       },
                                       {
-                                          "i":  205,
+                                          "i":  245,
                                           "nome":  "lana rossa"
                                       },
                                       {
-                                          "i":  206,
+                                          "i":  246,
                                           "nome":  "lana arancione"
                                       },
                                       {
-                                          "i":  207,
+                                          "i":  247,
                                           "nome":  "lana gialla"
                                       },
                                       {
-                                          "i":  208,
+                                          "i":  248,
                                           "nome":  "lana lime"
                                       },
                                       {
-                                          "i":  209,
+                                          "i":  249,
                                           "nome":  "lana verde"
                                       },
                                       {
-                                          "i":  210,
+                                          "i":  250,
                                           "nome":  "lana ciano"
                                       },
                                       {
-                                          "i":  211,
+                                          "i":  251,
                                           "nome":  "lana azzurra"
                                       },
                                       {
-                                          "i":  212,
+                                          "i":  252,
                                           "nome":  "lana blu"
                                       },
                                       {
-                                          "i":  213,
+                                          "i":  253,
                                           "nome":  "lana viola"
                                       },
                                       {
-                                          "i":  214,
+                                          "i":  254,
                                           "nome":  "lana magenta"
                                       },
                                       {
-                                          "i":  215,
+                                          "i":  255,
                                           "nome":  "lana rosa"
                                       },
                                       {
-                                          "i":  216,
+                                          "i":  256,
                                           "nome":  "terracotta"
                                       },
                                       {
-                                          "i":  217,
+                                          "i":  257,
                                           "nome":  "terracotta bianca"
                                       },
                                       {
-                                          "i":  218,
+                                          "i":  258,
                                           "nome":  "terracotta grigio chiaro"
                                       },
                                       {
-                                          "i":  219,
+                                          "i":  259,
                                           "nome":  "terracotta grigia"
                                       },
                                       {
-                                          "i":  220,
+                                          "i":  260,
                                           "nome":  "terracotta nera"
                                       },
                                       {
-                                          "i":  221,
+                                          "i":  261,
                                           "nome":  "terracotta marrone"
                                       },
                                       {
-                                          "i":  222,
+                                          "i":  262,
                                           "nome":  "terracotta rossa"
                                       },
                                       {
-                                          "i":  223,
+                                          "i":  263,
                                           "nome":  "terracotta arancione"
                                       },
                                       {
-                                          "i":  224,
+                                          "i":  264,
                                           "nome":  "terracotta gialla"
                                       },
                                       {
-                                          "i":  225,
+                                          "i":  265,
                                           "nome":  "terracotta lime"
                                       },
                                       {
-                                          "i":  226,
+                                          "i":  266,
                                           "nome":  "terracotta verde"
                                       },
                                       {
-                                          "i":  227,
+                                          "i":  267,
                                           "nome":  "terracotta ciano"
                                       },
                                       {
-                                          "i":  228,
+                                          "i":  268,
                                           "nome":  "terracotta azzurra"
                                       },
                                       {
-                                          "i":  229,
+                                          "i":  269,
                                           "nome":  "terracotta blu"
                                       },
                                       {
-                                          "i":  230,
+                                          "i":  270,
                                           "nome":  "terracotta viola"
                                       },
                                       {
-                                          "i":  231,
+                                          "i":  271,
                                           "nome":  "terracotta magenta"
                                       },
                                       {
-                                          "i":  232,
+                                          "i":  272,
                                           "nome":  "terracotta rosa"
+                                      }
+                                  ]
+                        },
+                        {
+                            "nome":  "Cubi cavi per l\u0027albero nascosto",
+                            "soloIcone":  false,
+                            "o":  [
+                                      {
+                                          "i":  273,
+                                          "nome":  "Tronco cavo di quercia"
+                                      },
+                                      {
+                                          "i":  274,
+                                          "nome":  "Tronco cavo di quercia con entrata"
+                                      },
+                                      {
+                                          "i":  275,
+                                          "nome":  "Cubo cavo di mattoni"
+                                      },
+                                      {
+                                          "i":  276,
+                                          "nome":  "Cubo cavo di mattoni con entrata"
+                                      },
+                                      {
+                                          "i":  277,
+                                          "nome":  "Cubo cavo di lana bianca"
+                                      },
+                                      {
+                                          "i":  278,
+                                          "nome":  "Cubo cavo di lana bianca con entrata"
+                                      },
+                                      {
+                                          "i":  279,
+                                          "nome":  "Cubo cavo di lana rossa"
+                                      },
+                                      {
+                                          "i":  280,
+                                          "nome":  "Cubo cavo di lana rossa con entrata"
                                       }
                                   ]
                         }
@@ -851,52 +1045,86 @@
                      "soloIcone":  false,
                      "o":  [
                                {
-                                   "i":  67,
+                                   "i":  100,
                                    "nome":  "Sedia di quercia"
                                },
                                {
-                                   "i":  68,
+                                   "i":  101,
                                    "nome":  "Sedia di abete"
                                },
                                {
-                                   "i":  69,
+                                   "i":  102,
                                    "nome":  "Sedia di betulla"
                                },
                                {
-                                   "i":  70,
+                                   "i":  103,
                                    "nome":  "Sedia di quercia scura"
                                },
                                {
-                                   "i":  71,
+                                   "i":  104,
                                    "nome":  "Tavolo di quercia"
                                },
                                {
-                                   "i":  72,
+                                   "i":  105,
                                    "nome":  "Tavolo di abete"
                                },
                                {
-                                   "i":  73,
+                                   "i":  106,
                                    "nome":  "Tavolo di betulla"
                                },
                                {
-                                   "i":  74,
+                                   "i":  107,
                                    "nome":  "Tavolo di quercia scura"
                                },
                                {
-                                   "i":  79,
+                                   "i":  112,
                                    "nome":  "Comodino"
                                },
                                {
-                                   "i":  80,
+                                   "i":  113,
                                    "nome":  "Cassettiera"
                                },
                                {
-                                   "i":  81,
+                                   "i":  114,
                                    "nome":  "Armadio"
                                },
                                {
-                                   "i":  87,
+                                   "i":  120,
                                    "nome":  "Specchio"
+                               }
+                           ]
+                 },
+                 {
+                     "nome":  "Divani e trono del re",
+                     "soloIcone":  false,
+                     "o":  [
+                               {
+                                   "i":  152,
+                                   "nome":  "Divano rosso"
+                               },
+                               {
+                                   "i":  153,
+                                   "nome":  "Divano blu"
+                               },
+                               {
+                                   "i":  154,
+                                   "nome":  "Divano verde"
+                               },
+                               {
+                                   "i":  155,
+                                   "nome":  "Divano grigio"
+                               },
+                               {
+                                   "i":  156,
+                                   "nome":  "Divano marrone"
+                               },
+                               {
+                                   "i":  157,
+                                   "nome":  "Trono del re"
+                               },
+                               {
+                                   "i":  158,
+                                   "nome":  "Corona del re"
                                }
                            ]
                  },
@@ -905,19 +1133,19 @@
                      "soloIcone":  false,
                      "o":  [
                                {
-                                   "i":  75,
+                                   "i":  108,
                                    "nome":  "Abat-jour"
                                },
                                {
-                                   "i":  76,
+                                   "i":  109,
                                    "nome":  "Lampada da terra"
                                },
                                {
-                                   "i":  77,
+                                   "i":  110,
                                    "nome":  "Lampadario"
                                },
                                {
-                                   "i":  78,
+                                   "i":  111,
                                    "nome":  "Interruttore della luce"
                                }
                            ]
@@ -927,35 +1155,35 @@
                      "soloIcone":  false,
                      "o":  [
                                {
-                                   "i":  82,
+                                   "i":  115,
                                    "nome":  "Frigorifero"
                                },
                                {
-                                   "i":  85,
+                                   "i":  118,
                                    "nome":  "Fornello"
                                },
                                {
-                                   "i":  86,
+                                   "i":  119,
                                    "nome":  "Padella"
                                },
                                {
-                                   "i":  83,
+                                   "i":  116,
                                    "nome":  "Lavandino della cucina"
                                },
                                {
-                                   "i":  84,
+                                   "i":  117,
                                    "nome":  "Lavandino del bagno"
                                },
                                {
-                                   "i":  88,
+                                   "i":  121,
                                    "nome":  "Water"
                                },
                                {
-                                   "i":  90,
+                                   "i":  123,
                                    "nome":  "Lavatrice"
                                },
                                {
-                                   "i":  89,
+                                   "i":  122,
                                    "nome":  "Televisore"
                                }
                            ]
@@ -965,43 +1193,43 @@
                      "soloIcone":  false,
                      "o":  [
                                {
-                                   "i":  91,
+                                   "i":  124,
                                    "nome":  "Maglietta rossa"
                                },
                                {
-                                   "i":  92,
+                                   "i":  125,
                                    "nome":  "Maglietta blu"
                                },
                                {
-                                   "i":  93,
+                                   "i":  126,
                                    "nome":  "Maglietta gialla"
                                },
                                {
-                                   "i":  94,
+                                   "i":  127,
                                    "nome":  "Maglietta verde"
                                },
                                {
-                                   "i":  95,
+                                   "i":  128,
                                    "nome":  "Pantaloni blu"
                                },
                                {
-                                   "i":  96,
+                                   "i":  129,
                                    "nome":  "Pantaloni neri"
                                },
                                {
-                                   "i":  97,
+                                   "i":  130,
                                    "nome":  "Pantaloni verdi"
                                },
                                {
-                                   "i":  98,
+                                   "i":  131,
                                    "nome":  "Calzini bianchi"
                                },
                                {
-                                   "i":  99,
+                                   "i":  132,
                                    "nome":  "Calzini rossi"
                                },
                                {
-                                   "i":  100,
+                                   "i":  133,
                                    "nome":  "Calzini a righe"
                                }
                            ]
@@ -1011,67 +1239,67 @@
                      "soloIcone":  false,
                      "o":  [
                                {
-                                   "i":  101,
+                                   "i":  134,
                                    "nome":  "Pacco regalo"
                                },
                                {
-                                   "i":  102,
+                                   "i":  135,
                                    "nome":  "Mattoncino Rosso"
                                },
                                {
-                                   "i":  103,
+                                   "i":  136,
                                    "nome":  "Mattoncino Blu"
                                },
                                {
-                                   "i":  104,
+                                   "i":  137,
                                    "nome":  "Mattoncino Giallo"
                                },
                                {
-                                   "i":  105,
+                                   "i":  138,
                                    "nome":  "Mattoncino Verde"
                                },
                                {
-                                   "i":  106,
+                                   "i":  139,
                                    "nome":  "Orsacchiotto"
                                },
                                {
-                                   "i":  107,
+                                   "i":  140,
                                    "nome":  "Bambola"
                                },
                                {
-                                   "i":  108,
+                                   "i":  141,
                                    "nome":  "Macchinina"
                                },
                                {
-                                   "i":  109,
+                                   "i":  142,
                                    "nome":  "Pappagallo di peluche"
                                },
                                {
-                                   "i":  110,
+                                   "i":  143,
                                    "nome":  "Matite colorate"
                                },
                                {
-                                   "i":  111,
+                                   "i":  144,
                                    "nome":  "Adesivo a stella"
                                },
                                {
-                                   "i":  112,
+                                   "i":  145,
                                    "nome":  "Adesivo a cuore"
                                },
                                {
-                                   "i":  113,
+                                   "i":  146,
                                    "nome":  "Adesivo arcobaleno"
                                },
                                {
-                                   "i":  114,
+                                   "i":  147,
                                    "nome":  "Adesivo a fiore"
                                },
                                {
-                                   "i":  115,
+                                   "i":  148,
                                    "nome":  "Adesivo gattino"
                                },
                                {
-                                   "i":  116,
+                                   "i":  149,
                                    "nome":  "Adesivo faccina"
                                }
                            ]
@@ -1081,11 +1309,11 @@
                      "soloIcone":  false,
                      "o":  [
                                {
-                                   "i":  117,
+                                   "i":  150,
                                    "nome":  "Pacco di Natale"
                                },
                                {
-                                   "i":  118,
+                                   "i":  151,
                                    "nome":  "Albero di Natale"
                                }
                            ]
@@ -1095,15 +1323,15 @@
                      "soloIcone":  false,
                      "o":  [
                                {
-                                   "i":  241,
+                                   "i":  289,
                                    "nome":  "Persiana verde"
                                },
                                {
-                                   "i":  242,
+                                   "i":  290,
                                    "nome":  "Persiana marrone"
                                },
                                {
-                                   "i":  243,
+                                   "i":  291,
                                    "nome":  "Persiana bianca"
                                }
                            ]

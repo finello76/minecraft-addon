@@ -7,8 +7,8 @@ La pagina **non è nel menu** del sito ma **deve essere indicizzata**: niente `n
 
 | Indirizzo | Lingua | Cosa |
 |---|---|---|
-| https://pixepoly.com/minecraft/ | italiano | pagina dei mod: 7 moduli, 244 oggetti, galleria scelta, installazione, istruzioni, domande |
-| https://pixepoly.com/minecraft/galleria/ | italiano | tutte le 61 foto |
+| https://pixepoly.com/minecraft/ | italiano | pagina dei mod: 7 moduli, 292 oggetti, galleria scelta, installazione, istruzioni, domande |
+| https://pixepoly.com/minecraft/galleria/ | italiano | tutte le 96 foto |
 | https://pixepoly.com/en/minecraft/ | inglese | la stessa pagina in inglese |
 | https://pixepoly.com/en/minecraft/galleria/ | inglese | la galleria in inglese |
 

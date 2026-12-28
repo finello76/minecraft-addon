@@ -24,6 +24,42 @@
         "did":  "In discesa, visto da dentro la cabina"
     },
     {
+        "file":  "pistone_lungo_b_accesi",
+        "sez":  "redstone",
+        "lab":  "Pistone 1-2-3-4",
+        "did":  "Il braccio si allunga di 1, 2, 3 o 4 blocchi"
+    },
+    {
+        "file":  "pistone_lungo_a_spenti",
+        "sez":  "redstone",
+        "lab":  "Pistone 1-2-3-4",
+        "did":  "Spenti"
+    },
+    {
+        "file":  "pistone_girevole_b_girano",
+        "sez":  "redstone",
+        "lab":  "Pistone girevole",
+        "did":  "La ruota panoramica e il mulino girano"
+    },
+    {
+        "file":  "pistone_girevole_c_pistoni",
+        "sez":  "redstone",
+        "lab":  "Pistone girevole",
+        "did":  "Le quattro velocità"
+    },
+    {
+        "file":  "pistone_girevole_d_cabina",
+        "sez":  "redstone",
+        "lab":  "Pistone girevole",
+        "did":  "In una cabina della ruota"
+    },
+    {
+        "file":  "pistone_girevole_a_fermi",
+        "sez":  "redstone",
+        "lab":  "Pistone girevole",
+        "did":  "Ruota panoramica e mulino, fermi"
+    },
+    {
         "file":  "pistoni_vetrina_accesi",
         "sez":  "redstone",
         "lab":  "Super pistoni",
@@ -52,6 +88,30 @@
         "sez":  "mezzi",
         "lab":  "Automobili",
         "did":  "Al volante"
+    },
+    {
+        "file":  "galeone_volante_a_in_cielo",
+        "sez":  "mezzi",
+        "lab":  "Galeone volante",
+        "did":  "Il galeone in cielo"
+    },
+    {
+        "file":  "galeone_volante_b_vola",
+        "sez":  "mezzi",
+        "lab":  "Galeone volante",
+        "did":  "In volo"
+    },
+    {
+        "file":  "galeone_volante_c_cannoni_in_cielo",
+        "sez":  "mezzi",
+        "lab":  "Galeone volante",
+        "did":  "Cannoni in cielo"
+    },
+    {
+        "file":  "galeone_volante_d_ormeggiato_in_cielo",
+        "sez":  "mezzi",
+        "lab":  "Galeone volante",
+        "did":  "Ormeggiato in cielo"
     },
     {
         "file":  "nave_a_galeone",
@@ -162,6 +222,30 @@
         "did":  "Il cappello a elica"
     },
     {
+        "file":  "mago_f_cupola",
+        "sez":  "gadget",
+        "lab":  "Mago",
+        "did":  "I cubi si alzano intorno al mago"
+    },
+    {
+        "file":  "mago_e_bastone",
+        "sez":  "gadget",
+        "lab":  "Mago",
+        "did":  "Il bastone magico"
+    },
+    {
+        "file":  "mago_a_davanti",
+        "sez":  "gadget",
+        "lab":  "Mago",
+        "did":  "Cappello, barba e vestito"
+    },
+    {
+        "file":  "mago_b_guarda_in_basso",
+        "sez":  "gadget",
+        "lab":  "Mago",
+        "did":  "Da vicino"
+    },
+    {
         "file":  "coniglio_b_primo_piano",
         "sez":  "amici",
         "lab":  "Coniglio Magichino",
@@ -196,6 +280,54 @@
         "sez":  "amici",
         "lab":  "Gattodoro",
         "did":  "Gattodoro saluta gli amici"
+    },
+    {
+        "file":  "mare_a_in_fila",
+        "sez":  "amici",
+        "lab":  "Spiaggia",
+        "did":  "Paguro, aragosta e granchio"
+    },
+    {
+        "file":  "mare_h_cavalluccio_vicino",
+        "sez":  "amici",
+        "lab":  "Spiaggia",
+        "did":  "I cavallucci marini"
+    },
+    {
+        "file":  "mare_i_palma",
+        "sez":  "amici",
+        "lab":  "Spiaggia",
+        "did":  "La palma con le noci di cocco"
+    },
+    {
+        "file":  "mare_d_paguro",
+        "sez":  "amici",
+        "lab":  "Spiaggia",
+        "did":  "Il paguro"
+    },
+    {
+        "file":  "grotta_a_dal_mare",
+        "sez":  "abitanti",
+        "lab":  "Grotta dei pirati",
+        "did":  "La grotta vista dal mare"
+    },
+    {
+        "file":  "grotta_b_dentro",
+        "sez":  "abitanti",
+        "lab":  "Grotta dei pirati",
+        "did":  "La nave ormeggiata dentro"
+    },
+    {
+        "file":  "grotta_d_nascondiglio",
+        "sez":  "abitanti",
+        "lab":  "Grotta dei pirati",
+        "did":  "Il nascondiglio segreto"
+    },
+    {
+        "file":  "grotta_g_collina",
+        "sez":  "abitanti",
+        "lab":  "Grotta dei pirati",
+        "did":  "Scavata nella collina"
     },
     {
         "file":  "natale_b_babbo_ed_elfo",
@@ -244,6 +376,66 @@
         "sez":  "abitanti",
         "lab":  "Persone",
         "did":  "Tutte diverse"
+    },
+    {
+        "file":  "pirati_a_ciurma",
+        "sez":  "abitanti",
+        "lab":  "Pirati",
+        "did":  "La ciurma"
+    },
+    {
+        "file":  "pirati_e_ponte",
+        "sez":  "abitanti",
+        "lab":  "Pirati",
+        "did":  "I pirati vanno per mare"
+    },
+    {
+        "file":  "pirati_f_falo",
+        "sez":  "abitanti",
+        "lab":  "Pirati",
+        "did":  "Di notte intorno al falò"
+    },
+    {
+        "file":  "pirati_b_isola",
+        "sez":  "abitanti",
+        "lab":  "Pirati",
+        "did":  "La loro isola"
+    },
+    {
+        "file":  "tesoro_d_aperto",
+        "sez":  "abitanti",
+        "lab":  "Tesoro dei pirati",
+        "did":  "Il baule con le monete d\u0027oro"
+    },
+    {
+        "file":  "tesoro_f_taverna",
+        "sez":  "abitanti",
+        "lab":  "Tesoro dei pirati",
+        "did":  "La taverna costruita dai pirati"
+    },
+    {
+        "file":  "tesoro_l_nave_dentro",
+        "sez":  "abitanti",
+        "lab":  "Tesoro dei pirati",
+        "did":  "Dentro la casa a forma di nave"
+    },
+    {
+        "file":  "tesoro_k_torre",
+        "sez":  "abitanti",
+        "lab":  "Tesoro dei pirati",
+        "did":  "La torre"
+    },
+    {
+        "file":  "lastreverticali_e_albero_nascosto",
+        "sez":  "costruzioni",
+        "lab":  "Albero nascosto",
+        "did":  "La casa nell\u0027albero cavo"
+    },
+    {
+        "file":  "lastreverticali_cubi_cavi_lana",
+        "sez":  "costruzioni",
+        "lab":  "Albero nascosto",
+        "did":  "I cubi cavi di lana"
     },
     {
         "file":  "lastreverticali_a_muro",
@@ -340,6 +532,24 @@
         "sez":  "casa",
         "lab":  "Arredamento",
         "did":  "Il fornello"
+    },
+    {
+        "file":  "arredamento_y_re_sul_trono",
+        "sez":  "casa",
+        "lab":  "Divani e trono",
+        "did":  "Il re sul trono"
+    },
+    {
+        "file":  "arredamento_y_salotto",
+        "sez":  "casa",
+        "lab":  "Divani e trono",
+        "did":  "I divani del salotto"
+    },
+    {
+        "file":  "arredamento_y_trono",
+        "sez":  "casa",
+        "lab":  "Divani e trono",
+        "did":  "Il trono"
     },
     {
         "file":  "persiane_c_vicino_chiuse",

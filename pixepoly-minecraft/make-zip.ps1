@@ -19,11 +19,11 @@ $fabricApi = "$root\da-installare\mods\fabric-api-0.166.2+26.3.jar"
 $installer = "$root\da-installare\fabric-installer-1.1.2.jar"
 
 $pacchetti = [ordered]@{
-  'redstone'    = @{ titolo = 'Redstone: super pistoni e ascensore'; mods = @('superpistoni') }
+  'redstone'    = @{ titolo = 'Redstone: super pistoni, pistone girevole e ascensore'; mods = @('superpistoni') }
   'mezzi'       = @{ titolo = 'Mezzi: automobili, navi e galeoni';   mods = @('superpistoni') }
-  'gadget'      = @{ titolo = 'Gadget: zainetto di Gattodoro, Cubo Casa, Cubo Castello, Cubo del Tempo'; mods = @('superpistoni','cubodeltempo') }
-  'amici'       = @{ titolo = 'Amici: Gattodoro, Coniglio Magichino, Scimmietta'; mods = @('superpistoni') }
-  'abitanti'    = @{ titolo = 'Abitanti: persone, bambini, Babbo Natale, elfi e renne'; mods = @('superpistoni','arredamento') }
+  'gadget'      = @{ titolo = 'Gadget: zainetto di Gattodoro, mago, Cubo Casa, Cubo Castello, Cubo del Tempo'; mods = @('superpistoni','cubodeltempo') }
+  'amici'       = @{ titolo = 'Amici: Gattodoro, Coniglio Magichino, Scimmietta, animali della spiaggia'; mods = @('superpistoni') }
+  'abitanti'    = @{ titolo = 'Abitanti: persone, bambini, pirati col tesoro, Babbo Natale, elfi e renne'; mods = @('superpistoni','arredamento') }
   'costruzioni' = @{ titolo = 'Costruzioni: asfalto e cartelli, nuvole e colonne, 101 lastre verticali'; mods = @('asfalto','nuvole','lastreverticali') }
   'casa'        = @{ titolo = 'Casa: mobili, vestiti, regali e persiane'; mods = @('arredamento','persiane') }
   'tutto'       = @{ titolo = 'Tutti i mod'; mods = @('superpistoni','cubodeltempo','arredamento','persiane','asfalto','nuvole','lastreverticali') }
