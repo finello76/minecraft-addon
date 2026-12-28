@@ -70,7 +70,7 @@ Il sito è già verificato su Bing Webmaster Tools (`BingSiteAuth.xml`) e ha la 
 
    ```bash
    cd /c/Progetti/Pixepoly/sito
-   node tools/indexnow.js /minecraft/ /minecraft/galleria/ /en/minecraft/ /en/minecraft/galleria/
+   MSYS_NO_PATHCONV=1 node tools/indexnow.js /minecraft/ /minecraft/galleria/ /en/minecraft/ /en/minecraft/galleria/
    ```
 
    Deve rispondere `IndexNow: 200` o `202`. Bing passa di solito in poche ore.
